@@ -1,0 +1,139 @@
+/* Softano — Anfrage statt Warenkorb bei Hardware
+ * ------------------------------------------------------------------
+ * Hardware wird nicht ueber den Warenkorb verkauft. Der Kunde stellt
+ * eine Anfrage, wir holen Angebote bei unseren Lieferanten und legen
+ * ihm drei Varianten vor. Dieses Skript setzt das auf der Produkt-
+ * seite um: Preis raus, Kaufen-Knopf raus, Anfrage-Knopf rein.
+ *
+ * ERKANNT WIRD HARDWARE AN DER ARTIKELNUMMER. Der Bereich 5xxxx ist
+ * fuer Hardware reserviert (Software: 30xxx CSP, 31xxx OEM, 33xxx
+ * Pre-Owned, 302xx/303xx CALs). Keine Kategorieabfrage noetig, die
+ * Nummer steht ohnehin auf jeder Produktseite.
+ */
+(function () {
+  "use strict";
+
+  var T = {
+    de: { preis: "Preis auf Anfrage",
+          hinweis: "Wir holen Ihnen Angebote ein und melden uns binnen eines Werktages.",
+          knopf: "Anfrage senden" },
+    en: { preis: "Price on request",
+          hinweis: "We obtain quotations for you and reply within one business day.",
+          knopf: "Send enquiry" },
+    el: { preis: "Τιμή κατόπιν αιτήματος",
+          hinweis: "Ζητάμε προσφορές για εσάς και απαντάμε εντός μίας εργάσιμης ημέρας.",
+          knopf: "Αποστολή αιτήματος" }
+  };
+
+  /* Ziel des Anfrage-Knopfes je Sprache. Die Modellbezeichnung haengt
+     als Parameter dran, damit das Formular sie vorbelegen kann. */
+  var ZIEL = { de: "/de/b2b", en: "/b2b", el: "/el/b2b" };
+
+  function lang() {
+    var p = location.pathname;
+    if (/^\/de(\/|$)/.test(p)) return "de";
+    if (/^\/el(\/|$)/.test(p)) return "el";
+    return "en";
+  }
+  function t() { return T[lang()] || T.en; }
+
+  /* Artikelnummer der gezeigten Seite, oder null */
+  function artikelnummer() {
+    var e = document.querySelector(".product-details__product-sku");
+    if (!e) return null;
+    var m = (e.textContent || "").match(/(\d{4,6})/);
+    return m ? m[1] : null;
+  }
+  function istHardware() {
+    var n = artikelnummer();
+    return !!n && /^5\d{4}$/.test(n);
+  }
+
+  function stil() {
+    if (document.getElementById("sof-anf-stil")) return;
+    var s = document.createElement("style");
+    s.id = "sof-anf-stil";
+    s.textContent =
+      ".sof-anf{margin:4px 0 18px;}" +
+      ".sof-anf__preis{font-size:22px;font-weight:700;color:#0F2933;line-height:1.3;}" +
+      ".sof-anf__hinweis{margin-top:4px;font-size:14px;line-height:1.6;color:#5f6368;}" +
+      ".sof-anf__knopf{display:inline-block;margin-top:14px;padding:13px 26px;" +
+        "background:#23B8A6;color:#fff;font-size:15px;font-weight:700;border-radius:8px;" +
+        "text-decoration:none;box-shadow:0 2px 10px rgba(35,184,166,.12)," +
+        "0 8px 24px rgba(35,184,166,.08);transition:transform .12s,box-shadow .12s;}" +
+      ".sof-anf__knopf:hover{transform:translateY(-1px);" +
+        "box-shadow:0 4px 16px rgba(0,0,0,.09);color:#fff;}" +
+      ".sof-anf__knopf:active{transform:translateY(0);}" +
+      "@media (prefers-reduced-motion:reduce){.sof-anf__knopf{transition:none;}" +
+        ".sof-anf__knopf:hover{transform:none;}}";
+    document.head.appendChild(s);
+  }
+
+  function umbauen() {
+    if (!istHardware()) return false;
+    if (document.querySelector(".sof-anf")) return true;   // schon erledigt
+
+    var preisReihe = document.querySelector(".product-details__product-price-row");
+    var kaufen = document.querySelector(".details-product-purchase__add-to-bag");
+    if (!preisReihe && !kaufen) return false;              // Seite noch nicht fertig
+
+    stil();
+    var w = t();
+    var modell = (document.querySelector("h1") || {}).textContent || "";
+    modell = modell.trim();
+
+    var kasten = document.createElement("div");
+    kasten.className = "sof-anf";
+    var p = document.createElement("div");
+    p.className = "sof-anf__preis"; p.textContent = w.preis;
+    var h = document.createElement("div");
+    h.className = "sof-anf__hinweis"; h.textContent = w.hinweis;
+    var a = document.createElement("a");
+    a.className = "sof-anf__knopf";
+    a.textContent = w.knopf;
+    a.href = (ZIEL[lang()] || ZIEL.en) +
+             "?modell=" + encodeURIComponent(modell) +
+             "&artikel=" + encodeURIComponent(artikelnummer() || "");
+    kasten.appendChild(p); kasten.appendChild(h); kasten.appendChild(a);
+
+    if (preisReihe) { preisReihe.style.display = "none"; preisReihe.parentNode.insertBefore(kasten, preisReihe); }
+    else { kaufen.parentNode.insertBefore(kasten, kaufen); }
+
+    /* Kaufweg vollstaendig ausblenden: Knopf, Menge, Lagerzeile */
+    [".details-product-purchase__add-to-bag",
+     ".details-product-purchase__qty",
+     ".product-details__product-stock-label",
+     ".details-product-purchase__place"].forEach(function (s) {
+      var e = document.querySelector(s);
+      if (e) e.style.display = "none";
+    });
+    return true;
+  }
+
+  /* Ecwid baut die Produktseite nach dem Seitenwechsel schrittweise auf.
+     Deshalb mehrfach versuchen, bis der Umbau greift. */
+  function schub() {
+    var n = 0;
+    (function schritt() {
+      if (umbauen()) return;
+      if (++n >= 30) return;
+      setTimeout(schritt, 200);
+    })();
+  }
+
+  function anmelden() {
+    if (Ecwid.OnPageLoaded) Ecwid.OnPageLoaded.add(schub);
+    if (Ecwid.OnPageSwitch) Ecwid.OnPageSwitch.add(schub);
+    schub();
+  }
+  function start() {
+    if (window.Ecwid && Ecwid.OnAPILoaded) { Ecwid.OnAPILoaded.add(anmelden); return; }
+    var n = 0;
+    (function warten() {
+      if (window.Ecwid && Ecwid.OnAPILoaded) { Ecwid.OnAPILoaded.add(anmelden); return; }
+      if (n++ < 100) setTimeout(warten, 100);
+    })();
+  }
+  if (document.body) start();
+  else document.addEventListener("DOMContentLoaded", start);
+})();
