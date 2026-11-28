@@ -78,11 +78,17 @@
       ".grid-product .grid-product__price-value.sof-karte__preis{font-size:15px;" +
         "font-weight:600;line-height:1.35;}" +
       ".sof-karte__reihe{margin-top:8px;text-align:center;}" +
-      ".sof-karte__knopf{display:inline-block;padding:7px 16px;font-size:12px;" +
-        "font-weight:600;line-height:1.3;color:#23B8A6;background:transparent;" +
-        "border:1px solid #23B8A6;border-radius:8px;text-decoration:none;" +
-        "transition:background .12s,color .12s;}" +
-      ".sof-karte__knopf:hover{background:#23B8A6;color:#fff;}" +
+      /* Ecwids eigene Verweis-Regeln sind breiter gefasst und gewinnen
+         sonst gegen diese hier - gemessen am 28.11.2026 auf der
+         Kategorieseite: Rahmen weg, Farbe blau, Schrift 13px/400.
+         Deshalb hier ausdruecklich durchgesetzt. Der Klassenname
+         kommt nur in diesem Skript vor, trifft also nichts anderes. */
+      ".sof-karte__knopf{display:inline-block!important;padding:7px 16px!important;" +
+        "font-size:12px!important;font-weight:600!important;line-height:1.3!important;" +
+        "color:#23B8A6!important;background:transparent!important;" +
+        "border:1px solid #23B8A6!important;border-radius:8px!important;" +
+        "text-decoration:none!important;transition:background .12s,color .12s;}" +
+      ".sof-karte__knopf:hover{background:#23B8A6!important;color:#fff!important;}" +
       "@media (prefers-reduced-motion:reduce){.sof-karte__knopf{transition:none;}}";
     document.head.appendChild(s);
   }
