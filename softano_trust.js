@@ -369,13 +369,31 @@
     berater();
   }
 
+  /* Ecwid zeichnet die Seite nach einem Wechsel stueckweise auf -
+     beim Zurueckgehen besonders. Die alte Schleife hielt an, sobald
+     EINES der beiden Elemente dastand; das zweite, das erst spaeter
+     seinen Platz bekam, fehlte dann. Derselbe Baufehler wie in
+     cat_cards, dort am 29.11.2026 nachgewiesen.
+     scan() ist beliebig oft aufrufbar: leiste() und berater() pruefen
+     beide selbst, ob ihr Element schon steht. */
+  var beobachter = null;
+  function beobachten() {
+    if (beobachter || !window.MutationObserver || !document.body) return;
+    var warten = null;
+    beobachter = new MutationObserver(function () {
+      if (warten) return;
+      warten = setTimeout(function () { warten = null; scan(); }, 150);
+    });
+    beobachter.observe(document.body, { childList: true, subtree: true });
+  }
+
   function burst() {
     if (isBlockedPage()) return;
+    beobachten();
     var n = 0;
     (function step() {
       scan();
-      var fertig = document.querySelector(".sof-f-bar, .sof-b-card");
-      if (fertig || ++n >= 25) return;
+      if (++n >= 25) return;
       setTimeout(step, 200);
     })();
   }

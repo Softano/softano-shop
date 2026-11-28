@@ -266,10 +266,14 @@
     }
   }
 
-  /* Alle Produkt-IDs der aktuellen Seite einsammeln */
-  function idsOnPage() {
+  /* Nur die Kacheln, die noch nicht abgearbeitet sind. Der Merker
+     data-sof-done wird gesetzt, sobald der Shop zu einer Kachel
+     geantwortet hat - gleich ob daraus ein Kopf wurde oder nicht. So
+     wird keine Kachel zweimal abgefragt und keine vergessen. */
+  function offeneIds() {
     var out = [], seen = {};
-    var w = document.querySelectorAll(".grid-product__wrap[data-product-id]");
+    var w = document.querySelectorAll(
+      '.grid-product__wrap[data-product-id]:not([data-sof-done])');
     for (var i = 0; i < w.length; i++) {
       var id = w[i].getAttribute("data-product-id");
       if (id && !seen[id]) { seen[id] = 1; out.push(id); }
@@ -390,9 +394,13 @@
 
   /* Eine Abfrage fuer die ganze Seite */
   var running = false;
+  var nachholen = false;
   function load() {
-    if (running || isBlockedPage()) return;
-    var ids = idsOnPage();
+    if (isBlockedPage()) return;
+    /* Laeuft schon eine Abfrage, wird dieser Aufruf nicht verworfen,
+       sondern nachgeholt. Vorher ging er ersatzlos verloren. */
+    if (running) { nachholen = true; return; }
+    var ids = offeneIds();
     if (!ids.length) return;
 
     var token;
@@ -466,14 +474,44 @@
                       variante: norm(val(a, [VARIANT[lg], VARIANT.en])) };
           }
         }
+        /* Jede abgefragte Kachel gilt jetzt als abgearbeitet, auch
+           wenn der Shop zu ihr nichts geliefert hat. Ohne das fragte
+           der Beobachter sie endlos erneut ab. */
+        for (var q = 0; q < abfrage.length; q++) {
+          var wq = document.querySelector(
+            '.grid-product__wrap[data-product-id="' + abfrage[q] + '"]');
+          if (wq) wq.setAttribute("data-sof-done", "1");
+        }
         sortRelated();
       })
       .catch(function () { /* still: Kacheln bleiben wie von Ecwid geliefert */ })
-      .then(function () { running = false; });
+      .then(function () {
+        running = false;
+        if (nachholen) { nachholen = false; load(); }
+      });
   }
 
-  /* Nach einem Seitenwechsel laedt Ecwid die Kacheln nach. Statt eines
-     Dauerbeobachters ein paar getaktete Versuche, dann Stopp. */
+  /* Nach einem Seitenwechsel laedt Ecwid die Kacheln nach - beim
+     Zurueckgehen stueckweise. Ein einmaliger Griff erwischt deshalb
+     nur den ersten Schwung.
+     GEMESSEN am 29.11.2026 auf /de/products/microsoft-office-2024:
+     beim ersten Laden 6 von 6 Kacheln umgebaut, nach dem Zurueckgehen
+     nur 4 von 6 - 20004 und 21002 blieben in Ecwids Standardform.
+     Ursache: die alte Warteschleife hielt an, sobald die erste Kachel
+     dastand, und load() fragte nur die damals vorhandenen ab.
+     Darum jetzt ein Dauerbeobachter, wie ihn megamenu und anfrage
+     schon haben. */
+  var beobachter = null;
+  function beobachten() {
+    if (beobachter || !window.MutationObserver || !document.body) return;
+    var warten = null;
+    beobachter = new MutationObserver(function () {
+      if (warten) return;
+      warten = setTimeout(function () { warten = null; load(); }, 150);
+    });
+    beobachter.observe(document.body, { childList: true, subtree: true });
+  }
+
   /* Seitentyp von Ecwid merken. Beim ersten Aufruf ohne Seitenobjekt
      greifen wir auf Ecwid.currentPage zurueck. */
   var seitenTyp = "";
@@ -570,9 +608,10 @@
     setTimeout(titelEinpassen, 900);
     setTimeout(titelEinpassen, 2200);
     if (isBlockedPage()) return;
+    beobachten();
     var tries = 0;
     (function step() {
-      if (idsOnPage().length) { load(); return; }
+      load();                    /* laeuft nur, wenn offene Kacheln da sind */
       if (++tries < 25) setTimeout(step, 200);
     })();
   }
