@@ -83,7 +83,11 @@
          Kategorieseite: Rahmen weg, Farbe blau, Schrift 13px/400.
          Deshalb hier ausdruecklich durchgesetzt. Der Klassenname
          kommt nur in diesem Skript vor, trifft also nichts anderes. */
-      ".sof-karte__knopf{display:inline-block!important;padding:7px 16px!important;" +
+      /* Volle Kartenbreite wie Ecwids eigener Kaufknopf. Als inline-block
+         brach die Beschriftung auf schmalen Karten (Handy, 175px) ueber
+         zwei Zeilen um. */
+      ".sof-karte__knopf{display:block!important;padding:7px 10px!important;" +
+        "text-align:center!important;" +
         "font-size:12px!important;font-weight:600!important;line-height:1.3!important;" +
         "color:#23B8A6!important;background:transparent!important;" +
         "border:1px solid #23B8A6!important;border-radius:8px!important;" +
