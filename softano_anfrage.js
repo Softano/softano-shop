@@ -63,14 +63,22 @@
     s.id = "sof-anf-stil";
     s.textContent =
       ".sof-anf{margin:4px 0 18px;}" +
-      ".sof-anf__preis{font-size:22px;font-weight:700;color:#0F2933;line-height:1.3;}" +
-      ".sof-anf__hinweis{margin-top:4px;font-size:14px;line-height:1.6;color:#5f6368;}" +
-      ".sof-anf__knopf{display:inline-block;margin-top:14px;padding:13px 26px;" +
-        "background:#23B8A6;color:#fff;font-size:15px;font-weight:700;border-radius:8px;" +
-        "text-decoration:none;box-shadow:0 2px 10px rgba(35,184,166,.12)," +
+      /* Ecwids eigene Regeln fuer Preise und Verweise sind breiter
+         gefasst und gewinnen sonst. Gemessen am 28.11.2026 auf der
+         Produktseite: der Knopf kam als blauer Fliesstext 13px/400
+         ohne Rahmen und ohne Innenabstand an, der Preis als 14px
+         statt 22px. Die Klassennamen gibt es nur in diesem Skript. */
+      ".sof-anf__preis{font-size:22px!important;font-weight:700!important;" +
+        "color:#0F2933!important;line-height:1.3!important;}" +
+      ".sof-anf__hinweis{margin-top:4px;font-size:14px!important;" +
+        "line-height:1.6!important;color:#5f6368!important;}" +
+      ".sof-anf__knopf{display:inline-block!important;margin-top:14px!important;" +
+        "padding:13px 26px!important;background:#23B8A6!important;color:#fff!important;" +
+        "font-size:15px!important;font-weight:700!important;border-radius:8px!important;" +
+        "text-decoration:none!important;box-shadow:0 2px 10px rgba(35,184,166,.12)," +
         "0 8px 24px rgba(35,184,166,.08);transition:transform .12s,box-shadow .12s;}" +
       ".sof-anf__knopf:hover{transform:translateY(-1px);" +
-        "box-shadow:0 4px 16px rgba(0,0,0,.09);color:#fff;}" +
+        "box-shadow:0 4px 16px rgba(0,0,0,.09);color:#fff!important;}" +
       ".sof-anf__knopf:active{transform:translateY(0);}" +
       "@media (prefers-reduced-motion:reduce){.sof-anf__knopf{transition:none;}" +
         ".sof-anf__knopf:hover{transform:none;}}" +
@@ -124,16 +132,27 @@
              "&artikel=" + encodeURIComponent(artikelnummer() || "");
     kasten.appendChild(p); kasten.appendChild(h); kasten.appendChild(a);
 
-    if (preisReihe) { preisReihe.style.display = "none"; preisReihe.parentNode.insertBefore(kasten, preisReihe); }
+    if (preisReihe) {
+      preisReihe.style.setProperty("display", "none", "important");
+      preisReihe.parentNode.insertBefore(kasten, preisReihe);
+    }
     else { kaufen.parentNode.insertBefore(kasten, kaufen); }
 
-    /* Kaufweg vollstaendig ausblenden: Knopf, Menge, Lagerzeile */
+    /* Kaufweg vollstaendig ausblenden: Knopf, Menge, Lagerzeile.
+       Mit Vorrang, weil Ecwid die Lagerzeile selbst mit !important
+       setzt - ein einfaches style.display="none" wurde dort
+       uebergangen und "Auf Lager" blieb stehen, obwohl der Artikel
+       nur auf Anfrage geht. Gemessen am 28.11.2026.
+       Der frueher mitgefuehrte Selektor .product-details__product-
+       stock-label gibt es in diesem Theme nicht; die Lagerzeile
+       heisst .details-product-purchase__place. */
     [".details-product-purchase__add-to-bag",
      ".details-product-purchase__qty",
-     ".product-details__product-stock-label",
      ".details-product-purchase__place"].forEach(function (s) {
-      var e = document.querySelector(s);
-      if (e) e.style.display = "none";
+      var liste = document.querySelectorAll(s);
+      for (var i = 0; i < liste.length; i++) {
+        liste[i].style.setProperty("display", "none", "important");
+      }
     });
     return true;
   }
@@ -168,7 +187,7 @@
        die richtige Sprachfassung. */
     var kaufen = k.querySelector(".grid-product__buy-now");
     if (kaufen) {
-      kaufen.style.display = "none";
+      kaufen.style.setProperty("display", "none", "important");
       var titel = k.querySelector("a.grid-product__title") ||
                   k.querySelector("a.grid-product__image");
       if (titel && titel.getAttribute("href")) {
