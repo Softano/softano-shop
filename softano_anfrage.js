@@ -75,7 +75,8 @@
       "@media (prefers-reduced-motion:reduce){.sof-anf__knopf{transition:none;}" +
         ".sof-anf__knopf:hover{transform:none;}}" +
       /* Kartenansicht: Preiszeile und eigener Knopf statt Kaufen */
-      ".sof-karte__preis{font-size:15px;font-weight:600;line-height:1.35;}" +
+      ".grid-product .grid-product__price-value.sof-karte__preis{font-size:15px;" +
+        "font-weight:600;line-height:1.35;}" +
       ".sof-karte__reihe{margin-top:8px;text-align:center;}" +
       ".sof-karte__knopf{display:inline-block;padding:7px 16px;font-size:12px;" +
         "font-weight:600;line-height:1.3;color:#23B8A6;background:transparent;" +
@@ -163,6 +164,12 @@
       if (titel && titel.getAttribute("href")) {
         var reihe = document.createElement("div");
         reihe.className = "sof-karte__reihe";
+        /* Die Karte ist ein Flex-Element und Ecwid gibt jedem Teil eine
+           feste Reihenfolge (Bild 1, Titel 3, Nummer 5, Preis 7,
+           Knopf 10). Ohne eigene Angabe landet unser Kasten auf 0 und
+           damit ganz oben. Also die des Kaufknopfes uebernehmen. */
+        var ordnung = getComputedStyle(kaufen).order;
+        reihe.style.order = (ordnung && ordnung !== "0") ? ordnung : "10";
         var a = document.createElement("a");
         a.className = "sof-karte__knopf";
         a.textContent = w.karte;
