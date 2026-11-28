@@ -5,6 +5,11 @@
  * ihm drei Varianten vor. Dieses Skript setzt das auf der Produkt-
  * seite um: Preis raus, Kaufen-Knopf raus, Anfrage-Knopf rein.
  *
+ * Dasselbe gilt fuer die Kartenansichten (Kategorieseiten, Such-
+ * ergebnisse, Empfehlungsreihen). Dort stand sonst der Platzhalter-
+ * preis und ein Kaufen-Knopf, der von der Karte aus direkt in den
+ * Warenkorb legt - ohne dass der Kunde die Produktseite je sieht.
+ *
  * ERKANNT WIRD HARDWARE AN DER ARTIKELNUMMER. Der Bereich 5xxxx ist
  * fuer Hardware reserviert (Software: 30xxx CSP, 31xxx OEM, 33xxx
  * Pre-Owned, 302xx/303xx CALs). Keine Kategorieabfrage noetig, die
@@ -16,13 +21,16 @@
   var T = {
     de: { preis: "Preis auf Anfrage",
           hinweis: "Wir holen Ihnen Angebote ein und melden uns binnen eines Werktages.",
-          knopf: "Anfrage senden" },
+          knopf: "Anfrage senden",
+          karte: "Details ansehen" },
     en: { preis: "Price on request",
           hinweis: "We obtain quotations for you and reply within one business day.",
-          knopf: "Send enquiry" },
+          knopf: "Send enquiry",
+          karte: "View details" },
     el: { preis: "Τιμή κατόπιν αιτήματος",
           hinweis: "Ζητάμε προσφορές για εσάς και απαντάμε εντός μίας εργάσιμης ημέρας.",
-          knopf: "Αποστολή αιτήματος" }
+          knopf: "Αποστολή αιτήματος",
+          karte: "Δείτε λεπτομέρειες" }
   };
 
   /* Ziel des Anfrage-Knopfes je Sprache. Die Modellbezeichnung haengt
@@ -65,7 +73,16 @@
         "box-shadow:0 4px 16px rgba(0,0,0,.09);color:#fff;}" +
       ".sof-anf__knopf:active{transform:translateY(0);}" +
       "@media (prefers-reduced-motion:reduce){.sof-anf__knopf{transition:none;}" +
-        ".sof-anf__knopf:hover{transform:none;}}";
+        ".sof-anf__knopf:hover{transform:none;}}" +
+      /* Kartenansicht: Preiszeile und eigener Knopf statt Kaufen */
+      ".sof-karte__preis{font-size:15px;font-weight:600;line-height:1.35;}" +
+      ".sof-karte__reihe{margin-top:8px;text-align:center;}" +
+      ".sof-karte__knopf{display:inline-block;padding:7px 16px;font-size:12px;" +
+        "font-weight:600;line-height:1.3;color:#23B8A6;background:transparent;" +
+        "border:1px solid #23B8A6;border-radius:8px;text-decoration:none;" +
+        "transition:background .12s,color .12s;}" +
+      ".sof-karte__knopf:hover{background:#23B8A6;color:#fff;}" +
+      "@media (prefers-reduced-motion:reduce){.sof-karte__knopf{transition:none;}}";
     document.head.appendChild(s);
   }
 
@@ -110,11 +127,79 @@
     return true;
   }
 
+  /* ---------------- Kartenansichten ----------------
+     Kategorieseiten, Suchergebnisse und Empfehlungsreihen zeigen je
+     Produkt eine Karte mit Preis und Kaufen-Knopf. Bei Hardware muss
+     beides weg - sonst legt der Kunde den Platzhalterpreis in den
+     Warenkorb, ohne die Produktseite gesehen zu haben.
+     Erkannt wird wie ueberall an der Artikelnummer 5xxxx. */
+  function karte(k) {
+    if (k.getAttribute("data-sof-anf")) return;               // schon erledigt
+
+    var skuE = k.querySelector(".grid-product__sku-inner, .grid-product__sku");
+    var m = skuE && (skuE.textContent || "").match(/(\d{4,6})/);
+    if (!m || !/^5\d{4}$/.test(m[1])) return;                 // keine Hardware
+
+    k.setAttribute("data-sof-anf", "1");
+    stil();
+    var w = t();
+
+    /* Preis durch den Hinweis ersetzen - das Element bleibt stehen,
+       damit das Raster der Karte nicht springt. */
+    var preis = k.querySelector(".grid-product__price-value");
+    if (preis) {
+      preis.textContent = w.preis;
+      preis.className += " sof-karte__preis";
+    }
+
+    /* Kaufweg raus, eigener Knopf auf die Produktseite rein. Der
+       Verweis wird vom Titel der Karte uebernommen, der traegt schon
+       die richtige Sprachfassung. */
+    var kaufen = k.querySelector(".grid-product__buy-now");
+    if (kaufen) {
+      kaufen.style.display = "none";
+      var titel = k.querySelector("a.grid-product__title") ||
+                  k.querySelector("a.grid-product__image");
+      if (titel && titel.getAttribute("href")) {
+        var reihe = document.createElement("div");
+        reihe.className = "sof-karte__reihe";
+        var a = document.createElement("a");
+        a.className = "sof-karte__knopf";
+        a.textContent = w.karte;
+        a.href = titel.getAttribute("href");
+        reihe.appendChild(a);
+        kaufen.parentNode.insertBefore(reihe, kaufen);
+      }
+    }
+  }
+
+  function karten() {
+    var liste = document.querySelectorAll(".grid-product");
+    for (var i = 0; i < liste.length; i++) karte(liste[i]);
+  }
+
+  /* Ecwid baut Karten nach, beim Blaettern, Filtern und Nachladen.
+     Deshalb nicht nur einmal laufen, sondern auf Aenderungen hoeren.
+     Der Merker data-sof-anf verhindert, dass eine Karte zweimal
+     angefasst wird und der Beobachter sich selbst auslöst. */
+  var beobachter = null;
+  function beobachten() {
+    if (beobachter || !window.MutationObserver || !document.body) return;
+    var warten = null;
+    beobachter = new MutationObserver(function () {
+      if (warten) return;
+      warten = setTimeout(function () { warten = null; karten(); }, 120);
+    });
+    beobachter.observe(document.body, { childList: true, subtree: true });
+  }
+
   /* Ecwid baut die Produktseite nach dem Seitenwechsel schrittweise auf.
      Deshalb mehrfach versuchen, bis der Umbau greift. */
   function schub() {
     var n = 0;
+    karten();
     (function schritt() {
+      karten();
       if (umbauen()) return;
       if (++n >= 30) return;
       setTimeout(schritt, 200);
@@ -124,6 +209,7 @@
   function anmelden() {
     if (Ecwid.OnPageLoaded) Ecwid.OnPageLoaded.add(schub);
     if (Ecwid.OnPageSwitch) Ecwid.OnPageSwitch.add(schub);
+    beobachten();
     schub();
   }
   function start() {
