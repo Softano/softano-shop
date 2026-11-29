@@ -840,6 +840,26 @@
     return null;
   }
 
+  /* Die Vertrauenskarte von softano_trust.js traegt in softano_shop.css
+     ein margin-top von -88px: sie wird bewusst in den Produktblock
+     hineingezogen. Das war auf das Layout OHNE Konfigurator abgestimmt -
+     steht er davor, zieht sich die Karte ueber ihn. Also gehoert der
+     Konfigurator hinter die Karte.
+     Geprueft wird das bei jedem Beobachtertakt, denn die Karte kann auch
+     nach dem Konfigurator eingehaengt werden; wer zuerst da ist, ist
+     Zufall. */
+  function ordnen() {
+    var wurzel = K._wurzel();
+    if (!wurzel) return;
+    var karte = document.querySelector(".sof-b-card");
+    if (!karte || !karte.parentElement) return;
+    /* Schon an der richtigen Stelle? Dann nichts tun - ein unnoetiges
+       Verschieben wuerde bei jedem Beobachtertakt das Formular neu
+       aufbauen lassen und den Schreibfluss stoeren. */
+    if (wurzel.previousElementSibling === karte) return;
+    karte.parentElement.insertBefore(wurzel, karte.nextSibling);
+  }
+
   function auf() {
     B.stil();
     var wurzel = K._wurzel();
@@ -847,6 +867,19 @@
       wurzel = B.el("div", "sof-kf");
       var anker = document.querySelector(".sof-anf");
       if (!anker) return;
+      /* Gibt es die Vertrauenskarte, ist sie der verlaesslichste Anker:
+         sie sitzt bereits unter dem Produktblock und ueber der
+         Beschreibung - genau dort, wo auch der Konfigurator hingehoert.
+         Nur wenn es sie nicht gibt, wird nach Breite gesucht. */
+      var karte = document.querySelector(".sof-b-card");
+      if (karte && karte.parentElement) {
+        karte.parentElement.insertBefore(wurzel, karte.nextSibling);
+        K._wurzel(wurzel);
+        ordnen();
+        zeichnen();
+        wurzel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
       var breiter = platz(anker);
       if (breiter) {
         /* Nicht ans Ende des breiten Containers - dort stuende der
@@ -864,6 +897,7 @@
       }
       K._wurzel(wurzel);
     }
+    ordnen();
     zeichnen();
     wurzel.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
@@ -887,7 +921,7 @@
     return true;
   }
 
-  function anstossen() { uebernehmen(); }
+  function anstossen() { uebernehmen(); ordnen(); }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", anstossen);
   } else { anstossen(); }
