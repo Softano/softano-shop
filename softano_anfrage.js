@@ -10,6 +10,11 @@
  * preis und ein Kaufen-Knopf, der von der Karte aus direkt in den
  * Warenkorb legt - ohne dass der Kunde die Produktseite je sieht.
  *
+ * FORMULIERUNG: Der Kunde fragt bei UNS an und bestellt bei uns.
+ * Wo wir unsererseits einkaufen, gehoert nicht auf die Seite.
+ * Frueher stand hier "Wir holen Ihnen Angebote ein" - geaendert am
+ * 29.11.2026 auf Weisung von Stergios. Die Zeitangabe bleibt.
+ *
  * ERKANNT WIRD HARDWARE AN DER ARTIKELNUMMER. Der Bereich 5xxxx ist
  * fuer Hardware reserviert (Software: 30xxx CSP, 31xxx OEM, 33xxx
  * Pre-Owned, 302xx/303xx CALs). Keine Kategorieabfrage noetig, die
@@ -20,15 +25,15 @@
 
   var T = {
     de: { preis: "Preis auf Anfrage",
-          hinweis: "Wir holen Ihnen Angebote ein und melden uns binnen eines Werktages.",
+          hinweis: "Sie erhalten Ihr Angebot binnen eines Werktages.",
           knopf: "Anfrage senden",
           karte: "Details ansehen" },
     en: { preis: "Price on request",
-          hinweis: "We obtain quotations for you and reply within one business day.",
+          hinweis: "You will receive your quotation within one business day.",
           knopf: "Send enquiry",
           karte: "View details" },
     el: { preis: "Τιμή κατόπιν αιτήματος",
-          hinweis: "Ζητάμε προσφορές για εσάς και απαντάμε εντός μίας εργάσιμης ημέρας.",
+          hinweis: "Λαμβάνετε την προσφορά σας εντός μίας εργάσιμης ημέρας.",
           knopf: "Αποστολή αιτήματος",
           karte: "Δείτε λεπτομέρειες" }
   };
