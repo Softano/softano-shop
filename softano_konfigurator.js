@@ -848,6 +848,24 @@
      Geprueft wird das bei jedem Beobachtertakt, denn die Karte kann auch
      nach dem Konfigurator eingehaengt werden; wer zuerst da ist, ist
      Zufall. */
+  /* Der Shop zieht mehrere Bloecke mit negativen Abstaenden nach oben:
+     die Vertrauenskarte um 88 px, die Produktbeschreibung um 60 px. Beide
+     Werte sind auf das Layout ohne Konfigurator abgestimmt - steht er
+     davor, legt sich der Nachbar ueber ihn.
+     Statt diese Zahlen hier zu wiederholen (sie koennen sich aendern),
+     wird gemessen, wie stark der naechste Block zieht, und genau so viel
+     Platz gelassen. */
+  function abstand() {
+    var wurzel = K._wurzel();
+    if (!wurzel) return;
+    var naechst = wurzel.nextElementSibling;
+    var zug = 0;
+    if (naechst) {
+      zug = parseFloat(window.getComputedStyle(naechst).marginTop) || 0;
+    }
+    wurzel.style.marginBottom = (zug < 0 ? (12 - zug) : 12) + "px";
+  }
+
   function ordnen() {
     var wurzel = K._wurzel();
     if (!wurzel) return;
@@ -856,8 +874,9 @@
     /* Schon an der richtigen Stelle? Dann nichts tun - ein unnoetiges
        Verschieben wuerde bei jedem Beobachtertakt das Formular neu
        aufbauen lassen und den Schreibfluss stoeren. */
-    if (wurzel.previousElementSibling === karte) return;
+    if (wurzel.previousElementSibling === karte) { abstand(); return; }
     karte.parentElement.insertBefore(wurzel, karte.nextSibling);
+    abstand();
   }
 
   function auf() {
@@ -876,6 +895,7 @@
         karte.parentElement.insertBefore(wurzel, karte.nextSibling);
         K._wurzel(wurzel);
         ordnen();
+        abstand();
         zeichnen();
         wurzel.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;
@@ -898,6 +918,7 @@
       K._wurzel(wurzel);
     }
     ordnen();
+    abstand();
     zeichnen();
     wurzel.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
