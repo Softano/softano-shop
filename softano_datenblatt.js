@@ -16,7 +16,7 @@
 (function () {
   "use strict";
 
-  var QUELLE = "https://cdn.jsdelivr.net/gh/Softano/softano-datenblaetter@COMMIT/";
+  var QUELLE = "https://cdn.jsdelivr.net/gh/Softano/softano-datenblaetter@44d2207/";
 
   var W = {
     de: "Technisches Datenblatt (PDF)",
