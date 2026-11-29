@@ -848,8 +848,20 @@
       var anker = document.querySelector(".sof-anf");
       if (!anker) return;
       var breiter = platz(anker);
-      if (breiter) breiter.appendChild(wurzel);
-      else anker.parentNode.insertBefore(wurzel, anker.nextSibling);
+      if (breiter) {
+        /* Nicht ans Ende des breiten Containers - dort stuende der
+           Konfigurator hinter der gesamten Produktbeschreibung, weit weg
+           vom Knopf, der ihn geoeffnet hat. Stattdessen direkt hinter den
+           Block, in dem der Knopf steckt: unter Bild und Kaufbereich,
+           ueber die volle Breite, vor der Beschreibung. */
+        var kind = anker;
+        while (kind.parentElement && kind.parentElement !== breiter) {
+          kind = kind.parentElement;
+        }
+        breiter.insertBefore(wurzel, kind.nextSibling);
+      } else {
+        anker.parentNode.insertBefore(wurzel, anker.nextSibling);
+      }
       K._wurzel(wurzel);
     }
     zeichnen();
