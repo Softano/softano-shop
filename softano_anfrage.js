@@ -195,12 +195,32 @@
      beides weg - sonst legt der Kunde den Platzhalterpreis in den
      Warenkorb, ohne die Produktseite gesehen zu haben.
      Erkannt wird wie ueberall an der Artikelnummer 5xxxx. */
-  function karte(k) {
-    if (k.getAttribute("data-sof-anf")) return;               // schon erledigt
-
+  function istHardwareKarte(k) {
     var skuE = k.querySelector(".grid-product__sku-inner, .grid-product__sku");
     var m = skuE && (skuE.textContent || "").match(/(\d{4,6})/);
-    if (!m || !/^5\d{4}$/.test(m[1])) return;                 // keine Hardware
+    return !!(m && /^5\d{4}$/.test(m[1]));
+  }
+
+  /* "Inkl. Loeschzertifikat" auf der Kachel ausblenden. Die Zeile
+     kommt aus softano_cat_cards.js und wird dort nachtraeglich
+     angehaengt - also erst, nachdem diese Karte den Merker
+     data-sof-anf schon traegt. Deshalb laeuft das Ausblenden VOR
+     der Waechterzeile und bei jedem Durchlauf; der Dauerbeobachter
+     ruft karten() ohnehin bei jeder Aenderung.
+     Inhaltlich derselbe Grund wie auf der Produktseite: ein
+     Loeschzertifikat weist die geloeschte Vorlizenz nach, bei einem
+     Server gibt es keine. Hinweis Stergios, 29.11.2026. */
+  function kartenzeileVerstecken(k) {
+    var liste = k.querySelectorAll(".sof-c-cert");
+    for (var i = 0; i < liste.length; i++) {
+      liste[i].style.setProperty("display", "none", "important");
+    }
+  }
+
+  function karte(k) {
+    if (!istHardwareKarte(k)) return;                         // keine Hardware
+    kartenzeileVerstecken(k);
+    if (k.getAttribute("data-sof-anf")) return;               // schon erledigt
 
     k.setAttribute("data-sof-anf", "1");
     stil();
