@@ -811,6 +811,30 @@
       });
   }
 
+  /* Wohin der Konfigurator gehoert.
+   *
+   * Direkt unter den Anfrage-Knopf waere naheliegend - dort steht er aber in
+   * der schmalen rechten Spalte neben dem Produktbild, und ein Formular mit
+   * vier Schritten klemmt darin. Deshalb wird der naechste deutlich breitere
+   * Vorfahre gesucht und der Konfigurator an dessen Ende gehaengt: unter
+   * Bild und Kaufbereich, ueber die volle Breite.
+   *
+   * Gesucht wird nach GEMESSENER BREITE, nicht nach Klassennamen - Ecwid
+   * kann sein Geruest jederzeit umbenennen, die Breitenverhaeltnisse bleiben.
+   * Auf dem Telefon ist die Spalte ohnehin schon so breit wie die Seite;
+   * dann greift die Suche nicht und es bleibt beim Platz unter dem Knopf.
+   */
+  function platz(anker) {
+    var schmal = anker.getBoundingClientRect().width || 0;
+    var e = anker.parentElement;
+    for (var i = 0; i < 8 && e; i++) {
+      var breit = e.getBoundingClientRect().width || 0;
+      if (schmal > 0 && breit > schmal * 1.5) return e;
+      e = e.parentElement;
+    }
+    return null;
+  }
+
   function auf() {
     B.stil();
     var wurzel = K._wurzel();
@@ -818,7 +842,9 @@
       wurzel = B.el("div", "sof-kf");
       var anker = document.querySelector(".sof-anf");
       if (!anker) return;
-      anker.parentNode.insertBefore(wurzel, anker.nextSibling);
+      var breiter = platz(anker);
+      if (breiter) breiter.appendChild(wurzel);
+      else anker.parentNode.insertBefore(wurzel, anker.nextSibling);
       K._wurzel(wurzel);
     }
     zeichnen();
