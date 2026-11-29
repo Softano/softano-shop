@@ -151,9 +151,17 @@
        Der frueher mitgefuehrte Selektor .product-details__product-
        stock-label gibt es in diesem Theme nicht; die Lagerzeile
        heisst .details-product-purchase__place. */
+    /* Ecwids eigene Merkmalsliste ausblenden. Sie muss existieren -
+       die Kachel und die Filter lesen die Merkmale ueber die
+       Schnittstelle, und was auf "nicht anzeigen" steht, liefert
+       Ecwid dort gar nicht aus (gemessen am 29.11.2026: von 15
+       Merkmalen kamen nur 2 an). Sichtbar sein muessen sie also -
+       auf der Seite stehen sie aber doppelt, weil unsere eigene
+       Technik-Tabelle dieselben Angaben schoener zeigt. */
     [".details-product-purchase__add-to-bag",
      ".details-product-purchase__qty",
-     ".details-product-purchase__place"].forEach(function (s) {
+     ".details-product-purchase__place",
+     ".product-details__product-attributes"].forEach(function (s) {
       var liste = document.querySelectorAll(s);
       for (var i = 0; i < liste.length; i++) {
         liste[i].style.setProperty("display", "none", "important");
