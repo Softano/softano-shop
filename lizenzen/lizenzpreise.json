@@ -1786,11 +1786,7 @@
 "menge": 24,
 "zusatz": false,
 "sonderform": false,
-"hergeleitet": [
-"Menge",
-"Edition",
-"Lizenzierung"
-],
+"hergeleitet": [],
 "name": {
 "de": "Microsoft Windows Server 2019 Standard 24-Core OEM 64Bit Mehrsprachig Dauerlizenz",
 "en": "Microsoft Windows Server 2019 Standard 24-Core OEM 64-bit Multilingual Perpetual Licence",
@@ -1850,11 +1846,7 @@
 "menge": 16,
 "zusatz": true,
 "sonderform": false,
-"hergeleitet": [
-"Menge",
-"Edition",
-"Lizenzierung"
-],
+"hergeleitet": [],
 "name": {
 "de": "Microsoft Windows Server 2019 Standard 16-Core Add-On OEM NoKey Zusatzlizenz",
 "en": "Microsoft Windows Server 2019 Standard 16-Core Add-On OEM NoKey Additional Licence",
@@ -1934,11 +1926,7 @@
 "menge": 4,
 "zusatz": true,
 "sonderform": false,
-"hergeleitet": [
-"Menge",
-"Edition",
-"Lizenzierung"
-],
+"hergeleitet": [],
 "name": {
 "de": "Microsoft Windows Server 2019 Datacenter 4-Core Add-On OEM NoKey Zusatzlizenz",
 "en": "Microsoft Windows Server 2019 Datacenter 4-Core Add-On OEM NoKey Additional Licence",
@@ -1958,11 +1946,7 @@
 "menge": 16,
 "zusatz": true,
 "sonderform": false,
-"hergeleitet": [
-"Menge",
-"Edition",
-"Lizenzierung"
-],
+"hergeleitet": [],
 "name": {
 "de": "Microsoft Windows Server 2019 Datacenter 16-Core Add-On OEM NoKey Zusatzlizenz",
 "en": "Microsoft Windows Server 2019 Datacenter 16-Core Add-On OEM NoKey Additional Licence",
@@ -2142,11 +2126,7 @@
 "menge": 2,
 "zusatz": true,
 "sonderform": false,
-"hergeleitet": [
-"Menge",
-"Edition",
-"Lizenzierung"
-],
+"hergeleitet": [],
 "name": {
 "de": "Microsoft Windows Server 2022 Standard 2-Core Add-On Volumen NoKey Zusatzlizenz",
 "en": "Microsoft Windows Server 2022 Standard 2-Core Add-On Volume NoKey Additional Licence",
@@ -2166,11 +2146,7 @@
 "menge": 16,
 "zusatz": true,
 "sonderform": false,
-"hergeleitet": [
-"Menge",
-"Edition",
-"Lizenzierung"
-],
+"hergeleitet": [],
 "name": {
 "de": "Microsoft Windows Server 2022 Standard 16-Core Add-On Volumen NoKey Zusatzlizenz",
 "en": "Microsoft Windows Server 2022 Standard 16-Core Add-On Volume NoKey Additional Licence",
@@ -2350,11 +2326,7 @@
 "menge": 16,
 "zusatz": true,
 "sonderform": false,
-"hergeleitet": [
-"Menge",
-"Edition",
-"Lizenzierung"
-],
+"hergeleitet": [],
 "name": {
 "de": "Microsoft Windows Server 2019 Datacenter 16-Core Add-On Volumen NoKey Zusatzlizenz",
 "en": "Microsoft Windows Server 2019 Datacenter 16-Core Add-On Volume NoKey Additional Licence",
@@ -2434,9 +2406,7 @@
 "menge": null,
 "zusatz": false,
 "sonderform": true,
-"hergeleitet": [
-"Edition"
-],
+"hergeleitet": [],
 "name": {
 "de": "Microsoft SQL Server 2022 Standard Edition Volumen 64Bit Mehrsprachig Dauerlizenz",
 "en": "Microsoft SQL Server 2022 Standard Edition Volume 64-bit Multilingual Perpetual Licence",
@@ -2536,11 +2506,7 @@
 "menge": 2,
 "zusatz": false,
 "sonderform": false,
-"hergeleitet": [
-"Menge",
-"Edition",
-"Lizenzierung"
-],
+"hergeleitet": [],
 "name": {
 "de": "Microsoft SQL Server 2019 Enterprise 2-Core Volumen 64Bit Mehrsprachig Dauerlizenz",
 "en": "Microsoft SQL Server 2019 Enterprise 2-Core Volume 64-bit Multilingual Perpetual Licence",
