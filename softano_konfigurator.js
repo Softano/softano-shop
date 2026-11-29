@@ -285,73 +285,93 @@
                 ws_version: "2025", sql_version: "2025" };
   var schritt = 1, genau = false, modell = null;
 
+  /* Ecwids eigenes Stylesheet gewinnt sonst gegen unseres: die Karte
+     verlor Grund, Rahmen und Innenabstaende, und der Konfigurator stand
+     als nackter Text auf der Seite. Die anderen Softano-Skripte loesen
+     das mit .ec-store-Vorsatz und !important - hier wird beides
+     automatisch erzeugt, damit es nicht an jeder Zeile von Hand steht
+     und keine vergessen wird. */
+  function verstaerken(css) {
+    return css.replace(/([^{}]+)\{([^}]*)\}/g, function (_, wahl, inhalt) {
+      var dek = inhalt.split(";").map(function (d) {
+        d = d.trim();
+        if (!d) return "";
+        return d.indexOf("!important") >= 0 ? d : d + " !important";
+      }).filter(Boolean).join(";");
+      var teile = wahl.split(",").map(function (s) { return s.trim(); })
+                      .filter(Boolean);
+      return teile.concat(teile.map(function (s) { return ".ec-store " + s; }))
+                  .join(",") + "{" + dek + "}";
+    });
+  }
+
+  var REGELN = [
+    ".sof-kf{margin:18px 0 10px;border:1px solid #e2e8ee;border-radius:14px;",
+    "  background:#fff;box-shadow:0 2px 10px rgba(35,184,166,.10);overflow:hidden;",
+    "  flex:1 1 100%;width:100%;box-sizing:border-box;grid-column:1/-1;}",
+    ".sof-kf__kopf{padding:16px 20px 12px;border-bottom:1px solid #eef2f5;}",
+    ".sof-kf__titel{font-size:17px;font-weight:700;color:#0F2933;margin:0 0 4px;}",
+    ".sof-kf__unter{font-size:13px;color:#5f6368;margin:0;}",
+    ".sof-kf__weg{display:flex;gap:6px;padding:12px 20px 0;flex-wrap:wrap;}",
+    ".sof-kf__weg span{font-size:11.5px;font-weight:700;letter-spacing:.05em;",
+    "  text-transform:uppercase;color:#aab4bd;padding:3px 0;}",
+    ".sof-kf__weg span.an{color:#23B8A6;}",
+    ".sof-kf__weg i{color:#d5dde4;font-style:normal;}",
+    ".sof-kf__leib{padding:14px 20px 18px;}",
+    ".sof-kf__feld{margin:0 0 14px;}",
+    ".sof-kf__feld>label{display:block;font-size:12.5px;font-weight:700;",
+    "  color:#0F2933;margin-bottom:5px;}",
+    ".sof-kf input[type=text],.sof-kf input[type=number],.sof-kf input[type=email],",
+    ".sof-kf select,.sof-kf textarea{width:100%;box-sizing:border-box;padding:9px 11px;",
+    "  border:1px solid #d5dde4;border-radius:8px;font-size:14px;color:#0F2933;",
+    "  background:#fff;font-family:inherit;}",
+    ".sof-kf textarea{min-height:68px;resize:vertical;}",
+    ".sof-kf input:focus,.sof-kf select:focus,.sof-kf textarea:focus{outline:none;",
+    "  border-color:#23B8A6;box-shadow:0 0 0 3px rgba(35,184,166,.14);}",
+    ".sof-kf__chips{display:flex;flex-wrap:wrap;gap:7px;}",
+    ".sof-kf__chip{display:inline-block;padding:7px 13px;border:1px solid #d5dde4;",
+    "  border-radius:20px;font-size:13px;cursor:pointer;user-select:none;color:#1f2937;}",
+    ".sof-kf__chip.an{border-color:#23B8A6;background:#e7f6f9;color:#0F2933;font-weight:600;}",
+    ".sof-kf__zwei{display:flex;gap:12px;flex-wrap:wrap;}",
+    ".sof-kf__zwei>*{flex:1 1 150px;min-width:0;}",
+    ".sof-kf__wahl{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;}",
+    ".sof-kf__wahl button{flex:1 1 180px;text-align:left;padding:13px 15px;",
+    "  border:1px solid #d5dde4;border-radius:10px;background:#fff;cursor:pointer;",
+    "  font-family:inherit;color:#0F2933;}",
+    ".sof-kf__wahl button:hover{border-color:#23B8A6;}",
+    ".sof-kf__wahl b{display:block;font-size:14px;}",
+    ".sof-kf__wahl small{color:#5f6368;font-size:12px;}",
+    ".sof-kf__tipp{margin:10px 0 0;padding:10px 13px;border-left:3px solid #23B8A6;",
+    "  background:#f3fbfb;font-size:13px;line-height:1.45;color:#1f2937;border-radius:0 8px 8px 0;}",
+    ".sof-kf__preis{margin-top:14px;padding:14px 16px;border:1px solid #e2e8ee;",
+    "  border-radius:10px;background:#fbfdfd;}",
+    ".sof-kf__zeile{display:flex;justify-content:space-between;gap:12px;",
+    "  font-size:13px;padding:2px 0;color:#1f2937;}",
+    ".sof-kf__zeile.titel{font-weight:700;color:#0F2933;margin-top:8px;}",
+    ".sof-kf__zeile.summe{font-weight:700;color:#0F2933;font-size:15px;",
+    "  border-top:1px solid #e2e8ee;margin-top:8px;padding-top:8px;}",
+    ".sof-kf__zeile.verg{color:#5f6368;}",
+    ".sof-kf__zeile.vorteil{color:#23B8A6;font-weight:700;}",
+    ".sof-kf__note{font-size:11.5px;color:#7b8794;margin-top:8px;line-height:1.45;}",
+    ".sof-kf__fuss{display:flex;gap:10px;justify-content:space-between;",
+    "  align-items:center;padding:14px 20px;border-top:1px solid #eef2f5;background:#fafcfc;}",
+    ".sof-kf__knopf{display:inline-block;padding:11px 22px;border-radius:9px;border:0;",
+    "  background:#23B8A6;color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;",
+    "  font-family:inherit;}",
+    ".sof-kf__knopf:hover{background:#1fa493;}",
+    ".sof-kf__knopf.leise{background:#fff;color:#5f6368;border:1px solid #d5dde4;}",
+    ".sof-kf__knopf.leise:hover{background:#f3f6f8;color:#0F2933;}",
+    ".sof-kf__fehler{color:#b3261e;font-size:12.5px;margin-top:4px;}"
+  ].join("");
+
+  var ENG = ".sof-kf__leib,.sof-kf__kopf,.sof-kf__fuss{padding-left:14px;padding-right:14px}";
+
   function stil() {
     if (document.getElementById("sof-kf-stil")) return;
     var s = document.createElement("style");
     s.id = "sof-kf-stil";
-    s.textContent = [
-      ".sof-kf{margin:18px 0 10px;border:1px solid #e2e8ee;border-radius:14px;",
-      "  background:#fff;box-shadow:0 2px 10px rgba(35,184,166,.10);overflow:hidden;",
-      /* Der Zielcontainer ist bei Ecwid ein Flex-Layout. Ohne diese drei
-         Zeilen wird der Konfigurator darin zum Mitspieler und bekommt nur
-         den Rest der Zeile - gemessen 837 statt 1068 Pixel. So nimmt er
-         eine eigene Zeile ueber die volle Breite, auch im Grid. */
-      "  flex:1 1 100%;width:100%;box-sizing:border-box;grid-column:1/-1;}",
-      ".sof-kf__kopf{padding:16px 20px 12px;border-bottom:1px solid #eef2f5;}",
-      ".sof-kf__titel{font-size:17px;font-weight:700;color:#0F2933;margin:0 0 4px;}",
-      ".sof-kf__unter{font-size:13px;color:#5f6368;margin:0;}",
-      ".sof-kf__weg{display:flex;gap:6px;padding:12px 20px 0;flex-wrap:wrap;}",
-      ".sof-kf__weg span{font-size:11.5px;font-weight:700;letter-spacing:.05em;",
-      "  text-transform:uppercase;color:#aab4bd;padding:3px 0;}",
-      ".sof-kf__weg span.an{color:#23B8A6;}",
-      ".sof-kf__weg i{color:#d5dde4;font-style:normal;}",
-      ".sof-kf__leib{padding:14px 20px 18px;}",
-      ".sof-kf__feld{margin:0 0 14px;}",
-      ".sof-kf__feld>label{display:block;font-size:12.5px;font-weight:700;",
-      "  color:#0F2933;margin-bottom:5px;}",
-      ".sof-kf input[type=text],.sof-kf input[type=number],.sof-kf input[type=email],",
-      ".sof-kf select,.sof-kf textarea{width:100%;box-sizing:border-box;padding:9px 11px;",
-      "  border:1px solid #d5dde4;border-radius:8px;font-size:14px;color:#0F2933;",
-      "  background:#fff;font-family:inherit;}",
-      ".sof-kf textarea{min-height:68px;resize:vertical;}",
-      ".sof-kf input:focus,.sof-kf select:focus,.sof-kf textarea:focus{outline:none;",
-      "  border-color:#23B8A6;box-shadow:0 0 0 3px rgba(35,184,166,.14);}",
-      ".sof-kf__chips{display:flex;flex-wrap:wrap;gap:7px;}",
-      ".sof-kf__chip{display:inline-block;padding:7px 13px;border:1px solid #d5dde4;",
-      "  border-radius:20px;font-size:13px;cursor:pointer;user-select:none;color:#1f2937;}",
-      ".sof-kf__chip.an{border-color:#23B8A6;background:#e7f6f9;color:#0F2933;font-weight:600;}",
-      ".sof-kf__zwei{display:flex;gap:12px;flex-wrap:wrap;}",
-      ".sof-kf__zwei>*{flex:1 1 150px;min-width:0;}",
-      ".sof-kf__wahl{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;}",
-      ".sof-kf__wahl button{flex:1 1 180px;text-align:left;padding:13px 15px;",
-      "  border:1px solid #d5dde4;border-radius:10px;background:#fff;cursor:pointer;",
-      "  font-family:inherit;color:#0F2933;}",
-      ".sof-kf__wahl button:hover{border-color:#23B8A6;}",
-      ".sof-kf__wahl b{display:block;font-size:14px;}",
-      ".sof-kf__wahl small{color:#5f6368;font-size:12px;}",
-      ".sof-kf__tipp{margin:10px 0 0;padding:10px 13px;border-left:3px solid #23B8A6;",
-      "  background:#f3fbfb;font-size:13px;line-height:1.45;color:#1f2937;border-radius:0 8px 8px 0;}",
-      ".sof-kf__preis{margin-top:14px;padding:14px 16px;border:1px solid #e2e8ee;",
-      "  border-radius:10px;background:#fbfdfd;}",
-      ".sof-kf__zeile{display:flex;justify-content:space-between;gap:12px;",
-      "  font-size:13px;padding:2px 0;color:#1f2937;}",
-      ".sof-kf__zeile.titel{font-weight:700;color:#0F2933;margin-top:8px;}",
-      ".sof-kf__zeile.summe{font-weight:700;color:#0F2933;font-size:15px;",
-      "  border-top:1px solid #e2e8ee;margin-top:8px;padding-top:8px;}",
-      ".sof-kf__zeile.verg{color:#5f6368;}",
-      ".sof-kf__zeile.vorteil{color:#23B8A6;font-weight:700;}",
-      ".sof-kf__note{font-size:11.5px;color:#7b8794;margin-top:8px;line-height:1.45;}",
-      ".sof-kf__fuss{display:flex;gap:10px;justify-content:space-between;",
-      "  align-items:center;padding:14px 20px;border-top:1px solid #eef2f5;background:#fafcfc;}",
-      ".sof-kf__knopf{display:inline-block;padding:11px 22px;border-radius:9px;border:0;",
-      "  background:#23B8A6;color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;",
-      "  font-family:inherit;}",
-      ".sof-kf__knopf:hover{background:#1fa493;}",
-      ".sof-kf__knopf.leise{background:#fff;color:#5f6368;border:1px solid #d5dde4;}",
-      ".sof-kf__knopf.leise:hover{background:#f3f6f8;color:#0F2933;}",
-      ".sof-kf__fehler{color:#b3261e;font-size:12.5px;margin-top:4px;}",
-      "@media (max-width:520px){.sof-kf__leib,.sof-kf__kopf,.sof-kf__fuss{padding-left:14px;padding-right:14px;}}"
-    ].join("");
+    s.textContent = verstaerken(REGELN) +
+                    "@media (max-width:520px){" + verstaerken(ENG) + "}";
     document.head.appendChild(s);
   }
 
@@ -863,7 +883,8 @@
     if (naechst) {
       zug = parseFloat(window.getComputedStyle(naechst).marginTop) || 0;
     }
-    wurzel.style.marginBottom = (zug < 0 ? (12 - zug) : 12) + "px";
+    // Vorrang: die Regeln tragen !important, Inline allein wuerde verlieren.
+    wurzel.style.setProperty("margin-bottom", (zug < 0 ? (12 - zug) : 12) + "px", "important");
   }
 
   function ordnen() {
