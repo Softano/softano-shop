@@ -58,11 +58,21 @@
      Chips (MAX_CHIPS) — was nicht mehr hineinpasst, entfaellt. Drei
      lange Werte passen in einer viertelbreiten Kachel nie nebeneinander;
      statt einer Sonderregel je Sortiment entscheidet der Rang. */
+  /* Ab 29.11.2026 stehen hinter den Software-Merkmalen die der
+     Hardware: Gehaeusetyp und Generation. Eine gemeinsame Liste
+     genuegt, weil kein Produkt beide Welten traegt - ein Server hat
+     keine Lizenzform, eine Lizenz keinen Gehaeusetyp. Der Rang
+     entscheidet, es braucht keine Fallunterscheidung nach Sortiment.
+     Die beiden sind dieselben zwei Angaben, die auch der Wettbewerb
+     (Serverhero) auf seine Kacheln schreibt. */
   var KEYS = {
-    de: [["Lizenzform", "Licence channel"], ["Edition"], ["Lizenzumfang"]],
-    en: [["Licence channel"], ["Edition"], ["Licence quantity"]],
+    de: [["Lizenzform", "Licence channel"], ["Edition"], ["Lizenzumfang"],
+         ["Gehäusetyp"], ["Generation"]],
+    en: [["Licence channel"], ["Edition"], ["Licence quantity"],
+         ["Form factor"], ["Generation"]],
     el: [["Κανάλι αδειοδότησης", "Lizenzform"], ["Edition"],
-         ["Εύρος αδειοδότησης", "Ποσότητα άδειας"]]
+         ["Εύρος αδειοδότησης", "Ποσότητα άδειας"],
+         ["Τύπος πλαισίου"], ["Γενιά"]]
   };
   var MAX_CHIPS = 2;
   var LINE    = { de: "Produktlinie", en: "Product line", el: "Σειρά" };
