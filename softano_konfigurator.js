@@ -291,7 +291,12 @@
     s.id = "sof-kf-stil";
     s.textContent = [
       ".sof-kf{margin:18px 0 10px;border:1px solid #e2e8ee;border-radius:14px;",
-      "  background:#fff;box-shadow:0 2px 10px rgba(35,184,166,.10);overflow:hidden;}",
+      "  background:#fff;box-shadow:0 2px 10px rgba(35,184,166,.10);overflow:hidden;",
+      /* Der Zielcontainer ist bei Ecwid ein Flex-Layout. Ohne diese drei
+         Zeilen wird der Konfigurator darin zum Mitspieler und bekommt nur
+         den Rest der Zeile - gemessen 837 statt 1068 Pixel. So nimmt er
+         eine eigene Zeile ueber die volle Breite, auch im Grid. */
+      "  flex:1 1 100%;width:100%;box-sizing:border-box;grid-column:1/-1;}",
       ".sof-kf__kopf{padding:16px 20px 12px;border-bottom:1px solid #eef2f5;}",
       ".sof-kf__titel{font-size:17px;font-weight:700;color:#0F2933;margin:0 0 4px;}",
       ".sof-kf__unter{font-size:13px;color:#5f6368;margin:0;}",
