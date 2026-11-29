@@ -276,7 +276,10 @@
 (function () {
   "use strict";
   var K = window.SofKonfig;
-  var EMPFAENGER = "support@softano.eu";
+  /* Vorlaeufiger Empfaenger. support@softano.eu ist noch nicht
+     erreichbar; bis dahin laeuft die Anfrage auf die Kounasoft-Adresse,
+     damit nichts ins Leere geht. Vor dem Livegang umstellen. */
+  var EMPFAENGER = "info@kounasoft.gr";
   var daten = { modelle: null, preise: null };
   var stand = { einsatz: [], lizenzen: false, cal_art: "cal_nutzer",
                 ws_version: "2025", sql_version: "2025" };
