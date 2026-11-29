@@ -1,0 +1,6906 @@
+{
+"modelle": {
+"50101": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC S110",
+"PERC H310",
+"PERC H710",
+"PERC H810",
+"6 Gbps SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon E5-2400",
+"Intel Xeon E5-1410",
+"Intel Pentium 1400"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SATA",
+"NL-SAS",
+"SAS"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "R320",
+"name": {
+"de": "Dell PowerEdge R320 – 1U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R320 – Διακομιστής rack 1U (Refurbished)",
+"en": "Dell PowerEdge R320 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"350 W Platinum",
+"350 W Bronze"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64
+],
+"speicher_max_gb": 96
+},
+"50102": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC S110",
+"PERC H310",
+"PERC H710",
+"PERC H710P",
+"PERC H810",
+"6 Gbps SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon E5-2400"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SSD",
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "R420",
+"name": {
+"de": "Dell PowerEdge R420 – 1U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R420 – Διακομιστής rack 1U (Refurbished)",
+"en": "Dell PowerEdge R420 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"550 W Platinum",
+"350 W Platinum",
+"550 W Silver"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 192
+},
+"50103": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC S110",
+"PERC H310",
+"PERC H710",
+"PERC H710P",
+"PERC H810",
+"6 Gbps SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon E5-2400"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "R520",
+"name": {
+"de": "Dell PowerEdge R520 – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R520 – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R520 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"495 W Platinum",
+"750 W Platinum",
+"550 W Silver",
+"1100 W Gold"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 192
+},
+"50104": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC S110",
+"PERC H310",
+"PERC H710",
+"PERC H710P",
+"PERC H810",
+"6Gbps SAS HBA",
+"LSI SAS 9207-8i"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600",
+"Intel Xeon E5-2600 v2"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": null,
+"zusammen_mit": 1
+}
+],
+"modell": "R620",
+"name": {
+"de": "Dell PowerEdge R620 – 1U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R620 – Διακομιστής rack 1U (Refurbished)",
+"en": "Dell PowerEdge R620 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"750 W Titanium",
+"495 W Platinum",
+"750 W Platinum",
+"1100 W Platinum",
+"1100 W "
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512
+],
+"speicher_max_gb": 768
+},
+"50105": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC S110",
+"PERC H310",
+"PERC H710",
+"PERC H710P",
+"PERC H810",
+"6Gbps SAS HBA",
+"LSI 9207-8i HBA"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600",
+"Intel Xeon E5-2600 v2"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"NL-SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"NVMe",
+"SAS",
+"SATA",
+"SSD",
+"NL-SAS"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R720",
+"name": {
+"de": "Dell PowerEdge R720 – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R720 – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R720 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"750 W Titanium",
+"495 W Platinum",
+"750 W Platinum",
+"1100 W Platinum",
+"1100 W "
+],
+"schaechte_vorn": {
+"anzahl": 16,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512
+],
+"speicher_max_gb": 768
+},
+"50106": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC H310",
+"PERC H710",
+"PERC H710P",
+"PERC H810"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600",
+"Intel Xeon E5-2600 v2"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 26,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD",
+"NL-SAS"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"NL-SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD",
+"NL-SAS"
+],
+"zoll": 2.5,
+"zusammen_mit": 1
+}
+],
+"modell": "R720xd",
+"name": {
+"de": "Dell PowerEdge R720xd – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R720xd – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R720xd – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"750 W Titanium",
+"495 W Platinum",
+"750 W Platinum",
+"1100 W Platinum",
+"1100 W "
+],
+"schaechte_vorn": {
+"anzahl": 25,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512
+],
+"speicher_max_gb": 768
+},
+"50107": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC H730",
+"PERC H330",
+"PERC H830",
+"PERC S130"
+],
+"cpu_familien": [
+"Intel E3-1200 v5",
+"Intel E3-1200 v6",
+"Intel Core i3 6100",
+"Intel Celeron G3900",
+"Intel Celeron G3930",
+"Intel Pentium G4500",
+"Intel Pentium G4600"
+],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD",
+"NL-SAS"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SATA",
+"NL-SAS"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SATA",
+"NL-SAS"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R330",
+"name": {
+"de": "Dell PowerEdge R330 – 1U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R330 – Διακομιστής rack 1U (Refurbished)",
+"en": "Dell PowerEdge R330 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"350 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64
+],
+"speicher_max_gb": 64
+},
+"50108": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC S130",
+"PERC H330",
+"PERC H730",
+"PERC H730P",
+"PERC H830"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600 v4"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "R430",
+"name": {
+"de": "Dell PowerEdge R430 – 1U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R430 – Διακομιστής rack 1U (Refurbished)",
+"en": "Dell PowerEdge R430 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"450 W ",
+"550 W "
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50109": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC S130",
+"PERC H330",
+"PERC H730",
+"PERC H730P",
+"PERC H830",
+"12Gbps SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600 v4"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+18
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "R530",
+"name": {
+"de": "Dell PowerEdge R530 – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R530 – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R530 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"495 W ",
+"750 W ",
+"1100 W ",
+"450 W "
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 2,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50110": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC S130",
+"PERC H330",
+"PERC H730",
+"PERC H730P",
+"PERC H830",
+"12Gbps SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600 v4"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+22
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SATA",
+"SSD"
+],
+"zoll": 1.8,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R630",
+"name": {
+"de": "Dell PowerEdge R630 – 1U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R630 – Διακομιστής rack 1U (Refurbished)",
+"en": "Dell PowerEdge R630 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"750 W Titanium",
+"1100 W ",
+"495 W Platinum",
+"750 W Platinum",
+"1100 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024
+],
+"speicher_max_gb": 1536
+},
+"50111": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC S130",
+"PERC H330",
+"PERC H730",
+"PERC H730P",
+"PERC H830",
+"12Gbps SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600 v4"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+22
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "R730",
+"name": {
+"de": "Dell PowerEdge R730 – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R730 – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R730 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"750 W Titanium",
+"1100 W ",
+"495 W Platinum",
+"750 W Platinum",
+"1100 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 16,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"50112": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC H330",
+"PERC H730",
+"PERC H730P",
+"PERC H830",
+"12 Gbps SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600 v4"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+22
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "front",
+"typen": [],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": true,
+"anzahl": 18,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"SSD"
+],
+"zoll": 1.8,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": 2
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "front",
+"typen": [
+"HDD"
+],
+"zoll": 2.5,
+"zusammen_mit": 2
+},
+{
+"alternativ": true,
+"anzahl": 26,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"SSD",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R730xd",
+"name": {
+"de": "Dell PowerEdge R730xd – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R730xd – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R730xd – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"750 W Titanium",
+"1100 W ",
+"495 W Platinum",
+"750 W Platinum",
+"1100 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 25,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"50113": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC H730P",
+"PERC H330",
+"HBA330",
+"PERC S140",
+"12Gbps SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon E-2200",
+"Intel Pentium",
+"Intel Core i3",
+"Intel Celeron"
+],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SATA",
+"SAS",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SATA",
+"SAS",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "R340",
+"name": {
+"de": "Dell PowerEdge R340 – 1U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R340 – Διακομιστής rack 1U (Refurbished)",
+"en": "Dell PowerEdge R340 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"350 W Platinum",
+"550 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64
+],
+"speicher_max_gb": 64
+},
+"50114": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC H750",
+"PERC H350",
+"PERC H740P",
+"PERC H730P",
+"PERC H330",
+"HBA350i",
+"HBA330",
+"S140",
+"HBA355e",
+"H840",
+"12Gb/s Ext SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 2. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "R440",
+"name": {
+"de": "Dell PowerEdge R440 – 1U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R440 – Διακομιστής rack 1U (Refurbished)",
+"en": "Dell PowerEdge R440 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"450 W Bronze",
+"550 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024
+],
+"speicher_max_gb": 1024
+},
+"50115": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC H750",
+"PERC H350",
+"PERC H740P",
+"PERC H730P",
+"PERC H330",
+"HBA350i",
+"HBA330",
+"S140",
+"HBA355e",
+"H840",
+"12Gb/s Ext SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 2. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"HDD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "R540",
+"name": {
+"de": "Dell PowerEdge R540 – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R540 – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R540 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"495 W Platinum",
+"750 W Platinum",
+"1100 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 12,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024
+],
+"speicher_max_gb": 1024
+},
+"50116": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA T4"
+],
+"controller": [
+"PERC H330",
+"HBA330",
+"HBA350i",
+"PERC H730P",
+"PERC H740P",
+"PERC H750",
+"S140",
+"H840",
+"12 Gbps SAS HBA",
+"HBA355e"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 2. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R640",
+"name": {
+"de": "Dell PowerEdge R640 – 1U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R640 – Διακομιστής rack 1U (Refurbished)",
+"en": "Dell PowerEdge R640 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"495 W Platinum",
+"750 W Platinum",
+"1100 W Platinum",
+"1600 W Platinum",
+"750 W Titanium",
+"1100 W "
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"50117": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC H330",
+"PERC H350",
+"PERC H730P",
+"PERC H740P",
+"HBA330",
+"PERC H750",
+"HBA350i",
+"S140",
+"H840",
+"HBA355e",
+"12 Gbps SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 2. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "R740",
+"name": {
+"de": "Dell PowerEdge R740 – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R740 – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R740 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"750 W Titanium",
+"495 W Platinum",
+"750 W Platinum",
+"1100 W Platinum",
+"1600 W Platinum",
+"2000 W Platinum",
+"2400 W Platinum",
+"1100 W Gold"
+],
+"schaechte_vorn": {
+"anzahl": 16,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"50118": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA Tesla P100",
+"NVIDIA Tesla K80",
+"NVIDIA Tesla K40",
+"NVIDIA Grid M60",
+"NVIDIA Grid M10",
+"NVIDIA P4",
+"NVIDIA Quadro P4000",
+"NVIDIA V100"
+],
+"controller": [
+"PERC H730P",
+"PERC H740P",
+"S140",
+"HBA330",
+"H840",
+"12Gbps SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon Scalable"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "mid",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "mid",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"HDD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "R740xd",
+"name": {
+"de": "Dell PowerEdge R740xd – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R740xd – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R740xd – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"750 W Titanium",
+"495 W Platinum",
+"750 W Platinum",
+"1100 W Platinum",
+"1600 W Platinum",
+"2000 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"50119": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC H345",
+"PERC H355",
+"PERC H755",
+"HBA355i",
+"S150",
+"HBA355e"
+],
+"cpu_familien": [
+"Intel Xeon E-2300"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 2,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "R250",
+"name": {
+"de": "Dell PowerEdge R250 – 1U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R250 – Διακομιστής rack 1U (Refurbished)",
+"en": "Dell PowerEdge R250 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"450 W Bronze",
+"450 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 4,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
+},
+"50120": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC H355",
+"PERC H355f",
+"PERC H345",
+"PERC H345f",
+"PERC H755",
+"PERC H755f",
+"HBA355i",
+"HBA355f",
+"S150",
+"HBA355e"
+],
+"cpu_familien": [
+"Intel Xeon E-2300",
+"Intel Pentium"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R350",
+"name": {
+"de": "Dell PowerEdge R350 – 1U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R350 – Διακομιστής rack 1U (Refurbished)",
+"en": "Dell PowerEdge R350 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"600 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
+},
+"50121": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC H345",
+"PERC H355",
+"HBA355i",
+"PERC H745",
+"PERC H755",
+"S150",
+"PERC H840",
+"HBA355e"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 3. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R450",
+"name": {
+"de": "Dell PowerEdge R450 – 1U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R450 – Διακομιστής rack 1U (Refurbished)",
+"en": "Dell PowerEdge R450 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"600 W Platinum",
+"800 W Platinum",
+"1100 W "
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024
+],
+"speicher_max_gb": 1024
+},
+"50122": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC H345",
+"PERC H355",
+"HBA355i",
+"PERC H745",
+"PERC H755",
+"S150",
+"PERC H840",
+"HBA355e"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 3. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R550",
+"name": {
+"de": "Dell PowerEdge R550 – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R550 – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R550 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"600 W Platinum",
+"800 W Platinum",
+"1100 W "
+],
+"schaechte_vorn": {
+"anzahl": 16,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024
+],
+"speicher_max_gb": 1024
+},
+"50123": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC H745",
+"HBA355i",
+"S150",
+"PERC H355",
+"PERC H345",
+"PERC H755",
+"PERC H755N",
+"PERC H840",
+"HBA355e"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 3. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32,
+40
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R650",
+"name": {
+"de": "Dell PowerEdge R650 – 1U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R650 – Διακομιστής rack 1U (Refurbished)",
+"en": "Dell PowerEdge R650 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"800 W Platinum",
+"1100 W Titanium",
+"1400 W Platinum",
+"1100 W "
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"50124": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC H345",
+"PERC H355",
+"PERC H745",
+"PERC H755",
+"PERC H755N",
+"HBA355i",
+"S150",
+"PERC H840",
+"HBA355e"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 3. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32
+],
+"laufwerke": [
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R650xs",
+"name": {
+"de": "Dell PowerEdge R650xs – 1U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R650xs – Διακομιστής rack 1U (Refurbished)",
+"en": "Dell PowerEdge R650xs – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"600 W Platinum",
+"700 W Titanium",
+"800 W Platinum",
+"1100 W ",
+"1100 W Titanium",
+"1400 W Platinum",
+"1800 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50125": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"HBA355i",
+"HBA355e",
+"PERC H345",
+"PERC H745",
+"PERC H755",
+"PERC H755N",
+"PERC H840",
+"S150"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 3. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32,
+40
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 4
+},
+{
+"alternativ": true,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R750",
+"name": {
+"de": "Dell PowerEdge R750 – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R750 – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R750 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"700 W Titanium",
+"800 W Platinum",
+"1100 W Titanium",
+"1100 W ",
+"1400 W Platinum",
+"1800 W Titanium",
+"2400 W Platinum",
+"2800 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50126": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC H345",
+"PERC H745",
+"PERC H755",
+"PERC H755N",
+"HBA355i",
+"S150",
+"PERC H840",
+"HBA355e"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 3. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32
+],
+"laufwerke": [
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 4
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R750xs",
+"name": {
+"de": "Dell PowerEdge R750xs – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R750xs – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R750xs – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"1400 W Platinum",
+"1400 W ",
+"1100 W Titanium",
+"1100 W ",
+"800 W Platinum",
+"800 W ",
+"600 W Platinum",
+"600 W "
+],
+"schaechte_vorn": {
+"anzahl": 16,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024
+],
+"speicher_max_gb": 1024
+},
+"50127": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA T4 16GB",
+"NVIDIA A2 16GB",
+"NVIDIA A16 64GB",
+"NVIDIA A30 24GB",
+"NVIDIA V100S 32GB",
+"AMD MI210 64GB"
+],
+"controller": [
+"HBA330",
+"PERC H330",
+"PERC H730P",
+"PERC H740P",
+"PERC H840",
+"HBA355e",
+"12 Gbps SAS HBA",
+"S150"
+],
+"cpu_familien": [
+"AMD EPYC 2. Gen SP3",
+"AMD EPYC 3. Gen SP3"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32,
+40,
+48,
+56,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS"
+],
+"zoll": 3.5,
+"zusammen_mit": 1
+}
+],
+"modell": "R7515",
+"name": {
+"de": "Dell PowerEdge R7515 – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R7515 – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R7515 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"495 W Platinum",
+"1600 W Platinum",
+"750 W Platinum",
+"750 W Titanium",
+"1100 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 2048
+},
+"50128": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC H755",
+"PERC H755N",
+"PERC H745",
+"HBA345",
+"HBA355",
+"HBA355E",
+"PERC H345",
+"PERC H840",
+"12G SAS HBA",
+"S150"
+],
+"cpu_familien": [
+"AMD EPYC 2. Gen",
+"AMD EPYC 3. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32,
+40,
+48,
+56,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"HDD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"HDD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"HDD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "R7525",
+"name": {
+"de": "Dell PowerEdge R7525 – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R7525 – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R7525 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"800 W Platinum",
+"1400 W Platinum",
+"2400 W Platinum",
+"1100 W Titanium",
+"1100 W "
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 4096
+},
+"50201": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"PERC S110",
+"PERC H310",
+"PERC H710",
+"PERC H710P",
+"PERC H810"
+],
+"cpu_familien": [
+"Intel Xeon E5-2400",
+"Intel Xeon E5-1400",
+"Intel Pentium 1400"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "",
+"typen": [],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "T320",
+"name": {
+"de": "Dell PowerEdge T320 – Tower-Server (Refurbished)",
+"el": "Dell PowerEdge T320 – Διακομιστής tower (Refurbished)",
+"en": "Dell PowerEdge T320 – Tower Server (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 16,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64
+],
+"speicher_max_gb": 96
+},
+"50202": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"PERC S110",
+"PERC H310",
+"PERC H710",
+"PERC H710P",
+"PERC H810"
+],
+"cpu_familien": [
+"Intel Xeon E5-2400"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "",
+"typen": [],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "T420",
+"name": {
+"de": "Dell PowerEdge T420 – Tower-Server (Refurbished)",
+"el": "Dell PowerEdge T420 – Διακομιστής tower (Refurbished)",
+"en": "Dell PowerEdge T420 – Tower Server (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 16,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 192
+},
+"50203": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"PERC S110",
+"PERC H310",
+"PERC H710",
+"PERC H710P",
+"PERC H810",
+"6 Gbps SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 3
+},
+{
+"alternativ": true,
+"anzahl": 32,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "T620",
+"name": {
+"de": "Dell PowerEdge T620 – Tower-Server (Refurbished)",
+"el": "Dell PowerEdge T620 – Διακομιστής tower (Refurbished)",
+"en": "Dell PowerEdge T620 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"495 W ",
+"750 W ",
+"1100 W "
+],
+"schaechte_vorn": {
+"anzahl": 32,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512
+],
+"speicher_max_gb": 768
+},
+"50204": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"PERC S130",
+"PERC H330",
+"PERC H730",
+"PERC H830"
+],
+"cpu_familien": [
+"Intel Xeon E3-1200 v6",
+"Intel Pentium",
+"Intel Core i3",
+"Intel Celeron"
+],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "",
+"typen": [
+"SATA",
+"NL-SAS"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "T130",
+"name": {
+"de": "Dell PowerEdge T130 – Tower-Server (Refurbished)",
+"el": "Dell PowerEdge T130 – Διακομιστής tower (Refurbished)",
+"en": "Dell PowerEdge T130 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"290 W "
+],
+"schaechte_vorn": {
+"anzahl": 4,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64
+],
+"speicher_max_gb": 64
+},
+"50205": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"PERC S130",
+"PERC H330",
+"PERC H730",
+"PERC H830"
+],
+"cpu_familien": [
+"Intel Xeon E3-1200 v6",
+"Intel Pentium",
+"Intel Core i3",
+"Intel Celeron"
+],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "T330",
+"name": {
+"de": "Dell PowerEdge T330 – Tower-Server (Refurbished)",
+"el": "Dell PowerEdge T330 – Διακομιστής tower (Refurbished)",
+"en": "Dell PowerEdge T330 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"350 W ",
+"495 W "
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64
+],
+"speicher_max_gb": 64
+},
+"50206": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"PERC H730",
+"PERC H730P",
+"PERC H830"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600 v4"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+14
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "",
+"typen": [
+"SATA",
+"NL-SAS"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "",
+"typen": [
+"SATA",
+"NL-SAS"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "",
+"typen": [
+"SATA",
+"NL-SAS",
+"SAS",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "T430",
+"name": {
+"de": "Dell PowerEdge T430 – Tower-Server (Refurbished)",
+"el": "Dell PowerEdge T430 – Διακομιστής tower (Refurbished)",
+"en": "Dell PowerEdge T430 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"450 W Bronze",
+"495 W Platinum",
+"750 W Platinum",
+"1100 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 16,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256
+],
+"speicher_max_gb": 384
+},
+"50207": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"PERC S130",
+"PERC H330",
+"PERC H730",
+"PERC H730P",
+"HBA330",
+"PERC H830"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600 v4"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+22
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"SSD",
+"NVMe"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 18,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"SSD",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 32,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "T630",
+"name": {
+"de": "Dell PowerEdge T630 – Tower-Server (Refurbished)",
+"el": "Dell PowerEdge T630 – Διακομιστής tower (Refurbished)",
+"en": "Dell PowerEdge T630 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"750 W Titanium",
+"1100 W Gold",
+"495 W Platinum",
+"750 W Platinum",
+"1100 W Platinum",
+"1600 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 32,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024
+],
+"speicher_max_gb": 1536
+},
+"50208": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"PERC H730P",
+"PERC H330",
+"HBA330",
+"PERC S140",
+"12 Gbps SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon E-2100",
+"Intel Pentium",
+"Intel Core i3",
+"Intel Celeron"
+],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "T140",
+"name": {
+"de": "Dell PowerEdge T140 – Tower-Server (Refurbished)",
+"el": "Dell PowerEdge T140 – Διακομιστής tower (Refurbished)",
+"en": "Dell PowerEdge T140 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"365 W "
+],
+"schaechte_vorn": {
+"anzahl": 4,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64
+],
+"speicher_max_gb": 64
+},
+"50209": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"PERC H730P",
+"PERC H330",
+"HBA330",
+"PERC S140",
+"12 Gbps SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon E-2100",
+"Intel Pentium",
+"Intel Core i3",
+"Intel Celeron"
+],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "T340",
+"name": {
+"de": "Dell PowerEdge T340 – Tower-Server (Refurbished)",
+"el": "Dell PowerEdge T340 – Διακομιστής tower (Refurbished)",
+"en": "Dell PowerEdge T340 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"495 W ",
+"350 W "
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64
+],
+"speicher_max_gb": 64
+},
+"50210": {
+"bauform": "Tower",
+"beschleuniger": [
+"NVIDIA NVS 310",
+"NVIDIA Quadro P4000"
+],
+"controller": [
+"PERC H330",
+"PERC H730P",
+"PERC H740P",
+"HBA330",
+"S140",
+"PERC H840",
+"12 Gbps SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 2. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "T440",
+"name": {
+"de": "Dell PowerEdge T440 – Tower-Server (Refurbished)",
+"el": "Dell PowerEdge T440 – Διακομιστής tower (Refurbished)",
+"en": "Dell PowerEdge T440 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"495 W Gold",
+"750 W Gold",
+"1100 W Gold",
+"450 W "
+],
+"schaechte_vorn": {
+"anzahl": 16,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024
+],
+"speicher_max_gb": 1024
+},
+"50211": {
+"bauform": "Tower",
+"beschleuniger": [
+"NVIDIA Tesla P100",
+"NVIDIA K80M",
+"NVIDIA M60",
+"NVIDIA M10",
+"NVIDIA P40",
+"AMD S7150",
+"AMD S7150X2"
+],
+"controller": [
+"PERC H330",
+"PERC H730P",
+"PERC H740P",
+"HBA330",
+"S140",
+"PERC H840",
+"12 Gbps SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 2. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 18,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 32,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "T640",
+"name": {
+"de": "Dell PowerEdge T640 – Tower-Server (Refurbished)",
+"el": "Dell PowerEdge T640 – Διακομιστής tower (Refurbished)",
+"en": "Dell PowerEdge T640 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"750 W Titanium",
+"495 W Platinum",
+"750 W Platinum",
+"1100 W Platinum",
+"1600 W Platinum",
+"2000 W Platinum",
+"2400 W Platinum",
+"1100 W ",
+"750 W "
+],
+"schaechte_vorn": {
+"anzahl": 32,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"50212": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"PERC H755",
+"PERC H345",
+"HBA355i",
+"S150",
+"HBA355e"
+],
+"cpu_familien": [
+"Intel Xeon E-2300",
+"Intel Pentium"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "T150",
+"name": {
+"de": "Dell PowerEdge T150 – Tower-Server (Refurbished)",
+"el": "Dell PowerEdge T150 – Διακομιστής tower (Refurbished)",
+"en": "Dell PowerEdge T150 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"300 W Bronze",
+"400 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 4,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
+},
+"50213": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"PERC H755",
+"PERC H355",
+"PERC H345",
+"HBA355i",
+"S150",
+"HBA355e"
+],
+"cpu_familien": [
+"Intel Xeon E-2300",
+"Intel Pentium"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "T350",
+"name": {
+"de": "Dell PowerEdge T350 – Tower-Server (Refurbished)",
+"el": "Dell PowerEdge T350 – Διακομιστής tower (Refurbished)",
+"en": "Dell PowerEdge T350 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"450 W Bronze",
+"600 W Platinum",
+"600 W ",
+"700 W Titanium",
+"700 W "
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
+},
+"50214": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"PERC H345",
+"PERC H355",
+"PERC H755",
+"PERC H755N",
+"HBA355i",
+"PERC H840",
+"HBA355e",
+"S150"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 3. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"HDD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"NVMe",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": 4
+}
+],
+"modell": "T550",
+"name": {
+"de": "Dell PowerEdge T550 – Tower-Server (Refurbished)",
+"el": "Dell PowerEdge T550 – Διακομιστής tower (Refurbished)",
+"en": "Dell PowerEdge T550 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"600 W Platinum",
+"700 W Titanium",
+"800 W Platinum",
+"1100 W Titanium",
+"1100 W ",
+"1400 W Platinum",
+"1800 W Titanium",
+"2400 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024
+],
+"speicher_max_gb": 1024
+},
+"50301": {
+"bauform": "2U Shelf",
+"beschleuniger": [],
+"controller": [],
+"cpu_familien": [],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 12,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "PowerVault MD1200",
+"name": {
+"de": "Dell PowerVault MD1200 – 2U Erweiterungsgehäuse (Refurbished)",
+"el": "Dell PowerVault MD1200 – Μονάδα επέκτασης 2U (Refurbished)",
+"en": "Dell PowerVault MD1200 – 2U Expansion Enclosure (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 12,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50302": {
+"bauform": "2U Shelf",
+"beschleuniger": [],
+"controller": [],
+"cpu_familien": [],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "",
+"typen": [],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "PowerVault MD1220",
+"name": {
+"de": "Dell PowerVault MD1220 – 2U Erweiterungsgehäuse (Refurbished)",
+"el": "Dell PowerVault MD1220 – Μονάδα επέκτασης 2U (Refurbished)",
+"en": "Dell PowerVault MD1220 – 2U Expansion Enclosure (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50303": {
+"bauform": "2U Shelf",
+"beschleuniger": [],
+"controller": [],
+"cpu_familien": [],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 12,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "PowerVault MD1400",
+"name": {
+"de": "Dell PowerVault MD1400 – 2U Erweiterungsgehäuse (Refurbished)",
+"el": "Dell PowerVault MD1400 – Μονάδα επέκτασης 2U (Refurbished)",
+"en": "Dell PowerVault MD1400 – 2U Expansion Enclosure (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 12,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50304": {
+"bauform": "2U Shelf",
+"beschleuniger": [],
+"controller": [],
+"cpu_familien": [],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "",
+"typen": [],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "PowerVault MD1420",
+"name": {
+"de": "Dell PowerVault MD1420 – 2U Erweiterungsgehäuse (Refurbished)",
+"el": "Dell PowerVault MD1420 – Μονάδα επέκτασης 2U (Refurbished)",
+"en": "Dell PowerVault MD1420 – 2U Expansion Enclosure (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50305": {
+"bauform": "2U Array",
+"beschleuniger": [],
+"controller": [
+"0",
+"1",
+"5",
+"6",
+"10",
+"DDP"
+],
+"cpu_familien": [],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 12,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "PowerVault MD3200",
+"name": {
+"de": "Dell PowerVault MD3200 – 2U Disk-Array (Refurbished)",
+"el": "Dell PowerVault MD3200 – Συστοιχία δίσκων 2U (Refurbished)",
+"en": "Dell PowerVault MD3200 – 2U Disk Array (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 12,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50306": {
+"bauform": "2U Array",
+"beschleuniger": [],
+"controller": [
+"0",
+"1",
+"5",
+"6",
+"10",
+"DDP"
+],
+"cpu_familien": [],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 12,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "PowerVault MD3400",
+"name": {
+"de": "Dell PowerVault MD3400 – 2U Disk-Array (Refurbished)",
+"el": "Dell PowerVault MD3400 – Συστοιχία δίσκων 2U (Refurbished)",
+"en": "Dell PowerVault MD3400 – 2U Disk Array (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 12,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50307": {
+"bauform": "2U Array",
+"beschleuniger": [],
+"controller": [
+"0",
+"1",
+"5",
+"6",
+"10",
+"50",
+"ADAPT"
+],
+"cpu_familien": [],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 12,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "PowerVault ME4012",
+"name": {
+"de": "Dell PowerVault ME4012 – 2U Disk-Array (Refurbished)",
+"el": "Dell PowerVault ME4012 – Συστοιχία δίσκων 2U (Refurbished)",
+"en": "Dell PowerVault ME4012 – 2U Disk Array (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 12,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50308": {
+"bauform": "2U Array",
+"beschleuniger": [],
+"controller": [
+"0",
+"1",
+"5",
+"6",
+"10",
+"50",
+"ADAPT"
+],
+"cpu_familien": [],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "",
+"typen": [],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "PowerVault ME4024",
+"name": {
+"de": "Dell PowerVault ME4024 – 2U Disk-Array (Refurbished)",
+"el": "Dell PowerVault ME4024 – Συστοιχία δίσκων 2U (Refurbished)",
+"en": "Dell PowerVault ME4024 – 2U Disk Array (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50309": {
+"bauform": "5U Array",
+"beschleuniger": [],
+"controller": [
+"0",
+"1",
+"5",
+"6",
+"10",
+"50",
+"ADAPT"
+],
+"cpu_familien": [],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 84,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "PowerVault ME4084",
+"name": {
+"de": "Dell PowerVault ME4084 – 5U Disk-Array (Refurbished)",
+"el": "Dell PowerVault ME4084 – Συστοιχία δίσκων 5U (Refurbished)",
+"en": "Dell PowerVault ME4084 – 5U Disk Array (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 84,
+"toplader": true,
+"zoll": 3.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50310": {
+"bauform": "2U Array",
+"beschleuniger": [],
+"controller": [
+"0",
+"1",
+"5",
+"6",
+"10",
+"ADAPT"
+],
+"cpu_familien": [],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 12,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "PowerVault ME5012",
+"name": {
+"de": "Dell PowerVault ME5012 – 2U Disk-Array (Refurbished)",
+"el": "Dell PowerVault ME5012 – Συστοιχία δίσκων 2U (Refurbished)",
+"en": "Dell PowerVault ME5012 – 2U Disk Array (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 12,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50311": {
+"bauform": "2U Array",
+"beschleuniger": [],
+"controller": [
+"0",
+"1",
+"5",
+"6",
+"10",
+"ADAPT"
+],
+"cpu_familien": [],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "",
+"typen": [],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "PowerVault ME5024",
+"name": {
+"de": "Dell PowerVault ME5024 – 2U Disk-Array (Refurbished)",
+"el": "Dell PowerVault ME5024 – Συστοιχία δίσκων 2U (Refurbished)",
+"en": "Dell PowerVault ME5024 – 2U Disk Array (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50312": {
+"bauform": "5U Array",
+"beschleuniger": [],
+"controller": [
+"0",
+"1",
+"5",
+"6",
+"10",
+"ADAPT"
+],
+"cpu_familien": [],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 84,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "PowerVault ME5084",
+"name": {
+"de": "Dell PowerVault ME5084 – 5U Disk-Array (Refurbished)",
+"el": "Dell PowerVault ME5084 – Συστοιχία δίσκων 5U (Refurbished)",
+"en": "Dell PowerVault ME5084 – 5U Disk Array (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 84,
+"toplader": true,
+"zoll": 3.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50401": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"HP Smart Array P420i/ZM",
+"HP Smart Array P420i/1GB FBWC",
+"HP Smart Array P420i/2GB FBWC"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600 Processor Family",
+"Intel Xeon E5-2600 v2 Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "DL360p Gen8",
+"name": {
+"de": "HPE ProLiant DL360p Gen8 – 1U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL360p Gen8 – Διακομιστής rack 1U (Refurbished)",
+"en": "HPE ProLiant DL360p Gen8 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"460 W Gold",
+"460 W Platinum",
+"750 W Gold",
+"750 W Platinum",
+"1200 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512
+],
+"speicher_max_gb": 768
+},
+"50402": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA Quadro K2000",
+"NVIDIA Quadro K4000",
+"NVIDIA Quadro K5000",
+"NVIDIA Quadro K6000",
+"NVIDIA GRID K2",
+"NVIDIA Tesla K40C 12GB"
+],
+"controller": [
+"HP Smart Array P420i/ZM",
+"HP Smart Array P420i/1GB FBWC",
+"HP Smart Array P420i/2GB FBWC"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600 Processor Family",
+"Intel Xeon E5-2600 v2 Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 25,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "DL380p Gen8",
+"name": {
+"de": "HPE ProLiant DL380p Gen8 – 2U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL380p Gen8 – Διακομιστής rack 2U (Refurbished)",
+"en": "HPE ProLiant DL380p Gen8 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"460 W Gold",
+"460 W Platinum",
+"750 W Gold",
+"750 W Platinum",
+"1200 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 25,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512
+],
+"speicher_max_gb": 768
+},
+"50403": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA Quadro P4000"
+],
+"controller": [
+"HPE Dynamic Smart Array B140i",
+"HPE H240ar Smart Host Bus Adapter",
+"HPE Smart Array P440ar",
+"HPE Smart Array P440",
+"HPE Smart Array P441",
+"HPE Smart Array P840",
+"HPE Smart Array P840ar",
+"HPE Smart Array P841"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600 v3 Processor Family",
+"Intel Xeon E5-2600 v4 Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+22
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "DL360 Gen9",
+"name": {
+"de": "HPE ProLiant DL360 Gen9 – 1U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL360 Gen9 – Διακομιστής rack 1U (Refurbished)",
+"en": "HPE ProLiant DL360 Gen9 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum",
+"1400 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"50404": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA Tesla M10",
+"NVIDIA Tesla P40 24GB",
+"NVIDIA Quadro P2000",
+"NVIDIA Quadro P4000",
+"NVIDIA Quadro P6000",
+"AMD FirePro S7150x2"
+],
+"controller": [
+"HPE Dynamic Smart Array B140i",
+"HPE Smart Array P440ar",
+"HPE Smart Array P840",
+"HPE Smart Array P840ar",
+"HPE Smart Array P841"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600 v3 Processor Family",
+"Intel Xeon E5-2600 v4 Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+22
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": 1
+},
+{
+"alternativ": false,
+"anzahl": 3,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": 3
+}
+],
+"modell": "DL380 Gen9",
+"name": {
+"de": "HPE ProLiant DL380 Gen9 – 2U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL380 Gen9 – Διακομιστής rack 2U (Refurbished)",
+"en": "HPE ProLiant DL380 Gen9 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum",
+"1400 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"50405": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"HPE Dynamic Smart Array B140i",
+"HPE H240 Smart Host Bus Adapter",
+"HPE Smart Array P440",
+"HPE Smart Array P441",
+"HPE Smart Array P840",
+"HPE Smart Array P841"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600 v3 Processor Family",
+"Intel Xeon E5-2600 v4 Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+14
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "DL80 Gen9",
+"name": {
+"de": "HPE ProLiant DL80 Gen9 – 2U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL80 Gen9 – Διακομιστής rack 2U (Refurbished)",
+"en": "HPE ProLiant DL80 Gen9 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"550 W Silver",
+"900 W "
+],
+"schaechte_vorn": {
+"anzahl": 12,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256
+],
+"speicher_max_gb": 256
+},
+"50406": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"HPE Smart Array S100i",
+"HPE Smart Array E208i-a",
+"HPE Smart Array E208i-p",
+"HPE Smart Array E208e-p",
+"HPE Smart Array P408i-a",
+"HPE Smart Array P408i-p",
+"HPE Smart Array P408e-p",
+"HPE Smart Array P816i-a"
+],
+"cpu_familien": [
+"1st Generation Intel Xeon Scalable Processor Family",
+"2nd Generation Intel Xeon Scalable Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"M.2"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": true,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 1,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD",
+"M.2"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "DL360 Gen10",
+"name": {
+"de": "HPE ProLiant DL360 Gen10 – 1U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL360 Gen10 – Διακομιστής rack 1U (Refurbished)",
+"en": "HPE ProLiant DL360 Gen10 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum",
+"1600 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"50407": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA A16 64GB",
+"NVIDIA A2 16GB"
+],
+"controller": [
+"HPE Smart Array S100i",
+"HPE Smart Array E208i-a",
+"HPE Smart Array E208i-p",
+"HPE Smart Array E208e-p",
+"HPE Smart Array P408i-a",
+"HPE Smart Array P408i-p",
+"HPE Smart Array P408e-p",
+"HPE Smart Array P816i-a",
+"HPE MR216i-a Gen10 Plus",
+"HPE MR216i-p Gen10 Plus",
+"HPE MR416i-a Gen10 Plus",
+"HPE MR416i-p Gen10 Plus"
+],
+"cpu_familien": [
+"1st Generation Intel Xeon Scalable Processor Family",
+"2nd Generation Intel Xeon Scalable Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "mid",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": 4
+},
+{
+"alternativ": false,
+"anzahl": 6,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": 1
+},
+{
+"alternativ": false,
+"anzahl": 3,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": 4
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": 4
+}
+],
+"modell": "DL380 Gen10",
+"name": {
+"de": "HPE ProLiant DL380 Gen10 – 2U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL380 Gen10 – Διακομιστής rack 2U (Refurbished)",
+"en": "HPE ProLiant DL380 Gen10 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum",
+"1600 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"50408": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"HPE Smart Array S100i",
+"HPE Smart Array E208i-a",
+"HPE Smart Array E208i-p",
+"HPE Smart Array E208e-p",
+"HPE Smart Array P408i-a",
+"HPE Smart Array P408i-p",
+"HPE Smart Array P408e-p",
+"HPE Smart Array P816i-a"
+],
+"cpu_familien": [
+"1st Generation Intel Xeon Scalable Processor Family",
+"2nd Generation Intel Xeon Scalable Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+26
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": 1
+}
+],
+"modell": "DL180 Gen10",
+"name": {
+"de": "HPE ProLiant DL180 Gen10 – 2U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL180 Gen10 – Διακομιστής rack 2U (Refurbished)",
+"en": "HPE ProLiant DL180 Gen10 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024
+],
+"speicher_max_gb": 1024
+},
+"50409": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA A2 16GB"
+],
+"controller": [
+"HPE Smart Array E208i-a",
+"HPE Smart Array E208i-p",
+"HPE Smart Array E208e-p",
+"HPE Smart Array P408i-a",
+"HPE Smart Array P408i-p",
+"HPE Smart Array P408e-p",
+"HPE Smart Array P816i-a",
+"HPE MR216i-p Gen10 Plus",
+"HPE MR416i-a Gen10 Plus",
+"HPE MR416i-p Gen10 Plus"
+],
+"cpu_familien": [
+"3rd Generation Intel Xeon Scalable Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32,
+40
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"U.3"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "DL360 Gen10 Plus",
+"name": {
+"de": "HPE ProLiant DL360 Gen10 Plus – 1U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL360 Gen10 Plus – Διακομιστής rack 1U (Refurbished)",
+"en": "HPE ProLiant DL360 Gen10 Plus – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum",
+"1600 W Platinum",
+"1800 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"50410": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA H100 NVL 94GB",
+"NVIDIA H100 80GB",
+"NVIDIA A16 64GB",
+"NVIDIA A10 24GB",
+"NVIDIA A2 16GB",
+"NVIDIA L4 24GB",
+"NVIDIA L40 48GB"
+],
+"controller": [
+"HPE SR100i Gen10 Plus",
+"HPE Smart Array E208i-a",
+"HPE Smart Array E208i-p",
+"HPE Smart Array E208e-p",
+"HPE Smart Array P408i-a",
+"HPE Smart Array P408i-p",
+"HPE Smart Array P408e-p",
+"HPE Smart Array P816i-a",
+"HPE MR216i-a Gen10 Plus",
+"HPE MR216i-p Gen10 Plus",
+"HPE MR416i-a Gen10 Plus",
+"HPE MR416i-p Gen10 Plus"
+],
+"cpu_familien": [
+"3rd Generation Intel Xeon Scalable Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32,
+40
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"U.2",
+"U.3"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"U.2",
+"U.3"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": 2
+},
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "mid",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": 1
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "mid",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": 3
+},
+{
+"alternativ": false,
+"anzahl": 6,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": 1
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": 3
+}
+],
+"modell": "DL380 Gen10 Plus",
+"name": {
+"de": "HPE ProLiant DL380 Gen10 Plus – 2U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL380 Gen10 Plus – Διακομιστής rack 2U (Refurbished)",
+"en": "HPE ProLiant DL380 Gen10 Plus – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"800 W Platinum",
+"1000 W Titanium",
+"1600 W Platinum",
+"1800 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"50411": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA A10 24GB"
+],
+"controller": [
+"HPE SR100i Gen10 Plus",
+"HPE Smart Array E208i-a",
+"HPE Smart Array E208i-p",
+"HPE Smart Array E208e-p",
+"HPE Smart Array P408i-a",
+"HPE Smart Array P408i-p",
+"HPE Smart Array P408e-p",
+"HPE Smart Array P816i-a",
+"HPE MR416i-a Gen10 Plus",
+"HPE MR416i-p Gen10 Plus"
+],
+"cpu_familien": [
+"AMD EPYC 7003 Series",
+"AMD EPYC 7002 Series"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32,
+40,
+48,
+56,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe",
+"U.2",
+"U.3"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": 1
+}
+],
+"modell": "DL345 Gen10 Plus",
+"name": {
+"de": "HPE ProLiant DL345 Gen10 Plus – 2U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL345 Gen10 Plus – Διακομιστής rack 2U (Refurbished)",
+"en": "HPE ProLiant DL345 Gen10 Plus – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum",
+"800 W Titanium",
+"1000 W Titanium",
+"1600 W Platinum",
+"1800 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 4096
+},
+"50412": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"HPE SR100i Gen10 Plus",
+"HPE Smart Array E208i-a",
+"HPE Smart Array E208i-p",
+"HPE Smart Array E208e-p",
+"HPE Smart Array P408i-a",
+"HPE Smart Array P408i-p",
+"HPE Smart Array P408e-p",
+"HPE Smart Array P816i-a",
+"HPE MR416i-a Gen10 Plus",
+"HPE MR416i-p Gen10 Plus"
+],
+"cpu_familien": [
+"AMD EPYC 7003 Series"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32,
+40,
+48,
+56,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "DL365 Gen10 Plus",
+"name": {
+"de": "HPE ProLiant DL365 Gen10 Plus – 1U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL365 Gen10 Plus – Διακομιστής rack 1U (Refurbished)",
+"en": "HPE ProLiant DL365 Gen10 Plus – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum",
+"800 W Titanium",
+"1000 W Titanium",
+"1600 W Platinum",
+"1800 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"50413": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA A2 16GB"
+],
+"controller": [
+"HPE Smart Storage SR100i Gen10 Plus",
+"HPE Smart Array E208i-a",
+"HPE Smart Array E208e-p",
+"HPE Smart Array P408i-a",
+"HPE Smart Array P408i-p",
+"HPE Smart Array P408e-p",
+"HPE Smart Array P816i-a",
+"Broadcom MegaRAID MR216i-o Gen10 Plus",
+"Broadcom MegaRAID MR216i-p Gen10 Plus",
+"Broadcom MegaRAID MR416i-o Gen10 Plus",
+"Broadcom MegaRAID MR416i-p Gen10 Plus",
+"Microchip SmartRAID SR416i-a Gen10 Plus",
+"Microchip SmartRAID SR932i-p Gen10 Plus"
+],
+"cpu_familien": [
+"AMD EPYC 7002 Series",
+"AMD EPYC 7003 Series"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32,
+40,
+48,
+56,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"NVMe",
+"U.2",
+"U.3"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 1
+}
+],
+"modell": "DL325 Gen10 Plus v2",
+"name": {
+"de": "HPE ProLiant DL325 Gen10 Plus v2 – 1U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL325 Gen10 Plus v2 – Διακομιστής rack 1U (Refurbished)",
+"en": "HPE ProLiant DL325 Gen10 Plus v2 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum",
+"800 W Titanium",
+"1000 W Titanium",
+"1600 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 4096
+},
+"50414": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA Tesla T4 16GB",
+"NVIDIA Tesla V100S 32GB",
+"NVIDIA Quadro RTX 4000",
+"NVIDIA Quadro RTX 6000",
+"NVIDIA Quadro RTX 8000",
+"NVIDIA A100 40GB",
+"Xilinx Alveo U50",
+"Xilinx Alveo U250"
+],
+"controller": [
+"HPE Smart Storage SR100i Gen10 Plus",
+"HPE Smart Array E208i-a",
+"HPE Smart Array E208i-p",
+"HPE Smart Array E208e-p",
+"HPE Smart Array P408i-a",
+"HPE Smart Array P408i-p",
+"HPE Smart Array P408e-p",
+"HPE Smart Array P816i-a"
+],
+"cpu_familien": [
+"AMD EPYC 7001 Series",
+"AMD EPYC 7002 Series"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32,
+40,
+48,
+56,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "mid",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": 1
+},
+{
+"alternativ": false,
+"anzahl": 6,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": 1
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "mid",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": 3
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": 3
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": 2
+}
+],
+"modell": "DL385 Gen10 Plus",
+"name": {
+"de": "HPE ProLiant DL385 Gen10 Plus – 2U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL385 Gen10 Plus – Διακομιστής rack 2U (Refurbished)",
+"en": "HPE ProLiant DL385 Gen10 Plus – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum",
+"800 W Titanium",
+"1600 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"50415": {
+"bauform": "4U Rack",
+"beschleuniger": [
+"NVIDIA Quadro P2200",
+"NVIDIA Tesla T4",
+"NVIDIA Quadro P2000"
+],
+"controller": [
+"HPE Smart Array S100i",
+"HPE Smart Array E208i-a",
+"HPE Smart Array E208i-p",
+"HPE Smart Array E208e-p",
+"HPE Smart Array P408i-a",
+"HPE Smart Array P408i-p",
+"HPE Smart Array P408e-p",
+"HPE Smart Array P816i-a"
+],
+"cpu_familien": [
+"1st Generation Intel Xeon Scalable Processor Family",
+"2nd Generation Intel Xeon Scalable Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "DL560 Gen10",
+"name": {
+"de": "HPE ProLiant DL560 Gen10 – 4U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL560 Gen10 – Διακομιστής rack 4U (Refurbished)",
+"en": "HPE ProLiant DL560 Gen10 – 4U Rack Server (Refurbished)"
+},
+"netzteile": [
+"800 W Platinum",
+"800 W Titanium",
+"1600 W Platinum",
+"1800 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 4,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 6144
+},
+"50501": {
+"bauform": "Tower",
+"beschleuniger": [
+"NVIDIA Quadro K2000",
+"NVIDIA Quadro K4000",
+"NVIDIA Quadro K5000",
+"NVIDIA Quadro K6000",
+"NVIDIA Tesla K40C 12GB"
+],
+"controller": [
+"HP Smart Array P420i/Zero Memory",
+"HP Smart Array P420i/512M FBWC",
+"HP Smart Array P420i/1G FBWC",
+"HP Smart Array P420i/2G FBWC"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600 Processor Family",
+"Intel Xeon E5-2600 v2 Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 18,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "ML350p Gen8",
+"name": {
+"de": "HPE ProLiant ML350p Gen8 – Tower-Server (Refurbished)",
+"el": "HPE ProLiant ML350p Gen8 – Διακομιστής tower (Refurbished)",
+"en": "HPE ProLiant ML350p Gen8 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"460 W Gold",
+"460 W Platinum",
+"750 W Gold",
+"750 W Platinum",
+"1200 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512
+],
+"speicher_max_gb": 768
+},
+"50502": {
+"bauform": "Tower",
+"beschleuniger": [
+"NVIDIA Tesla K40C 12GB",
+"NVIDIA Quadro M4000",
+"NVIDIA Quadro M2000",
+"NVIDIA Quadro P2000",
+"NVIDIA Quadro P4000"
+],
+"controller": [
+"HPE Dynamic Smart Array B140i",
+"HPE Smart Array P440ar",
+"HPE Smart Array P440",
+"HPE Smart Array P840"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600 v3 Processor Family",
+"Intel Xeon E5-2600 v4 Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+22
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 48,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "ML350 Gen9",
+"name": {
+"de": "HPE ProLiant ML350 Gen9 – Tower-Server (Refurbished)",
+"el": "HPE ProLiant ML350 Gen9 – Διακομιστής tower (Refurbished)",
+"en": "HPE ProLiant ML350 Gen9 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum",
+"1400 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 48,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"50503": {
+"bauform": "Tower",
+"beschleuniger": [
+"NVIDIA A2 16GB",
+"NVIDIA Quadro P2000",
+"NVIDIA Quadro P4000",
+"NVIDIA Quadro P2200",
+"NVIDIA Quadro RTX8000",
+"NVIDIA Tesla T4"
+],
+"controller": [
+"HPE Smart Array S100i",
+"HPE Smart Array E208i-a",
+"HPE Smart Array E208i-p",
+"HPE Smart Array E208e-p",
+"HPE Smart Array P408i-a",
+"HPE Smart Array P408i-p",
+"HPE Smart Array P408e-p",
+"HPE Smart Array P816i-a"
+],
+"cpu_familien": [
+"Intel Xeon Scalable Processors",
+"2nd Generation Intel Xeon Scalable Processors"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "ML350 Gen10",
+"name": {
+"de": "HPE ProLiant ML350 Gen10 – Tower-Server (Refurbished)",
+"el": "HPE ProLiant ML350 Gen10 – Διακομιστής tower (Refurbished)",
+"en": "HPE ProLiant ML350 Gen10 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"500 W Gold",
+"500 W Platinum",
+"800 W Platinum",
+"800 W Titanium",
+"1600 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"50504": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"HPE Smart Array S100i",
+"HPE Smart Array E208i-p",
+"HPE Smart Array E208e-p",
+"HPE Smart Array P408i-p",
+"HPE Smart Array P408e-p"
+],
+"cpu_familien": [
+"Intel Xeon E Processor",
+"Intel Core i3",
+"Intel Pentium G"
+],
+"hersteller": "HPE",
+"kerne": [
+4,
+6
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "front",
+"typen": [
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": 2
+}
+],
+"modell": "ML30 Gen10",
+"name": {
+"de": "HPE ProLiant ML30 Gen10 – Tower-Server (Refurbished)",
+"el": "HPE ProLiant ML30 Gen10 – Διακομιστής tower (Refurbished)",
+"en": "HPE ProLiant ML30 Gen10 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"350 W ",
+"350 W Gold",
+"500 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64
+],
+"speicher_max_gb": 64
+},
+"50505": {
+"bauform": "Ultra Micro Tower",
+"beschleuniger": [],
+"controller": [
+"HPE Smart Array S100i",
+"HPE Smart Array E208i-p"
+],
+"cpu_familien": [
+"Intel Xeon E Processor",
+"Intel Pentium"
+],
+"hersteller": "HPE",
+"kerne": [
+4
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SATA",
+"HDD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "MicroServer Gen10 Plus",
+"name": {
+"de": "HPE ProLiant MicroServer Gen10 Plus – Ultra-Micro-Tower-Server (Refurbished)",
+"el": "HPE ProLiant MicroServer Gen10 Plus – Διακομιστής ultra micro tower (Refurbished)",
+"en": "HPE ProLiant MicroServer Gen10 Plus – Ultra Micro Tower Server (Refurbished)"
+},
+"netzteile": [
+"180 W "
+],
+"schaechte_vorn": {
+"anzahl": 4,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 1,
+"speicher_gb": [
+32
+],
+"speicher_max_gb": 32
+},
+"50601": {
+"bauform": "2U Array",
+"beschleuniger": [],
+"controller": [
+"0",
+"1",
+"3",
+"5",
+"6",
+"10",
+"50"
+],
+"cpu_familien": [],
+"hersteller": "HPE",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "",
+"typen": [],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "MSA 2040",
+"name": {
+"de": "HPE MSA 2040 – 2U Disk-Array (Refurbished)",
+"el": "HPE MSA 2040 – Συστοιχία δίσκων 2U (Refurbished)",
+"en": "HPE MSA 2040 – 2U Disk Array (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50602": {
+"bauform": "2U Array",
+"beschleuniger": [],
+"controller": [
+"0",
+"1",
+"5",
+"6",
+"10"
+],
+"cpu_familien": [],
+"hersteller": "HPE",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "",
+"typen": [],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "MSA 2050",
+"name": {
+"de": "HPE MSA 2050 – 2U Disk-Array (Refurbished)",
+"el": "HPE MSA 2050 – Συστοιχία δίσκων 2U (Refurbished)",
+"en": "HPE MSA 2050 – 2U Disk Array (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50603": {
+"bauform": "2U Array",
+"beschleuniger": [],
+"controller": [
+"0",
+"1",
+"5",
+"6",
+"10"
+],
+"cpu_familien": [],
+"hersteller": "HPE",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "",
+"typen": [],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "MSA 2052",
+"name": {
+"de": "HPE MSA 2052 – 2U Disk-Array (Refurbished)",
+"el": "HPE MSA 2052 – Συστοιχία δίσκων 2U (Refurbished)",
+"en": "HPE MSA 2052 – 2U Disk Array (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50604": {
+"bauform": "2U Array",
+"beschleuniger": [],
+"controller": [
+"0",
+"1",
+"5",
+"6",
+"10",
+"MSA-DP+"
+],
+"cpu_familien": [],
+"hersteller": "HPE",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "",
+"typen": [],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "MSA 2060",
+"name": {
+"de": "HPE MSA 2060 – 2U Disk-Array (Refurbished)",
+"el": "HPE MSA 2060 – Συστοιχία δίσκων 2U (Refurbished)",
+"en": "HPE MSA 2060 – 2U Disk Array (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50605": {
+"bauform": "2U Array",
+"beschleuniger": [],
+"controller": [
+"0",
+"1",
+"5",
+"6",
+"10",
+"MSA-DP+"
+],
+"cpu_familien": [],
+"hersteller": "HPE",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "",
+"typen": [],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "MSA 2062",
+"name": {
+"de": "HPE MSA 2062 – 2U Disk-Array (Refurbished)",
+"el": "HPE MSA 2062 – Συστοιχία δίσκων 2U (Refurbished)",
+"en": "HPE MSA 2062 – 2U Disk Array (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50606": {
+"bauform": "2U Array",
+"beschleuniger": [],
+"controller": [
+"0",
+"1",
+"5",
+"6",
+"10",
+"MSA-DP+"
+],
+"cpu_familien": [],
+"hersteller": "HPE",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "",
+"typen": [],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "MSA 1060",
+"name": {
+"de": "HPE MSA 1060 – 2U Disk-Array (Refurbished)",
+"el": "HPE MSA 1060 – Συστοιχία δίσκων 2U (Refurbished)",
+"en": "HPE MSA 1060 – 2U Disk Array (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50607": {
+"bauform": "2U Shelf",
+"beschleuniger": [],
+"controller": [],
+"cpu_familien": [],
+"hersteller": "HPE",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 12,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "D3600",
+"name": {
+"de": "HPE D3600 – 2U Erweiterungsgehäuse (Refurbished)",
+"el": "HPE D3600 – Μονάδα επέκτασης 2U (Refurbished)",
+"en": "HPE D3600 – 2U Expansion Enclosure (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 12,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50608": {
+"bauform": "2U Shelf",
+"beschleuniger": [],
+"controller": [],
+"cpu_familien": [],
+"hersteller": "HPE",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 25,
+"pos": "",
+"typen": [],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "D3700",
+"name": {
+"de": "HPE D3700 – 2U Erweiterungsgehäuse (Refurbished)",
+"el": "HPE D3700 – Μονάδα επέκτασης 2U (Refurbished)",
+"en": "HPE D3700 – 2U Expansion Enclosure (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 25,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+},
+"50609": {
+"bauform": "5U Shelf",
+"beschleuniger": [],
+"controller": [],
+"cpu_familien": [],
+"hersteller": "HPE",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 70,
+"pos": "",
+"typen": [],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "D6020",
+"name": {
+"de": "HPE D6020 – 5U Erweiterungsgehäuse (Refurbished)",
+"el": "HPE D6020 – Μονάδα επέκτασης 5U (Refurbished)",
+"en": "HPE D6020 – 5U Expansion Enclosure (Refurbished)"
+},
+"netzteile": [],
+"schaechte_vorn": {
+"anzahl": 70,
+"toplader": true,
+"zoll": 3.5
+},
+"sockel": 0,
+"speicher_gb": [],
+"speicher_max_gb": null
+}
+},
+"stand": "2026-11-29"
+}

@@ -1,0 +1,851 @@
+/* Softano - Anfrage-Konfigurator fuer Hardware
+ *
+ * Klappt auf der Produktseite unter dem Knopf "Anfrage senden" auf und
+ * sammelt die Angaben, aus denen ein praezises Angebot entsteht.
+ *
+ * Der Unterschied zum Wettbewerb steckt in Schritt 3: die Software hat im
+ * Gegensatz zur Hardware einen bekannten Preis, also wird sie sofort
+ * gerechnet und gezeigt - guenstigste gueltige Lizenzierung, gebraucht wo
+ * es sie gibt, mit dem CSP-Preis als Vergleich daneben.
+ *
+ * Diese Datei macht nur Oberflaeche und Ablauf. Gerechnet wird in
+ * softano_lizenzrechner.js, die Daten kommen aus zwei erzeugten Dateien.
+ * Faellt eine davon aus, bleibt der Knopf der alte Verweis - der Kunde
+ * verliert nie die Moeglichkeit anzufragen.
+ */
+(function () {
+  "use strict";
+
+  var BASIS = "https://cdn.jsdelivr.net/gh/Softano/softano-shop@COMMIT/lizenzen/";
+  var SPRACHEN = ["de", "en", "el"];
+
+  var W = {
+    de: {
+      titel: "Konfiguration für Ihre Anfrage",
+      unter: "Alle technischen Angaben sind freiwillig. Je mehr Sie ausfüllen, desto genauer wird das Angebot.",
+      s1: "Einsatz", s2: "Hardware", s3: "Software", s4: "Ihre Angaben",
+      einsatz: "Wofür soll der Server eingesetzt werden?",
+      einsaetze: ["Virtualisierung", "Datenbank", "Datei- und Anwendungsserver",
+                  "Datensicherung", "Terminalserver", "Sonstiges"],
+      vms: "Wie viele virtuelle Maschinen?", nutzer: "Wie viele Nutzer?",
+      anzahl: "Anzahl Server", wann: "Bis wann einsatzbereit?",
+      wannwerte: ["so schnell wie möglich", "in 2–4 Wochen", "in 1–3 Monaten", "noch offen"],
+      schnell: "Schnell anfragen", schnellhin: "unter einer Minute",
+      genau: "Genau konfigurieren", genauhin: "etwa fünf Minuten",
+      prozessoren: "Prozessoren", kerne: "Kerne je Prozessor",
+      speicher: "Arbeitsspeicher", laufwerke: "Laufwerke",
+      controller: "RAID oder HBA", netzteile: "Netzteile", gpu: "Grafikbeschleuniger",
+      garantie: "Garantielaufzeit", garantiewerte: ["1 Jahr", "2 Jahre", "3 Jahre", "4 Jahre", "5 Jahre"],
+      frei: "Weitere Wünsche",
+      lizenzfrage: "Lizenzen mit anbieten?", ja: "Ja", nein: "Nein",
+      wserver: "Windows Server", sql: "SQL Server",
+      edition: "Edition", version: "Version", keine: "keine",
+      cals: "Zugriffslizenzen (CAL)", rds: "Terminalserver-Lizenzen (RDS-CAL)",
+      calart: "Zugriffslizenzen gelten",
+      proNutzer: "je Nutzer", proGeraet: "je Gerät",
+      zwischensumme: "Software zusammen, netto",
+      vergleich: "dieselbe Lizenzierung neu als CSP", vorteil: "Ihr Vorteil",
+      rabattnote: "B2B-Preis, 10 % Firmenrabatt bereits abgezogen",
+      stand: "Preise vom", bestaetigt: "im Angebot verbindlich bestätigt",
+      gebraucht: "gebraucht, auditkonform", neu: "neu",
+      firma: "Firma", ustid: "USt-IdNr.", name: "Ansprechpartner",
+      mail: "E-Mail", telefon: "Telefon", adresse: "Liefer- und Rechnungsadresse",
+      pflicht: "Bitte ausfüllen",
+      absenden: "Anfrage absenden", zurueck: "Zurück", weiter: "Weiter",
+      hinweisRam: "Für {vm} virtuelle Maschinen genügen erfahrungsgemäß {gb} GB Arbeitsspeicher. Mehr schadet nicht — kostet aber bei Lizenz und Gerät.",
+      hinweisKerne: "Microsoft lizenziert nach Kernen. Weniger Kerne senken die Lizenzkosten oft stärker als den Gerätepreis.",
+      zusammenfassung: "Ihre Anfrage", hardware: "Hardware",
+      aufanfrage: "Preis auf Anfrage — Angebot binnen eines Werktages"
+    },
+    en: {
+      titel: "Configuration for your enquiry",
+      unter: "All technical details are optional. The more you provide, the more precise the quotation.",
+      s1: "Use", s2: "Hardware", s3: "Software", s4: "Your details",
+      einsatz: "What will the server be used for?",
+      einsaetze: ["Virtualisation", "Database", "File and application server",
+                  "Backup", "Terminal server", "Other"],
+      vms: "How many virtual machines?", nutzer: "How many users?",
+      anzahl: "Number of servers", wann: "Needed by when?",
+      wannwerte: ["as soon as possible", "in 2–4 weeks", "in 1–3 months", "not yet decided"],
+      schnell: "Quick enquiry", schnellhin: "under a minute",
+      genau: "Configure in detail", genauhin: "about five minutes",
+      prozessoren: "Processors", kerne: "Cores per processor",
+      speicher: "Memory", laufwerke: "Drives",
+      controller: "RAID or HBA", netzteile: "Power supplies", gpu: "Accelerators",
+      garantie: "Warranty term", garantiewerte: ["1 year", "2 years", "3 years", "4 years", "5 years"],
+      frei: "Anything else",
+      lizenzfrage: "Include licences?", ja: "Yes", nein: "No",
+      wserver: "Windows Server", sql: "SQL Server",
+      edition: "Edition", version: "Version", keine: "none",
+      cals: "Access licences (CAL)", rds: "Terminal server licences (RDS CAL)",
+      calart: "Access licences apply",
+      proNutzer: "per user", proGeraet: "per device",
+      zwischensumme: "Software total, net",
+      vergleich: "same licensing new as CSP", vorteil: "Your advantage",
+      rabattnote: "B2B price, 10 % business discount already deducted",
+      stand: "Prices as of", bestaetigt: "confirmed bindingly in the quotation",
+      gebraucht: "pre-owned, audit-compliant", neu: "new",
+      firma: "Company", ustid: "VAT ID", name: "Contact person",
+      mail: "Email", telefon: "Phone", adresse: "Delivery and invoice address",
+      pflicht: "Please fill in",
+      absenden: "Send enquiry", zurueck: "Back", weiter: "Next",
+      hinweisRam: "For {vm} virtual machines, {gb} GB of memory is usually enough. More does no harm — but it costs on both the licence and the machine.",
+      hinweisKerne: "Microsoft licenses per core. Fewer cores often cut the licence cost more than the hardware price.",
+      zusammenfassung: "Your enquiry", hardware: "Hardware",
+      aufanfrage: "Price on request — quotation within one business day"
+    },
+    el: {
+      titel: "Διαμόρφωση για το αίτημά σας",
+      unter: "Όλα τα τεχνικά στοιχεία είναι προαιρετικά. Όσο περισσότερα συμπληρώσετε, τόσο ακριβέστερη η προσφορά.",
+      s1: "Χρήση", s2: "Υλικό", s3: "Λογισμικό", s4: "Τα στοιχεία σας",
+      einsatz: "Για ποιον σκοπό θα χρησιμοποιηθεί ο διακομιστής;",
+      einsaetze: ["Εικονικοποίηση", "Βάση δεδομένων", "Διακομιστής αρχείων και εφαρμογών",
+                  "Αντίγραφα ασφαλείας", "Terminal server", "Άλλο"],
+      vms: "Πόσες εικονικές μηχανές;", nutzer: "Πόσοι χρήστες;",
+      anzahl: "Αριθμός διακομιστών", wann: "Πότε πρέπει να είναι έτοιμος;",
+      wannwerte: ["το συντομότερο δυνατό", "σε 2–4 εβδομάδες", "σε 1–3 μήνες", "δεν έχει οριστεί"],
+      schnell: "Γρήγορο αίτημα", schnellhin: "κάτω από ένα λεπτό",
+      genau: "Αναλυτική διαμόρφωση", genauhin: "περίπου πέντε λεπτά",
+      prozessoren: "Επεξεργαστές", kerne: "Πυρήνες ανά επεξεργαστή",
+      speicher: "Μνήμη", laufwerke: "Δίσκοι",
+      controller: "RAID ή HBA", netzteile: "Τροφοδοτικά", gpu: "Επιταχυντές",
+      garantie: "Διάρκεια εγγύησης", garantiewerte: ["1 έτος", "2 έτη", "3 έτη", "4 έτη", "5 έτη"],
+      frei: "Πρόσθετες επιθυμίες",
+      lizenzfrage: "Να συμπεριληφθούν άδειες χρήσης;", ja: "Ναι", nein: "Όχι",
+      wserver: "Windows Server", sql: "SQL Server",
+      edition: "Έκδοση", version: "Έτος", keine: "καμία",
+      cals: "Άδειες πρόσβασης (CAL)", rds: "Άδειες Terminal Server (RDS CAL)",
+      calart: "Οι άδειες πρόσβασης ισχύουν",
+      proNutzer: "ανά χρήστη", proGeraet: "ανά συσκευή",
+      zwischensumme: "Λογισμικό συνολικά, καθαρή αξία",
+      vergleich: "η ίδια αδειοδότηση νέα ως CSP", vorteil: "Το όφελός σας",
+      rabattnote: "Τιμή B2B, έκπτωση επιχειρήσεων 10 % ήδη αφαιρεμένη",
+      stand: "Τιμές της", bestaetigt: "επιβεβαιώνεται δεσμευτικά στην προσφορά",
+      gebraucht: "μεταχειρισμένη, συμβατή με έλεγχο", neu: "νέα",
+      firma: "Επωνυμία", ustid: "ΑΦΜ / VAT", name: "Υπεύθυνος επικοινωνίας",
+      mail: "E-Mail", telefon: "Τηλέφωνο", adresse: "Διεύθυνση παράδοσης και τιμολόγησης",
+      pflicht: "Παρακαλούμε συμπληρώστε",
+      absenden: "Αποστολή αιτήματος", zurueck: "Πίσω", weiter: "Επόμενο",
+      hinweisRam: "Για {vm} εικονικές μηχανές αρκούν συνήθως {gb} GB μνήμης. Περισσότερα δεν βλάπτουν — κοστίζουν όμως και στην άδεια χρήσης και στη συσκευή.",
+      hinweisKerne: "Η Microsoft αδειοδοτεί ανά πυρήνα. Λιγότεροι πυρήνες μειώνουν συχνά το κόστος άδειας χρήσης περισσότερο από την τιμή της συσκευής.",
+      zusammenfassung: "Το αίτημά σας", hardware: "Υλικό",
+      aufanfrage: "Τιμή κατόπιν αιτήματος — προσφορά εντός μίας εργάσιμης ημέρας"
+    }
+  };
+
+  function lang() {
+    var p = location.pathname;
+    if (/^\/de(\/|$)/.test(p)) return "de";
+    if (/^\/el(\/|$)/.test(p)) return "el";
+    return "en";
+  }
+  function w() { return W[lang()] || W.en; }
+
+  function artikelnummer() {
+    var e = document.querySelector(".product-details__product-sku");
+    if (!e) return null;
+    var m = (e.textContent || "").match(/(\d{4,6})/);
+    return m ? m[1] : null;
+  }
+
+  function geld(n) {
+    var s = (Math.round(n * 100) / 100).toFixed(2);
+    var t = s.split(".");
+    t[0] = t[0].replace(/\B(?=(\d{3})+(?!\d))/g, lang() === "en" ? "," : ".");
+    return t.join(lang() === "en" ? "." : ",") + " €";
+  }
+
+  var MONAT_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  /* Ein Datum als 2026-11-29 liest sich wie eine Dateinummer. Deutsch und
+     Griechisch schreiben 29.11.2026, englisch 29 Nov 2026 - dort waere die
+     Punktschreibweise zweideutig. */
+  function datum(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) return iso || "";
+    if (lang() === "en") return +m[3] + " " + MONAT_EN[+m[2] - 1] + " " + m[1];
+    return m[3] + "." + m[2] + "." + m[1];
+  }
+
+  window.SofKonfig = { lang: lang, w: w, geld: geld, datum: datum,
+                       artikelnummer: artikelnummer,
+                       BASIS: BASIS, SPRACHEN: SPRACHEN };
+})();
+
+/* ------------------------------------------------------------------ Logik
+ * Hinweisregeln (Punkt 12) und Zusammenbau der Anfrage. Bewusst getrennt
+ * von der Oberflaeche, damit beides einzeln pruefbar bleibt.
+ */
+(function () {
+  "use strict";
+  var K = window.SofKonfig;
+  var STUFEN = [32, 64, 128, 256, 512, 1024, 2048, 3072];
+
+  /* Faustregel: je virtueller Maschine rund 16 GB, dazu 16 GB fuer den
+     Wirt. Aufgerundet auf die naechste uebliche Stufe. Das ist eine
+     Erfahrungsregel, keine Herstellerangabe - sie steht deshalb auch als
+     Erfahrungswert im Text und nie als Zusage. */
+  function speicherempfehlung(vms) {
+    if (!vms || vms < 1) return null;
+    var roh = vms * 16 + 16;
+    for (var i = 0; i < STUFEN.length; i++) {
+      if (STUFEN[i] >= roh) {
+        return { von: STUFEN[i], bis: STUFEN[Math.min(i + 1, STUFEN.length - 1)] };
+      }
+    }
+    return null;
+  }
+
+  /* Ein Hinweis erscheint nur, wenn die Wahl DEUTLICH ueber dem Bedarf
+     liegt - beim Doppelten der oberen Empfehlung. Knapp darueber ist kein
+     Fehler, und eine Zeile, die zu oft erscheint, liest niemand mehr. */
+  function hinweise(stand) {
+    var t = K.w(), raus = [];
+    var e = speicherempfehlung(stand.vms);
+    if (e && stand.speicher_gb && stand.speicher_gb > e.bis * 2) {
+      raus.push(t.hinweisRam
+        .replace("{vm}", stand.vms)
+        .replace("{gb}", e.von + "–" + e.bis));
+    }
+    if (stand.kerne && stand.kerne >= 16 && stand.vms && stand.vms <= 4) {
+      raus.push(t.hinweisKerne);
+    }
+    return raus;
+  }
+
+  /* Gesamtkernzahl des Servers - das ist die Zahl, nach der Microsoft
+     lizenziert. Sockel mal Kerne je Sockel. */
+  function gesamtkerne(stand) {
+    var s = stand.prozessoren || 1;
+    return (stand.kerne || 0) * s;
+  }
+
+  function softwarerechnung(preise, stand, rechner) {
+    if (!stand.lizenzen || !preise || !rechner) return null;
+    var teile = [], summe = 0, vergleich = 0;
+    function dazu(r, titel) {
+      if (!r) return;
+      teile.push({ titel: titel, stapel: r.empfehlung,
+                   vergleich: r.vergleich, vorteil: r.vorteil });
+      summe = Math.round((summe + r.empfehlung.summe) * 100) / 100;
+      vergleich = Math.round((vergleich +
+        (r.vergleich ? r.vergleich.summe : r.empfehlung.summe)) * 100) / 100;
+    }
+    var kerne = gesamtkerne(stand);
+    if (stand.ws_edition && kerne) {
+      dazu(rechner.rechne(preise, { familie: "Windows Server", version: stand.ws_version,
+            edition: stand.ws_edition, kerne: kerne }),
+           "Windows Server " + stand.ws_version + " " + stand.ws_edition);
+    }
+    if (stand.sql_edition && kerne) {
+      dazu(rechner.rechne(preise, { familie: "SQL Server", version: stand.sql_version,
+            edition: stand.sql_edition, kerne: kerne }),
+           "SQL Server " + stand.sql_version + " " + stand.sql_edition);
+    }
+    if (stand.cal_anzahl > 0) {
+      dazu(rechner.rechne(preise, { familie: "Windows Server CAL", version: stand.ws_version,
+            art: stand.cal_art || "cal_nutzer", anzahl: stand.cal_anzahl }),
+           K.w().cals + " × " + stand.cal_anzahl);
+    }
+    if (stand.rds_anzahl > 0) {
+      dazu(rechner.rechne(preise, { familie: "Windows Server RDS CAL", version: stand.ws_version,
+            art: stand.cal_art || "cal_nutzer", anzahl: stand.rds_anzahl }),
+           K.w().rds + " × " + stand.rds_anzahl);
+    }
+    if (!teile.length) return null;
+    return { teile: teile, summe: summe, vergleich: vergleich,
+             vorteil: Math.round((vergleich - summe) * 100) / 100 };
+  }
+
+  K.speicherempfehlung = speicherempfehlung;
+  K.hinweise = hinweise;
+  K.gesamtkerne = gesamtkerne;
+  K.softwarerechnung = softwarerechnung;
+})();
+
+/* ------------------------------------------------------------- Oberflaeche
+ * Vier Schritte, Verzweigung nach Schritt 1, Live-Rechnung in Schritt 3.
+ *
+ * Das Absenden ist die vorlaeufige Fassung: die Anfrage wird vollstaendig
+ * und strukturiert zusammengestellt und per E-Mail uebergeben, dazu ein
+ * Knopf zum Kopieren. Die Automatik mit Kunden- und Angebotsnummern ist
+ * Punkt 11 und ersetzt spaeter genau diese eine Funktion - alles davor
+ * bleibt unveraendert.
+ */
+(function () {
+  "use strict";
+  var K = window.SofKonfig;
+  var EMPFAENGER = "support@softano.eu";
+  var daten = { modelle: null, preise: null };
+  var stand = { einsatz: [], lizenzen: false, cal_art: "cal_nutzer",
+                ws_version: "2025", sql_version: "2025" };
+  var schritt = 1, genau = false, modell = null;
+
+  function stil() {
+    if (document.getElementById("sof-kf-stil")) return;
+    var s = document.createElement("style");
+    s.id = "sof-kf-stil";
+    s.textContent = [
+      ".sof-kf{margin:18px 0 10px;border:1px solid #e2e8ee;border-radius:14px;",
+      "  background:#fff;box-shadow:0 2px 10px rgba(35,184,166,.10);overflow:hidden;}",
+      ".sof-kf__kopf{padding:16px 20px 12px;border-bottom:1px solid #eef2f5;}",
+      ".sof-kf__titel{font-size:17px;font-weight:700;color:#0F2933;margin:0 0 4px;}",
+      ".sof-kf__unter{font-size:13px;color:#5f6368;margin:0;}",
+      ".sof-kf__weg{display:flex;gap:6px;padding:12px 20px 0;flex-wrap:wrap;}",
+      ".sof-kf__weg span{font-size:11.5px;font-weight:700;letter-spacing:.05em;",
+      "  text-transform:uppercase;color:#aab4bd;padding:3px 0;}",
+      ".sof-kf__weg span.an{color:#23B8A6;}",
+      ".sof-kf__weg i{color:#d5dde4;font-style:normal;}",
+      ".sof-kf__leib{padding:14px 20px 18px;}",
+      ".sof-kf__feld{margin:0 0 14px;}",
+      ".sof-kf__feld>label{display:block;font-size:12.5px;font-weight:700;",
+      "  color:#0F2933;margin-bottom:5px;}",
+      ".sof-kf input[type=text],.sof-kf input[type=number],.sof-kf input[type=email],",
+      ".sof-kf select,.sof-kf textarea{width:100%;box-sizing:border-box;padding:9px 11px;",
+      "  border:1px solid #d5dde4;border-radius:8px;font-size:14px;color:#0F2933;",
+      "  background:#fff;font-family:inherit;}",
+      ".sof-kf textarea{min-height:68px;resize:vertical;}",
+      ".sof-kf input:focus,.sof-kf select:focus,.sof-kf textarea:focus{outline:none;",
+      "  border-color:#23B8A6;box-shadow:0 0 0 3px rgba(35,184,166,.14);}",
+      ".sof-kf__chips{display:flex;flex-wrap:wrap;gap:7px;}",
+      ".sof-kf__chip{display:inline-block;padding:7px 13px;border:1px solid #d5dde4;",
+      "  border-radius:20px;font-size:13px;cursor:pointer;user-select:none;color:#1f2937;}",
+      ".sof-kf__chip.an{border-color:#23B8A6;background:#e7f6f9;color:#0F2933;font-weight:600;}",
+      ".sof-kf__zwei{display:flex;gap:12px;flex-wrap:wrap;}",
+      ".sof-kf__zwei>*{flex:1 1 150px;min-width:0;}",
+      ".sof-kf__wahl{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;}",
+      ".sof-kf__wahl button{flex:1 1 180px;text-align:left;padding:13px 15px;",
+      "  border:1px solid #d5dde4;border-radius:10px;background:#fff;cursor:pointer;",
+      "  font-family:inherit;color:#0F2933;}",
+      ".sof-kf__wahl button:hover{border-color:#23B8A6;}",
+      ".sof-kf__wahl b{display:block;font-size:14px;}",
+      ".sof-kf__wahl small{color:#5f6368;font-size:12px;}",
+      ".sof-kf__tipp{margin:10px 0 0;padding:10px 13px;border-left:3px solid #23B8A6;",
+      "  background:#f3fbfb;font-size:13px;line-height:1.45;color:#1f2937;border-radius:0 8px 8px 0;}",
+      ".sof-kf__preis{margin-top:14px;padding:14px 16px;border:1px solid #e2e8ee;",
+      "  border-radius:10px;background:#fbfdfd;}",
+      ".sof-kf__zeile{display:flex;justify-content:space-between;gap:12px;",
+      "  font-size:13px;padding:2px 0;color:#1f2937;}",
+      ".sof-kf__zeile.titel{font-weight:700;color:#0F2933;margin-top:8px;}",
+      ".sof-kf__zeile.summe{font-weight:700;color:#0F2933;font-size:15px;",
+      "  border-top:1px solid #e2e8ee;margin-top:8px;padding-top:8px;}",
+      ".sof-kf__zeile.verg{color:#5f6368;}",
+      ".sof-kf__zeile.vorteil{color:#23B8A6;font-weight:700;}",
+      ".sof-kf__note{font-size:11.5px;color:#7b8794;margin-top:8px;line-height:1.45;}",
+      ".sof-kf__fuss{display:flex;gap:10px;justify-content:space-between;",
+      "  align-items:center;padding:14px 20px;border-top:1px solid #eef2f5;background:#fafcfc;}",
+      ".sof-kf__knopf{display:inline-block;padding:11px 22px;border-radius:9px;border:0;",
+      "  background:#23B8A6;color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;",
+      "  font-family:inherit;}",
+      ".sof-kf__knopf:hover{background:#1fa493;}",
+      ".sof-kf__knopf.leise{background:#fff;color:#5f6368;border:1px solid #d5dde4;}",
+      ".sof-kf__knopf.leise:hover{background:#f3f6f8;color:#0F2933;}",
+      ".sof-kf__fehler{color:#b3261e;font-size:12.5px;margin-top:4px;}",
+      "@media (max-width:520px){.sof-kf__leib,.sof-kf__kopf,.sof-kf__fuss{padding-left:14px;padding-right:14px;}}"
+    ].join("");
+    document.head.appendChild(s);
+  }
+
+  /* ------------------------------------------------------- kleine Bausteine */
+  function el(tag, klasse, text) {
+    var e = document.createElement(tag);
+    if (klasse) e.className = klasse;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function feld(beschriftung, inhalt) {
+    var d = el("div", "sof-kf__feld");
+    if (beschriftung) { var l = el("label", null, beschriftung); d.appendChild(l); }
+    d.appendChild(inhalt);
+    return d;
+  }
+  function auswahl(werte, gewaehlt, beiWahl, leerText) {
+    var s = el("select");
+    if (leerText !== undefined) {
+      var o0 = el("option", null, leerText); o0.value = ""; s.appendChild(o0);
+    }
+    werte.forEach(function (v) {
+      /* Ein Eintrag ist entweder ein schlichter Wert oder ein Paar aus
+         Wert und Beschriftung - "2048" soll als "2.048 GB" dastehen. */
+      var wert = (v && v.wert !== undefined) ? v.wert : v;
+      var schrift = (v && v.text !== undefined) ? v.text : String(v);
+      var o = el("option", null, schrift);
+      o.value = String(wert);
+      if (String(wert) === String(gewaehlt)) o.selected = true;
+      s.appendChild(o);
+    });
+    s.addEventListener("change", function () { beiWahl(s.value); });
+    return s;
+  }
+  function zahl(wert, beiWahl, min) {
+    var i = document.createElement("input");
+    i.type = "number"; i.min = String(min === undefined ? 0 : min);
+    if (wert) i.value = String(wert);
+    i.addEventListener("input", function () {
+      beiWahl(i.value === "" ? null : parseInt(i.value, 10));
+    });
+    return i;
+  }
+  function text(wert, beiWahl, typ) {
+    var i = document.createElement("input");
+    i.type = typ || "text";
+    if (wert) i.value = wert;
+    i.addEventListener("input", function () { beiWahl(i.value); });
+    return i;
+  }
+  function chips(werte, gewaehlte, beiWahl) {
+    var d = el("div", "sof-kf__chips");
+    werte.forEach(function (v) {
+      var c = el("span", "sof-kf__chip" + (gewaehlte.indexOf(v) >= 0 ? " an" : ""), v);
+      c.addEventListener("click", function () {
+        var i = gewaehlte.indexOf(v);
+        if (i >= 0) gewaehlte.splice(i, 1); else gewaehlte.push(v);
+        c.className = "sof-kf__chip" + (gewaehlte.indexOf(v) >= 0 ? " an" : "");
+        beiWahl(gewaehlte);
+      });
+      d.appendChild(c);
+    });
+    return d;
+  }
+
+  K.bau = { stil: stil, el: el, feld: feld, auswahl: auswahl, zahl: zahl,
+            text: text, chips: chips };
+  K.zustand = function () { return { stand: stand, schritt: schritt, genau: genau,
+                                     modell: modell, daten: daten }; };
+  K.EMPFAENGER = EMPFAENGER;
+  K._setzen = function (o) {
+    if (o.modell !== undefined) modell = o.modell;
+    if (o.schritt !== undefined) schritt = o.schritt;
+    if (o.genau !== undefined) genau = o.genau;
+    if (o.daten) { daten.modelle = o.daten.modelle; daten.preise = o.daten.preise; }
+  };
+})();
+
+/* ------------------------------------------------------------- Die Schritte */
+(function () {
+  "use strict";
+  var K = window.SofKonfig, B = K.bau;
+  var wurzel = null;
+
+  function z() { return K.zustand(); }
+  function t() { return K.w(); }
+
+  /* ---------------------------------------------------------- Schritt 1 */
+  function schritt1(leib) {
+    var s = z().stand, w = t();
+    /* Die Einsatzwahl entscheidet, ob nach virtuellen Maschinen oder nach
+       Nutzern gefragt wird. Deshalb wird der Schritt neu gezeichnet - sonst
+       landet die eingetippte Zahl im falschen Feld, und der Hinweis auf eine
+       guenstigere Loesung bleibt aus. */
+    leib.appendChild(B.feld(w.einsatz, B.chips(w.einsaetze, s.einsatz,
+      function () { zeichnen(); })));
+    var zwei = B.el("div", "sof-kf__zwei");
+    var virt = s.einsatz.indexOf(w.einsaetze[0]) >= 0;
+    zwei.appendChild(B.feld(virt ? w.vms : w.nutzer,
+      B.zahl(virt ? s.vms : s.nutzer, function (v) {
+        if (virt) s.vms = v; else s.nutzer = v;
+      }, 1)));
+    zwei.appendChild(B.feld(w.anzahl, B.zahl(s.anzahl || 1, function (v) { s.anzahl = v; }, 1)));
+    leib.appendChild(zwei);
+    leib.appendChild(B.feld(w.wann, B.auswahl(w.wannwerte, s.wann,
+      function (v) { s.wann = v; }, "—")));
+
+    var wahl = B.el("div", "sof-kf__wahl");
+    [[w.schnell, w.schnellhin, false], [w.genau, w.genauhin, true]].forEach(function (a) {
+      var b = B.el("button");
+      b.type = "button";
+      b.appendChild(B.el("b", null, a[0]));
+      b.appendChild(B.el("small", null, a[1]));
+      b.addEventListener("click", function () {
+        K._setzen({ genau: a[2], schritt: a[2] ? 2 : 3 });
+        zeichnen();
+      });
+      wahl.appendChild(b);
+    });
+    leib.appendChild(wahl);
+    return { ohneFuss: true };
+  }
+
+  /* ---------------------------------------------------------- Schritt 2 */
+  function schritt2(leib) {
+    var s = z().stand, w = t(), m = z().modell || {};
+    /* Die Hinweise haengen in einem eigenen Bereich und werden bei jeder
+       Aenderung erneuert. Den ganzen Schritt neu zu zeichnen waere einfacher,
+       wuerde aber den Schreibfluss im Freitextfeld unterbrechen. */
+    var tippbereich = B.el("div");
+    function tippe() {
+      tippbereich.textContent = "";
+      K.hinweise(s).forEach(function (x) {
+        tippbereich.appendChild(B.el("div", "sof-kf__tipp", x));
+      });
+    }
+    var zwei = B.el("div", "sof-kf__zwei");
+    if (m.sockel > 1) {
+      var proz = []; for (var i = 1; i <= m.sockel; i++) proz.push(i);
+      zwei.appendChild(B.feld(w.prozessoren, B.auswahl(proz, s.prozessoren,
+        function (v) { s.prozessoren = parseInt(v, 10) || null; tippe(); })));
+    }
+    /* Wo die Herstellerangabe zur Kernzahl fehlt, steht ein freies Feld -
+       geraten wird hier nichts. Die Lizenzrechnung braucht nur die Zahl. */
+    zwei.appendChild(B.feld(w.kerne, (m.kerne && m.kerne.length)
+      ? B.auswahl(m.kerne, s.kerne,
+          function (v) { s.kerne = parseInt(v, 10) || null; tippe(); }, "—")
+      : B.zahl(s.kerne, function (v) { s.kerne = v; tippe(); }, 1)));
+    leib.appendChild(zwei);
+
+    leib.appendChild(B.feld(w.speicher, (m.speicher_gb && m.speicher_gb.length)
+      ? B.auswahl(m.speicher_gb.map(function (g) {
+            return { wert: g, text: (g >= 1024 ? (g / 1024) + " TB" : g + " GB") };
+          }), s.speicher_gb,
+          function (v) { s.speicher_gb = parseInt(v, 10) || null; tippe(); }, "—")
+      : B.zahl(s.speicher_gb, function (v) { s.speicher_gb = v; tippe(); }, 1)));
+
+    if (m.laufwerke && m.laufwerke.length) {
+      var lw = m.laufwerke.map(function (g) {
+        return g.anzahl + "× " + (g.zoll ? g.zoll + '"' : "") +
+               (g.typen && g.typen.length ? " " + g.typen.join("/") : "");
+      });
+      leib.appendChild(B.feld(w.laufwerke, B.auswahl(lw, s.laufwerke,
+        function (v) { s.laufwerke = v; }, "—")));
+    }
+    if (m.controller && m.controller.length) {
+      leib.appendChild(B.feld(w.controller, B.auswahl(m.controller, s.controller,
+        function (v) { s.controller = v; }, "—")));
+    }
+    if (m.netzteile && m.netzteile.length) {
+      leib.appendChild(B.feld(w.netzteile, B.auswahl(m.netzteile, s.netzteile,
+        function (v) { s.netzteile = v; }, "—")));
+    }
+    leib.appendChild(B.feld(w.garantie, B.auswahl(w.garantiewerte, s.garantie,
+      function (v) { s.garantie = v; }, "—")));
+    var ta = document.createElement("textarea");
+    if (s.frei) ta.value = s.frei;
+    ta.addEventListener("input", function () { s.frei = ta.value; });
+    leib.appendChild(B.feld(w.frei, ta));
+    leib.appendChild(tippbereich);
+    tippe();
+  }
+
+  /* ---------------------------------------------------------- Schritt 3 */
+  function versionen(preise, familie) {
+    var g = {}; (preise.bausteine || []).forEach(function (b) {
+      if (b.familie === familie && b.version) g[b.version] = 1;
+    });
+    return Object.keys(g).sort().reverse();
+  }
+  function editionen(preise, familie) {
+    var g = {}; (preise.bausteine || []).forEach(function (b) {
+      if (b.familie === familie && b.edition && b.art === "kern") g[b.edition] = 1;
+    });
+    return Object.keys(g).sort();
+  }
+
+  function schritt3(leib) {
+    var s = z().stand, w = t(), preise = z().daten.preise;
+    var ja = B.el("div", "sof-kf__chips");
+    [[w.ja, true], [w.nein, false]].forEach(function (a) {
+      var c = B.el("span", "sof-kf__chip" + (s.lizenzen === a[1] ? " an" : ""), a[0]);
+      c.addEventListener("click", function () {
+        s.lizenzen = a[1];
+        /* Beim Ja wird Windows Server Standard vorgewaehlt: damit steht
+           sofort eine echte Zahl da, statt einer leeren Liste. Der Kunde
+           kann sie auf "keine" stellen - aber er sieht zuerst, was es
+           kostet, und das ist der Punkt. */
+        if (a[1] && !s.ws_edition) s.ws_edition = "Standard";
+        zeichnen();
+      });
+      ja.appendChild(c);
+    });
+    leib.appendChild(B.feld(w.lizenzfrage, ja));
+    if (!s.lizenzen || !preise) return;
+
+    var zwei = B.el("div", "sof-kf__zwei");
+    zwei.appendChild(B.feld(w.wserver + " · " + w.edition,
+      B.auswahl(editionen(preise, "Windows Server"), s.ws_edition,
+        function (v) { s.ws_edition = v || null; zeichnen(); }, w.keine)));
+    zwei.appendChild(B.feld(w.wserver + " · " + w.version,
+      B.auswahl(versionen(preise, "Windows Server"), s.ws_version,
+        function (v) { s.ws_version = v; zeichnen(); })));
+    leib.appendChild(zwei);
+
+    var zwei2 = B.el("div", "sof-kf__zwei");
+    zwei2.appendChild(B.feld(w.sql + " · " + w.edition,
+      B.auswahl(editionen(preise, "SQL Server"), s.sql_edition,
+        function (v) { s.sql_edition = v || null; zeichnen(); }, w.keine)));
+    zwei2.appendChild(B.feld(w.sql + " · " + w.version,
+      B.auswahl(versionen(preise, "SQL Server"), s.sql_version,
+        function (v) { s.sql_version = v; zeichnen(); })));
+    leib.appendChild(zwei2);
+
+    var art = B.el("div", "sof-kf__chips");
+    [[w.proNutzer, "cal_nutzer"], [w.proGeraet, "cal_geraet"]].forEach(function (a) {
+      var c = B.el("span", "sof-kf__chip" + (s.cal_art === a[1] ? " an" : ""), a[0]);
+      c.addEventListener("click", function () { s.cal_art = a[1]; zeichnen(); });
+      art.appendChild(c);
+    });
+    leib.appendChild(B.feld(w.calart, art));
+
+    var zwei3 = B.el("div", "sof-kf__zwei");
+    zwei3.appendChild(B.feld(w.cals, B.zahl(s.cal_anzahl, function (v) {
+      s.cal_anzahl = v; zeichnen(); }, 0)));
+    zwei3.appendChild(B.feld(w.rds, B.zahl(s.rds_anzahl, function (v) {
+      s.rds_anzahl = v; zeichnen(); }, 0)));
+    leib.appendChild(zwei3);
+
+    var r = K.softwarerechnung(preise, s, window.SofLizenz);
+    if (!r) return;
+    var kasten = B.el("div", "sof-kf__preis");
+    r.teile.forEach(function (teil) {
+      var kopf = B.el("div", "sof-kf__zeile titel");
+      kopf.appendChild(B.el("span", null, teil.titel));
+      kopf.appendChild(B.el("span", null,
+        teil.stapel.zustand === "gebraucht" ? w.gebraucht : w.neu));
+      kasten.appendChild(kopf);
+      teil.stapel.zeilen.forEach(function (zl) {
+        var r1 = B.el("div", "sof-kf__zeile");
+        r1.appendChild(B.el("span", null, zl.anzahl + "× " + zl.name[K.lang()]
+          .replace(/^Microsoft\s+/, "")));
+        r1.appendChild(B.el("span", null, K.geld(zl.preis)));
+        kasten.appendChild(r1);
+      });
+    });
+    var su = B.el("div", "sof-kf__zeile summe");
+    su.appendChild(B.el("span", null, w.zwischensumme));
+    su.appendChild(B.el("span", null, K.geld(r.summe)));
+    kasten.appendChild(su);
+    if (r.vorteil > 0) {
+      var vg = B.el("div", "sof-kf__zeile verg");
+      vg.appendChild(B.el("span", null, w.vergleich));
+      vg.appendChild(B.el("span", null, K.geld(r.vergleich)));
+      kasten.appendChild(vg);
+      var vt = B.el("div", "sof-kf__zeile vorteil");
+      vt.appendChild(B.el("span", null, w.vorteil));
+      vt.appendChild(B.el("span", null, K.geld(r.vorteil)));
+      kasten.appendChild(vt);
+    }
+    kasten.appendChild(B.el("div", "sof-kf__note",
+      w.rabattnote + " · " + w.stand + " " + K.datum(preise.stand) + " · " + w.bestaetigt));
+    leib.appendChild(kasten);
+  }
+
+  /* ---------------------------------------------------------- Schritt 4 */
+  function schritt4(leib) {
+    var s = z().stand, w = t();
+    var zwei = B.el("div", "sof-kf__zwei");
+    zwei.appendChild(B.feld(w.firma + " *", B.text(s.firma, function (v) { s.firma = v; })));
+    zwei.appendChild(B.feld(w.ustid, B.text(s.ustid, function (v) { s.ustid = v; })));
+    leib.appendChild(zwei);
+    var zwei2 = B.el("div", "sof-kf__zwei");
+    zwei2.appendChild(B.feld(w.name + " *", B.text(s.ansprech, function (v) { s.ansprech = v; })));
+    zwei2.appendChild(B.feld(w.mail + " *", B.text(s.mail, function (v) { s.mail = v; }, "email")));
+    leib.appendChild(zwei2);
+    var zwei3 = B.el("div", "sof-kf__zwei");
+    zwei3.appendChild(B.feld(w.telefon, B.text(s.telefon, function (v) { s.telefon = v; })));
+    leib.appendChild(zwei3);
+    var ta = document.createElement("textarea");
+    if (s.adresse) ta.value = s.adresse;
+    ta.addEventListener("input", function () { s.adresse = ta.value; });
+    leib.appendChild(B.feld(w.adresse, ta));
+    var fehler = B.el("div", "sof-kf__fehler");
+    fehler.id = "sof-kf-fehler";
+    leib.appendChild(fehler);
+  }
+
+  K.schritte = { s1: schritt1, s2: schritt2, s3: schritt3, s4: schritt4 };
+  K._wurzel = function (neu) { if (neu !== undefined) wurzel = neu; return wurzel; };
+  K._zeichnen = function (f) { zeichnen = f; };
+  var zeichnen = function () {};
+})();
+
+/* ------------------------------------------------------- Ablauf und Start */
+(function () {
+  "use strict";
+  var K = window.SofKonfig, B = K.bau;
+
+  function t() { return K.w(); }
+
+  function anfragetext() {
+    var s = K.zustand().stand, m = K.zustand().modell || {}, w = t();
+    var z = [], lg = K.lang();
+    z.push(w.zusammenfassung.toUpperCase());
+    z.push("");
+    z.push(w.hardware + ": " + (m.name ? m.name[lg] : "") + "  (" + (s.artikel || "") + ")");
+    function p(k, v) { if (v !== undefined && v !== null && v !== "") z.push("   " + k + ": " + v); }
+    p(w.einsatz, s.einsatz.join(", "));
+    p(w.vms, s.vms); p(w.nutzer, s.nutzer);
+    p(w.anzahl, s.anzahl); p(w.wann, s.wann);
+    p(w.prozessoren, s.prozessoren); p(w.kerne, s.kerne);
+    p(w.speicher, s.speicher_gb ? s.speicher_gb + " GB" : null);
+    p(w.laufwerke, s.laufwerke); p(w.controller, s.controller);
+    p(w.netzteile, s.netzteile); p(w.garantie, s.garantie);
+    p(w.frei, s.frei);
+    z.push("   " + w.aufanfrage);
+    var r = s.lizenzen ? K.softwarerechnung(K.zustand().daten.preise, s, window.SofLizenz) : null;
+    if (r) {
+      z.push("");
+      z.push(w.s3.toUpperCase());
+      r.teile.forEach(function (teil) {
+        z.push("   " + teil.titel + "  (" +
+               (teil.stapel.zustand === "gebraucht" ? w.gebraucht : w.neu) + ")");
+        teil.stapel.zeilen.forEach(function (zl) {
+          z.push("      " + zl.anzahl + "× " + zl.sku + "  " +
+                 zl.name[lg].replace(/^Microsoft\s+/, "") + "   " + K.geld(zl.preis));
+        });
+      });
+      z.push("   " + w.zwischensumme + ": " + K.geld(r.summe));
+      if (r.vorteil > 0) z.push("   " + w.vorteil + " " + w.vergleich + ": " + K.geld(r.vorteil));
+      z.push("   " + w.rabattnote);
+    }
+    z.push("");
+    z.push(w.s4.toUpperCase());
+    p(w.firma, s.firma); p(w.ustid, s.ustid); p(w.name, s.ansprech);
+    p(w.mail, s.mail); p(w.telefon, s.telefon); p(w.adresse, s.adresse);
+    return z.join("\n");
+  }
+
+  function absenden() {
+    var s = K.zustand().stand, w = t();
+    var fehlt = [];
+    if (!s.firma) fehlt.push(w.firma);
+    if (!s.ansprech) fehlt.push(w.name);
+    if (!s.mail || s.mail.indexOf("@") < 1) fehlt.push(w.mail);
+    var f = document.getElementById("sof-kf-fehler");
+    if (fehlt.length) { if (f) f.textContent = w.pflicht + ": " + fehlt.join(", "); return; }
+    if (f) f.textContent = "";
+
+    var m = K.zustand().modell || {};
+    var betreff = "Anfrage " + (s.artikel || "") + " " + (m.modell || "");
+    var koerper = anfragetext();
+    /* Kopieren zuerst: eine lange mailto-Adresse wird von manchen Programmen
+       gekuerzt. Der Text liegt dann sicher in der Zwischenablage. */
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(koerper);
+      }
+    } catch (e) { /* ohne Zwischenablage geht es auch */ }
+    location.href = "mailto:" + K.EMPFAENGER +
+      "?subject=" + encodeURIComponent(betreff) +
+      "&body=" + encodeURIComponent(koerper.slice(0, 1600));
+  }
+
+  function zeichnen() {
+    var wurzel = K._wurzel();
+    if (!wurzel) return;
+    var zu = K.zustand(), w = t();
+    wurzel.textContent = "";
+
+    var kopf = B.el("div", "sof-kf__kopf");
+    kopf.appendChild(B.el("div", "sof-kf__titel", w.titel));
+    kopf.appendChild(B.el("p", "sof-kf__unter", w.unter));
+    wurzel.appendChild(kopf);
+
+    var weg = B.el("div", "sof-kf__weg");
+    var namen = [w.s1, w.s2, w.s3, w.s4];
+    namen.forEach(function (n, i) {
+      if (i === 1 && !zu.genau) return;
+      if (i) weg.appendChild(B.el("i", null, "›"));
+      weg.appendChild(B.el("span", (i + 1) === zu.schritt ? "an" : null, n));
+    });
+    wurzel.appendChild(weg);
+
+    var leib = B.el("div", "sof-kf__leib");
+    var r = ({ 1: K.schritte.s1, 2: K.schritte.s2,
+               3: K.schritte.s3, 4: K.schritte.s4 }[zu.schritt])(leib);
+    wurzel.appendChild(leib);
+
+    if (!(r && r.ohneFuss)) {
+      var fuss = B.el("div", "sof-kf__fuss");
+      var zurueck = B.el("button", "sof-kf__knopf leise", w.zurueck);
+      zurueck.type = "button";
+      zurueck.addEventListener("click", function () {
+        var neu = zu.schritt - 1;
+        if (neu === 2 && !zu.genau) neu = 1;
+        K._setzen({ schritt: Math.max(1, neu) }); zeichnen();
+      });
+      fuss.appendChild(zurueck);
+      var vor = B.el("button", "sof-kf__knopf",
+        zu.schritt === 4 ? w.absenden : w.weiter);
+      vor.type = "button";
+      vor.addEventListener("click", function () {
+        if (zu.schritt === 4) { absenden(); return; }
+        K._setzen({ schritt: zu.schritt + 1 }); zeichnen();
+      });
+      fuss.appendChild(vor);
+      wurzel.appendChild(fuss);
+    }
+  }
+  K._zeichnen(zeichnen);
+
+  function hole(datei) {
+    return fetch(K.BASIS + datei, { cache: "default" }).then(function (a) {
+      if (!a.ok) throw new Error(datei);
+      return a.json();
+    });
+  }
+
+  var laeuft = false, bereit = false;
+  function starten(knopf) {
+    if (bereit) { auf(); return; }
+    if (laeuft) return;
+    laeuft = true;
+    Promise.all([hole("modellfelder.json"), hole("lizenzpreise.json")])
+      .then(function (a) {
+        var nr = K.artikelnummer();
+        var m = a[0].modelle[nr];
+        if (!m) throw new Error("Modell " + nr + " nicht in den Daten");
+        K._setzen({ daten: { modelle: a[0], preise: a[1] }, modell: m, schritt: 1 });
+        K.zustand().stand.artikel = nr;
+        bereit = true; laeuft = false; auf();
+      })
+      .catch(function () {
+        /* Daten nicht erreichbar: der Knopf bleibt der alte Verweis, der
+           Kunde kann weiterhin anfragen. Lieber der alte Weg als keiner. */
+        laeuft = false;
+        if (knopf && knopf.getAttribute("data-sof-href")) {
+          location.href = knopf.getAttribute("data-sof-href");
+        }
+      });
+  }
+
+  function auf() {
+    B.stil();
+    var wurzel = K._wurzel();
+    if (!wurzel) {
+      wurzel = B.el("div", "sof-kf");
+      var anker = document.querySelector(".sof-anf");
+      if (!anker) return;
+      anker.parentNode.insertBefore(wurzel, anker.nextSibling);
+      K._wurzel(wurzel);
+    }
+    zeichnen();
+    wurzel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function uebernehmen() {
+    /* Solange der Commit der Datenablage nicht eingesetzt ist, bleibt der
+       Knopf der alte Verweis. Ein Konfigurator, der seine Daten nicht laden
+       kann, waere schlimmer als gar keiner. */
+    if (K.BASIS.indexOf("@COMMIT/") !== -1) return false;
+
+    var nr = K.artikelnummer();
+    if (!nr || !/^5\d{4}$/.test(nr)) return false;
+    var knopf = document.querySelector(".sof-anf__knopf");
+    if (!knopf || knopf.getAttribute("data-sof-kf")) return !!knopf;
+    knopf.setAttribute("data-sof-kf", "1");
+    knopf.setAttribute("data-sof-href", knopf.getAttribute("href") || "");
+    knopf.addEventListener("click", function (e) {
+      e.preventDefault();
+      starten(knopf);
+    });
+    return true;
+  }
+
+  function anstossen() { uebernehmen(); }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", anstossen);
+  } else { anstossen(); }
+  new MutationObserver(anstossen).observe(document.documentElement,
+    { childList: true, subtree: true });
+  window.addEventListener("hashchange", anstossen);
+})();
