@@ -161,7 +161,15 @@
     [".details-product-purchase__add-to-bag",
      ".details-product-purchase__qty",
      ".details-product-purchase__place",
-     ".product-details__product-attributes"].forEach(function (s) {
+     ".product-details__product-attributes",
+     /* "Inkl. Lizenz- und Loeschungszertifikat" in der Seitenleiste.
+        Kommt aus softano_ci_panel.js, das ueber Ecwids App-Kanal
+        (appJsUrls) geladen wird und NICHT im Javascript-Feld steht -
+        von hier aus also nicht aenderbar. Ein Loeschzertifikat weist
+        bei einer gebrauchten Lizenz nach, dass die Vorlizenz geloescht
+        wurde; bei einem Server ergibt es keinen Sinn.
+        Hinweis Stergios, 29.11.2026. */
+     ".sof-cert"].forEach(function (s) {
       var liste = document.querySelectorAll(s);
       for (var i = 0; i < liste.length; i++) {
         liste[i].style.setProperty("display", "none", "important");
