@@ -110,39 +110,13 @@
     document.head.appendChild(s);
   }
 
-  function umbauen() {
-    if (!istHardware()) return false;
-    if (document.querySelector(".sof-anf")) return true;   // schon erledigt
-
-    var preisReihe = document.querySelector(".product-details__product-price-row");
-    var kaufen = document.querySelector(".details-product-purchase__add-to-bag");
-    if (!preisReihe && !kaufen) return false;              // Seite noch nicht fertig
-
-    stil();
-    var w = t();
-    var modell = (document.querySelector("h1") || {}).textContent || "";
-    modell = modell.trim();
-
-    var kasten = document.createElement("div");
-    kasten.className = "sof-anf";
-    var p = document.createElement("div");
-    p.className = "sof-anf__preis"; p.textContent = w.preis;
-    var h = document.createElement("div");
-    h.className = "sof-anf__hinweis"; h.textContent = w.hinweis;
-    var a = document.createElement("a");
-    a.className = "sof-anf__knopf";
-    a.textContent = w.knopf;
-    a.href = (ZIEL[lang()] || ZIEL.en) +
-             "?modell=" + encodeURIComponent(modell) +
-             "&artikel=" + encodeURIComponent(artikelnummer() || "");
-    kasten.appendChild(p); kasten.appendChild(h); kasten.appendChild(a);
-
-    if (preisReihe) {
-      preisReihe.style.setProperty("display", "none", "important");
-      preisReihe.parentNode.insertBefore(kasten, preisReihe);
-    }
-    else { kaufen.parentNode.insertBefore(kasten, kaufen); }
-
+  /* Ausblenden laeuft bei JEDEM Durchlauf, nicht nur beim ersten.
+     Grund: die Zertifikatszeile setzt softano_ci_panel.js erst nach
+     seiner eigenen Datenabfrage ein - also nach unserem ersten Umbau.
+     Frueher stand dieser Block hinter der Waechterzeile "schon
+     erledigt" und lief danach nie wieder; die Zeile blieb stehen.
+     Gemessen am 29.11.2026. */
+  function verstecken() {
     /* Kaufweg vollstaendig ausblenden: Knopf, Menge, Lagerzeile.
        Mit Vorrang, weil Ecwid die Lagerzeile selbst mit !important
        setzt - ein einfaches style.display="none" wurde dort
@@ -175,6 +149,43 @@
         liste[i].style.setProperty("display", "none", "important");
       }
     });
+  }
+
+  function umbauen() {
+    if (!istHardware()) return false;
+    verstecken();
+    if (document.querySelector(".sof-anf")) return true;   // schon erledigt
+
+    var preisReihe = document.querySelector(".product-details__product-price-row");
+    var kaufen = document.querySelector(".details-product-purchase__add-to-bag");
+    if (!preisReihe && !kaufen) return false;              // Seite noch nicht fertig
+
+    stil();
+    var w = t();
+    var modell = (document.querySelector("h1") || {}).textContent || "";
+    modell = modell.trim();
+
+    var kasten = document.createElement("div");
+    kasten.className = "sof-anf";
+    var p = document.createElement("div");
+    p.className = "sof-anf__preis"; p.textContent = w.preis;
+    var h = document.createElement("div");
+    h.className = "sof-anf__hinweis"; h.textContent = w.hinweis;
+    var a = document.createElement("a");
+    a.className = "sof-anf__knopf";
+    a.textContent = w.knopf;
+    a.href = (ZIEL[lang()] || ZIEL.en) +
+             "?modell=" + encodeURIComponent(modell) +
+             "&artikel=" + encodeURIComponent(artikelnummer() || "");
+    kasten.appendChild(p); kasten.appendChild(h); kasten.appendChild(a);
+
+    if (preisReihe) {
+      preisReihe.style.setProperty("display", "none", "important");
+      preisReihe.parentNode.insertBefore(kasten, preisReihe);
+    }
+    else { kaufen.parentNode.insertBefore(kasten, kaufen); }
+
+    verstecken();
     return true;
   }
 
@@ -245,7 +256,9 @@
     var warten = null;
     beobachter = new MutationObserver(function () {
       if (warten) return;
-      warten = setTimeout(function () { warten = null; karten(); }, 120);
+      warten = setTimeout(function () {
+        warten = null; karten(); umbauen();
+      }, 120);
     });
     beobachter.observe(document.body, { childList: true, subtree: true });
   }
