@@ -1,5 +1,5 @@
 /* ==========================================================
-   SOFTANO Custom CSS · v5.79
+   SOFTANO Custom CSS · v5.91
    Stand: 30. November 2026
    --------------------------------------------------------
    Aufbau: v5.2 BASIS · v5.3 bis v5.23 Nachtraege ·
@@ -8,7 +8,17 @@
    v5.71 (Lieferzeit, Angebotsart, Produktbeschreibung) ·
    v5.73 bis v5.77 (Pre-Owned-Verweis, griechischer Blocksatz) ·
    v5.78 (Kategoriekacheln einzeilig) ·
-   v5.79 (Produktraster: nur gerade Spaltenzahlen, damit die
+   v5.79 (Obergrenze fuer die Kachelbreite) ·
+   v5.80 (Empfehlungs-Abzeichen auf einzelnen Kacheln) ·
+   v5.81 (Upgrade-Pille auf der Volume-Kachel) ·
+   v5.82 (Auszeichnung "Beste Wahl" im CI-Panel) ·
+   v5.83 (Haekchen statt Stern) ·
+   v5.84 (Bewegung am Empfehlungskasten) ·
+   v5.85 (Bewegung an das Scrollen gekoppelt) ·
+   v5.86 (Lichtschein statt Gleiten) ·
+   v5.89 (Datenblatt: veraltete Positionsregel entfernt) ·
+   v5.90 (Empfehlungsband auch bei vier Office-Produkten) ·
+   v5.91 (Produktraster: nur gerade Spaltenzahlen, damit die
    Pre-Owned/Neu-Paare nicht ueber die Zeilenkante zerreissen)
    ========================================================== */
 
@@ -1519,18 +1529,24 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
 
 
 /* ---- Zeilen ueber die volle Kartenbreite ----------------------------- */
-/* Die letzten drei Merkmale sind bei den Microsoft-Produkten Lieferart,
-   Lieferumfang und Support & Updates. Sie stehen jeweils allein in ihrer
-   Reihe; die volle Breite haelt die Karte ruhig, weil der lange
-   Lieferumfang sonst die ganze Reihe auseinanderzieht.
-   PFLEGEHINWEIS: Angesprochen wird die POSITION, nicht der Merkmalsname.
-   Wenn bei der Hardware andere Merkmale ans Ende ruecken, wandert diese
-   Zuordnung ins Skript, wo sie am Namen haengt. */
-.ec-store .details-product-attribute:not(.sof-attr):nth-last-child(3),
-.ec-store .details-product-attribute:not(.sof-attr):nth-last-child(2),
-.ec-store .details-product-attribute:not(.sof-attr):last-child {
-  grid-column: 1 / -1 !important;
-}
+/* ENTFALLEN in v5.89 (24.11.2026).
+   Hier stand bis v5.88 eine Regel, die die letzten DREI Merkmale auf die
+   volle Kartenbreite zog. Sie war fuer eine aeltere Reihenfolge gedacht,
+   bei der am Ende Lieferart, Lieferumfang und Support & Updates standen —
+   lange Werte, die eine halbe Spalte gesprengt haetten. Die Regel sprach
+   die POSITION an, nicht den Merkmalsnamen; der eigene Pflegehinweis wies
+   darauf hin. Inzwischen stehen am Ende Lizenztyp, Herstellernummer und
+   Lieferzeit — durchweg kurze Werte. Die Regel riss dort drei Zeilen auf,
+   in denen die rechte Haelfte leer blieb.
+   Ohne sie fliessen die sichtbaren Merkmale sauber zu zwei Spalten:
+   bei 267 der 275 Produkte geht die Rechnung glatt auf, bei acht bleibt
+   ein Einzeleintrag in der letzten Zeile (vier Windows ohne
+   Herstellernummer, vier Aruba-Abonnements mit nur drei Merkmalen).
+   Lange Werte faengt weiterhin die Regel darunter ab.
+   WENN SPAETER EIN LANGER WERT STOERT: nicht wieder ueber die Position
+   gehen, sondern dem betreffenden Merkmal im Skript eine Klasse geben
+   und sie hier ansprechen — dann haengt es am Namen und wandert nicht
+   mit der Reihenfolge mit. */
 
 /* Ecwid-eigene Kennzeichnung fuer lange Werte, falls sie auftritt */
 .ec-store .details-product-attribute--long:not(.sof-attr) {
@@ -1594,13 +1610,18 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
   flex-direction: column !important;
 }
 
-/* Nur GERADE Spaltenzahlen: 4 oder 2, nie 3.
-   Die Artikel stehen paarweise - links die Pre-Owned-Fassung, rechts
-   daneben CSP oder OEM. Bei drei Kacheln je Reihe zerreisst jedes zweite
-   Paar ueber die Zeilenkante: Reihe 1 zeigt [gebraucht, neu, gebraucht],
-   Reihe 2 [neu, gebraucht, neu]. Genau die Uebersicht ginge verloren,
-   fuer die die Reihenfolge gemacht ist. Darum springt das Raster von
-   vier direkt auf zwei. */
+/* Nur GERADE Spaltenzahlen: vier oder zwei, nie drei.          [v5.91]
+
+   Die Artikel stehen seit dem 30.11.2026 paarweise: links die
+   Pre-Owned-Fassung, rechts daneben dieselbe Lizenz als CSP oder OEM.
+   Bei DREI Kacheln je Reihe zerreisst jedes zweite Paar ueber die
+   Zeilenkante - Reihe 1 zeigt [gebraucht, neu, gebraucht], Reihe 2
+   [neu, gebraucht, neu]. Genau die Uebersicht ginge verloren, fuer die
+   die Reihenfolge gemacht ist.
+
+   Darum springt das Raster von vier direkt auf zwei. Die fruehere
+   800px-Regel ist damit ueberfluessig: unterhalb von 1100 px gelten
+   ohnehin zwei Spalten. */
 @media (max-width: 1100px) {
   .ec-store .grid__products > .grid-product {
     flex-basis: 50% !important;
@@ -3589,7 +3610,8 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
 }
 
 /* ==========================================================
-   (t) KATEGORIEKACHELN – EINE ZEILE, EINZEILIGER TITEL   [v5.78]
+   (t) KATEGORIEKACHELN – EINE ZEILE, EINZEILIGER TITEL   [v5.78,
+       Obergrenze fuer die Kachelbreite v5.79]
 
    Ecwid bricht die Unterkategorie-Kacheln auf mehrere Zeilen um,
    sobald sie nebeneinander nicht mehr passen, und laesst den Titel
@@ -3602,15 +3624,22 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
    Produktkacheln grid-product aus (c) und v5.42 bleiben unberuehrt.
    ========================================================== */
 
-/* (t1) eine Zeile, Kacheln teilen sich die Breite gleichmaessig */
+/* (t1) eine Zeile, die Kacheln teilen sich die Breite - aber hoechstens
+        bis --kachel-max. Ohne diese Obergrenze teilen sich zwei Kacheln
+        die ganze Reihe und werden riesig (Windows, Veeam), eine einzelne
+        sogar seitenbreit (HPE Aruba). 170 px ist die groesste Breite, bei
+        der der Titel auf 24 von 25 Kategorieseiten einzeilig bleibt.
+        Groesser oder kleiner? Nur diese eine Zahl aendern. */
 .ec-store .grid__categories {
+  --kachel-max: 170px;
   flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
 }
 .ec-store .grid__categories > .grid-category {
   flex: 1 1 0 !important;
   width: auto !important;
   min-width: 0 !important;
-  max-width: none !important;
+  max-width: var(--kachel-max) !important;
 }
 
 /* (t2) Titel einzeilig, dadurch alle Kacheln gleich hoch.
@@ -3642,6 +3671,9 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
   }
   .ec-store .grid__categories > .grid-category {
     flex: 0 0 150px !important;
+    /* Obergrenze aus (t1) hier aufheben - auf dem Handy gibt die feste
+       Breite von 150 px den Takt vor, nicht die Obergrenze. */
+    max-width: none !important;
     scroll-snap-align: start;
   }
   .ec-store .grid__categories::-webkit-scrollbar { height: 6px; }
@@ -3651,6 +3683,261 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
 }
 
 
+/* ======================================================================
+   (u) EMPFEHLUNGS-ABZEICHEN AUF EINZELNEN PRODUKTKACHELN
+
+   Ecwid erlaubt je Produkt nur EIN Etikett; dort steht bereits der
+   Zustand ("Neu" / "Pre-Owned"). Dieses zweite Abzeichen kommt deshalb
+   per CSS dazu und laesst das Etikett unberuehrt.
+
+   Angesprochen werden einzelne Produkte ueber die Kennung, die Ecwid
+   an jede Kachel schreibt: .grid-product--id-<Produktnummer>.
+   Aktuell ausgezeichnet:
+       879231902 = Windows 11 Pro Volume      (gebraucht)
+       879231901 = Windows 11 Pro System Builder
+       826628185 = Office 2024 Professional Plus     (20004)
+       826630617 = Office 2024 Standard for Mac      (20101)
+       826628203 = Visio 2024 Professional           (20501)
+       826628202 = Project 2024 Professional         (20601)
+   PFLEGEHINWEIS: Das Band haengt an der PRODUKTNUMMER, nicht an der
+   Kategorie — ein ausgezeichnetes Produkt traegt es in JEDER Kategorie,
+   in der es auftaucht. Deshalb bewusst sparsam: vier Office-Produkte
+   decken sieben Kategorien ab. Wer hier ergaenzt, sollte gegenpruefen,
+   wie viele Baender dann in "Office & Produktivitaet" (48 Produkte) und
+   "Office Einzelanwendungen" stehen.
+   Zum Band gehoert immer auch das Merkmal "Empfehlung" am Produkt —
+   daraus baut das CI-Panel die Pille auf der Produktseite.
+
+   Bewusst "Unsere Empfehlung" und nicht "Bestseller": Bestseller waere
+   eine Tatsachenbehauptung ueber Verkaufszahlen und ohne Beleg im
+   deutschen Markt abmahnfaehig. Eine Empfehlung ist eine Meinung.
+
+   Anker ist .grid-product__image - das steht ohnehin auf position:
+   relative. Die Positionierung anderer Elemente wird NICHT veraendert;
+   das hatte im Versuch das Bildlayout zerstoert.
+   ====================================================================== */
+
+.ec-store .grid-product--id-879231902 .grid-product__image::after,
+.ec-store .grid-product--id-879231901 .grid-product__image::after,
+.ec-store .grid-product--id-826628185 .grid-product__image::after,
+.ec-store .grid-product--id-826630617 .grid-product__image::after,
+.ec-store .grid-product--id-826628203 .grid-product__image::after,
+.ec-store .grid-product--id-826628202 .grid-product__image::after {
+  content: "Our recommendation";
+  position: absolute;
+  left: 4px; right: 4px; bottom: 4px;
+  z-index: 6;
+  padding: 6px 0;
+  border-radius: 7px;
+  background: #23B8A6;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 1px 4px rgba(0,0,0,.18);
+  pointer-events: none;      /* der Klick soll weiter zum Produkt gehen */
+}
+
+.ec-store .grid-product--id-879231902 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-879231901 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-826628185 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-826630617 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-826628203 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-826628202 .grid-product__image:lang(de)::after {
+  content: "Unsere Empfehlung";
+}
+
+.ec-store .grid-product--id-879231902 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-879231901 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-826628185 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-826630617 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-826628203 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-826628202 .grid-product__image:lang(el)::after {
+  content: "Η πρότασή μας";
+}
+
+
+/* ======================================================================
+   (v) ZWEITE PILLE "UPGRADE" AUF DER KACHEL
+
+   Die Kanal-Pille ("Volume", "OEM", "Retail") baut softano_cat_cards.js
+   aus dem Merkmal "Licence channel". Eine zweite Pille kommt hier per
+   CSS dazu, damit der Kunde schon in der Uebersicht sieht, dass es eine
+   Upgrade-Lizenz ist - und nicht erst nach dem Kauf.
+
+   Stand 22.11.2026: Nach der Umstellung auf Gebrauchtlizenzen sind es
+   vierzehn Upgrade-Produkte statt einem. Die Liste muss bei jedem
+   weiteren Upgrade-Artikel ergaenzt werden - sonst fehlt die Pille
+   dort stillschweigend, wie es nach der Umstellung der Fall war.
+
+     879231902  11012 Win 11 Pro Volume
+     826193759  11040 Win 11 Education
+     826193757  11030 Win 11 Enterprise
+     826189283  11060 Win 11 Enterprise LTSC 2024
+     826193755  11050 Win 11 IoT Enterprise
+     826189286  11070 Win 11 IoT Ent. LTSC 2024
+     879235477  10012 Win 10 Pro Volume
+     826189284  10040 Win 10 Education
+     826195007  10030 Win 10 Enterprise
+     826193754  10060 Win 10 Enterprise LTSC 2021
+     826193756  10065 Win 10 Enterprise LTSC 2019
+     826189288  10050 Win 10 IoT Enterprise
+     826189287  10070 Win 10 IoT Ent. LTSC 2021
+     826195006  10075 Win 10 IoT Ent. LTSC 2019
+
+   Stil 1:1 wie die vorhandene Pille gemessen:
+   10px / 600 / Navy #1E3A8A auf Weiss / 1px Rahmen / Radius 5 / 3px 7px.
+   Die Reihe .sof-c-chips ist flex mit 4px Luecke - das ::after wird
+   dadurch von selbst zum zweiten Element daneben.
+   ====================================================================== */
+
+.ec-store .grid-product--id-879231902 .sof-c-chips::after,
+.ec-store .grid-product--id-826193759 .sof-c-chips::after,
+.ec-store .grid-product--id-826193757 .sof-c-chips::after,
+.ec-store .grid-product--id-826189283 .sof-c-chips::after,
+.ec-store .grid-product--id-826193755 .sof-c-chips::after,
+.ec-store .grid-product--id-826189286 .sof-c-chips::after,
+.ec-store .grid-product--id-879235477 .sof-c-chips::after,
+.ec-store .grid-product--id-826189284 .sof-c-chips::after,
+.ec-store .grid-product--id-826195007 .sof-c-chips::after,
+.ec-store .grid-product--id-826193754 .sof-c-chips::after,
+.ec-store .grid-product--id-826193756 .sof-c-chips::after,
+.ec-store .grid-product--id-826189288 .sof-c-chips::after,
+.ec-store .grid-product--id-826189287 .sof-c-chips::after,
+.ec-store .grid-product--id-826195006 .sof-c-chips::after {
+  content: "Upgrade";
+  display: block;
+  padding: 3px 7px;
+  border: 1px solid #1E3A8A;
+  border-radius: 5px;
+  background: #fff;
+  color: #1E3A8A;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 13.5px;
+  white-space: nowrap;
+}
+
+.ec-store .grid-product--id-879231902 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826193759 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826193757 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826189283 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826193755 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826189286 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-879235477 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826189284 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826195007 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826193754 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826193756 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826189288 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826189287 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826195006 .sof-c-chips:lang(el)::after {
+  content: "Αναβάθμιση";
+}
+
+
+/* ======================================================================
+   (w) AUSZEICHNUNG IM CI-PANEL - "Beste Wahl"
+
+   Das Panel (softano_ci_panel.js ab v29) baut dieses Abzeichen aus dem
+   Merkmal "Recommendation" / "Empfehlung" / "Πρόταση". Der Text steht im
+   Merkmalswert, nicht im Skript - Stergios kann die Auszeichnung damit
+   bei jedem Produkt im Ecwid selbst setzen oder wieder entfernen.
+
+   Eigener Farbton: #0f7d70 statt des helleren #23B8A6, das bereits das
+   Abzeichen "Neu" traegt - sonst waeren beide auf einen Blick gleich.
+   Das Haekchen (v5.83, vorher ein Stern) macht den Unterschied
+   zusaetzlich sichtbar und passt zu den uebrigen Vertrauenszeichen
+   im Panel - Zertifikatshinweis und Qualitaetsversprechen.
+   ====================================================================== */
+
+.ec-store .sof-panel-head .sof-bdg.tipp {
+  background: #0f7d70 !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+
+.ec-store .sof-panel-head .sof-bdg.tipp::before {
+  content: "✓";
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  margin-right: 2px;
+}
+
+
+/* ======================================================================
+   (x) EMPFEHLUNGSKASTEN - ERSPARNIS UND GLANZ
+
+   Ersetzt die fruehere Fassung "(x) EMPFEHLUNGSKASTEN - BEWEGUNG"
+   vollstaendig.
+
+   Warum neu gebaut - zwei Fehler der alten Fassung:
+
+   1. KONTRAST. Der Schein war weiss (rgba(255,255,255,.95)) und lief
+      ueber den Kastenhintergrund #e7f6f9 - ein sehr helles Tuerkis.
+      Weiss auf fast weiss ergibt nichts Sichtbares. Nachgemessen an
+      den Pixeln: groesste Helligkeitsaenderung 13 von 255 Stufen,
+      0 % der Flaeche deutlich bewegt. Das liegt unter der Schwelle,
+      ab der das Auge eine bewegte Flaeche ueberhaupt bemerkt.
+      Jetzt laeuft der Glanz ueber das dunkelblaue Ersparnis-Abzeichen
+      (#1E3A8A): 107 von 255 Stufen, 88 % der Flaeche - achtfach
+      staerker, und der Text bleibt dabei lesbar.
+
+   2. TECHNIK. animation-timeline: view() koppelt die Bewegung an das
+      Scrollen. Safari unterstuetzt das nicht - rund ein Fuenftel der
+      Besucher haette nie etwas gesehen. Ausserdem laesst es sich im
+      laufenden Shop nicht verlaesslich nachmessen, weil Chrome solche
+      Animationen auslagert. Jetzt zeitgesteuert: laeuft in jedem
+      Browser und ist pruefbar.
+
+   Alle sieben Sekunden ein Glanz von 1,3 Sekunden, dazwischen Ruhe.
+   Unabhaengig davon, wann der Kunde scrollt.
+
+   Die Ersparnis steht bereits im Abzeichen. Sie wird hier per CSS
+   vergroessert, statt die Produkttexte umzubauen - das wirkt in allen
+   drei Sprachen zugleich und in kuenftigen Kategorien automatisch,
+   ohne dass eine einzige Produktbeschreibung angefasst wird.
+
+   !important ist noetig, weil der Kasten seine Farben als Inline-Stil
+   traegt: die Kurzform "background" setzt background-image sonst
+   zurueck.
+
+   Wer im Betriebssystem "Bewegung reduzieren" eingestellt hat, sieht
+   den Glanz nicht - Vorgabe der Barrierefreiheit. Die Vergroesserung
+   des Abzeichens bleibt, die ist keine Bewegung.
+   ====================================================================== */
+
+@keyframes sof-spar-glanz {
+  0%        { background-position: -160% 0; }
+  18%, 100% { background-position:  260% 0; }
+}
+
+.ec-store .sof-empf .sof-empf-spar {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  padding: 8px 15px !important;
+  border-radius: 8px !important;
+  letter-spacing: .1px !important;
+  box-shadow: 0 2px 6px rgba(30,58,138,.28) !important;
+  background-image: linear-gradient(100deg, transparent 36%,
+                    rgba(255,255,255,.55) 50%, transparent 64%) !important;
+  background-size: 250% 100% !important;
+  background-repeat: no-repeat !important;
+  animation: sof-spar-glanz 7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ec-store .sof-empf .sof-empf-spar {
+    animation: none !important;
+    background-image: none !important;
+  }
+}
+
 /* ==========================================================
-   END · Softano v5.78
+   END · Softano v5.90
    ========================================================== */
