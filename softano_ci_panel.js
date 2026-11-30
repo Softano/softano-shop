@@ -1015,91 +1015,69 @@
 })();
 
 /* ===================================================================
-   SOFTANO.EU — CSP-VERGLEICHSANGABE AUF DEN OFFICE-SEITEN  (26.11.2026)
+   SOFTANO.EU — CSP-VERGLEICHSANGABE AUF DEN OFFICE-SEITEN  (30.11.2026)
 
    Warum dieser Block existiert
    ----------------------------
-   Bei Visio und Project steht die teure Vergleichsstufe schon als
-   Streichpreis: die Streichpreise treffen Microsofts offizielle
-   deutsche Listenpreise auf den Euro (Visio Standard 479, Visio
-   Professional 889, Project Standard 929, Project Professional 1659).
-   Fuer Office LTSC gibt es keinen oeffentlichen Microsoft-Euro-Preis,
-   weil das Produkt nicht an Endkunden verkauft wird. Deshalb lagen die
-   Office-Streichpreise 110 bis 250 EUR UNTER dem, was eine neue
-   CSP-Lizenz am Markt kostet — das Gebrauchtangebot sah schlechter aus
-   als es ist. Dieser Block nennt den echten Neupreis, ohne den
-   Streichpreis anzutasten.
+   Drei gebrauchte Office-Suiten haben bei uns eine unmittelbare neue
+   Entsprechung: dieselbe Software als CSP-Dauerlizenz, im eigenen Shop.
+   Seit dem 30.11.2026 IST der Streichpreis der gebrauchten Fassung auf
+   den Cent der Preis dieses CSP-Artikels (20002/20101 -> 562,95,
+   20004 -> 767,95). Dieser Kasten sagt dem Kunden, WAS der
+   durchgestrichene Betrag ist, und verlinkt den Artikel, damit er es
+   nachsehen kann. Genau das macht den Streichpreis glaubhaft: er ist
+   der Preis eines echten, kaufbaren Artikels im selben Shop.
 
-   STOLPERSTEIN — bitte lesen, bevor jemand hier etwas aendert
-   -----------------------------------------------------------
-   Die Betraege unten sind FESTE NETTOPREISE aus einer externen Quelle.
-   Sie duerfen NICHT durch faktor() laufen, die die Mehrwertsteuer des
-   Besuchers herausrechnet. Diese Funktion gilt ausschliesslich fuer
-   Softanos EIGENE Preise, die Ecwid je Besucherstandort anpasst. Ein
-   Fremdpreis ist eine Konstante und wird unveraendert ausgegeben,
-   ausdruecklich als "ohne MwSt." gekennzeichnet.
+   WAS SICH AM 30.11.2026 GEAENDERT HAT
+   ------------------------------------
+   Vorher nannte der Kasten einen FREMDEN Marktpreis deutscher Haendler
+   (rund 475 bzw. 650 EUR netto), fest eingetragen, mit Datum und dem
+   Hinweis "kein Angebot von Softano". Das war richtig, solange der
+   Streichpreis auf nichts zeigte. Seit er unser eigener CSP-Preis ist,
+   standen zwei verschiedene Neupreise uebereinander, und der niedrigere
+   entwertete den hoeheren.
 
-   Es ist KEIN Streichpreis, sondern eine gekennzeichnete Marktangabe
-   mit Datum und dem Hinweis, dass es kein Angebot von Softano ist.
-
-   Quellen zu den Betraegen (Stand 26.11.2026, netto)
-   --------------------------------------------------
-   Office LTSC Standard 2024          DG7GMGF0PN5D-0002
-     526,00 EUR  softwarehandel.eu
-     473,10 EUR  enespa-software.de (562,99 brutto / 1,19)
-   Office LTSC Professional Plus 2024 DG7GMGF0PN5F-0002
-     719,00 EUR  softwarehandel.eu
-     645,71 EUR  enespa-software.de (768,39 brutto / 1,19)
-   Office LTSC Standard for Mac 2024  DG7GMGF0PN5C-0001
-     kein eigener Haendlerpreis gefunden; Microsoft fuehrt die
-     Mac-Fassung zum selben Preis wie die Windows-Fassung, darum 526,00.
-   Angesetzt ist jeweils der NIEDRIGERE der gefundenen Preise, damit die
-   Angabe im Zweifel zu vorsichtig und nicht zu hoch ist.
-
-   WARTUNG: Die Angabe traegt ein Datum. Halbjaehrlich nachpruefen und
-   STAND zusammen mit den Betraegen aktualisieren. Eine zwei Jahre alte
-   Marktangabe nuetzt niemandem.
+   WARUM HIER KEIN BETRAG MEHR STEHT -- bitte lesen, bevor einer rein soll
+   ----------------------------------------------------------------------
+   Der Betrag steht bereits unmittelbar darueber, als Streichpreis, von
+   Ecwid gerechnet und je Besucherstandort versteuert. Jede ZWEITE
+   Darstellung derselben Zahl kann von der ersten abweichen: durch einen
+   anderen Steuersatz, eine andere Waehrung, einen Zwischenspeicher oder
+   einen Lauf, der nur eine der beiden Stellen anfasst. Zwei verschiedene
+   Neupreise uebereinander waren der Fehler, den dieser Umbau behebt --
+   ihn mit einer zweiten gerenderten Zahl zurueckzuholen waere widersinnig.
+   Der Kasten verweist deshalb auf den Streichpreis, statt ihn zu
+   wiederholen. Er braucht dadurch weder Token noch Netz noch Faktor und
+   kann nicht veralten.
    =================================================================== */
 (function () {
   "use strict";
 
-  var STAND = { de: "26.11.2026", en: "26 November 2026", el: "26.11.2026" };
-
-  /* SKU -> GERUNDETER Nettobetrag in Euro.
-     Bewusst gerundet und mit "rund" im Text: Der genaue Wert entsteht
-     erst durch Herausrechnen der deutschen Mehrwertsteuer aus einem
-     Bruttopreis und sieht mit Nachkommastellen nach Scheingenauigkeit
-     aus. Gerundet wird an den unteren Rand der gefundenen Spanne,
-     damit die Angabe im Zweifel zu vorsichtig ist.
-       20002/20101  belegt 473,10 bis 526,00  ->  475
-       20004        belegt 645,71 bis 719,00  ->  650              */
+  /* SKU der gebrauchten Fassung -> Pfad der neuen CSP-Fassung im Shop.
+     Die Pfade sind stabil; aendert sich einer, zeigt der Knopf ins Leere,
+     der Kasten bleibt aber richtig. */
   var CSP = {
-    "20002": 475,   /* Office 2024 Standard          */
-    "20004": 650,   /* Office 2024 Professional Plus */
-    "20101": 475    /* Office 2024 Standard for Mac  */
+    "20002": "/products/office-2024-standard-csp",
+    "20004": "/products/office-2024-professional-plus-csp",
+    "20101": "/products/office-2024-standard-for-mac-csp"
   };
 
   var TEXT = {
-    de: { titel: "Neu als CSP-Dauerlizenz: rund ",
-          suffix: " ohne MwSt.",
-          fuss: "Marktpreis bei deutschen Fachhändlern, Stand @. " +
-                "Unverbindliche Vergleichsangabe, kein Angebot von Softano." },
-    en: { titel: "New as a CSP perpetual licence: around ",
-          suffix: " excl. VAT",
-          fuss: "Market price at German specialist resellers, as at @. " +
-                "Non-binding comparison, not an offer from Softano." },
-    el: { titel: "Νέα ως μόνιμη " +
-                 "άδεια CSP: περίπου ",
-          suffix: " χωρίς ΦΠΑ",
-          fuss: "Τιμή αγοράς σε " +
-                "γερμανικούς " +
-                "εξειδικευμένους " +
-                "μεταπωλητές, " +
-                "στοιχεία @. " +
-                "Μη δεσμευτική " +
-                "σύγκριση, δεν " +
-                "αποτελεί προσφορά " +
-                "της Softano." }
+    de: { titel: "Der durchgestrichene Preis ist unser CSP-Preis",
+          fuss: "Dieselbe Software neu als CSP-Dauerlizenz, im Softano-Shop erhältlich. " +
+                "Der durchgestrichene Betrag oben ist der Preis genau dieses Artikels — " +
+                "keine Schätzung und kein fremder Marktpreis.",
+          knopf: "CSP-Lizenz ansehen" },
+    en: { titel: "The struck-through price is our CSP price",
+          fuss: "The same software new as a CSP perpetual licence, available in the Softano shop. " +
+                "The struck-through amount above is the price of this very item — " +
+                "not an estimate and not a third-party market price.",
+          knopf: "View CSP licence" },
+    el: { titel: "Η διαγραμμένη τιμή είναι η τιμή μας για CSP",
+          fuss: "Το ίδιο λογισμικό νέο ως μόνιμη άδεια χρήσης CSP, διαθέσιμο στο κατάστημα Softano. " +
+                "Το διαγραμμένο ποσό παραπάνω είναι η τιμή ακριβώς αυτού του προϊόντος — " +
+                "όχι εκτίμηση και όχι τιμή τρίτων.",
+          knopf: "Δείτε την άδεια χρήσης CSP" }
   };
 
   function lang() {
@@ -1110,16 +1088,6 @@
     if (h.indexOf("de") === 0) return "de";
     if (h.indexOf("el") === 0) return "el";
     return "en";
-  }
-
-  /* Ohne Nachkommastellen: der Betrag ist gerundet, ",00" wuerde eine
-     Genauigkeit vortaeuschen, die die Angabe nicht hat. */
-  function geld(v, lg) {
-    var ort = lg === "en" ? "en-GB" : (lg === "el" ? "el-GR" : "de-DE");
-    try {
-      return new Intl.NumberFormat(ort, { minimumFractionDigits: 0,
-                                          maximumFractionDigits: 0 }).format(v) + " €";
-    } catch (e) { return String(Math.round(v)) + " €"; }
   }
 
   /* Artikelnummer aus dem strukturierten Datenblatt der Seite. */
@@ -1134,8 +1102,13 @@
     return null;
   }
 
-  function kasten(betrag, lg) {
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function kasten(pfad, lg) {
     var t = TEXT[lg] || TEXT.en;
+    var ziel = (lg === "en" ? "" : "/" + lg) + pfad;
     var d = document.createElement("div");
     d.className = "sof-cspv";
     d.setAttribute("style",
@@ -1152,16 +1125,17 @@
           '</svg></span>' +
         '<div style="flex:1;min-width:0;">' +
           '<div style="font-size:15px;font-weight:700;color:#0F2933;">' +
-            esc(t.titel) + geld(betrag, lg) + esc(t.suffix) + '</div>' +
+            esc(t.titel) + '</div>' +
           '<div style="font-size:12.5px;color:#5B6B73;line-height:1.55;margin-top:5px;">' +
-            esc(t.fuss.replace("@", STAND[lg] || STAND.en)) + '</div>' +
+            esc(t.fuss) + '</div>' +
+          '<div style="margin-top:10px;">' +
+            '<a href="' + esc(ziel) + '" style="display:inline-flex;align-items:center;' +
+            'gap:6px;background:#fff;border:1px solid #CBDCE6;color:#1E3A8A;' +
+            'font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:8px;' +
+            'text-decoration:none;">' + esc(t.knopf) + '</a></div>' +
         '</div>' +
       '</div>';
     return d;
-  }
-
-  function esc(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
   function setzen() {
@@ -1182,16 +1156,10 @@
       if (++n < 25) setTimeout(schritt, 200);
     })();
   }
-
-  function neueSeite() {
-    var alt = document.querySelector(".sof-cspv");
-    if (alt && alt.parentNode) alt.parentNode.removeChild(alt);
-    schub();
-  }
-
   function anmelden() {
-    if (Ecwid.OnPageLoaded) Ecwid.OnPageLoaded.add(neueSeite);
-    if (Ecwid.OnPageSwitch) Ecwid.OnPageSwitch.add(neueSeite);
+    Ecwid.OnPageLoaded.add(function (page) {
+      if (page && page.type === "PRODUCT") schub();
+    });
     schub();
   }
   function start() {
