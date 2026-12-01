@@ -1,5 +1,5 @@
 /* =====================================================================
-   SOFTANO.EU — CI-PANEL v29 (Custom-App-Variante, hydration-safe)
+   SOFTANO.EU — CI-PANEL v30 (Custom-App-Variante, hydration-safe)
    ---------------------------------------------------------------------
    Auslieferung ueber Custom App #2 (custom-app-123703327-2) mit Scope
    customize_storefront. KEIN DOM-Eingriff ausserhalb der Sidebar.
@@ -81,6 +81,10 @@
     quantity:  ["Licence quantity", "Lizenzumfang", "Εύρος αδειοδότησης",
                 "Ποσότητα άδειας"],
     platform:  ["Platform", "Plattform", "Πλατφόρμα"],
+    /* v30: nur fuer die Chipzeile der Zugriffslizenzen gebraucht. */
+    fam:       ["Product family", "Produktfamilie",
+                "Οικογένεια προϊόντων"],
+    nutzung:   ["Licensing", "Lizenzierung", "Αδειοδότηση"],
     language:  ["Interface language", "Sprachversion", "Γλώσσα διεπαφής"],
     model:     ["Licence model", "Lizenzmodell", "Μοντέλο αδειοδότησης",
                 "Μοντέλο άδειας"],
@@ -295,8 +299,29 @@
     var zustand = attr("condition");
     var isPO = zustand ? PRE_OWNED.test(zustand) : false;
 
-    /* v14: nur noch Plattform und Sprachversion. Leere fallen weg. */
-    var tchips = [attr("platform"), attr("language")]
+    /* v14: nur noch Plattform und Sprachversion. Leere fallen weg.
+
+       v30 (01.12.2026) — ZUGRIFFSLIZENZEN (95 Stueck) weichen ab:
+       Dort waren BEIDE Werte falsch. "Windows" ist irrefuehrend, denn
+       SQL Server laeuft auch auf Linux, und eine CAL lizenziert den
+       Zugriff, nicht das Betriebssystem. "Mehrsprachig" ist gegen-
+       standslos: eine CAL hat gar keine Oberflaeche.
+       An ihre Stelle tritt GENAU EIN Chip: "Pro Benutzer" / "Pro Geraet"
+       (Merkmal "Licensing"). Das ist bei einer CAL die kaufentscheidende
+       Angabe und steht sonst nirgends oben auf der Seite.
+       Bewusst nur EINER: Nutzungsdauer und Lizenzumfang stehen bereits
+       in der Faktenbox wenige Zentimeter darunter. Ein zweiter Chip
+       waere dieselbe Dopplung, die in v29 zur Streichung des Chips
+       "Lizenzmodell" gefuehrt hat (siehe Kopfkommentar Punkt 1).
+       Die Datenblattzeile "Lizenzierung" bleibt stehen. Sie steht weit
+       unten, stoert dort nicht — und ihr Wegfall wuerde die sichtbare
+       Zeilenzahl bei CALs von 10 auf 9 druecken, also ungerade machen
+       und die letzte Zeile des zweispaltigen Datenblatts zerreissen.
+       "Plattform" und "Sprachversion" bleiben in HIDE_KEYS und ver-
+       schwinden damit auf CAL-Seiten ganz - genau das ist gewollt. */
+    var istCAL = /\bCAL\b/i.test(attr("fam") || "");
+    var tchips = (istCAL ? [attr("nutzung")]
+                         : [attr("platform"), attr("language")])
       .filter(function (x) { return !!x; })
       .map(function (x) { return "<span>" + esc(x) + "</span>"; })
       .join("");
