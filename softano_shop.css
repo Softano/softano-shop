@@ -1,5 +1,5 @@
 /* ==========================================================
-   SOFTANO Custom CSS · v5.92
+   SOFTANO Custom CSS · v5.93
    Stand: 30. November 2026
    --------------------------------------------------------
    Aufbau: v5.2 BASIS · v5.3 bis v5.23 Nachtraege ·
@@ -21,7 +21,9 @@
    v5.91 (Produktraster: nur gerade Spaltenzahlen, damit die
    Pre-Owned/Neu-Paare nicht ueber die Zeilenkante zerreissen) ·
    v5.92 (Empfehlungsband zusaetzlich auf den sechs
-   gebrauchten SQL-Server-Zugriffslizenzen)
+   gebrauchten SQL-Server-Zugriffslizenzen) ·
+   v5.93 (Empfehlungsband auf den 16 gebrauchten RDS-Zugriffs-
+   lizenzen 2025/2022; SQL 2019 wieder herausgenommen)
    ========================================================== */
 
 
@@ -3705,14 +3707,35 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
        841678434 = SQL Server 2025 Device-CAL Volume   (33420)
        841678688 = SQL Server 2022 User-CAL   Volume   (33430)
        841678182 = SQL Server 2022 Device-CAL Volume   (33440)
-       841678679 = SQL Server 2019 User-CAL   Volume   (33450)
-       841678437 = SQL Server 2019 Device-CAL Volume   (33460)
+       880281375 = WS 2025 RDS User-CAL   Volume  (33350)
+       880281376 = WS 2025 RDS User-CAL   5-Pack  (33351)
+       880269497 = WS 2025 RDS User-CAL   10-Pack (33352)
+       880270983 = WS 2025 RDS User-CAL   50-Pack (33353)
+       880270984 = WS 2025 RDS Device-CAL Volume  (33360)
+       880270985 = WS 2025 RDS Device-CAL 5-Pack  (33361)
+       880281377 = WS 2025 RDS Device-CAL 10-Pack (33362)
+       880270986 = WS 2025 RDS Device-CAL 50-Pack (33363)
+       880281378 = WS 2022 RDS User-CAL   Volume  (33370)
+       880281379 = WS 2022 RDS User-CAL   5-Pack  (33371)
+       880281380 = WS 2022 RDS User-CAL   10-Pack (33372)
+       880281381 = WS 2022 RDS User-CAL   50-Pack (33373)
+       880269498 = WS 2022 RDS Device-CAL Volume  (33380)
+       880270987 = WS 2022 RDS Device-CAL 5-Pack  (33381)
+       880269499 = WS 2022 RDS Device-CAL 10-Pack (33382)
+       880281382 = WS 2022 RDS Device-CAL 50-Pack (33383)
    PFLEGEHINWEIS: Das Band haengt an der PRODUKTNUMMER, nicht an der
    Kategorie — ein ausgezeichnetes Produkt traegt es in JEDER Kategorie,
    in der es auftaucht. Deshalb bewusst sparsam: vier Office-Produkte
    decken sieben Kategorien ab. Wer hier ergaenzt, sollte gegenpruefen,
    wie viele Baender dann in "Office & Produktivitaet" (48 Produkte) und
    "Office Einzelanwendungen" stehen.
+   Stand 02.12.2026: In "RDS Zugriffslizenzen CAL" tragen 16 von 40
+   Kacheln das Band, in "Remote Desktop 2025 CAL" und "Remote Desktop
+   2022 CAL" je 8 von 16 - also genau die gebrauchte Haelfte jedes
+   Paares. "Remote Desktop 2019 CAL" bekommt BEWUSST keins: dort sind
+   die CSP-Artikel deaktiviert, es stuenden sonst 8 von 8 Baendern und
+   das Band unterschiede nichts mehr. Aus demselben Grund wurden die
+   beiden SQL-2019-CALs (33450, 33460) wieder herausgenommen.
    Zum Band gehoert immer auch das Merkmal "Empfehlung" am Produkt —
    daraus baut das CI-Panel die Pille auf der Produktseite.
 
@@ -3735,8 +3758,22 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
 .ec-store .grid-product--id-841678434 .grid-product__image::after,
 .ec-store .grid-product--id-841678688 .grid-product__image::after,
 .ec-store .grid-product--id-841678182 .grid-product__image::after,
-.ec-store .grid-product--id-841678679 .grid-product__image::after,
-.ec-store .grid-product--id-841678437 .grid-product__image::after {
+.ec-store .grid-product--id-880281375 .grid-product__image::after,
+.ec-store .grid-product--id-880281376 .grid-product__image::after,
+.ec-store .grid-product--id-880269497 .grid-product__image::after,
+.ec-store .grid-product--id-880270983 .grid-product__image::after,
+.ec-store .grid-product--id-880270984 .grid-product__image::after,
+.ec-store .grid-product--id-880270985 .grid-product__image::after,
+.ec-store .grid-product--id-880281377 .grid-product__image::after,
+.ec-store .grid-product--id-880270986 .grid-product__image::after,
+.ec-store .grid-product--id-880281378 .grid-product__image::after,
+.ec-store .grid-product--id-880281379 .grid-product__image::after,
+.ec-store .grid-product--id-880281380 .grid-product__image::after,
+.ec-store .grid-product--id-880281381 .grid-product__image::after,
+.ec-store .grid-product--id-880269498 .grid-product__image::after,
+.ec-store .grid-product--id-880270987 .grid-product__image::after,
+.ec-store .grid-product--id-880269499 .grid-product__image::after,
+.ec-store .grid-product--id-880281382 .grid-product__image::after {
   content: "Our recommendation";
   position: absolute;
   left: 4px; right: 4px; bottom: 4px;
@@ -3766,8 +3803,22 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
 .ec-store .grid-product--id-841678434 .grid-product__image:lang(de)::after,
 .ec-store .grid-product--id-841678688 .grid-product__image:lang(de)::after,
 .ec-store .grid-product--id-841678182 .grid-product__image:lang(de)::after,
-.ec-store .grid-product--id-841678679 .grid-product__image:lang(de)::after,
-.ec-store .grid-product--id-841678437 .grid-product__image:lang(de)::after {
+.ec-store .grid-product--id-880281375 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281376 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880269497 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880270983 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880270984 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880270985 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281377 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880270986 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281378 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281379 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281380 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281381 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880269498 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880270987 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880269499 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281382 .grid-product__image:lang(de)::after {
   content: "Unsere Empfehlung";
 }
 
@@ -3781,8 +3832,22 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
 .ec-store .grid-product--id-841678434 .grid-product__image:lang(el)::after,
 .ec-store .grid-product--id-841678688 .grid-product__image:lang(el)::after,
 .ec-store .grid-product--id-841678182 .grid-product__image:lang(el)::after,
-.ec-store .grid-product--id-841678679 .grid-product__image:lang(el)::after,
-.ec-store .grid-product--id-841678437 .grid-product__image:lang(el)::after {
+.ec-store .grid-product--id-880281375 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281376 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880269497 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880270983 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880270984 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880270985 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281377 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880270986 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281378 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281379 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281380 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281381 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880269498 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880270987 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880269499 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281382 .grid-product__image:lang(el)::after {
   content: "Η πρότασή μας";
 }
 
@@ -3965,5 +4030,5 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
 }
 
 /* ==========================================================
-   END · Softano v5.92
+   END · Softano v5.93
    ========================================================== */
