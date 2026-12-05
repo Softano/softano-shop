@@ -1,5 +1,5 @@
 /* =====================================================================
-   SOFTANO.EU — BERATUNGSKASTEN, FAKTEN-LEISTE & ANSPRECHPARTNER v9 (13.09.2026)
+   SOFTANO.EU — BERATUNGSKASTEN, FAKTEN-LEISTE & ANSPRECHPARTNER v10 (05.12.2026)
    ---------------------------------------------------------------------
    Einbindung: Website -> Design -> JavaScript-Code, eine Zeile mit
    <script src="...softano_trust.js" defer></script>
@@ -117,6 +117,23 @@
            ["Ψηφιακή παράδοση",              "Κλειδί και πιστοποιητικό με e-mail"],
            ["Ελεγμένες άδειες",              "Νομικά ασφαλείς και ελεγχόμενες"]]
     },
+    /* Zugriffslizenzen von Windows Server und SQL Server. Sie werden
+       NICHT mit einem Schluessel geliefert - eine CAL ist ein reines
+       Nutzungsrecht, nachgewiesen durch die Rechnung. Der Wortlaut ist
+       derselbe wie auf den Produktseiten, damit Kategorie und Produkt
+       dasselbe sagen. Die RDS-CAL hat einen Schluessel und bleibt beim
+       Software-Satz. */
+    cal: {
+      de: [["Kostenlose Lizenzberatung", "Ausführlich und herstellerunabhängig"],
+           ["Digitale Lieferung",        "Rechnung und Lizenznachweis per E-Mail"],
+           ["Geprüfte Lizenzen",         "Rechtssicher und auditkonform"]],
+      en: [["Free licensing advice", "Thorough and vendor-independent"],
+           ["Digital delivery",      "Invoice and proof of licence by e-mail"],
+           ["Verified licences",     "Legally sound and audit-compliant"]],
+      el: [["Δωρεάν συμβουλές αδειοδότησης", "Αναλυτικά και ανεξάρτητα"],
+           ["Ψηφιακή παράδοση",              "Τιμολόγιο και απόδειξη άδειας με e-mail"],
+           ["Ελεγμένες άδειες",              "Νομικά ασφαλείς και ελεγχόμενες"]]
+    },
     hardware: {
       de: [["Kostenlose Konfigurationsberatung", "Passend zu Ihrer Infrastruktur"],
            ["Geprüfte Hardware",                 "Neuware und Refurbished"],
@@ -145,13 +162,26 @@
      Brotkrumenleiste. Erkannt wird an Wortstaemmen, damit es in allen
      drei Sprachen ohne eigene Liste funktioniert. */
   var HARDWARE = /(hardware|infrastruktur|infrastructure|εξοπλισμ|υποδομ)/i;
-  var SYSTEM   = /(komplett|complete|solution|ολοκληρωμ|συστήματα)/i;
+  /* "συστήματα" allein traf auch "Λειτουργικά Συστήματα & Άδειες
+     Server" - die groesste Kategorie des Shops. Dadurch zeigten alle
+     griechischen Lizenzseiten die Komplettlösungs-Zusagen, also
+     "Εξοπλισμός και άδειες από μία πηγή" auf einer Seite ohne Hardware.
+     Am 05.12.2026 live gesehen und hier enger gefasst: die
+     Komplettloesungen heissen auf Griechisch "Server Συστήματα". */
+  var SYSTEM   = /(komplett|complete|solution|ολοκληρωμ|server\s+συστήματα)/i;
+  /* Zugriffslizenzen: an "CAL" erkennbar, in allen drei Sprachen gleich
+     geschrieben. RDS wird ausgenommen, weil die RDS-CAL einen Schluessel
+     hat. Nachgezaehlt am 05.12.2026: 92 Artikel in acht CAL-Kategorien
+     ohne Schluessel, 80 RDS-Artikel mit. */
+  var CAL      = /\bCAL\b/;
+  var RDS      = /(\bRDS\b|remote\s*desktop|remotedesktop|απομακρυσμ)/i;
 
   function sortiment() {
     var b = document.querySelector(".ec-breadcrumbs");
     var txt = b ? b.textContent : "";
     if (SYSTEM.test(txt))   return "system";
     if (HARDWARE.test(txt)) return "hardware";
+    if (CAL.test(txt) && !RDS.test(txt)) return "cal";
     return "software";
   }
 
