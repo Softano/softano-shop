@@ -25,7 +25,9 @@
    v5.93 (Empfehlungsband auf den 16 gebrauchten RDS-Zugriffs-
    lizenzen 2025/2022; SQL 2019 wieder herausgenommen) ·
    v5.94 (Empfehlungsband auf den 18 gebrauchten Windows-Server-
-   Zugriffslizenzen 2025/2022/2019 - damit 44 Produkte)
+   Zugriffslizenzen 2025/2022/2019 - damit 44 Produkte) ·
+   v5.95 (Empfehlungsband zusaetzlich auf 32200, 33200 und 33230
+   - damit 47 Produkte)
    ========================================================== */
 
 
@@ -3743,6 +3745,9 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
        880269495 = WS 2019 Device-CAL Volume  (33340)
        880281374 = WS 2019 Device-CAL 5-Pack  (33341)
        880269496 = WS 2019 Device-CAL 10-Pack (33342)
+       848628563 = SQL 2025 Standard Edition Retail + 10 CALs (32200)
+       841678676 = SQL 2025 Standard Edition Volume            (33200)
+       841678427 = SQL 2022 Standard Edition Volume            (33230)
    PFLEGEHINWEIS: Das Band haengt an der PRODUKTNUMMER, nicht an der
    Kategorie — ein ausgezeichnetes Produkt traegt es in JEDER Kategorie,
    in der es auftaucht. Deshalb bewusst sparsam: vier Office-Produkte
@@ -3763,6 +3768,11 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
    "Windows Server Zugriffslizenzen CAL" 18 von 36. Anders als bei RDS
    2019 ist hier auch der Jahrgang 2019 dabei: seine Gegenstuecke
    31330-31342 sind aktiv (OEM), das Band unterscheidet also.
+   Stand 05.12.2026, zweiter Teil: dazu 32200, 33200 und 33230 - von
+   Stergios einzeln benannt. 32200 ist das Retail-Buendel mit 10 CALs,
+   die beiden anderen sind gebrauchte Serverlizenzen. Anteile danach:
+   "SQL Server 2025" 2 von 7, "SQL Server 2022" 1 von 5, "Microsoft SQL
+   Server" 3 von 15 - alle weit unter der Haelfte.
    Zum Band gehoert immer auch das Merkmal "Empfehlung" am Produkt —
    daraus baut das CI-Panel die Pille auf der Produktseite.
 
@@ -3818,6 +3828,9 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
 .ec-store .grid-product--id-880269495 .grid-product__image::after,
 .ec-store .grid-product--id-880281374 .grid-product__image::after,
 .ec-store .grid-product--id-880269496 .grid-product__image::after,
+.ec-store .grid-product--id-848628563 .grid-product__image::after,
+.ec-store .grid-product--id-841678676 .grid-product__image::after,
+.ec-store .grid-product--id-841678427 .grid-product__image::after,
 .ec-store .grid-product--id-880281382 .grid-product__image::after {
   content: "Our recommendation";
   position: absolute;
@@ -3881,6 +3894,9 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
 .ec-store .grid-product--id-880269495 .grid-product__image:lang(de)::after,
 .ec-store .grid-product--id-880281374 .grid-product__image:lang(de)::after,
 .ec-store .grid-product--id-880269496 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-848628563 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678676 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678427 .grid-product__image:lang(de)::after,
 .ec-store .grid-product--id-880281382 .grid-product__image:lang(de)::after {
   content: "Unsere Empfehlung";
 }
@@ -3928,6 +3944,9 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
 .ec-store .grid-product--id-880269495 .grid-product__image:lang(el)::after,
 .ec-store .grid-product--id-880281374 .grid-product__image:lang(el)::after,
 .ec-store .grid-product--id-880269496 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-848628563 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678676 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678427 .grid-product__image:lang(el)::after,
 .ec-store .grid-product--id-880281382 .grid-product__image:lang(el)::after {
   content: "Η πρότασή μας";
 }
