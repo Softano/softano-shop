@@ -1,5 +1,5 @@
 /* =====================================================================
-   SOFTANO.EU — BERATUNGSKASTEN, FAKTEN-LEISTE & ANSPRECHPARTNER v10 (05.12.2026)
+   SOFTANO.EU — BERATUNGSKASTEN, FAKTEN-LEISTE & ANSPRECHPARTNER v11 (05.12.2026)
    ---------------------------------------------------------------------
    Einbindung: Website -> Design -> JavaScript-Code, eine Zeile mit
    <script src="...softano_trust.js" defer></script>
@@ -121,7 +121,9 @@
        NICHT mit einem Schluessel geliefert - eine CAL ist ein reines
        Nutzungsrecht, nachgewiesen durch die Rechnung. Der Wortlaut ist
        derselbe wie auf den Produktseiten, damit Kategorie und Produkt
-       dasselbe sagen. Die RDS-CAL hat einen Schluessel und bleibt beim
+       dasselbe sagen. Griechisch: "αποδεικτικό" ist der Nachweis als
+       Dokument. "Απόδειξη" waere die Quittung - von Stergios am
+       05.12.2026 beanstandet und shopweit auf 99 Artikeln geaendert. Die RDS-CAL hat einen Schluessel und bleibt beim
        Software-Satz. */
     cal: {
       de: [["Kostenlose Lizenzberatung", "Ausführlich und herstellerunabhängig"],
@@ -131,7 +133,7 @@
            ["Digital delivery",      "Invoice and proof of licence by e-mail"],
            ["Verified licences",     "Legally sound and audit-compliant"]],
       el: [["Δωρεάν συμβουλές αδειοδότησης", "Αναλυτικά και ανεξάρτητα"],
-           ["Ψηφιακή παράδοση",              "Τιμολόγιο και απόδειξη άδειας με e-mail"],
+           ["Ψηφιακή παράδοση",              "Τιμολόγιο και αποδεικτικό άδειας χρήσης με e-mail"],
            ["Ελεγμένες άδειες",              "Νομικά ασφαλείς και ελεγχόμενες"]]
     },
     hardware: {
