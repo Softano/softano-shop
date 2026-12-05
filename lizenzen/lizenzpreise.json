@@ -375,46 +375,6 @@
 "pfad": "/products/sql-server-2025-enterprise-2-core"
 },
 {
-"sku": "30230",
-"preis": 759.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "SQL Server",
-"version": "2022",
-"edition": "Standard",
-"art": "server",
-"menge": null,
-"zusatz": false,
-"sonderform": true,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft SQL Server 2022 Standard Edition CSP 64Bit Mehrsprachig Dauerlizenz",
-"en": "Microsoft SQL Server 2022 Standard Edition CSP 64-bit Multilingual Perpetual Licence",
-"el": "Microsoft SQL Server 2022 Standard Edition CSP 64Bit Πολύγλωσσο Μόνιμη Άδεια"
-},
-"pfad": "/products/sql-server-2022-standard"
-},
-{
-"sku": "30240",
-"preis": 3899.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "SQL Server",
-"version": "2022",
-"edition": "Standard",
-"art": "kern",
-"menge": 2,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft SQL Server 2022 Standard 2-Core CSP 64Bit Mehrsprachig Dauerlizenz",
-"en": "Microsoft SQL Server 2022 Standard 2-Core CSP 64-bit Multilingual Perpetual Licence",
-"el": "Microsoft SQL Server 2022 Standard 2-Core CSP 64Bit Πολύγλωσσο Μόνιμη Άδεια"
-},
-"pfad": "/products/sql-server-2022-standard-2-core"
-},
-{
 "sku": "30290",
 "preis": 64.95,
 "zustand": "neu",
@@ -1175,6 +1135,46 @@
 "pfad": "/products/windows-server-2019-datacenter-16-core-add-on-oem"
 },
 {
+"sku": "31230",
+"preis": 759.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "SQL Server",
+"version": "2022",
+"edition": "Standard",
+"art": "server",
+"menge": null,
+"zusatz": false,
+"sonderform": true,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft SQL Server 2022 Standard Edition OEM 64Bit Mehrsprachig Dauerlizenz",
+"en": "Microsoft SQL Server 2022 Standard Edition OEM 64-bit Multilingual Perpetual Licence",
+"el": "Microsoft SQL Server 2022 Standard Edition OEM 64Bit Πολύγλωσσο Μόνιμη Άδεια"
+},
+"pfad": "/products/sql-server-2022-standard-oem"
+},
+{
+"sku": "31240",
+"preis": 3899.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "SQL Server",
+"version": "2022",
+"edition": "Standard",
+"art": "kern",
+"menge": 2,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft SQL Server 2022 Standard 2-Core OEM 64Bit Mehrsprachig Dauerlizenz",
+"en": "Microsoft SQL Server 2022 Standard 2-Core OEM 64-bit Multilingual Perpetual Licence",
+"el": "Microsoft SQL Server 2022 Standard 2-Core OEM 64Bit Πολύγλωσσο Μόνιμη Άδεια"
+},
+"pfad": "/products/sql-server-2022-standard-per-core-oem"
+},
+{
 "sku": "31310",
 "preis": 44.95,
 "zustand": "neu",
@@ -1779,11 +1779,11 @@
 "preis": 2199.95,
 "zustand": "neu",
 "kanal": "Retail",
-"familie": "SQL Server CAL",
+"familie": "SQL Server",
 "version": "2025",
 "edition": "Standard",
 "art": "cal_nutzer",
-"menge": 1,
+"menge": 10,
 "zusatz": false,
 "sonderform": false,
 "hergeleitet": [],
