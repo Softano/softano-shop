@@ -1,5 +1,5 @@
 {
-"stand": "2026-11-29",
+"stand": "2026-12-05",
 "waehrung": "EUR",
 "rabatt_b2b": 0.1,
 "regel": {
@@ -316,7 +316,7 @@
 },
 {
 "sku": "30200",
-"preis": 1099.95,
+"preis": 1257.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "SQL Server",
@@ -336,7 +336,7 @@
 },
 {
 "sku": "30210",
-"preis": 4499.95,
+"preis": 5029.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "SQL Server",
@@ -356,7 +356,7 @@
 },
 {
 "sku": "30220",
-"preis": 17199.95,
+"preis": 6999.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "SQL Server",
@@ -376,7 +376,7 @@
 },
 {
 "sku": "30230",
-"preis": 879.95,
+"preis": 759.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "SQL Server",
@@ -396,7 +396,7 @@
 },
 {
 "sku": "30240",
-"preis": 3249.95,
+"preis": 3899.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "SQL Server",
@@ -415,28 +415,8 @@
 "pfad": "/products/sql-server-2022-standard-2-core"
 },
 {
-"sku": "30250",
-"preis": 12799.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "SQL Server",
-"version": "2022",
-"edition": "Enterprise",
-"art": "kern",
-"menge": 2,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft SQL Server 2022 Enterprise 2-Core CSP 64Bit Mehrsprachig Dauerlizenz",
-"en": "Microsoft SQL Server 2022 Enterprise 2-Core CSP 64-bit Multilingual Perpetual Licence",
-"el": "Microsoft SQL Server 2022 Enterprise 2-Core CSP 64Bit Πολύγλωσσο Μόνιμη Άδεια"
-},
-"pfad": "/products/sql-server-2022-enterprise-2-core"
-},
-{
 "sku": "30290",
-"preis": 57.95,
+"preis": 64.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server CAL",
@@ -456,7 +436,7 @@
 },
 {
 "sku": "30291",
-"preis": 279.95,
+"preis": 229.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server CAL",
@@ -476,7 +456,7 @@
 },
 {
 "sku": "30292",
-"preis": 539.95,
+"preis": 459.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server CAL",
@@ -496,7 +476,7 @@
 },
 {
 "sku": "30300",
-"preis": 57.95,
+"preis": 49.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server CAL",
@@ -516,7 +496,7 @@
 },
 {
 "sku": "30301",
-"preis": 279.95,
+"preis": 189.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server CAL",
@@ -536,7 +516,7 @@
 },
 {
 "sku": "30302",
-"preis": 539.95,
+"preis": 349.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server CAL",
@@ -555,728 +535,8 @@
 "pfad": "/products/windows-server-2025-device-cal-10-devices"
 },
 {
-"sku": "30310",
-"preis": 49.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server CAL",
-"version": "2022",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 1,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 User-CAL Lizenz",
-"en": "Microsoft Windows Server 2022 User-CAL Licence",
-"el": "Microsoft Windows Server 2022 User-CAL Άδεια"
-},
-"pfad": "/products/windows-server-2022-user-cal-1-user"
-},
-{
-"sku": "30311",
-"preis": 239.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server CAL",
-"version": "2022",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 5,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 User-CAL 5er-Pack Lizenz",
-"en": "Microsoft Windows Server 2022 User-CAL 5-Pack Licence",
-"el": "Microsoft Windows Server 2022 User-CAL Πακέτο των 5 Άδεια"
-},
-"pfad": "/products/windows-server-2022-user-cal-5-users"
-},
-{
-"sku": "30312",
-"preis": 469.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server CAL",
-"version": "2022",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 10,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 User-CAL 10er-Pack Lizenz",
-"en": "Microsoft Windows Server 2022 User-CAL 10-Pack Licence",
-"el": "Microsoft Windows Server 2022 User-CAL Πακέτο των 10 Άδεια"
-},
-"pfad": "/products/windows-server-2022-user-cal-10-users"
-},
-{
-"sku": "30320",
-"preis": 49.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server CAL",
-"version": "2022",
-"edition": "",
-"art": "cal_geraet",
-"menge": 1,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 Device-CAL Lizenz",
-"en": "Microsoft Windows Server 2022 Device-CAL Licence",
-"el": "Microsoft Windows Server 2022 Device-CAL Άδεια"
-},
-"pfad": "/products/windows-server-2022-device-cal-1-device"
-},
-{
-"sku": "30321",
-"preis": 239.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server CAL",
-"version": "2022",
-"edition": "",
-"art": "cal_geraet",
-"menge": 5,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 Device-CAL 5er-Pack Lizenz",
-"en": "Microsoft Windows Server 2022 Device-CAL 5-Pack Licence",
-"el": "Microsoft Windows Server 2022 Device-CAL Πακέτο των 5 Άδεια"
-},
-"pfad": "/products/windows-server-2022-device-cal-5-devices"
-},
-{
-"sku": "30322",
-"preis": 469.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server CAL",
-"version": "2022",
-"edition": "",
-"art": "cal_geraet",
-"menge": 10,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 Device-CAL 10er-Pack Lizenz",
-"en": "Microsoft Windows Server 2022 Device-CAL 10-Pack Licence",
-"el": "Microsoft Windows Server 2022 Device-CAL Πακέτο των 10 Άδεια"
-},
-"pfad": "/products/windows-server-2022-device-cal-10-devices"
-},
-{
-"sku": "30330",
-"preis": 44.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server CAL",
-"version": "2019",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 1,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2019 User-CAL Lizenz",
-"en": "Microsoft Windows Server 2019 User-CAL Licence",
-"el": "Microsoft Windows Server 2019 User-CAL Άδεια"
-},
-"pfad": "/products/windows-server-2019-user-cal-1-user"
-},
-{
-"sku": "30331",
-"preis": 219.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server CAL",
-"version": "2019",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 5,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2019 User-CAL 5er-Pack Lizenz",
-"en": "Microsoft Windows Server 2019 User-CAL 5-Pack Licence",
-"el": "Microsoft Windows Server 2019 User-CAL Πακέτο των 5 Άδεια"
-},
-"pfad": "/products/windows-server-2019-user-cal-5-users"
-},
-{
-"sku": "30332",
-"preis": 419.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server CAL",
-"version": "2019",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 10,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2019 User-CAL 10er-Pack Lizenz",
-"en": "Microsoft Windows Server 2019 User-CAL 10-Pack Licence",
-"el": "Microsoft Windows Server 2019 User-CAL Πακέτο των 10 Άδεια"
-},
-"pfad": "/products/windows-server-2019-user-cal-10-users"
-},
-{
-"sku": "30340",
-"preis": 44.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server CAL",
-"version": "2019",
-"edition": "",
-"art": "cal_geraet",
-"menge": 1,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2019 Device-CAL Lizenz",
-"en": "Microsoft Windows Server 2019 Device-CAL Licence",
-"el": "Microsoft Windows Server 2019 Device-CAL Άδεια"
-},
-"pfad": "/products/windows-server-2019-device-cal-1-device"
-},
-{
-"sku": "30341",
-"preis": 219.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server CAL",
-"version": "2019",
-"edition": "",
-"art": "cal_geraet",
-"menge": 5,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2019 Device-CAL 5er-Pack Lizenz",
-"en": "Microsoft Windows Server 2019 Device-CAL 5-Pack Licence",
-"el": "Microsoft Windows Server 2019 Device-CAL Πακέτο των 5 Άδεια"
-},
-"pfad": "/products/windows-server-2019-device-cal-5-devices"
-},
-{
-"sku": "30342",
-"preis": 419.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server CAL",
-"version": "2019",
-"edition": "",
-"art": "cal_geraet",
-"menge": 10,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2019 Device-CAL 10er-Pack Lizenz",
-"en": "Microsoft Windows Server 2019 Device-CAL 10-Pack Licence",
-"el": "Microsoft Windows Server 2019 Device-CAL Πακέτο των 10 Άδεια"
-},
-"pfad": "/products/windows-server-2019-device-cal-10-devices"
-},
-{
-"sku": "30350",
-"preis": 67.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2025",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 1,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2025 RDS User-CAL Lizenz",
-"en": "Microsoft Windows Server 2025 RDS User-CAL Licence",
-"el": "Microsoft Windows Server 2025 RDS User-CAL Άδεια"
-},
-"pfad": "/products/windows-server-2025-rds-user-cal-1-user"
-},
-{
-"sku": "30351",
-"preis": 329.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2025",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 5,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2025 RDS User-CAL 5er-Pack Lizenz",
-"en": "Microsoft Windows Server 2025 RDS User-CAL 5-Pack Licence",
-"el": "Microsoft Windows Server 2025 RDS User-CAL Πακέτο των 5 Άδεια"
-},
-"pfad": "/products/windows-server-2025-rds-user-cal-5-users"
-},
-{
-"sku": "30352",
-"preis": 639.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2025",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 10,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2025 RDS User-CAL 10er-Pack Lizenz",
-"en": "Microsoft Windows Server 2025 RDS User-CAL 10-Pack Licence",
-"el": "Microsoft Windows Server 2025 RDS User-CAL Πακέτο των 10 Άδεια"
-},
-"pfad": "/products/windows-server-2025-rds-user-cal-10-users"
-},
-{
-"sku": "30353",
-"preis": 3049.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2025",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 50,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2025 RDS User-CAL 50er-Pack Lizenz",
-"en": "Microsoft Windows Server 2025 RDS User-CAL 50-Pack Licence",
-"el": "Microsoft Windows Server 2025 RDS User-CAL Πακέτο των 50 Άδεια"
-},
-"pfad": "/products/windows-server-2025-rds-user-cal-50-users"
-},
-{
-"sku": "30360",
-"preis": 67.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2025",
-"edition": "",
-"art": "cal_geraet",
-"menge": 1,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2025 RDS Device-CAL Lizenz",
-"en": "Microsoft Windows Server 2025 RDS Device-CAL Licence",
-"el": "Microsoft Windows Server 2025 RDS Device-CAL Άδεια"
-},
-"pfad": "/products/windows-server-2025-rds-device-cal-1-device"
-},
-{
-"sku": "30361",
-"preis": 329.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2025",
-"edition": "",
-"art": "cal_geraet",
-"menge": 5,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2025 RDS Device-CAL 5er-Pack Lizenz",
-"en": "Microsoft Windows Server 2025 RDS Device-CAL 5-Pack Licence",
-"el": "Microsoft Windows Server 2025 RDS Device-CAL Πακέτο των 5 Άδεια"
-},
-"pfad": "/products/windows-server-2025-rds-device-cal-5-devices"
-},
-{
-"sku": "30362",
-"preis": 639.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2025",
-"edition": "",
-"art": "cal_geraet",
-"menge": 10,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2025 RDS Device-CAL 10er-Pack Lizenz",
-"en": "Microsoft Windows Server 2025 RDS Device-CAL 10-Pack Licence",
-"el": "Microsoft Windows Server 2025 RDS Device-CAL Πακέτο των 10 Άδεια"
-},
-"pfad": "/products/windows-server-2025-rds-device-cal-10-devices"
-},
-{
-"sku": "30363",
-"preis": 3049.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2025",
-"edition": "",
-"art": "cal_geraet",
-"menge": 50,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2025 RDS Device-CAL 50er-Pack Lizenz",
-"en": "Microsoft Windows Server 2025 RDS Device-CAL 50-Pack Licence",
-"el": "Microsoft Windows Server 2025 RDS Device-CAL Πακέτο των 50 Άδεια"
-},
-"pfad": "/products/windows-server-2025-rds-device-cal-50-devices"
-},
-{
-"sku": "30370",
-"preis": 59.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2022",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 1,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 RDS User-CAL Lizenz",
-"en": "Microsoft Windows Server 2022 RDS User-CAL Licence",
-"el": "Microsoft Windows Server 2022 RDS User-CAL Άδεια"
-},
-"pfad": "/products/windows-server-2022-rds-user-cal-1-user"
-},
-{
-"sku": "30371",
-"preis": 289.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2022",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 5,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 RDS User-CAL 5er-Pack Lizenz",
-"en": "Microsoft Windows Server 2022 RDS User-CAL 5-Pack Licence",
-"el": "Microsoft Windows Server 2022 RDS User-CAL Πακέτο των 5 Άδεια"
-},
-"pfad": "/products/windows-server-2022-rds-user-cal-5-users"
-},
-{
-"sku": "30372",
-"preis": 559.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2022",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 10,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 RDS User-CAL 10er-Pack Lizenz",
-"en": "Microsoft Windows Server 2022 RDS User-CAL 10-Pack Licence",
-"el": "Microsoft Windows Server 2022 RDS User-CAL Πακέτο των 10 Άδεια"
-},
-"pfad": "/products/windows-server-2022-rds-user-cal-10-users"
-},
-{
-"sku": "30373",
-"preis": 2699.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2022",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 50,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 RDS User-CAL 50er-Pack Lizenz",
-"en": "Microsoft Windows Server 2022 RDS User-CAL 50-Pack Licence",
-"el": "Microsoft Windows Server 2022 RDS User-CAL Πακέτο των 50 Άδεια"
-},
-"pfad": "/products/windows-server-2022-rds-user-cal-50-users"
-},
-{
-"sku": "30380",
-"preis": 59.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2022",
-"edition": "",
-"art": "cal_geraet",
-"menge": 1,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 RDS Device-CAL Lizenz",
-"en": "Microsoft Windows Server 2022 RDS Device-CAL Licence",
-"el": "Microsoft Windows Server 2022 RDS Device-CAL Άδεια"
-},
-"pfad": "/products/windows-server-2022-rds-device-cal-1-device"
-},
-{
-"sku": "30381",
-"preis": 289.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2022",
-"edition": "",
-"art": "cal_geraet",
-"menge": 5,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 RDS Device-CAL 5er-Pack Lizenz",
-"en": "Microsoft Windows Server 2022 RDS Device-CAL 5-Pack Licence",
-"el": "Microsoft Windows Server 2022 RDS Device-CAL Πακέτο των 5 Άδεια"
-},
-"pfad": "/products/windows-server-2022-rds-device-cal-5-devices"
-},
-{
-"sku": "30382",
-"preis": 559.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2022",
-"edition": "",
-"art": "cal_geraet",
-"menge": 10,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 RDS Device-CAL 10er-Pack Lizenz",
-"en": "Microsoft Windows Server 2022 RDS Device-CAL 10-Pack Licence",
-"el": "Microsoft Windows Server 2022 RDS Device-CAL Πακέτο των 10 Άδεια"
-},
-"pfad": "/products/windows-server-2022-rds-device-cal-10-devices"
-},
-{
-"sku": "30383",
-"preis": 2699.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2022",
-"edition": "",
-"art": "cal_geraet",
-"menge": 50,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 RDS Device-CAL 50er-Pack Lizenz",
-"en": "Microsoft Windows Server 2022 RDS Device-CAL 50-Pack Licence",
-"el": "Microsoft Windows Server 2022 RDS Device-CAL Πακέτο των 50 Άδεια"
-},
-"pfad": "/products/windows-server-2022-rds-device-cal-50-devices"
-},
-{
-"sku": "30390",
-"preis": 49.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2019",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 1,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2019 RDS User-CAL Lizenz",
-"en": "Microsoft Windows Server 2019 RDS User-CAL Licence",
-"el": "Microsoft Windows Server 2019 RDS User-CAL Άδεια"
-},
-"pfad": "/products/windows-server-2019-rds-user-cal-1-user"
-},
-{
-"sku": "30391",
-"preis": 239.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2019",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 5,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2019 RDS User-CAL 5er-Pack Lizenz",
-"en": "Microsoft Windows Server 2019 RDS User-CAL 5-Pack Licence",
-"el": "Microsoft Windows Server 2019 RDS User-CAL Πακέτο των 5 Άδεια"
-},
-"pfad": "/products/windows-server-2019-rds-user-cal-5-users"
-},
-{
-"sku": "30392",
-"preis": 469.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2019",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 10,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2019 RDS User-CAL 10er-Pack Lizenz",
-"en": "Microsoft Windows Server 2019 RDS User-CAL 10-Pack Licence",
-"el": "Microsoft Windows Server 2019 RDS User-CAL Πακέτο των 10 Άδεια"
-},
-"pfad": "/products/windows-server-2019-rds-user-cal-10-users"
-},
-{
-"sku": "30393",
-"preis": 2249.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2019",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 50,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2019 RDS User-CAL 50er-Pack Lizenz",
-"en": "Microsoft Windows Server 2019 RDS User-CAL 50-Pack Licence",
-"el": "Microsoft Windows Server 2019 RDS User-CAL Πακέτο των 50 Άδεια"
-},
-"pfad": "/products/windows-server-2019-rds-user-cal-50-users"
-},
-{
-"sku": "30400",
-"preis": 49.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2019",
-"edition": "",
-"art": "cal_geraet",
-"menge": 1,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2019 RDS Device-CAL Lizenz",
-"en": "Microsoft Windows Server 2019 RDS Device-CAL Licence",
-"el": "Microsoft Windows Server 2019 RDS Device-CAL Άδεια"
-},
-"pfad": "/products/windows-server-2019-rds-device-cal-1-device"
-},
-{
-"sku": "30401",
-"preis": 239.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2019",
-"edition": "",
-"art": "cal_geraet",
-"menge": 5,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2019 RDS Device-CAL 5er-Pack Lizenz",
-"en": "Microsoft Windows Server 2019 RDS Device-CAL 5-Pack Licence",
-"el": "Microsoft Windows Server 2019 RDS Device-CAL Πακέτο των 5 Άδεια"
-},
-"pfad": "/products/windows-server-2019-rds-device-cal-5-devices"
-},
-{
-"sku": "30402",
-"preis": 469.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2019",
-"edition": "",
-"art": "cal_geraet",
-"menge": 10,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2019 RDS Device-CAL 10er-Pack Lizenz",
-"en": "Microsoft Windows Server 2019 RDS Device-CAL 10-Pack Licence",
-"el": "Microsoft Windows Server 2019 RDS Device-CAL Πακέτο των 10 Άδεια"
-},
-"pfad": "/products/windows-server-2019-rds-device-cal-10-devices"
-},
-{
-"sku": "30403",
-"preis": 2249.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server RDS CAL",
-"version": "2019",
-"edition": "",
-"art": "cal_geraet",
-"menge": 50,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2019 RDS Device-CAL 50er-Pack Lizenz",
-"en": "Microsoft Windows Server 2019 RDS Device-CAL 50-Pack Licence",
-"el": "Microsoft Windows Server 2019 RDS Device-CAL Πακέτο των 50 Άδεια"
-},
-"pfad": "/products/windows-server-2019-rds-device-cal-50-devices"
-},
-{
 "sku": "30410",
-"preis": 259.95,
+"preis": 289.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "SQL Server CAL",
@@ -1296,7 +556,7 @@
 },
 {
 "sku": "30420",
-"preis": 259.95,
+"preis": 289.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "SQL Server CAL",
@@ -1313,46 +573,6 @@
 "el": "Microsoft SQL Server 2025 Device-CAL CSP Άδεια"
 },
 "pfad": "/products/sql-server-2025-device-cal-1-device"
-},
-{
-"sku": "30430",
-"preis": 169.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "SQL Server CAL",
-"version": "2022",
-"edition": "",
-"art": "cal_nutzer",
-"menge": 1,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft SQL Server 2022 User-CAL CSP Lizenz",
-"en": "Microsoft SQL Server 2022 User-CAL CSP Licence",
-"el": "Microsoft SQL Server 2022 User-CAL CSP Άδεια"
-},
-"pfad": "/products/sql-server-2022-user-cal-1-user"
-},
-{
-"sku": "30440",
-"preis": 169.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "SQL Server CAL",
-"version": "2022",
-"edition": "",
-"art": "cal_geraet",
-"menge": 1,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft SQL Server 2022 Device-CAL CSP Lizenz",
-"en": "Microsoft SQL Server 2022 Device-CAL CSP Licence",
-"el": "Microsoft SQL Server 2022 Device-CAL CSP Άδεια"
-},
-"pfad": "/products/sql-server-2022-device-cal-1-device"
 },
 {
 "sku": "31000",
@@ -1955,8 +1175,608 @@
 "pfad": "/products/windows-server-2019-datacenter-16-core-add-on-oem"
 },
 {
+"sku": "31310",
+"preis": 44.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 User-CAL OEM Lizenz",
+"en": "Microsoft Windows Server 2022 User-CAL OEM Licence",
+"el": "Microsoft Windows Server 2022 User-CAL OEM Άδεια"
+},
+"pfad": "/products/windows-server-2022-user-cal-oem"
+},
+{
+"sku": "31311",
+"preis": 217.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 User-CAL 5er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2022 User-CAL 5-Pack OEM Licence",
+"el": "Microsoft Windows Server 2022 User-CAL Πακέτο των 5 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2022-user-cal-5-pack-oem"
+},
+{
+"sku": "31312",
+"preis": 379.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 User-CAL 10er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2022 User-CAL 10-Pack OEM Licence",
+"el": "Microsoft Windows Server 2022 User-CAL Πακέτο των 10 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2022-user-cal-10-pack-oem"
+},
+{
+"sku": "31320",
+"preis": 39.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_geraet",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 Device-CAL OEM Lizenz",
+"en": "Microsoft Windows Server 2022 Device-CAL OEM Licence",
+"el": "Microsoft Windows Server 2022 Device-CAL OEM Άδεια"
+},
+"pfad": "/products/windows-server-2022-device-cal-oem"
+},
+{
+"sku": "31321",
+"preis": 193.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_geraet",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 Device-CAL 5er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2022 Device-CAL 5-Pack OEM Licence",
+"el": "Microsoft Windows Server 2022 Device-CAL Πακέτο των 5 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2022-device-cal-5-pack-oem"
+},
+{
+"sku": "31322",
+"preis": 339.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_geraet",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 Device-CAL 10er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2022 Device-CAL 10-Pack OEM Licence",
+"el": "Microsoft Windows Server 2022 Device-CAL Πακέτο των 10 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2022-device-cal-10-pack-oem"
+},
+{
+"sku": "31330",
+"preis": 34.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 User-CAL OEM Lizenz",
+"en": "Microsoft Windows Server 2019 User-CAL OEM Licence",
+"el": "Microsoft Windows Server 2019 User-CAL OEM Άδεια"
+},
+"pfad": "/products/windows-server-2019-user-cal-oem"
+},
+{
+"sku": "31331",
+"preis": 149.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 User-CAL 5er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2019 User-CAL 5-Pack OEM Licence",
+"el": "Microsoft Windows Server 2019 User-CAL Πακέτο των 5 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2019-user-cal-5-pack-oem"
+},
+{
+"sku": "31332",
+"preis": 279.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 User-CAL 10er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2019 User-CAL 10-Pack OEM Licence",
+"el": "Microsoft Windows Server 2019 User-CAL Πακέτο των 10 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2019-user-cal-10-pack-oem"
+},
+{
+"sku": "31340",
+"preis": 34.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_geraet",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 Device-CAL OEM Lizenz",
+"en": "Microsoft Windows Server 2019 Device-CAL OEM Licence",
+"el": "Microsoft Windows Server 2019 Device-CAL OEM Άδεια"
+},
+"pfad": "/products/windows-server-2019-device-cal-oem"
+},
+{
+"sku": "31341",
+"preis": 129.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_geraet",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 Device-CAL 5er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2019 Device-CAL 5-Pack OEM Licence",
+"el": "Microsoft Windows Server 2019 Device-CAL Πακέτο των 5 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2019-device-cal-5-pack-oem"
+},
+{
+"sku": "31342",
+"preis": 249.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_geraet",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 Device-CAL 10er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2019 Device-CAL 10-Pack OEM Licence",
+"el": "Microsoft Windows Server 2019 Device-CAL Πακέτο των 10 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2019-device-cal-10-pack-oem"
+},
+{
+"sku": "31350",
+"preis": 219.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server RDS CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 RDS User-CAL OEM Lizenz",
+"en": "Microsoft Windows Server 2025 RDS User-CAL OEM Licence",
+"el": "Microsoft Windows Server 2025 RDS User-CAL OEM Άδεια"
+},
+"pfad": "/products/windows-server-2025-rds-user-cal-oem"
+},
+{
+"sku": "31351",
+"preis": 1066.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server RDS CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 RDS User-CAL 5er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2025 RDS User-CAL 5-Pack OEM Licence",
+"el": "Microsoft Windows Server 2025 RDS User-CAL Πακέτο των 5 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2025-rds-user-cal-5-pack-oem"
+},
+{
+"sku": "31352",
+"preis": 2089.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server RDS CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 RDS User-CAL 10er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2025 RDS User-CAL 10-Pack OEM Licence",
+"el": "Microsoft Windows Server 2025 RDS User-CAL Πακέτο των 10 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2025-rds-user-cal-10-pack-oem"
+},
+{
+"sku": "31353",
+"preis": 10227.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server RDS CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 50,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 RDS User-CAL 50er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2025 RDS User-CAL 50-Pack OEM Licence",
+"el": "Microsoft Windows Server 2025 RDS User-CAL Πακέτο των 50 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2025-rds-user-cal-50-pack-oem"
+},
+{
+"sku": "31360",
+"preis": 219.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server RDS CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_geraet",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 RDS Device-CAL OEM Lizenz",
+"en": "Microsoft Windows Server 2025 RDS Device-CAL OEM Licence",
+"el": "Microsoft Windows Server 2025 RDS Device-CAL OEM Άδεια"
+},
+"pfad": "/products/windows-server-2025-rds-device-cal-oem"
+},
+{
+"sku": "31361",
+"preis": 1066.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server RDS CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_geraet",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 RDS Device-CAL 5er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2025 RDS Device-CAL 5-Pack OEM Licence",
+"el": "Microsoft Windows Server 2025 RDS Device-CAL Πακέτο των 5 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2025-rds-device-cal-5-pack-oem"
+},
+{
+"sku": "31362",
+"preis": 2089.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server RDS CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_geraet",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 RDS Device-CAL 10er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2025 RDS Device-CAL 10-Pack OEM Licence",
+"el": "Microsoft Windows Server 2025 RDS Device-CAL Πακέτο των 10 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2025-rds-device-cal-10-pack-oem"
+},
+{
+"sku": "31363",
+"preis": 10227.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server RDS CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_geraet",
+"menge": 50,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 RDS Device-CAL 50er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2025 RDS Device-CAL 50-Pack OEM Licence",
+"el": "Microsoft Windows Server 2025 RDS Device-CAL Πακέτο των 50 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2025-rds-device-cal-50-pack-oem"
+},
+{
+"sku": "31370",
+"preis": 179.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server RDS CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 RDS User-CAL OEM Lizenz",
+"en": "Microsoft Windows Server 2022 RDS User-CAL OEM Licence",
+"el": "Microsoft Windows Server 2022 RDS User-CAL OEM Άδεια"
+},
+"pfad": "/products/windows-server-2022-rds-user-cal-oem"
+},
+{
+"sku": "31371",
+"preis": 872.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server RDS CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 RDS User-CAL 5er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2022 RDS User-CAL 5-Pack OEM Licence",
+"el": "Microsoft Windows Server 2022 RDS User-CAL Πακέτο των 5 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2022-rds-user-cal-5-pack-oem"
+},
+{
+"sku": "31372",
+"preis": 1709.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server RDS CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 RDS User-CAL 10er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2022 RDS User-CAL 10-Pack OEM Licence",
+"el": "Microsoft Windows Server 2022 RDS User-CAL Πακέτο των 10 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2022-rds-user-cal-10-pack-oem"
+},
+{
+"sku": "31373",
+"preis": 8367.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server RDS CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 50,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 RDS User-CAL 50er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2022 RDS User-CAL 50-Pack OEM Licence",
+"el": "Microsoft Windows Server 2022 RDS User-CAL Πακέτο των 50 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2022-rds-user-cal-50-pack-oem"
+},
+{
+"sku": "31380",
+"preis": 179.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server RDS CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_geraet",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 RDS Device-CAL OEM Lizenz",
+"en": "Microsoft Windows Server 2022 RDS Device-CAL OEM Licence",
+"el": "Microsoft Windows Server 2022 RDS Device-CAL OEM Άδεια"
+},
+"pfad": "/products/windows-server-2022-rds-device-cal-oem"
+},
+{
+"sku": "31381",
+"preis": 872.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server RDS CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_geraet",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 RDS Device-CAL 5er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2022 RDS Device-CAL 5-Pack OEM Licence",
+"el": "Microsoft Windows Server 2022 RDS Device-CAL Πακέτο των 5 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2022-rds-device-cal-5-pack-oem"
+},
+{
+"sku": "31382",
+"preis": 1709.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server RDS CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_geraet",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 RDS Device-CAL 10er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2022 RDS Device-CAL 10-Pack OEM Licence",
+"el": "Microsoft Windows Server 2022 RDS Device-CAL Πακέτο των 10 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2022-rds-device-cal-10-pack-oem"
+},
+{
+"sku": "31383",
+"preis": 8367.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "Windows Server RDS CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_geraet",
+"menge": 50,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 RDS Device-CAL 50er-Pack OEM Lizenz",
+"en": "Microsoft Windows Server 2022 RDS Device-CAL 50-Pack OEM Licence",
+"el": "Microsoft Windows Server 2022 RDS Device-CAL Πακέτο των 50 OEM Άδεια"
+},
+"pfad": "/products/windows-server-2022-rds-device-cal-50-pack-oem"
+},
+{
+"sku": "31430",
+"preis": 259.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "SQL Server CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft SQL Server 2022 User-CAL OEM Lizenz",
+"en": "Microsoft SQL Server 2022 User-CAL OEM Licence",
+"el": "Microsoft SQL Server 2022 User-CAL OEM Άδεια"
+},
+"pfad": "/products/sql-server-2022-user-cal-oem"
+},
+{
+"sku": "31440",
+"preis": 259.95,
+"zustand": "neu",
+"kanal": "OEM",
+"familie": "SQL Server CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_geraet",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft SQL Server 2022 Device-CAL OEM Lizenz",
+"en": "Microsoft SQL Server 2022 Device-CAL OEM Licence",
+"el": "Microsoft SQL Server 2022 Device-CAL OEM Άδεια"
+},
+"pfad": "/products/sql-server-2022-device-cal-oem"
+},
+{
 "sku": "32200",
-"preis": 3499.95,
+"preis": 2199.95,
 "zustand": "neu",
 "kanal": "Retail",
 "familie": "SQL Server CAL",
@@ -2013,6 +1833,26 @@
 "el": "Microsoft Windows Server 2025 Standard 2-Core Add-On Volume NoKey Συμπληρωματική Άδεια"
 },
 "pfad": "/products/windows-server-2025-standard-2-core-add-on-volume"
+},
+{
+"sku": "33012",
+"preis": 197.9,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server",
+"version": "2025",
+"edition": "Standard",
+"art": "kern",
+"menge": 4,
+"zusatz": true,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 Standard 4-Core Add-On Volumen NoKey Zusatzlizenz",
+"en": "Microsoft Windows Server 2025 Standard 4-Core Add-On Volume NoKey Additional Licence",
+"el": "Microsoft Windows Server 2025 Standard 4-Core Add-On Volume NoKey Συμπληρωματική Άδεια"
+},
+"pfad": "/products/windows-server-2025-standard-4-core-add-on-volume"
 },
 {
 "sku": "33014",
@@ -2075,6 +1915,26 @@
 "pfad": "/products/windows-server-2025-datacenter-2-core-add-on-volume"
 },
 {
+"sku": "33042",
+"preis": 319.9,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server",
+"version": "2025",
+"edition": "Datacenter",
+"art": "kern",
+"menge": 4,
+"zusatz": true,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 Datacenter 4-Core Add-On Volumen NoKey Zusatzlizenz",
+"en": "Microsoft Windows Server 2025 Datacenter 4-Core Add-On Volume NoKey Additional Licence",
+"el": "Microsoft Windows Server 2025 Datacenter 4-Core Add-On Volume NoKey Συμπληρωματική Άδεια"
+},
+"pfad": "/products/windows-server-2025-datacenter-4-core-add-on-volume"
+},
+{
 "sku": "33044",
 "preis": 1249.95,
 "zustand": "gebraucht",
@@ -2133,6 +1993,26 @@
 "el": "Microsoft Windows Server 2022 Standard 2-Core Add-On Volume NoKey Συμπληρωματική Άδεια"
 },
 "pfad": "/products/windows-server-2022-standard-2-core-add-on-volume"
+},
+{
+"sku": "33112",
+"preis": 149.9,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server",
+"version": "2022",
+"edition": "Standard",
+"art": "kern",
+"menge": 4,
+"zusatz": true,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 Standard 4-Core Add-On Volumen NoKey Zusatzlizenz",
+"en": "Microsoft Windows Server 2022 Standard 4-Core Add-On Volume NoKey Additional Licence",
+"el": "Microsoft Windows Server 2022 Standard 4-Core Add-On Volume NoKey Συμπληρωματική Άδεια"
+},
+"pfad": "/products/windows-server-2022-standard-4-core-add-on-volume"
 },
 {
 "sku": "33114",
@@ -2195,6 +2075,26 @@
 "pfad": "/products/windows-server-2022-datacenter-2-core-add-on-volume"
 },
 {
+"sku": "33142",
+"preis": 219.9,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server",
+"version": "2022",
+"edition": "Datacenter",
+"art": "kern",
+"menge": 4,
+"zusatz": true,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 Datacenter 4-Core Add-On Volumen NoKey Zusatzlizenz",
+"en": "Microsoft Windows Server 2022 Datacenter 4-Core Add-On Volume NoKey Additional Licence",
+"el": "Microsoft Windows Server 2022 Datacenter 4-Core Add-On Volume NoKey Συμπληρωματική Άδεια"
+},
+"pfad": "/products/windows-server-2022-datacenter-4-core-add-on-volume"
+},
+{
 "sku": "33144",
 "preis": 829.95,
 "zustand": "gebraucht",
@@ -2253,6 +2153,26 @@
 "el": "Microsoft Windows Server 2019 Standard 2-Core Add-On Volume NoKey Συμπληρωματική Άδεια"
 },
 "pfad": "/products/windows-server-2019-standard-2-core-add-on-volume"
+},
+{
+"sku": "33162",
+"preis": 107.9,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server",
+"version": "2019",
+"edition": "Standard",
+"art": "kern",
+"menge": 4,
+"zusatz": true,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 Standard 4-Core Add-On Volumen NoKey Zusatzlizenz",
+"en": "Microsoft Windows Server 2019 Standard 4-Core Add-On Volume NoKey Additional Licence",
+"el": "Microsoft Windows Server 2019 Standard 4-Core Add-On Volume NoKey Συμπληρωματική Άδεια"
+},
+"pfad": "/products/windows-server-2019-standard-4-core-add-on-volume"
 },
 {
 "sku": "33164",
@@ -2315,6 +2235,26 @@
 "pfad": "/products/windows-server-2019-datacenter-2-core-add-on-volume"
 },
 {
+"sku": "33192",
+"preis": 143.9,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server",
+"version": "2019",
+"edition": "Datacenter",
+"art": "kern",
+"menge": 4,
+"zusatz": true,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 Datacenter 4-Core Add-On Volumen NoKey Zusatzlizenz",
+"en": "Microsoft Windows Server 2019 Datacenter 4-Core Add-On Volume NoKey Additional Licence",
+"el": "Microsoft Windows Server 2019 Datacenter 4-Core Add-On Volume NoKey Συμπληρωματική Άδεια"
+},
+"pfad": "/products/windows-server-2019-datacenter-4-core-add-on-volume"
+},
+{
 "sku": "33194",
 "preis": 569.95,
 "zustand": "gebraucht",
@@ -2336,7 +2276,7 @@
 },
 {
 "sku": "33200",
-"preis": 779.95,
+"preis": 849.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2356,7 +2296,7 @@
 },
 {
 "sku": "33210",
-"preis": 1399.95,
+"preis": 3499.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2376,7 +2316,7 @@
 },
 {
 "sku": "33220",
-"preis": 9099.95,
+"preis": 6999.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2396,7 +2336,7 @@
 },
 {
 "sku": "33230",
-"preis": 619.95,
+"preis": 549.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2416,7 +2356,7 @@
 },
 {
 "sku": "33240",
-"preis": 979.95,
+"preis": 2399.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2436,7 +2376,7 @@
 },
 {
 "sku": "33250",
-"preis": 6799.95,
+"preis": 5499.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2456,7 +2396,7 @@
 },
 {
 "sku": "33260",
-"preis": 509.95,
+"preis": 459.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2476,7 +2416,7 @@
 },
 {
 "sku": "33270",
-"preis": 719.95,
+"preis": 1899.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2496,7 +2436,7 @@
 },
 {
 "sku": "33280",
-"preis": 4449.95,
+"preis": 2470.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2515,8 +2455,848 @@
 "pfad": "/products/sql-server-2019-enterprise-per-core-volume"
 },
 {
+"sku": "33290",
+"preis": 39.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 User-CAL Volumen Lizenz",
+"en": "Microsoft Windows Server 2025 User-CAL Volume Licence",
+"el": "Microsoft Windows Server 2025 User-CAL Volume Άδεια"
+},
+"pfad": "/products/windows-server-2025-user-cal-volume"
+},
+{
+"sku": "33291",
+"preis": 179.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 User-CAL 5er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2025 User-CAL 5-Pack Volume Licence",
+"el": "Microsoft Windows Server 2025 User-CAL Πακέτο των 5 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2025-user-cal-5-pack-volume"
+},
+{
+"sku": "33292",
+"preis": 339.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 User-CAL 10er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2025 User-CAL 10-Pack Volume Licence",
+"el": "Microsoft Windows Server 2025 User-CAL Πακέτο των 10 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2025-user-cal-10-pack-volume"
+},
+{
+"sku": "33300",
+"preis": 34.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_geraet",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 Device-CAL Volumen Lizenz",
+"en": "Microsoft Windows Server 2025 Device-CAL Volume Licence",
+"el": "Microsoft Windows Server 2025 Device-CAL Volume Άδεια"
+},
+"pfad": "/products/windows-server-2025-device-cal-volume"
+},
+{
+"sku": "33301",
+"preis": 155.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_geraet",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 Device-CAL 5er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2025 Device-CAL 5-Pack Volume Licence",
+"el": "Microsoft Windows Server 2025 Device-CAL Πακέτο των 5 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2025-device-cal-5-pack-volume"
+},
+{
+"sku": "33302",
+"preis": 296.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_geraet",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 Device-CAL 10er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2025 Device-CAL 10-Pack Volume Licence",
+"el": "Microsoft Windows Server 2025 Device-CAL Πακέτο των 10 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2025-device-cal-10-pack-volume"
+},
+{
+"sku": "33310",
+"preis": 29.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 User-CAL Volumen Lizenz",
+"en": "Microsoft Windows Server 2022 User-CAL Volume Licence",
+"el": "Microsoft Windows Server 2022 User-CAL Volume Άδεια"
+},
+"pfad": "/products/windows-server-2022-user-cal-volume"
+},
+{
+"sku": "33311",
+"preis": 134.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 User-CAL 5er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2022 User-CAL 5-Pack Volume Licence",
+"el": "Microsoft Windows Server 2022 User-CAL Πακέτο των 5 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2022-user-cal-5-pack-volume"
+},
+{
+"sku": "33312",
+"preis": 237.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 User-CAL 10er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2022 User-CAL 10-Pack Volume Licence",
+"el": "Microsoft Windows Server 2022 User-CAL Πακέτο των 10 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2022-user-cal-10-pack-volume"
+},
+{
+"sku": "33320",
+"preis": 27.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_geraet",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 Device-CAL Volumen Lizenz",
+"en": "Microsoft Windows Server 2022 Device-CAL Volume Licence",
+"el": "Microsoft Windows Server 2022 Device-CAL Volume Άδεια"
+},
+"pfad": "/products/windows-server-2022-device-cal-volume"
+},
+{
+"sku": "33321",
+"preis": 124.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_geraet",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 Device-CAL 5er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2022 Device-CAL 5-Pack Volume Licence",
+"el": "Microsoft Windows Server 2022 Device-CAL Πακέτο των 5 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2022-device-cal-5-pack-volume"
+},
+{
+"sku": "33322",
+"preis": 237.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_geraet",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 Device-CAL 10er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2022 Device-CAL 10-Pack Volume Licence",
+"el": "Microsoft Windows Server 2022 Device-CAL Πακέτο των 10 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2022-device-cal-10-pack-volume"
+},
+{
+"sku": "33330",
+"preis": 24.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 User-CAL Volumen Lizenz",
+"en": "Microsoft Windows Server 2019 User-CAL Volume Licence",
+"el": "Microsoft Windows Server 2019 User-CAL Volume Άδεια"
+},
+"pfad": "/products/windows-server-2019-user-cal-volume"
+},
+{
+"sku": "33331",
+"preis": 112.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 User-CAL 5er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2019 User-CAL 5-Pack Volume Licence",
+"el": "Microsoft Windows Server 2019 User-CAL Πακέτο των 5 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2019-user-cal-5-pack-volume"
+},
+{
+"sku": "33332",
+"preis": 211.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 User-CAL 10er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2019 User-CAL 10-Pack Volume Licence",
+"el": "Microsoft Windows Server 2019 User-CAL Πακέτο των 10 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2019-user-cal-10-pack-volume"
+},
+{
+"sku": "33340",
+"preis": 22.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_geraet",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 Device-CAL Volumen Lizenz",
+"en": "Microsoft Windows Server 2019 Device-CAL Volume Licence",
+"el": "Microsoft Windows Server 2019 Device-CAL Volume Άδεια"
+},
+"pfad": "/products/windows-server-2019-device-cal-volume"
+},
+{
+"sku": "33341",
+"preis": 104.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_geraet",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 Device-CAL 5er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2019 Device-CAL 5-Pack Volume Licence",
+"el": "Microsoft Windows Server 2019 Device-CAL Πακέτο των 5 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2019-device-cal-5-pack-volume"
+},
+{
+"sku": "33342",
+"preis": 199.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_geraet",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 Device-CAL 10er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2019 Device-CAL 10-Pack Volume Licence",
+"el": "Microsoft Windows Server 2019 Device-CAL Πακέτο των 10 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2019-device-cal-10-pack-volume"
+},
+{
+"sku": "33350",
+"preis": 99.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 RDS User-CAL Volumen Lizenz",
+"en": "Microsoft Windows Server 2025 RDS User-CAL Volume Licence",
+"el": "Microsoft Windows Server 2025 RDS User-CAL Volume Άδεια"
+},
+"pfad": "/products/windows-server-2025-rds-user-cal-volume"
+},
+{
+"sku": "33351",
+"preis": 449.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 RDS User-CAL 5er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2025 RDS User-CAL 5-Pack Volume Licence",
+"el": "Microsoft Windows Server 2025 RDS User-CAL Πακέτο των 5 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2025-rds-user-cal-5-pack-volume"
+},
+{
+"sku": "33352",
+"preis": 849.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 RDS User-CAL 10er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2025 RDS User-CAL 10-Pack Volume Licence",
+"el": "Microsoft Windows Server 2025 RDS User-CAL Πακέτο των 10 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2025-rds-user-cal-10-pack-volume"
+},
+{
+"sku": "33353",
+"preis": 3999.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 50,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 RDS User-CAL 50er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2025 RDS User-CAL 50-Pack Volume Licence",
+"el": "Microsoft Windows Server 2025 RDS User-CAL Πακέτο των 50 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2025-rds-user-cal-50-pack-volume"
+},
+{
+"sku": "33360",
+"preis": 99.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_geraet",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 RDS Device-CAL Volumen Lizenz",
+"en": "Microsoft Windows Server 2025 RDS Device-CAL Volume Licence",
+"el": "Microsoft Windows Server 2025 RDS Device-CAL Volume Άδεια"
+},
+"pfad": "/products/windows-server-2025-rds-device-cal-volume"
+},
+{
+"sku": "33361",
+"preis": 449.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_geraet",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 RDS Device-CAL 5er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2025 RDS Device-CAL 5-Pack Volume Licence",
+"el": "Microsoft Windows Server 2025 RDS Device-CAL Πακέτο των 5 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2025-rds-device-cal-5-pack-volume"
+},
+{
+"sku": "33362",
+"preis": 849.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_geraet",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 RDS Device-CAL 10er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2025 RDS Device-CAL 10-Pack Volume Licence",
+"el": "Microsoft Windows Server 2025 RDS Device-CAL Πακέτο των 10 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2025-rds-device-cal-10-pack-volume"
+},
+{
+"sku": "33363",
+"preis": 3999.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2025",
+"edition": "",
+"art": "cal_geraet",
+"menge": 50,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2025 RDS Device-CAL 50er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2025 RDS Device-CAL 50-Pack Volume Licence",
+"el": "Microsoft Windows Server 2025 RDS Device-CAL Πακέτο των 50 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2025-rds-device-cal-50-pack-volume"
+},
+{
+"sku": "33370",
+"preis": 69.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 RDS User-CAL Volumen Lizenz",
+"en": "Microsoft Windows Server 2022 RDS User-CAL Volume Licence",
+"el": "Microsoft Windows Server 2022 RDS User-CAL Volume Άδεια"
+},
+"pfad": "/products/windows-server-2022-rds-user-cal-volume"
+},
+{
+"sku": "33371",
+"preis": 314.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 RDS User-CAL 5er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2022 RDS User-CAL 5-Pack Volume Licence",
+"el": "Microsoft Windows Server 2022 RDS User-CAL Πακέτο των 5 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2022-rds-user-cal-5-pack-volume"
+},
+{
+"sku": "33372",
+"preis": 594.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 RDS User-CAL 10er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2022 RDS User-CAL 10-Pack Volume Licence",
+"el": "Microsoft Windows Server 2022 RDS User-CAL Πακέτο των 10 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2022-rds-user-cal-10-pack-volume"
+},
+{
+"sku": "33373",
+"preis": 2798.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 50,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 RDS User-CAL 50er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2022 RDS User-CAL 50-Pack Volume Licence",
+"el": "Microsoft Windows Server 2022 RDS User-CAL Πακέτο των 50 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2022-rds-user-cal-50-pack-volume"
+},
+{
+"sku": "33380",
+"preis": 69.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_geraet",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 RDS Device-CAL Volumen Lizenz",
+"en": "Microsoft Windows Server 2022 RDS Device-CAL Volume Licence",
+"el": "Microsoft Windows Server 2022 RDS Device-CAL Volume Άδεια"
+},
+"pfad": "/products/windows-server-2022-rds-device-cal-volume"
+},
+{
+"sku": "33381",
+"preis": 314.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_geraet",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 RDS Device-CAL 5er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2022 RDS Device-CAL 5-Pack Volume Licence",
+"el": "Microsoft Windows Server 2022 RDS Device-CAL Πακέτο των 5 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2022-rds-device-cal-5-pack-volume"
+},
+{
+"sku": "33382",
+"preis": 594.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_geraet",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 RDS Device-CAL 10er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2022 RDS Device-CAL 10-Pack Volume Licence",
+"el": "Microsoft Windows Server 2022 RDS Device-CAL Πακέτο των 10 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2022-rds-device-cal-10-pack-volume"
+},
+{
+"sku": "33383",
+"preis": 2798.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2022",
+"edition": "",
+"art": "cal_geraet",
+"menge": 50,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2022 RDS Device-CAL 50er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2022 RDS Device-CAL 50-Pack Volume Licence",
+"el": "Microsoft Windows Server 2022 RDS Device-CAL Πακέτο των 50 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2022-rds-device-cal-50-pack-volume"
+},
+{
+"sku": "33390",
+"preis": 19.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 RDS User-CAL Volumen Lizenz",
+"en": "Microsoft Windows Server 2019 RDS User-CAL Volume Licence",
+"el": "Microsoft Windows Server 2019 RDS User-CAL Volume Άδεια"
+},
+"pfad": "/products/windows-server-2019-rds-user-cal-volume"
+},
+{
+"sku": "33391",
+"preis": 89.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 RDS User-CAL 5er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2019 RDS User-CAL 5-Pack Volume Licence",
+"el": "Microsoft Windows Server 2019 RDS User-CAL Πακέτο των 5 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2019-rds-user-cal-5-pack-volume"
+},
+{
+"sku": "33392",
+"preis": 169.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 RDS User-CAL 10er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2019 RDS User-CAL 10-Pack Volume Licence",
+"el": "Microsoft Windows Server 2019 RDS User-CAL Πακέτο των 10 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2019-rds-user-cal-10-pack-volume"
+},
+{
+"sku": "33393",
+"preis": 798.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_nutzer",
+"menge": 50,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 RDS User-CAL 50er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2019 RDS User-CAL 50-Pack Volume Licence",
+"el": "Microsoft Windows Server 2019 RDS User-CAL Πακέτο των 50 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2019-rds-user-cal-50-pack-volume"
+},
+{
+"sku": "33400",
+"preis": 19.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_geraet",
+"menge": 1,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 RDS Device-CAL Volumen Lizenz",
+"en": "Microsoft Windows Server 2019 RDS Device-CAL Volume Licence",
+"el": "Microsoft Windows Server 2019 RDS Device-CAL Volume Άδεια"
+},
+"pfad": "/products/windows-server-2019-rds-device-cal-volume"
+},
+{
+"sku": "33401",
+"preis": 89.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_geraet",
+"menge": 5,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 RDS Device-CAL 5er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2019 RDS Device-CAL 5-Pack Volume Licence",
+"el": "Microsoft Windows Server 2019 RDS Device-CAL Πακέτο των 5 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2019-rds-device-cal-5-pack-volume"
+},
+{
+"sku": "33402",
+"preis": 169.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_geraet",
+"menge": 10,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 RDS Device-CAL 10er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2019 RDS Device-CAL 10-Pack Volume Licence",
+"el": "Microsoft Windows Server 2019 RDS Device-CAL Πακέτο των 10 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2019-rds-device-cal-10-pack-volume"
+},
+{
+"sku": "33403",
+"preis": 798.95,
+"zustand": "gebraucht",
+"kanal": "Volume",
+"familie": "Windows Server RDS CAL",
+"version": "2019",
+"edition": "",
+"art": "cal_geraet",
+"menge": 50,
+"zusatz": false,
+"sonderform": false,
+"hergeleitet": [],
+"name": {
+"de": "Microsoft Windows Server 2019 RDS Device-CAL 50er-Pack Volumen Lizenz",
+"en": "Microsoft Windows Server 2019 RDS Device-CAL 50-Pack Volume Licence",
+"el": "Microsoft Windows Server 2019 RDS Device-CAL Πακέτο των 50 Volume Άδεια"
+},
+"pfad": "/products/windows-server-2019-rds-device-cal-50-pack-volume"
+},
+{
 "sku": "33410",
-"preis": 139.95,
+"preis": 179.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server CAL",
@@ -2536,7 +3316,7 @@
 },
 {
 "sku": "33420",
-"preis": 139.95,
+"preis": 179.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server CAL",
@@ -2556,7 +3336,7 @@
 },
 {
 "sku": "33430",
-"preis": 88.95,
+"preis": 114.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server CAL",
@@ -2576,7 +3356,7 @@
 },
 {
 "sku": "33440",
-"preis": 88.95,
+"preis": 114.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server CAL",
@@ -2596,7 +3376,7 @@
 },
 {
 "sku": "33450",
-"preis": 68.95,
+"preis": 89.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server CAL",
@@ -2616,7 +3396,7 @@
 },
 {
 "sku": "33460",
-"preis": 68.95,
+"preis": 89.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server CAL",
