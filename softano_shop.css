@@ -27,7 +27,9 @@
    v5.94 (Empfehlungsband auf den 18 gebrauchten Windows-Server-
    Zugriffslizenzen 2025/2022/2019 - damit 44 Produkte) ·
    v5.95 (Empfehlungsband zusaetzlich auf 32200, 33200 und 33230
-   - damit 47 Produkte)
+   - damit 47 Produkte) ·
+   v5.96 (Empfehlungsband auf 26 gebrauchten Serverlizenzen
+   - damit 73 Produkte; 33220 bewusst ausgenommen)
    ========================================================== */
 
 
@@ -3748,6 +3750,32 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
        848628563 = SQL 2025 Standard Edition Retail + 10 CALs (32200)
        841678676 = SQL 2025 Standard Edition Volume            (33200)
        841678427 = SQL 2022 Standard Edition Volume            (33230)
+       841678436 = WS 2025 Standard 16-Core Licence             (33000)
+       841678179 = WS 2025 Standard 2-Core Add-On Additional Li (33010)
+       880325810 = WS 2025 Standard 4-Core Add-On Additional Li (33012)
+       841678680 = WS 2025 Standard 16-Core Add-On Additional L (33014)
+       841678687 = WS 2025 Datacenter 16-Core Licence           (33030)
+       841678175 = WS 2025 Datacenter 2-Core Add-On Additional  (33040)
+       880325811 = WS 2025 Datacenter 4-Core Add-On Additional  (33042)
+       841678686 = WS 2025 Datacenter 16-Core Add-On Additional (33044)
+       841678435 = WS 2022 Standard 16-Core Licence             (33100)
+       841678425 = WS 2022 Standard 2-Core Add-On Additional Li (33110)
+       880281462 = WS 2022 Standard 4-Core Add-On Additional Li (33112)
+       841678428 = WS 2022 Standard 16-Core Add-On Additional L (33114)
+       841678432 = WS 2022 Datacenter 16-Core Licence           (33130)
+       841678431 = WS 2022 Datacenter 2-Core Add-On Additional  (33140)
+       880325812 = WS 2022 Datacenter 4-Core Add-On Additional  (33142)
+       841678683 = WS 2022 Datacenter 16-Core Add-On Additional (33144)
+       841678183 = WS 2019 Standard 16-Core Licence             (33150)
+       841678177 = WS 2019 Standard 2-Core Add-On Additional Li (33160)
+       880281463 = WS 2019 Standard 4-Core Add-On Additional Li (33162)
+       841678433 = WS 2019 Standard 16-Core Add-On Additional L (33164)
+       841678690 = WS 2019 Datacenter 16-Core Licence           (33180)
+       841678689 = WS 2019 Datacenter 2-Core Add-On Additional  (33190)
+       880317065 = WS 2019 Datacenter 4-Core Add-On Additional  (33192)
+       841678423 = WS 2019 Datacenter 16-Core Add-On Additional (33194)
+       841678684 = SQL 2025 Standard 2-Core Licence             (33210)
+       841678678 = SQL 2022 Standard 2-Core Licence             (33240)
    PFLEGEHINWEIS: Das Band haengt an der PRODUKTNUMMER, nicht an der
    Kategorie — ein ausgezeichnetes Produkt traegt es in JEDER Kategorie,
    in der es auftaucht. Deshalb bewusst sparsam: vier Office-Produkte
@@ -3773,6 +3801,16 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
    die beiden anderen sind gebrauchte Serverlizenzen. Anteile danach:
    "SQL Server 2025" 2 von 7, "SQL Server 2022" 1 von 5, "Microsoft SQL
    Server" 3 von 15 - alle weit unter der Haelfte.
+   Stand 06.12.2026: dazu 26 gebrauchte SERVERlizenzen - Windows Server
+   2025/2022/2019 Standard und Datacenter sowie zwei SQL-Server-Kern-
+   lizenzen. Aufgenommen wurde nur, wo die gebrauchte Fassung wirklich
+   guenstiger ist als ihr aktives Gegenstueck; nachgerechnet sind das
+   10 bis 77 Prozent. BEWUSST NICHT dabei: 33220 (SQL Server 2025
+   Enterprise 2-Core Volume) kostet 6.999,95 Euro - auf den Cent so
+   viel wie das CSP-Gegenstueck 30220. Eine Empfehlung, die nichts
+   spart, unterscheidet nichts. Anteile danach: "Windows Server
+   2025/2022" je 8 von 25, "Windows Server 2019" 8 von 19,
+   "SQL Server 2025" 3 von 7 - keine Kategorie ueber der Haelfte.
    Zum Band gehoert immer auch das Merkmal "Empfehlung" am Produkt —
    daraus baut das CI-Panel die Pille auf der Produktseite.
 
@@ -3831,6 +3869,32 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
 .ec-store .grid-product--id-848628563 .grid-product__image::after,
 .ec-store .grid-product--id-841678676 .grid-product__image::after,
 .ec-store .grid-product--id-841678427 .grid-product__image::after,
+.ec-store .grid-product--id-841678436 .grid-product__image::after,
+.ec-store .grid-product--id-841678179 .grid-product__image::after,
+.ec-store .grid-product--id-880325810 .grid-product__image::after,
+.ec-store .grid-product--id-841678680 .grid-product__image::after,
+.ec-store .grid-product--id-841678687 .grid-product__image::after,
+.ec-store .grid-product--id-841678175 .grid-product__image::after,
+.ec-store .grid-product--id-880325811 .grid-product__image::after,
+.ec-store .grid-product--id-841678686 .grid-product__image::after,
+.ec-store .grid-product--id-841678435 .grid-product__image::after,
+.ec-store .grid-product--id-841678425 .grid-product__image::after,
+.ec-store .grid-product--id-880281462 .grid-product__image::after,
+.ec-store .grid-product--id-841678428 .grid-product__image::after,
+.ec-store .grid-product--id-841678432 .grid-product__image::after,
+.ec-store .grid-product--id-841678431 .grid-product__image::after,
+.ec-store .grid-product--id-880325812 .grid-product__image::after,
+.ec-store .grid-product--id-841678683 .grid-product__image::after,
+.ec-store .grid-product--id-841678183 .grid-product__image::after,
+.ec-store .grid-product--id-841678177 .grid-product__image::after,
+.ec-store .grid-product--id-880281463 .grid-product__image::after,
+.ec-store .grid-product--id-841678433 .grid-product__image::after,
+.ec-store .grid-product--id-841678690 .grid-product__image::after,
+.ec-store .grid-product--id-841678689 .grid-product__image::after,
+.ec-store .grid-product--id-880317065 .grid-product__image::after,
+.ec-store .grid-product--id-841678423 .grid-product__image::after,
+.ec-store .grid-product--id-841678684 .grid-product__image::after,
+.ec-store .grid-product--id-841678678 .grid-product__image::after,
 .ec-store .grid-product--id-880281382 .grid-product__image::after {
   content: "Our recommendation";
   position: absolute;
@@ -3897,6 +3961,32 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
 .ec-store .grid-product--id-848628563 .grid-product__image:lang(de)::after,
 .ec-store .grid-product--id-841678676 .grid-product__image:lang(de)::after,
 .ec-store .grid-product--id-841678427 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678436 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678179 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880325810 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678680 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678687 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678175 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880325811 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678686 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678435 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678425 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281462 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678428 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678432 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678431 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880325812 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678683 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678183 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678177 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281463 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678433 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678690 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678689 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880317065 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678423 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678684 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678678 .grid-product__image:lang(de)::after,
 .ec-store .grid-product--id-880281382 .grid-product__image:lang(de)::after {
   content: "Unsere Empfehlung";
 }
@@ -3947,6 +4037,32 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
 .ec-store .grid-product--id-848628563 .grid-product__image:lang(el)::after,
 .ec-store .grid-product--id-841678676 .grid-product__image:lang(el)::after,
 .ec-store .grid-product--id-841678427 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678436 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678179 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880325810 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678680 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678687 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678175 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880325811 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678686 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678435 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678425 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281462 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678428 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678432 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678431 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880325812 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678683 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678183 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678177 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281463 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678433 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678690 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678689 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880317065 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678423 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678684 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678678 .grid-product__image:lang(el)::after,
 .ec-store .grid-product--id-880281382 .grid-product__image:lang(el)::after {
   content: "Η πρότασή μας";
 }
