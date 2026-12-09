@@ -1,5 +1,5 @@
 {
-"stand": "2026-12-05",
+"stand": "2026-12-09",
 "waehrung": "EUR",
 "rabatt_b2b": 0.1,
 "regel": {
@@ -36,7 +36,7 @@
 },
 {
 "sku": "30010",
-"preis": 189.95,
+"preis": 184.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server",
@@ -56,7 +56,7 @@
 },
 {
 "sku": "30014",
-"preis": 1349.95,
+"preis": 1499.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server",
@@ -76,7 +76,7 @@
 },
 {
 "sku": "30020",
-"preis": 419.95,
+"preis": 379.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -96,7 +96,7 @@
 },
 {
 "sku": "30030",
-"preis": 7599.95,
+"preis": 8629.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server",
@@ -116,7 +116,7 @@
 },
 {
 "sku": "30040",
-"preis": 1049.95,
+"preis": 1074.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server",
@@ -136,7 +136,7 @@
 },
 {
 "sku": "30044",
-"preis": 7599.95,
+"preis": 8629.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server",
@@ -155,68 +155,8 @@
 "pfad": "/products/windows-server-2025-datacenter-16-core-add-on"
 },
 {
-"sku": "30100",
-"preis": 1049.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server",
-"version": "2022",
-"edition": "Standard",
-"art": "kern",
-"menge": 16,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 Standard 16-Core CSP 64Bit Mehrsprachig Dauerlizenz",
-"en": "Microsoft Windows Server 2022 Standard 16-Core CSP 64-bit Multilingual Perpetual Licence",
-"el": "Microsoft Windows Server 2022 Standard 16-Core CSP 64Bit Πολύγλωσσο Μόνιμη Άδεια"
-},
-"pfad": "/products/windows-server-2022-standard-16-core"
-},
-{
-"sku": "30110",
-"preis": 139.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server",
-"version": "2022",
-"edition": "Standard",
-"art": "kern",
-"menge": 2,
-"zusatz": true,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 Standard 2-Core Add-On CSP NoKey Zusatzlizenz",
-"en": "Microsoft Windows Server 2022 Standard 2-Core Add-On CSP NoKey Additional Licence",
-"el": "Microsoft Windows Server 2022 Standard 2-Core Add-On CSP NoKey Συμπληρωματική Άδεια"
-},
-"pfad": "/products/windows-server-2022-standard-2-core-add-on"
-},
-{
-"sku": "30114",
-"preis": 1049.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server",
-"version": "2022",
-"edition": "Standard",
-"art": "kern",
-"menge": 16,
-"zusatz": true,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 Standard 16-Core Add-On CSP NoKey Zusatzlizenz",
-"en": "Microsoft Windows Server 2022 Standard 16-Core Add-On CSP NoKey Additional Licence",
-"el": "Microsoft Windows Server 2022 Standard 16-Core Add-On CSP NoKey Συμπληρωματική Άδεια"
-},
-"pfad": "/products/windows-server-2022-standard-16-core-add-on"
-},
-{
 "sku": "30120",
-"preis": 359.95,
+"preis": 329.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -235,68 +175,8 @@
 "pfad": "/products/windows-server-2022-essentials"
 },
 {
-"sku": "30130",
-"preis": 5499.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server",
-"version": "2022",
-"edition": "Datacenter",
-"art": "kern",
-"menge": 16,
-"zusatz": false,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 Datacenter 16-Core CSP 64Bit Mehrsprachig Dauerlizenz",
-"en": "Microsoft Windows Server 2022 Datacenter 16-Core CSP 64-bit Multilingual Perpetual Licence",
-"el": "Microsoft Windows Server 2022 Datacenter 16-Core CSP 64Bit Πολύγλωσσο Μόνιμη Άδεια"
-},
-"pfad": "/products/windows-server-2022-datacenter-16-core"
-},
-{
-"sku": "30140",
-"preis": 759.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server",
-"version": "2022",
-"edition": "Datacenter",
-"art": "kern",
-"menge": 2,
-"zusatz": true,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 Datacenter 2-Core Add-On CSP NoKey Zusatzlizenz",
-"en": "Microsoft Windows Server 2022 Datacenter 2-Core Add-On CSP NoKey Additional Licence",
-"el": "Microsoft Windows Server 2022 Datacenter 2-Core Add-On CSP NoKey Συμπληρωματική Άδεια"
-},
-"pfad": "/products/windows-server-2022-datacenter-2-core-add-on"
-},
-{
-"sku": "30144",
-"preis": 5499.95,
-"zustand": "neu",
-"kanal": "CSP",
-"familie": "Windows Server",
-"version": "2022",
-"edition": "Datacenter",
-"art": "kern",
-"menge": 16,
-"zusatz": true,
-"sonderform": false,
-"hergeleitet": [],
-"name": {
-"de": "Microsoft Windows Server 2022 Datacenter 16-Core Add-On CSP NoKey Zusatzlizenz",
-"en": "Microsoft Windows Server 2022 Datacenter 16-Core Add-On CSP NoKey Additional Licence",
-"el": "Microsoft Windows Server 2022 Datacenter 16-Core Add-On CSP NoKey Συμπληρωματική Άδεια"
-},
-"pfad": "/products/windows-server-2022-datacenter-16-core-add-on"
-},
-{
 "sku": "30170",
-"preis": 279.95,
+"preis": 239.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -536,7 +416,7 @@
 },
 {
 "sku": "31000",
-"preis": 1299.95,
+"preis": 979.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -556,7 +436,7 @@
 },
 {
 "sku": "31005",
-"preis": 1299.95,
+"preis": 1479.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -596,7 +476,7 @@
 },
 {
 "sku": "31012",
-"preis": 229.95,
+"preis": 239.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -616,7 +496,7 @@
 },
 {
 "sku": "31014",
-"preis": 879.95,
+"preis": 979.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -636,7 +516,7 @@
 },
 {
 "sku": "31030",
-"preis": 4949.95,
+"preis": 5479.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -656,7 +536,7 @@
 },
 {
 "sku": "31035",
-"preis": 7399.95,
+"preis": 7719.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -676,7 +556,7 @@
 },
 {
 "sku": "31040",
-"preis": 679.95,
+"preis": 684.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -696,7 +576,7 @@
 },
 {
 "sku": "31042",
-"preis": 1299.95,
+"preis": 1359.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -716,7 +596,7 @@
 },
 {
 "sku": "31044",
-"preis": 4949.95,
+"preis": 5479.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -736,7 +616,7 @@
 },
 {
 "sku": "31100",
-"preis": 669.95,
+"preis": 889.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -756,7 +636,7 @@
 },
 {
 "sku": "31105",
-"preis": 999.95,
+"preis": 1359.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -776,7 +656,7 @@
 },
 {
 "sku": "31110",
-"preis": 91.95,
+"preis": 109.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -796,7 +676,7 @@
 },
 {
 "sku": "31112",
-"preis": 169.95,
+"preis": 218.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -816,7 +696,7 @@
 },
 {
 "sku": "31114",
-"preis": 669.95,
+"preis": 889.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -836,7 +716,7 @@
 },
 {
 "sku": "31130",
-"preis": 3599.95,
+"preis": 4749.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -856,7 +736,7 @@
 },
 {
 "sku": "31135",
-"preis": 5399.95,
+"preis": 6999.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -876,7 +756,7 @@
 },
 {
 "sku": "31140",
-"preis": 489.95,
+"preis": 589.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -896,7 +776,7 @@
 },
 {
 "sku": "31142",
-"preis": 939.95,
+"preis": 1179.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -916,7 +796,7 @@
 },
 {
 "sku": "31144",
-"preis": 3599.95,
+"preis": 4749.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -936,7 +816,7 @@
 },
 {
 "sku": "31150",
-"preis": 469.95,
+"preis": 769.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -956,7 +836,7 @@
 },
 {
 "sku": "31155",
-"preis": 699.95,
+"preis": 1154.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -976,7 +856,7 @@
 },
 {
 "sku": "31160",
-"preis": 65.95,
+"preis": 95.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -996,7 +876,7 @@
 },
 {
 "sku": "31162",
-"preis": 119.95,
+"preis": 189.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -1016,7 +896,7 @@
 },
 {
 "sku": "31164",
-"preis": 469.95,
+"preis": 769.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -1036,7 +916,7 @@
 },
 {
 "sku": "31180",
-"preis": 2099.95,
+"preis": 3799.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -1056,7 +936,7 @@
 },
 {
 "sku": "31185",
-"preis": 3149.95,
+"preis": 5699.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -1076,7 +956,7 @@
 },
 {
 "sku": "31190",
-"preis": 289.95,
+"preis": 469.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -1096,7 +976,7 @@
 },
 {
 "sku": "31192",
-"preis": 549.95,
+"preis": 939.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -1116,7 +996,7 @@
 },
 {
 "sku": "31194",
-"preis": 2099.95,
+"preis": 3799.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -1796,7 +1676,7 @@
 },
 {
 "sku": "33000",
-"preis": 719.95,
+"preis": 729.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1816,7 +1696,7 @@
 },
 {
 "sku": "33010",
-"preis": 98.95,
+"preis": 89.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1836,7 +1716,7 @@
 },
 {
 "sku": "33012",
-"preis": 197.9,
+"preis": 179.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1856,7 +1736,7 @@
 },
 {
 "sku": "33014",
-"preis": 719.95,
+"preis": 729.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1876,7 +1756,7 @@
 },
 {
 "sku": "33030",
-"preis": 1249.95,
+"preis": 2899.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1896,7 +1776,7 @@
 },
 {
 "sku": "33040",
-"preis": 159.95,
+"preis": 359.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1916,7 +1796,7 @@
 },
 {
 "sku": "33042",
-"preis": 319.9,
+"preis": 719.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1936,7 +1816,7 @@
 },
 {
 "sku": "33044",
-"preis": 1249.95,
+"preis": 2899.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1956,7 +1836,7 @@
 },
 {
 "sku": "33100",
-"preis": 539.95,
+"preis": 599.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1996,7 +1876,7 @@
 },
 {
 "sku": "33112",
-"preis": 149.9,
+"preis": 148.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2016,7 +1896,7 @@
 },
 {
 "sku": "33114",
-"preis": 539.95,
+"preis": 599.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2036,7 +1916,7 @@
 },
 {
 "sku": "33130",
-"preis": 829.95,
+"preis": 2399.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2056,7 +1936,7 @@
 },
 {
 "sku": "33140",
-"preis": 109.95,
+"preis": 299.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2076,7 +1956,7 @@
 },
 {
 "sku": "33142",
-"preis": 219.9,
+"preis": 599.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2096,7 +1976,7 @@
 },
 {
 "sku": "33144",
-"preis": 829.95,
+"preis": 2399.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2116,7 +1996,7 @@
 },
 {
 "sku": "33150",
-"preis": 389.95,
+"preis": 449.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2136,7 +2016,7 @@
 },
 {
 "sku": "33160",
-"preis": 53.95,
+"preis": 47.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2156,7 +2036,7 @@
 },
 {
 "sku": "33162",
-"preis": 107.9,
+"preis": 94.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2176,7 +2056,7 @@
 },
 {
 "sku": "33164",
-"preis": 389.95,
+"preis": 449.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2196,7 +2076,7 @@
 },
 {
 "sku": "33180",
-"preis": 569.95,
+"preis": 1779.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2216,7 +2096,7 @@
 },
 {
 "sku": "33190",
-"preis": 71.95,
+"preis": 219.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2236,7 +2116,7 @@
 },
 {
 "sku": "33192",
-"preis": 143.9,
+"preis": 438.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2256,7 +2136,7 @@
 },
 {
 "sku": "33194",
-"preis": 569.95,
+"preis": 1779.95,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
