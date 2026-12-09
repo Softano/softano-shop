@@ -16,7 +16,7 @@
 "bausteine": [
 {
 "sku": "30000",
-"preis": 1499.95,
+"preis": 1599.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server",
@@ -36,7 +36,7 @@
 },
 {
 "sku": "30010",
-"preis": 184.95,
+"preis": 197.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server",
@@ -56,7 +56,7 @@
 },
 {
 "sku": "30014",
-"preis": 1499.95,
+"preis": 1599.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server",
@@ -96,7 +96,7 @@
 },
 {
 "sku": "30030",
-"preis": 8629.95,
+"preis": 8729.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server",
@@ -116,7 +116,7 @@
 },
 {
 "sku": "30040",
-"preis": 1074.95,
+"preis": 1087.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server",
@@ -136,7 +136,7 @@
 },
 {
 "sku": "30044",
-"preis": 8629.95,
+"preis": 8729.95,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server",
@@ -416,7 +416,7 @@
 },
 {
 "sku": "31000",
-"preis": 979.95,
+"preis": 1079.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -436,7 +436,7 @@
 },
 {
 "sku": "31005",
-"preis": 1479.95,
+"preis": 1629.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -456,7 +456,7 @@
 },
 {
 "sku": "31010",
-"preis": 119.95,
+"preis": 132.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -476,7 +476,7 @@
 },
 {
 "sku": "31012",
-"preis": 239.95,
+"preis": 264.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -496,7 +496,7 @@
 },
 {
 "sku": "31014",
-"preis": 979.95,
+"preis": 1079.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -516,7 +516,7 @@
 },
 {
 "sku": "31030",
-"preis": 5479.95,
+"preis": 5579.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -536,7 +536,7 @@
 },
 {
 "sku": "31035",
-"preis": 7719.95,
+"preis": 7869.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -556,7 +556,7 @@
 },
 {
 "sku": "31040",
-"preis": 684.95,
+"preis": 697.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -576,7 +576,7 @@
 },
 {
 "sku": "31042",
-"preis": 1359.95,
+"preis": 1384.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -596,7 +596,7 @@
 },
 {
 "sku": "31044",
-"preis": 5479.95,
+"preis": 5579.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -616,7 +616,7 @@
 },
 {
 "sku": "31100",
-"preis": 889.95,
+"preis": 989.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -636,7 +636,7 @@
 },
 {
 "sku": "31105",
-"preis": 1359.95,
+"preis": 1509.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -656,7 +656,7 @@
 },
 {
 "sku": "31110",
-"preis": 109.95,
+"preis": 122.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -676,7 +676,7 @@
 },
 {
 "sku": "31112",
-"preis": 218.95,
+"preis": 243.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -696,7 +696,7 @@
 },
 {
 "sku": "31114",
-"preis": 889.95,
+"preis": 989.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -716,7 +716,7 @@
 },
 {
 "sku": "31130",
-"preis": 4749.95,
+"preis": 4849.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -736,7 +736,7 @@
 },
 {
 "sku": "31135",
-"preis": 6999.95,
+"preis": 7149.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -756,7 +756,7 @@
 },
 {
 "sku": "31140",
-"preis": 589.95,
+"preis": 602.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -776,7 +776,7 @@
 },
 {
 "sku": "31142",
-"preis": 1179.95,
+"preis": 1204.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -796,7 +796,7 @@
 },
 {
 "sku": "31144",
-"preis": 4749.95,
+"preis": 4849.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -816,7 +816,7 @@
 },
 {
 "sku": "31150",
-"preis": 769.95,
+"preis": 869.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -836,7 +836,7 @@
 },
 {
 "sku": "31155",
-"preis": 1154.95,
+"preis": 1304.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -856,7 +856,7 @@
 },
 {
 "sku": "31160",
-"preis": 95.95,
+"preis": 108.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -876,7 +876,7 @@
 },
 {
 "sku": "31162",
-"preis": 189.95,
+"preis": 214.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -896,7 +896,7 @@
 },
 {
 "sku": "31164",
-"preis": 769.95,
+"preis": 869.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -916,7 +916,7 @@
 },
 {
 "sku": "31180",
-"preis": 3799.95,
+"preis": 3899.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -936,7 +936,7 @@
 },
 {
 "sku": "31185",
-"preis": 5699.95,
+"preis": 5849.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -956,7 +956,7 @@
 },
 {
 "sku": "31190",
-"preis": 469.95,
+"preis": 482.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -976,7 +976,7 @@
 },
 {
 "sku": "31192",
-"preis": 939.95,
+"preis": 964.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -996,7 +996,7 @@
 },
 {
 "sku": "31194",
-"preis": 3799.95,
+"preis": 3899.95,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
