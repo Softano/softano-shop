@@ -32,7 +32,7 @@
 (function () {
   "use strict";
 
-  var BASIS = "https://cdn.jsdelivr.net/gh/Softano/softano-shop@952daf5/lizenzen/";
+  var BASIS = "https://cdn.jsdelivr.net/gh/Softano/softano-shop@7744d89/lizenzen/";
   var WURZEL = "sof-rechner";
 
   /* ================================================================
