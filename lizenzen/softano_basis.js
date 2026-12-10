@@ -21,6 +21,25 @@
 
   var MARKE = "sof-basis-stil";
 
+  /* ---- Schatten: drei Stufen, und nur drei ------------------------
+     Schatten ordnet nur, wenn er ungleich ist. Traegt alles denselben,
+     fuehrt er das Auge nirgendwohin.
+
+       flach            Seitenstruktur: Baender, Trennflaechen,
+                        Hintergruende. Gar kein Schatten.
+       --schatten       Inhaltskarten. Die Grundstufe, die fast alles
+                        traegt.
+       --schatten-hoch  Genau EIN Element je Bildschirm: das, was der
+                        Kunde anfassen soll. Zwei gehobene Elemente
+                        nebeneinander heben sich gegenseitig auf.
+
+     Nicht mitgezaehlt werden Dinge, die ueber der Seite schweben statt
+     auf ihr zu liegen: Dialoge und die feste Leiste am unteren Rand.
+     Die duerfen staerker sein, ohne die Regel zu brechen.
+
+     Wer eine neue Seite baut, haelt sich daran - sonst zerfaellt die
+     Ordnung wieder in Geschmacksfragen. */
+
   var STIL = [
     /* ---------------------------------------------------- Grundwerte */
     '.sx{',
@@ -129,9 +148,36 @@
     '  box-shadow:0 18px 50px rgba(30,58,138,.22);}',
     '.sx-dialog::backdrop{background:rgba(30,43,61,.45);}',
 
+
+    /* ------------------------------------------------- Seitenkopf
+       Dieselbe Gestaltung wie die Baender der uebrigen Infoseiten
+       (tuerkise Kleinzeile, blaue Ueberschrift, Unterzeile), aber
+       flach: auf Werkzeugseiten muss das Werkzeug sichtbar bleiben.
+       Das Netzmotiv ist als Vektor gezeichnet, nicht als Bilddatei -
+       so haengt die Seite an keiner fremden Adresse. */
+    '.sx-seite{padding-top:34px;}',
+    /* flach: der Kopf ist Struktur, keine Inhaltskarte */
+    '.sx-seitenkopf{display:grid;grid-template-columns:260px 1fr;overflow:hidden;',
+    '  border-radius:var(--radius);margin-bottom:28px;background:var(--flaeche);}',
+    '.sx-seitenkopf-bild{position:relative;min-height:158px;background:var(--blau-tief);}',
+    '.sx-seitenkopf-bild svg{position:absolute;inset:0;width:100%;height:100%;}',
+    '.sx-seitenkopf-text{padding:26px 30px;display:flex;flex-direction:column;',
+    '  justify-content:center;gap:5px;min-width:0;}',
+    '.sx-seitenkopf-klein{font-size:11.5px;font-weight:700;letter-spacing:.09em;',
+    '  text-transform:uppercase;color:var(--tuerkis-dunkel);}',
+    '.sx-seitenkopf-gross{margin:0;font-size:27px;line-height:1.2;font-weight:700;',
+    '  color:var(--blau);letter-spacing:-.01em;}',
+    '.sx-seitenkopf-unter{margin:0;font-size:14px;line-height:1.55;color:var(--grau);',
+    '  max-width:62ch;}',
+
     /* ---------------------------------------------------- schmal */
     '@media (max-width:720px){',
     '  .sx .sx-titel{font-size:23px;}',
+    '  .sx .sx-seite{padding-top:22px;}',
+    '  .sx .sx-seitenkopf{grid-template-columns:1fr;}',
+    '  .sx .sx-seitenkopf-bild{min-height:72px;}',
+    '  .sx .sx-seitenkopf-text{padding:20px 18px;}',
+    '  .sx .sx-seitenkopf-gross{font-size:22px;}',
     '  .sx .sx-karte{padding:15px 14px 17px;}',
     '}'
   ].join('\n');
@@ -168,5 +214,56 @@
       { style: 'currency', currency: 'EUR' }).format(betrag);
   }
 
-  global.SofBasis = { stilSetzen: stilSetzen, el: el, geld: geld, marke: MARKE, stil: STIL };
+
+  /* Der Seitenkopf, den jede Infoseite bekommt. Drei Zeilen, wie auf den
+     uebrigen Seiten des Shops: Seitenname klein und tuerkis, darunter die
+     Ueberschrift, darunter ein Satz. Gibt Markup zurueck, damit die Seiten
+     es dort einsetzen koennen, wo sie es brauchen.
+     seitenkopf({klein:"Lizenzberater", gross:"Server-Lizenzrechner",
+                 unter:"..."})  */
+  var NETZ =
+    '<svg viewBox="0 0 260 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<g stroke="#23B8A6" stroke-width="1" fill="none" opacity=".45">' +
+        '<path d="M18 128 L62 96 L54 44 L104 28 L148 58 L132 112 L186 132 L232 92"/>' +
+        '<path d="M62 96 L104 28"/><path d="M62 96 L132 112"/>' +
+        '<path d="M148 58 L232 92"/><path d="M54 44 L18 128"/>' +
+        '<path d="M186 132 L148 58"/><path d="M104 28 L232 92"/>' +
+      '</g>' +
+      '<g fill="#23B8A6">' +
+        '<circle cx="18" cy="128" r="3.5"/><circle cx="62" cy="96" r="4.5"/>' +
+        '<circle cx="54" cy="44" r="3"/><circle cx="104" cy="28" r="4"/>' +
+        '<circle cx="148" cy="58" r="5"/><circle cx="132" cy="112" r="3.5"/>' +
+        '<circle cx="186" cy="132" r="4"/><circle cx="232" cy="92" r="3"/>' +
+      '</g>' +
+      '<g fill="#fff" opacity=".9">' +
+        '<circle cx="148" cy="58" r="2"/><circle cx="62" cy="96" r="1.8"/>' +
+      '</g>' +
+    '</svg>';
+
+  function sicher(t) {
+    return String(t == null ? '' : t)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  /* Statt fester Texte koennen auch Uebersetzungsmarken uebergeben werden
+     (kleinKey/grossKey/unterKey). Dann bleibt der Kopf leer und die Seite
+     fuellt ihn beim Sprachwechsel selbst - so wie ihre uebrigen Texte. */
+  function seitenkopf(o) {
+    o = o || {};
+    var marke = function (k) { return k ? ' data-i18n="' + sicher(k) + '"' : ''; };
+    var hat = function (f, k) { return o[f] != null || o[k] != null; };
+    return '<header class="sx-seitenkopf">' +
+      '<div class="sx-seitenkopf-bild">' + NETZ + '</div>' +
+      '<div class="sx-seitenkopf-text">' +
+        (hat('klein', 'kleinKey')
+          ? '<span class="sx-seitenkopf-klein"' + marke(o.kleinKey) + '>' + sicher(o.klein) + '</span>' : '') +
+        '<h1 class="sx-seitenkopf-gross"' + marke(o.grossKey) + '>' + sicher(o.gross) + '</h1>' +
+        (hat('unter', 'unterKey')
+          ? '<p class="sx-seitenkopf-unter"' + marke(o.unterKey) + '>' + sicher(o.unter) + '</p>' : '') +
+      '</div></header>';
+  }
+
+  global.SofBasis = { stilSetzen: stilSetzen, el: el, geld: geld, marke: MARKE,
+                      stil: STIL, seitenkopf: seitenkopf };
 })(typeof window !== 'undefined' ? window : this);

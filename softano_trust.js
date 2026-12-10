@@ -49,13 +49,13 @@
      griechische Nummer, weil die 0800 nur aus Deutschland erreichbar
      ist — ein Auslaender liefe dort ins Leere. */
   var TEL = {
-    de: { nummer: "0800 588 55 22",  link: "tel:0080058855222",
+    de: { nummer: "0800 588 55 22",  link: "tel:+498005885522",
           hint: "[kostenfrei aus dem deutschen Festnetz]",
           zeit: "Mo - Fr 9:00 - 17:00 Uhr" },
-    en: { nummer: "+30 2311 181662", link: "tel:+302311181662",
+    en: { nummer: "+30 2311 768203", link: "tel:+302311768203",
           hint: "[Greek landline rates]",
           zeit: "Mon - Fri 10 a.m. - 6 p.m." },
-    el: { nummer: "2311 181662",     link: "tel:+302311181662",
+    el: { nummer: "+30 2311 768203",     link: "tel:+302311768203",
           hint: "[χρέωση ελληνικού σταθερού]",
           zeit: "Δε - Πα 10:00 - 18:00" }
   };
