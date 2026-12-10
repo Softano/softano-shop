@@ -51,15 +51,15 @@
   var LF = {
     Retail:  { zustand: "Neu",       akt: "Online",     chip: { de: "Retail \u00b7 Vollversion",   en: "Retail \u00b7 full version",   el: "Retail \u00b7 \u03c0\u03bb\u03ae\u03c1\u03b7\u03c2 \u03ad\u03ba\u03b4\u03bf\u03c3\u03b7" },
                ltyp: { de: "Retail",           en: "Retail",           el: "Retail" } },
-    CSP:     { zustand: "Neu",       akt: "Admin Center", chip: { de: "Volumenlizenz \u00b7 CSP",  en: "Volume licence \u00b7 CSP",    el: "\u0386\u03b4\u03b5\u03b9\u03b1 Volume \u00b7 CSP" },
+    CSP:     { zustand: "Neu",       akt: "Admin Center", chip: { de: "Volumenlizenz \u00b7 CSP",  en: "Volume license \u00b7 CSP",    el: "\u0386\u03b4\u03b5\u03b9\u03b1 Volume \u00b7 CSP" },
                ltyp: { de: "Volumen (CSP)",    en: "Volume (CSP)",     el: "Volume (CSP)" } },
     OEM:     { zustand: "Neu",       akt: "Online",     chip: { de: "OEM \u00b7 System Builder",   en: "OEM \u00b7 System Builder",    el: "OEM \u00b7 System Builder" },
                ltyp: { de: "OEM (System Builder)", en: "OEM (System Builder)", el: "OEM (System Builder)" } },
-    Volumen: { zustand: "Pre-Owned", akt: "MAK / KMS",  chip: { de: "Volumenlizenz \u00b7 MAK",    en: "Volume licence \u00b7 MAK",    el: "\u0386\u03b4\u03b5\u03b9\u03b1 Volume \u00b7 MAK" },
+    Volumen: { zustand: "Pre-Owned", akt: "MAK / KMS",  chip: { de: "Volumenlizenz \u00b7 MAK",    en: "Volume license \u00b7 MAK",    el: "\u0386\u03b4\u03b5\u03b9\u03b1 Volume \u00b7 MAK" },
                ltyp: { de: "Volumen (Pre-Owned)", en: "Volume (pre-owned)", el: "Volume (Pre-Owned)" } }
   };
   var T = {
-    perp: { de: "Dauerlizenz",  en: "Perpetual licence", el: "\u039c\u03cc\u03bd\u03b9\u03bc\u03b7 \u03ac\u03b4\u03b5\u03b9\u03b1" },
+    perp: { de: "Dauerlizenz",  en: "Perpetual license", el: "\u039c\u03cc\u03bd\u03b9\u03bc\u03b7 \u03ac\u03b4\u03b5\u03b9\u03b1" },
     mult: { de: "Mehrsprachig", en: "Multilingual",      el: "\u03a0\u03bf\u03bb\u03cd\u03b3\u03bb\u03c9\u03c3\u03c3\u03bf" },
     bits: { de: "64-Bit",       en: "64-bit",            el: "64-bit" },
     newB: { de: "Neu",          en: "New",               el: "\u039d\u03ad\u03b1" },

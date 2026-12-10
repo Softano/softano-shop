@@ -126,7 +126,7 @@
   /* ---- Zertifikat-Hinweis, nur bei Pre-Owned (v14) ---- */
   var CERT = {
     de: "Inkl. Lizenz- und Löschungszertifikat",
-    en: "Incl. licence and deletion certificate",
+    en: "Incl. license and deletion certificate",
     el: "Πιστοποιητικό άδειας & διαγραφής"
   };
 
@@ -1096,10 +1096,10 @@
                 "keine Schätzung und kein fremder Marktpreis.",
           knopf: "CSP-Lizenz ansehen" },
     en: { titel: "The struck-through price is our CSP price",
-          fuss: "The same software new as a CSP perpetual licence, available in the Softano shop. " +
+          fuss: "The same software new as a CSP perpetual license, available in the Softano shop. " +
                 "The struck-through amount above is the price of this very item — " +
                 "not an estimate and not a third-party market price.",
-          knopf: "View CSP licence" },
+          knopf: "View CSP license" },
     el: { titel: "Η διαγραμμένη τιμή είναι η δική μας τιμή CSP",
           fuss: "Το ίδιο προϊόν διατίθεται και ως καινούργια μόνιμη άδεια χρήσης CSP " +
                 "στο κατάστημά μας. Η διαγραμμένη τιμή δεν είναι εκτίμηση ούτε τιμή " +

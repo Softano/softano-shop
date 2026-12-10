@@ -441,7 +441,7 @@
           var vr = (val(a, [VARIANT[lg], VARIANT.en]) || "").toLowerCase();
           for (var k = 0; k < set.length; k++) {
             var v = val(a, set[k]);
-            if (!v || seen[v]) continue;   /* Licence channel == Lizenzform */
+            if (!v || seen[v]) continue;   /* License channel == Lizenzform */
             seen[v] = 1;
 
             /* Chips, deren Wert bereits im Titel steht, weglassen. Bei

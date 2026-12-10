@@ -86,12 +86,12 @@ REGEL = {'Windows Server': {'mindestens': 16, 'grundlizenz': True},
 def _menge(m):
     """Stueckzahl eines Bausteins: Kerne, Nutzer oder Geraete.
 
-    Erst das Merkmal 'Licence quantity' (bei 115 von 131 gepflegt), sonst die
+    Erst das Merkmal 'License quantity' (bei 115 von 131 gepflegt), sonst die
     'Variant' - dort steht sie als 'Standard - 24-Core' oder
     'Datacenter - 16-Core Add-On'. Bleibt beides leer, ist es eine Sonderform
     (Essentials, SQL Server im Server+CAL-Modell) und wird als solche gefuehrt.
     """
-    t = m.get('Licence quantity') or ''
+    t = m.get('License quantity') or ''
     g = _MENGE.search(t)
     if g:
         return int(g.group(1))
@@ -147,11 +147,20 @@ def _art(m, hergeleitet):
 
 def baustein(p):
     m = {a.get('name'): a.get('value') for a in (p.get('attributes') or [])}
+    # Beide Schreibweisen nebeneinander fuehren. Die Merkmale heissen seit
+    # Dezember 2026 'License ...'; aeltere Staende und fremde Importe koennen
+    # noch 'Licence ...' tragen. So findet jede Abfrage ihren Wert, egal
+    # welche Schreibweise gerade im Laden steht.
+    for _k in list(m):
+        if _k and 'Licence' in _k:
+            m.setdefault(_k.replace('Licence', 'License'), m[_k])
+        elif _k and 'License' in _k:
+            m.setdefault(_k.replace('License', 'Licence'), m[_k])
     if m.get('Manufacturer') != 'Microsoft':
         return None
     hergeleitet = []
     menge = _menge(m)
-    if menge is not None and not m.get('Licence quantity'):
+    if menge is not None and not m.get('License quantity'):
         hergeleitet.append('Menge')
     variante = m.get('Variant') or ''
     edition, _ = _edition(m, hergeleitet)
@@ -166,7 +175,7 @@ def baustein(p):
         'streichpreis_netto': (round(float(p['compareToPrice']) / (1 + MWST), 2)
                                if p.get('compareToPrice') else None),
         'zustand': 'gebraucht' if m.get('Condition') == 'Pre-Owned' else 'neu',
-        'kanal': m.get('Licence channel') or '',
+        'kanal': m.get('License channel') or '',
         'familie': familie,
         'version': m.get('Version') or '',
         'edition': edition,

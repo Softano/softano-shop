@@ -3750,32 +3750,32 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
        848628563 = SQL 2025 Standard Edition Retail + 10 CALs (32200)
        841678676 = SQL 2025 Standard Edition Volume            (33200)
        841678427 = SQL 2022 Standard Edition Volume            (33230)
-       841678436 = WS 2025 Standard 16-Core Licence             (33000)
+       841678436 = WS 2025 Standard 16-Core License             (33000)
        841678179 = WS 2025 Standard 2-Core Add-On Additional Li (33010)
        880325810 = WS 2025 Standard 4-Core Add-On Additional Li (33012)
        841678680 = WS 2025 Standard 16-Core Add-On Additional L (33014)
-       841678687 = WS 2025 Datacenter 16-Core Licence           (33030)
+       841678687 = WS 2025 Datacenter 16-Core License           (33030)
        841678175 = WS 2025 Datacenter 2-Core Add-On Additional  (33040)
        880325811 = WS 2025 Datacenter 4-Core Add-On Additional  (33042)
        841678686 = WS 2025 Datacenter 16-Core Add-On Additional (33044)
-       841678435 = WS 2022 Standard 16-Core Licence             (33100)
+       841678435 = WS 2022 Standard 16-Core License             (33100)
        841678425 = WS 2022 Standard 2-Core Add-On Additional Li (33110)
        880281462 = WS 2022 Standard 4-Core Add-On Additional Li (33112)
        841678428 = WS 2022 Standard 16-Core Add-On Additional L (33114)
-       841678432 = WS 2022 Datacenter 16-Core Licence           (33130)
+       841678432 = WS 2022 Datacenter 16-Core License           (33130)
        841678431 = WS 2022 Datacenter 2-Core Add-On Additional  (33140)
        880325812 = WS 2022 Datacenter 4-Core Add-On Additional  (33142)
        841678683 = WS 2022 Datacenter 16-Core Add-On Additional (33144)
-       841678183 = WS 2019 Standard 16-Core Licence             (33150)
+       841678183 = WS 2019 Standard 16-Core License             (33150)
        841678177 = WS 2019 Standard 2-Core Add-On Additional Li (33160)
        880281463 = WS 2019 Standard 4-Core Add-On Additional Li (33162)
        841678433 = WS 2019 Standard 16-Core Add-On Additional L (33164)
-       841678690 = WS 2019 Datacenter 16-Core Licence           (33180)
+       841678690 = WS 2019 Datacenter 16-Core License           (33180)
        841678689 = WS 2019 Datacenter 2-Core Add-On Additional  (33190)
        880317065 = WS 2019 Datacenter 4-Core Add-On Additional  (33192)
        841678423 = WS 2019 Datacenter 16-Core Add-On Additional (33194)
-       841678684 = SQL 2025 Standard 2-Core Licence             (33210)
-       841678678 = SQL 2022 Standard 2-Core Licence             (33240)
+       841678684 = SQL 2025 Standard 2-Core License             (33210)
+       841678678 = SQL 2022 Standard 2-Core License             (33240)
    PFLEGEHINWEIS: Das Band haengt an der PRODUKTNUMMER, nicht an der
    Kategorie — ein ausgezeichnetes Produkt traegt es in JEDER Kategorie,
    in der es auftaucht. Deshalb bewusst sparsam: vier Office-Produkte
@@ -4072,7 +4072,7 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
    (v) ZWEITE PILLE "UPGRADE" AUF DER KACHEL
 
    Die Kanal-Pille ("Volume", "OEM", "Retail") baut softano_cat_cards.js
-   aus dem Merkmal "Licence channel". Eine zweite Pille kommt hier per
+   aus dem Merkmal "License channel". Eine zweite Pille kommt hier per
    CSS dazu, damit der Kunde schon in der Uebersicht sieht, dass es eine
    Upgrade-Lizenz ist - und nicht erst nach dem Kauf.
 

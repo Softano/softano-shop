@@ -112,7 +112,7 @@
            ["Geprüfte Lizenzen",         "Rechtssicher und auditkonform"]],
       en: [["Free licensing advice", "Thorough and vendor-independent"],
            ["Digital delivery",      "License key and certificate by e-mail"],
-           ["Verified licences",     "Legally sound and audit-compliant"]],
+           ["Verified licenses",     "Legally sound and audit-compliant"]],
       el: [["Δωρεάν συμβουλές αδειοδότησης", "Αναλυτικά και ανεξάρτητα"],
            ["Ψηφιακή παράδοση",              "Κλειδί και πιστοποιητικό με e-mail"],
            ["Ελεγμένες άδειες",              "Νομικά ασφαλείς και ελεγχόμενες"]]
@@ -130,8 +130,8 @@
            ["Digitale Lieferung",        "Rechnung und Lizenznachweis per E-Mail"],
            ["Geprüfte Lizenzen",         "Rechtssicher und auditkonform"]],
       en: [["Free licensing advice", "Thorough and vendor-independent"],
-           ["Digital delivery",      "Invoice and proof of licence by e-mail"],
-           ["Verified licences",     "Legally sound and audit-compliant"]],
+           ["Digital delivery",      "Invoice and proof of license by e-mail"],
+           ["Verified licenses",     "Legally sound and audit-compliant"]],
       el: [["Δωρεάν συμβουλές αδειοδότησης", "Αναλυτικά και ανεξάρτητα"],
            ["Ψηφιακή παράδοση",              "Τιμολόγιο και αποδεικτικό άδειας χρήσης με e-mail"],
            ["Ελεγμένες άδειες",              "Νομικά ασφαλείς και ελεγχόμενες"]]
@@ -151,7 +151,7 @@
       de: [["Kostenlose Projektberatung", "Hardware und Lizenzen aus einer Hand"],
            ["Abgestimmt konfiguriert",    "Passend zum geplanten Einsatzzweck"],
            ["Rechtssichere Lizenzierung", "Auditkonform dokumentiert"]],
-      en: [["Free project advice",     "Hardware and licences from one source"],
+      en: [["Free project advice",     "Hardware and licenses from one source"],
            ["Configured to purpose",   "Matched to the intended workload"],
            ["Compliant licensing",     "Documented and audit-ready"]],
       el: [["Δωρεάν συμβουλές έργου",   "Εξοπλισμός και άδειες από μία πηγή"],
