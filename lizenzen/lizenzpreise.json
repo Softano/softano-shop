@@ -17,6 +17,7 @@
 "bausteine": [
 {
 "sku": "30000",
+"id": 828238879,
 "preis": 1599.95,
 "preis_netto": 1290.28,
 "streichpreis": null,
@@ -40,6 +41,7 @@
 },
 {
 "sku": "30010",
+"id": 828238876,
 "preis": 197.95,
 "preis_netto": 159.64,
 "streichpreis": null,
@@ -63,6 +65,7 @@
 },
 {
 "sku": "30014",
+"id": 828240631,
 "preis": 1599.95,
 "preis_netto": 1290.28,
 "streichpreis": null,
@@ -86,6 +89,7 @@
 },
 {
 "sku": "30020",
+"id": 828238392,
 "preis": 379.95,
 "preis_netto": 306.41,
 "streichpreis": null,
@@ -109,6 +113,7 @@
 },
 {
 "sku": "30030",
+"id": 828240634,
 "preis": 8729.95,
 "preis_netto": 7040.28,
 "streichpreis": null,
@@ -132,6 +137,7 @@
 },
 {
 "sku": "30040",
+"id": 828238390,
 "preis": 1087.95,
 "preis_netto": 877.38,
 "streichpreis": null,
@@ -155,6 +161,7 @@
 },
 {
 "sku": "30044",
+"id": 828240633,
 "preis": 8729.95,
 "preis_netto": 7040.28,
 "streichpreis": null,
@@ -178,6 +185,7 @@
 },
 {
 "sku": "30120",
+"id": 828240617,
 "preis": 329.95,
 "preis_netto": 266.09,
 "streichpreis": null,
@@ -201,6 +209,7 @@
 },
 {
 "sku": "30170",
+"id": 828238386,
 "preis": 239.95,
 "preis_netto": 193.51,
 "streichpreis": null,
@@ -224,6 +233,7 @@
 },
 {
 "sku": "30200",
+"id": 828238859,
 "preis": 1257.95,
 "preis_netto": 1014.48,
 "streichpreis": null,
@@ -247,6 +257,7 @@
 },
 {
 "sku": "30210",
+"id": 828238858,
 "preis": 5029.95,
 "preis_netto": 4056.41,
 "streichpreis": null,
@@ -270,6 +281,7 @@
 },
 {
 "sku": "30220",
+"id": 828238857,
 "preis": 6999.95,
 "preis_netto": 5645.12,
 "streichpreis": 14999.95,
@@ -293,6 +305,7 @@
 },
 {
 "sku": "30290",
+"id": 828238863,
 "preis": 64.95,
 "preis_netto": 52.38,
 "streichpreis": null,
@@ -316,6 +329,7 @@
 },
 {
 "sku": "30291",
+"id": 841678697,
 "preis": 229.95,
 "preis_netto": 185.44,
 "streichpreis": null,
@@ -339,6 +353,7 @@
 },
 {
 "sku": "30292",
+"id": 841678185,
 "preis": 459.95,
 "preis_netto": 370.93,
 "streichpreis": null,
@@ -362,6 +377,7 @@
 },
 {
 "sku": "30300",
+"id": 828238374,
 "preis": 49.95,
 "preis_netto": 40.28,
 "streichpreis": null,
@@ -385,6 +401,7 @@
 },
 {
 "sku": "30301",
+"id": 841678694,
 "preis": 189.95,
 "preis_netto": 153.19,
 "streichpreis": null,
@@ -408,6 +425,7 @@
 },
 {
 "sku": "30302",
+"id": 841678191,
 "preis": 349.95,
 "preis_netto": 282.22,
 "streichpreis": null,
@@ -431,6 +449,7 @@
 },
 {
 "sku": "30410",
+"id": 828238875,
 "preis": 289.95,
 "preis_netto": 233.83,
 "streichpreis": null,
@@ -454,6 +473,7 @@
 },
 {
 "sku": "30420",
+"id": 828238867,
 "preis": 289.95,
 "preis_netto": 233.83,
 "streichpreis": null,
@@ -477,6 +497,7 @@
 },
 {
 "sku": "31000",
+"id": 841678454,
 "preis": 1079.95,
 "preis_netto": 870.93,
 "streichpreis": null,
@@ -500,6 +521,7 @@
 },
 {
 "sku": "31005",
+"id": 841678198,
 "preis": 1629.95,
 "preis_netto": 1314.48,
 "streichpreis": null,
@@ -523,6 +545,7 @@
 },
 {
 "sku": "31010",
+"id": 841678446,
 "preis": 132.95,
 "preis_netto": 107.22,
 "streichpreis": null,
@@ -546,6 +569,7 @@
 },
 {
 "sku": "31012",
+"id": 841678193,
 "preis": 264.95,
 "preis_netto": 213.67,
 "streichpreis": null,
@@ -569,6 +593,7 @@
 },
 {
 "sku": "31014",
+"id": 841678192,
 "preis": 1079.95,
 "preis_netto": 870.93,
 "streichpreis": null,
@@ -592,6 +617,7 @@
 },
 {
 "sku": "31030",
+"id": 841678449,
 "preis": 5579.95,
 "preis_netto": 4499.96,
 "streichpreis": null,
@@ -615,6 +641,7 @@
 },
 {
 "sku": "31035",
+"id": 841678197,
 "preis": 7869.95,
 "preis_netto": 6346.73,
 "streichpreis": null,
@@ -638,6 +665,7 @@
 },
 {
 "sku": "31040",
+"id": 841678443,
 "preis": 697.95,
 "preis_netto": 562.86,
 "streichpreis": null,
@@ -661,6 +689,7 @@
 },
 {
 "sku": "31042",
+"id": 841678702,
 "preis": 1384.95,
 "preis_netto": 1116.9,
 "streichpreis": null,
@@ -684,6 +713,7 @@
 },
 {
 "sku": "31044",
+"id": 841678200,
 "preis": 5579.95,
 "preis_netto": 4499.96,
 "streichpreis": null,
@@ -707,6 +737,7 @@
 },
 {
 "sku": "31100",
+"id": 841678703,
 "preis": 989.95,
 "preis_netto": 798.35,
 "streichpreis": null,
@@ -730,6 +761,7 @@
 },
 {
 "sku": "31105",
+"id": 841678698,
 "preis": 1509.95,
 "preis_netto": 1217.7,
 "streichpreis": null,
@@ -753,6 +785,7 @@
 },
 {
 "sku": "31110",
+"id": 841678196,
 "preis": 122.95,
 "preis_netto": 99.15,
 "streichpreis": null,
@@ -776,6 +809,7 @@
 },
 {
 "sku": "31112",
+"id": 841678453,
 "preis": 243.95,
 "preis_netto": 196.73,
 "streichpreis": null,
@@ -799,6 +833,7 @@
 },
 {
 "sku": "31114",
+"id": 841678695,
 "preis": 989.95,
 "preis_netto": 798.35,
 "streichpreis": null,
@@ -822,6 +857,7 @@
 },
 {
 "sku": "31130",
+"id": 841678201,
 "preis": 4849.95,
 "preis_netto": 3911.25,
 "streichpreis": null,
@@ -845,6 +881,7 @@
 },
 {
 "sku": "31135",
+"id": 841678701,
 "preis": 7149.95,
 "preis_netto": 5766.09,
 "streichpreis": null,
@@ -868,6 +905,7 @@
 },
 {
 "sku": "31140",
+"id": 841678189,
 "preis": 602.95,
 "preis_netto": 486.25,
 "streichpreis": null,
@@ -891,6 +929,7 @@
 },
 {
 "sku": "31142",
+"id": 841678451,
 "preis": 1204.95,
 "preis_netto": 971.73,
 "streichpreis": null,
@@ -914,6 +953,7 @@
 },
 {
 "sku": "31144",
+"id": 841678452,
 "preis": 4849.95,
 "preis_netto": 3911.25,
 "streichpreis": null,
@@ -937,6 +977,7 @@
 },
 {
 "sku": "31150",
+"id": 841678709,
 "preis": 869.95,
 "preis_netto": 701.57,
 "streichpreis": null,
@@ -960,6 +1001,7 @@
 },
 {
 "sku": "31155",
+"id": 841678178,
 "preis": 1304.95,
 "preis_netto": 1052.38,
 "streichpreis": null,
@@ -983,6 +1025,7 @@
 },
 {
 "sku": "31160",
+"id": 841678426,
 "preis": 108.95,
 "preis_netto": 87.86,
 "streichpreis": null,
@@ -1006,6 +1049,7 @@
 },
 {
 "sku": "31162",
+"id": 841678424,
 "preis": 214.95,
 "preis_netto": 173.35,
 "streichpreis": null,
@@ -1029,6 +1073,7 @@
 },
 {
 "sku": "31164",
+"id": 841678181,
 "preis": 869.95,
 "preis_netto": 701.57,
 "streichpreis": null,
@@ -1052,6 +1097,7 @@
 },
 {
 "sku": "31180",
+"id": 841678682,
 "preis": 3899.95,
 "preis_netto": 3145.12,
 "streichpreis": null,
@@ -1075,6 +1121,7 @@
 },
 {
 "sku": "31185",
+"id": 841678677,
 "preis": 5849.95,
 "preis_netto": 4717.7,
 "streichpreis": null,
@@ -1098,6 +1145,7 @@
 },
 {
 "sku": "31190",
+"id": 841678681,
 "preis": 482.95,
 "preis_netto": 389.48,
 "streichpreis": null,
@@ -1121,6 +1169,7 @@
 },
 {
 "sku": "31192",
+"id": 841678180,
 "preis": 964.95,
 "preis_netto": 778.19,
 "streichpreis": null,
@@ -1144,6 +1193,7 @@
 },
 {
 "sku": "31194",
+"id": 841678176,
 "preis": 3899.95,
 "preis_netto": 3145.12,
 "streichpreis": null,
@@ -1167,6 +1217,7 @@
 },
 {
 "sku": "31230",
+"id": 828238864,
 "preis": 759.95,
 "preis_netto": 612.86,
 "streichpreis": null,
@@ -1190,6 +1241,7 @@
 },
 {
 "sku": "31240",
+"id": 828240625,
 "preis": 3899.95,
 "preis_netto": 3145.12,
 "streichpreis": null,
@@ -1213,6 +1265,7 @@
 },
 {
 "sku": "31310",
+"id": 828238380,
 "preis": 44.95,
 "preis_netto": 36.25,
 "streichpreis": null,
@@ -1236,6 +1289,7 @@
 },
 {
 "sku": "31311",
+"id": 841678699,
 "preis": 217.95,
 "preis_netto": 175.77,
 "streichpreis": null,
@@ -1259,6 +1313,7 @@
 },
 {
 "sku": "31312",
+"id": 841678441,
 "preis": 379.95,
 "preis_netto": 306.41,
 "streichpreis": null,
@@ -1282,6 +1337,7 @@
 },
 {
 "sku": "31320",
+"id": 828238870,
 "preis": 39.95,
 "preis_netto": 32.22,
 "streichpreis": null,
@@ -1305,6 +1361,7 @@
 },
 {
 "sku": "31321",
+"id": 841678190,
 "preis": 193.95,
 "preis_netto": 156.41,
 "streichpreis": null,
@@ -1328,6 +1385,7 @@
 },
 {
 "sku": "31322",
+"id": 841678187,
 "preis": 339.95,
 "preis_netto": 274.15,
 "streichpreis": null,
@@ -1351,6 +1409,7 @@
 },
 {
 "sku": "31330",
+"id": 828240623,
 "preis": 34.95,
 "preis_netto": 28.19,
 "streichpreis": null,
@@ -1374,6 +1433,7 @@
 },
 {
 "sku": "31331",
+"id": 841678447,
 "preis": 149.95,
 "preis_netto": 120.93,
 "streichpreis": null,
@@ -1397,6 +1457,7 @@
 },
 {
 "sku": "31332",
+"id": 841678444,
 "preis": 279.95,
 "preis_netto": 225.77,
 "streichpreis": null,
@@ -1420,6 +1481,7 @@
 },
 {
 "sku": "31340",
+"id": 828238866,
 "preis": 34.95,
 "preis_netto": 28.19,
 "streichpreis": null,
@@ -1443,6 +1505,7 @@
 },
 {
 "sku": "31341",
+"id": 841678184,
 "preis": 129.95,
 "preis_netto": 104.8,
 "streichpreis": null,
@@ -1466,6 +1529,7 @@
 },
 {
 "sku": "31342",
+"id": 841678186,
 "preis": 249.95,
 "preis_netto": 201.57,
 "streichpreis": null,
@@ -1489,6 +1553,7 @@
 },
 {
 "sku": "31350",
+"id": 828240622,
 "preis": 219.95,
 "preis_netto": 177.38,
 "streichpreis": null,
@@ -1512,6 +1577,7 @@
 },
 {
 "sku": "31351",
+"id": 841678693,
 "preis": 1066.95,
 "preis_netto": 860.44,
 "streichpreis": null,
@@ -1535,6 +1601,7 @@
 },
 {
 "sku": "31352",
+"id": 841678448,
 "preis": 2089.95,
 "preis_netto": 1685.44,
 "streichpreis": null,
@@ -1558,6 +1625,7 @@
 },
 {
 "sku": "31353",
+"id": 841678691,
 "preis": 10227.95,
 "preis_netto": 8248.35,
 "streichpreis": null,
@@ -1581,6 +1649,7 @@
 },
 {
 "sku": "31360",
+"id": 828240626,
 "preis": 219.95,
 "preis_netto": 177.38,
 "streichpreis": null,
@@ -1604,6 +1673,7 @@
 },
 {
 "sku": "31361",
+"id": 841678692,
 "preis": 1066.95,
 "preis_netto": 860.44,
 "streichpreis": null,
@@ -1627,6 +1697,7 @@
 },
 {
 "sku": "31362",
+"id": 841678700,
 "preis": 2089.95,
 "preis_netto": 1685.44,
 "streichpreis": null,
@@ -1650,6 +1721,7 @@
 },
 {
 "sku": "31363",
+"id": 841678706,
 "preis": 10227.95,
 "preis_netto": 8248.35,
 "streichpreis": null,
@@ -1673,6 +1745,7 @@
 },
 {
 "sku": "31370",
+"id": 828238872,
 "preis": 179.95,
 "preis_netto": 145.12,
 "streichpreis": null,
@@ -1696,6 +1769,7 @@
 },
 {
 "sku": "31371",
+"id": 841678704,
 "preis": 872.95,
 "preis_netto": 703.99,
 "streichpreis": null,
@@ -1719,6 +1793,7 @@
 },
 {
 "sku": "31372",
+"id": 841678195,
 "preis": 1709.95,
 "preis_netto": 1378.99,
 "streichpreis": null,
@@ -1742,6 +1817,7 @@
 },
 {
 "sku": "31373",
+"id": 841678707,
 "preis": 8367.95,
 "preis_netto": 6748.35,
 "streichpreis": null,
@@ -1765,6 +1841,7 @@
 },
 {
 "sku": "31380",
+"id": 828240621,
 "preis": 179.95,
 "preis_netto": 145.12,
 "streichpreis": null,
@@ -1788,6 +1865,7 @@
 },
 {
 "sku": "31381",
+"id": 841678194,
 "preis": 872.95,
 "preis_netto": 703.99,
 "streichpreis": null,
@@ -1811,6 +1889,7 @@
 },
 {
 "sku": "31382",
+"id": 841678188,
 "preis": 1709.95,
 "preis_netto": 1378.99,
 "streichpreis": null,
@@ -1834,6 +1913,7 @@
 },
 {
 "sku": "31383",
+"id": 841678696,
 "preis": 8367.95,
 "preis_netto": 6748.35,
 "streichpreis": null,
@@ -1857,6 +1937,7 @@
 },
 {
 "sku": "31430",
+"id": 828238871,
 "preis": 259.95,
 "preis_netto": 209.64,
 "streichpreis": null,
@@ -1880,6 +1961,7 @@
 },
 {
 "sku": "31440",
+"id": 828238387,
 "preis": 259.95,
 "preis_netto": 209.64,
 "streichpreis": null,
@@ -1903,6 +1985,7 @@
 },
 {
 "sku": "32200",
+"id": 848628563,
 "preis": 2199.95,
 "preis_netto": 1774.15,
 "streichpreis": null,
@@ -1926,6 +2009,7 @@
 },
 {
 "sku": "33000",
+"id": 841678436,
 "preis": 729.95,
 "preis_netto": 588.67,
 "streichpreis": 1499.95,
@@ -1949,6 +2033,7 @@
 },
 {
 "sku": "33010",
+"id": 841678179,
 "preis": 89.95,
 "preis_netto": 72.54,
 "streichpreis": 159.95,
@@ -1972,6 +2057,7 @@
 },
 {
 "sku": "33012",
+"id": 880325810,
 "preis": 179.95,
 "preis_netto": 145.12,
 "streichpreis": 269.95,
@@ -1995,6 +2081,7 @@
 },
 {
 "sku": "33014",
+"id": 841678680,
 "preis": 729.95,
 "preis_netto": 588.67,
 "streichpreis": 1499.95,
@@ -2018,6 +2105,7 @@
 },
 {
 "sku": "33030",
+"id": 841678687,
 "preis": 2899.95,
 "preis_netto": 2338.67,
 "streichpreis": 8629.95,
@@ -2041,6 +2129,7 @@
 },
 {
 "sku": "33040",
+"id": 841678175,
 "preis": 359.95,
 "preis_netto": 290.28,
 "streichpreis": 1074.95,
@@ -2064,6 +2153,7 @@
 },
 {
 "sku": "33042",
+"id": 880325811,
 "preis": 719.95,
 "preis_netto": 580.6,
 "streichpreis": 2149.95,
@@ -2087,6 +2177,7 @@
 },
 {
 "sku": "33044",
+"id": 841678686,
 "preis": 2899.95,
 "preis_netto": 2338.67,
 "streichpreis": 8629.95,
@@ -2110,6 +2201,7 @@
 },
 {
 "sku": "33100",
+"id": 841678435,
 "preis": 599.95,
 "preis_netto": 483.83,
 "streichpreis": 1419.95,
@@ -2133,6 +2225,7 @@
 },
 {
 "sku": "33110",
+"id": 841678425,
 "preis": 74.95,
 "preis_netto": 60.44,
 "streichpreis": 179.95,
@@ -2156,6 +2249,7 @@
 },
 {
 "sku": "33112",
+"id": 880281462,
 "preis": 148.95,
 "preis_netto": 120.12,
 "streichpreis": 359.95,
@@ -2179,6 +2273,7 @@
 },
 {
 "sku": "33114",
+"id": 841678428,
 "preis": 599.95,
 "preis_netto": 483.83,
 "streichpreis": 1419.95,
@@ -2202,6 +2297,7 @@
 },
 {
 "sku": "33130",
+"id": 841678432,
 "preis": 2399.95,
 "preis_netto": 1935.44,
 "streichpreis": 7839.95,
@@ -2225,6 +2321,7 @@
 },
 {
 "sku": "33140",
+"id": 841678431,
 "preis": 299.95,
 "preis_netto": 241.9,
 "streichpreis": 979.95,
@@ -2248,6 +2345,7 @@
 },
 {
 "sku": "33142",
+"id": 880325812,
 "preis": 599.95,
 "preis_netto": 483.83,
 "streichpreis": 1959.95,
@@ -2271,6 +2369,7 @@
 },
 {
 "sku": "33144",
+"id": 841678683,
 "preis": 2399.95,
 "preis_netto": 1935.44,
 "streichpreis": 7839.95,
@@ -2294,6 +2393,7 @@
 },
 {
 "sku": "33150",
+"id": 841678183,
 "preis": 449.95,
 "preis_netto": 362.86,
 "streichpreis": 1299.95,
@@ -2317,6 +2417,7 @@
 },
 {
 "sku": "33160",
+"id": 841678177,
 "preis": 47.95,
 "preis_netto": 38.67,
 "streichpreis": 58.95,
@@ -2340,6 +2441,7 @@
 },
 {
 "sku": "33162",
+"id": 880281463,
 "preis": 94.95,
 "preis_netto": 76.57,
 "streichpreis": 119.95,
@@ -2363,6 +2465,7 @@
 },
 {
 "sku": "33164",
+"id": 841678433,
 "preis": 449.95,
 "preis_netto": 362.86,
 "streichpreis": 1299.95,
@@ -2386,6 +2489,7 @@
 },
 {
 "sku": "33180",
+"id": 841678690,
 "preis": 1779.95,
 "preis_netto": 1435.44,
 "streichpreis": 5799.95,
@@ -2409,6 +2513,7 @@
 },
 {
 "sku": "33190",
+"id": 841678689,
 "preis": 219.95,
 "preis_netto": 177.38,
 "streichpreis": 724.95,
@@ -2432,6 +2537,7 @@
 },
 {
 "sku": "33192",
+"id": 880317065,
 "preis": 438.95,
 "preis_netto": 353.99,
 "streichpreis": 1447.95,
@@ -2455,6 +2561,7 @@
 },
 {
 "sku": "33194",
+"id": 841678423,
 "preis": 1779.95,
 "preis_netto": 1435.44,
 "streichpreis": 5799.95,
@@ -2478,6 +2585,7 @@
 },
 {
 "sku": "33200",
+"id": 841678676,
 "preis": 849.95,
 "preis_netto": 685.44,
 "streichpreis": 1257.95,
@@ -2501,6 +2609,7 @@
 },
 {
 "sku": "33210",
+"id": 841678684,
 "preis": 3499.95,
 "preis_netto": 2822.54,
 "streichpreis": 5029.95,
@@ -2524,6 +2633,7 @@
 },
 {
 "sku": "33220",
+"id": 841678685,
 "preis": 6999.95,
 "preis_netto": 5645.12,
 "streichpreis": 19280.95,
@@ -2547,6 +2657,7 @@
 },
 {
 "sku": "33230",
+"id": 841678427,
 "preis": 549.95,
 "preis_netto": 443.51,
 "streichpreis": 759.95,
@@ -2570,6 +2681,7 @@
 },
 {
 "sku": "33240",
+"id": 841678678,
 "preis": 2399.95,
 "preis_netto": 1935.44,
 "streichpreis": 3899.95,
@@ -2593,6 +2705,7 @@
 },
 {
 "sku": "33250",
+"id": 841678174,
 "preis": 5499.95,
 "preis_netto": 4435.44,
 "streichpreis": null,
@@ -2616,6 +2729,7 @@
 },
 {
 "sku": "33260",
+"id": 841678439,
 "preis": 459.95,
 "preis_netto": 370.93,
 "streichpreis": 629.95,
@@ -2639,6 +2753,7 @@
 },
 {
 "sku": "33270",
+"id": 841678438,
 "preis": 1899.95,
 "preis_netto": 1532.22,
 "streichpreis": 2849.95,
@@ -2662,6 +2777,7 @@
 },
 {
 "sku": "33280",
+"id": 841678429,
 "preis": 2470.95,
 "preis_netto": 1992.7,
 "streichpreis": 3799.95,
@@ -2685,6 +2801,7 @@
 },
 {
 "sku": "33290",
+"id": 880281288,
 "preis": 39.95,
 "preis_netto": 32.22,
 "streichpreis": 64.95,
@@ -2708,6 +2825,7 @@
 },
 {
 "sku": "33291",
+"id": 880269479,
 "preis": 179.95,
 "preis_netto": 145.12,
 "streichpreis": 229.95,
@@ -2731,6 +2849,7 @@
 },
 {
 "sku": "33292",
+"id": 880269480,
 "preis": 339.95,
 "preis_netto": 274.15,
 "streichpreis": 459.95,
@@ -2754,6 +2873,7 @@
 },
 {
 "sku": "33300",
+"id": 880269481,
 "preis": 34.95,
 "preis_netto": 28.19,
 "streichpreis": 49.95,
@@ -2777,6 +2897,7 @@
 },
 {
 "sku": "33301",
+"id": 880269482,
 "preis": 155.95,
 "preis_netto": 125.77,
 "streichpreis": 189.95,
@@ -2800,6 +2921,7 @@
 },
 {
 "sku": "33302",
+"id": 880270971,
 "preis": 296.95,
 "preis_netto": 239.48,
 "streichpreis": 349.95,
@@ -2823,6 +2945,7 @@
 },
 {
 "sku": "33310",
+"id": 880281366,
 "preis": 29.95,
 "preis_netto": 24.15,
 "streichpreis": 44.95,
@@ -2846,6 +2969,7 @@
 },
 {
 "sku": "33311",
+"id": 880270972,
 "preis": 134.95,
 "preis_netto": 108.83,
 "streichpreis": 217.95,
@@ -2869,6 +2993,7 @@
 },
 {
 "sku": "33312",
+"id": 880281367,
 "preis": 237.95,
 "preis_netto": 191.9,
 "streichpreis": 379.95,
@@ -2892,6 +3017,7 @@
 },
 {
 "sku": "33320",
+"id": 880269487,
 "preis": 27.95,
 "preis_netto": 22.54,
 "streichpreis": 39.95,
@@ -2915,6 +3041,7 @@
 },
 {
 "sku": "33321",
+"id": 880270978,
 "preis": 124.95,
 "preis_netto": 100.77,
 "streichpreis": 193.95,
@@ -2938,6 +3065,7 @@
 },
 {
 "sku": "33322",
+"id": 880270981,
 "preis": 237.95,
 "preis_netto": 191.9,
 "streichpreis": 339.95,
@@ -2961,6 +3089,7 @@
 },
 {
 "sku": "33330",
+"id": 880269494,
 "preis": 24.95,
 "preis_netto": 20.12,
 "streichpreis": 34.95,
@@ -2984,6 +3113,7 @@
 },
 {
 "sku": "33331",
+"id": 880281373,
 "preis": 112.95,
 "preis_netto": 91.09,
 "streichpreis": 149.95,
@@ -3007,6 +3137,7 @@
 },
 {
 "sku": "33332",
+"id": 880270982,
 "preis": 211.95,
 "preis_netto": 170.93,
 "streichpreis": 279.95,
@@ -3030,6 +3161,7 @@
 },
 {
 "sku": "33340",
+"id": 880269495,
 "preis": 22.95,
 "preis_netto": 18.51,
 "streichpreis": 34.95,
@@ -3053,6 +3185,7 @@
 },
 {
 "sku": "33341",
+"id": 880281374,
 "preis": 104.95,
 "preis_netto": 84.64,
 "streichpreis": 129.95,
@@ -3076,6 +3209,7 @@
 },
 {
 "sku": "33342",
+"id": 880269496,
 "preis": 199.95,
 "preis_netto": 161.25,
 "streichpreis": 249.95,
@@ -3099,6 +3233,7 @@
 },
 {
 "sku": "33350",
+"id": 880281375,
 "preis": 99.95,
 "preis_netto": 80.6,
 "streichpreis": 219.95,
@@ -3122,6 +3257,7 @@
 },
 {
 "sku": "33351",
+"id": 880281376,
 "preis": 449.95,
 "preis_netto": 362.86,
 "streichpreis": 1066.95,
@@ -3145,6 +3281,7 @@
 },
 {
 "sku": "33352",
+"id": 880269497,
 "preis": 849.95,
 "preis_netto": 685.44,
 "streichpreis": 2089.95,
@@ -3168,6 +3305,7 @@
 },
 {
 "sku": "33353",
+"id": 880270983,
 "preis": 3999.95,
 "preis_netto": 3225.77,
 "streichpreis": 10227.95,
@@ -3191,6 +3329,7 @@
 },
 {
 "sku": "33360",
+"id": 880270984,
 "preis": 99.95,
 "preis_netto": 80.6,
 "streichpreis": 219.95,
@@ -3214,6 +3353,7 @@
 },
 {
 "sku": "33361",
+"id": 880270985,
 "preis": 449.95,
 "preis_netto": 362.86,
 "streichpreis": 1066.95,
@@ -3237,6 +3377,7 @@
 },
 {
 "sku": "33362",
+"id": 880281377,
 "preis": 849.95,
 "preis_netto": 685.44,
 "streichpreis": 2089.95,
@@ -3260,6 +3401,7 @@
 },
 {
 "sku": "33363",
+"id": 880270986,
 "preis": 3999.95,
 "preis_netto": 3225.77,
 "streichpreis": 10227.95,
@@ -3283,6 +3425,7 @@
 },
 {
 "sku": "33370",
+"id": 880281378,
 "preis": 69.95,
 "preis_netto": 56.41,
 "streichpreis": 179.95,
@@ -3306,6 +3449,7 @@
 },
 {
 "sku": "33371",
+"id": 880281379,
 "preis": 314.95,
 "preis_netto": 253.99,
 "streichpreis": 872.95,
@@ -3329,6 +3473,7 @@
 },
 {
 "sku": "33372",
+"id": 880281380,
 "preis": 594.95,
 "preis_netto": 479.8,
 "streichpreis": 1709.95,
@@ -3352,6 +3497,7 @@
 },
 {
 "sku": "33373",
+"id": 880281381,
 "preis": 2798.95,
 "preis_netto": 2257.22,
 "streichpreis": 8367.95,
@@ -3375,6 +3521,7 @@
 },
 {
 "sku": "33380",
+"id": 880269498,
 "preis": 69.95,
 "preis_netto": 56.41,
 "streichpreis": 179.95,
@@ -3398,6 +3545,7 @@
 },
 {
 "sku": "33381",
+"id": 880270987,
 "preis": 314.95,
 "preis_netto": 253.99,
 "streichpreis": 872.95,
@@ -3421,6 +3569,7 @@
 },
 {
 "sku": "33382",
+"id": 880269499,
 "preis": 594.95,
 "preis_netto": 479.8,
 "streichpreis": 1709.95,
@@ -3444,6 +3593,7 @@
 },
 {
 "sku": "33383",
+"id": 880281382,
 "preis": 2798.95,
 "preis_netto": 2257.22,
 "streichpreis": 8367.95,
@@ -3467,6 +3617,7 @@
 },
 {
 "sku": "33390",
+"id": 880281383,
 "preis": 19.95,
 "preis_netto": 16.09,
 "streichpreis": null,
@@ -3490,6 +3641,7 @@
 },
 {
 "sku": "33391",
+"id": 880281384,
 "preis": 89.95,
 "preis_netto": 72.54,
 "streichpreis": null,
@@ -3513,6 +3665,7 @@
 },
 {
 "sku": "33392",
+"id": 880281385,
 "preis": 169.95,
 "preis_netto": 137.06,
 "streichpreis": null,
@@ -3536,6 +3689,7 @@
 },
 {
 "sku": "33393",
+"id": 880281386,
 "preis": 798.95,
 "preis_netto": 644.31,
 "streichpreis": null,
@@ -3559,6 +3713,7 @@
 },
 {
 "sku": "33400",
+"id": 880281387,
 "preis": 19.95,
 "preis_netto": 16.09,
 "streichpreis": null,
@@ -3582,6 +3737,7 @@
 },
 {
 "sku": "33401",
+"id": 880270988,
 "preis": 89.95,
 "preis_netto": 72.54,
 "streichpreis": null,
@@ -3605,6 +3761,7 @@
 },
 {
 "sku": "33402",
+"id": 880281388,
 "preis": 169.95,
 "preis_netto": 137.06,
 "streichpreis": null,
@@ -3628,6 +3785,7 @@
 },
 {
 "sku": "33403",
+"id": 880270989,
 "preis": 798.95,
 "preis_netto": 644.31,
 "streichpreis": null,
@@ -3651,6 +3809,7 @@
 },
 {
 "sku": "33410",
+"id": 841678430,
 "preis": 179.95,
 "preis_netto": 145.12,
 "streichpreis": 289.95,
@@ -3674,6 +3833,7 @@
 },
 {
 "sku": "33420",
+"id": 841678434,
 "preis": 179.95,
 "preis_netto": 145.12,
 "streichpreis": 289.95,
@@ -3697,6 +3857,7 @@
 },
 {
 "sku": "33430",
+"id": 841678688,
 "preis": 114.95,
 "preis_netto": 92.7,
 "streichpreis": 259.95,
@@ -3720,6 +3881,7 @@
 },
 {
 "sku": "33440",
+"id": 841678182,
 "preis": 114.95,
 "preis_netto": 92.7,
 "streichpreis": 259.95,
@@ -3743,6 +3905,7 @@
 },
 {
 "sku": "33450",
+"id": 841678679,
 "preis": 89.95,
 "preis_netto": 72.54,
 "streichpreis": null,
@@ -3766,6 +3929,7 @@
 },
 {
 "sku": "33460",
+"id": 841678437,
 "preis": 89.95,
 "preis_netto": 72.54,
 "streichpreis": null,

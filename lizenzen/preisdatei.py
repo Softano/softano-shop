@@ -168,6 +168,9 @@ def baustein(p):
     familie = m.get('Product family') or ''
     return {
         'sku': p['sku'],
+        # Die interne Ecwid-Nummer. Ecwid.Cart.addProduct() verlangt sie;
+        # die Artikelnummer (sku) nimmt es nicht an.
+        'id': p['id'],
         'preis': round(float(p['price']), 2),
         'preis_netto': round(float(p['price']) / (1 + MWST), 2),
         'streichpreis': (round(float(p['compareToPrice']), 2)
