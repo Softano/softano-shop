@@ -8,27 +8,310 @@
  * Zugriffslizenzen kannte die Tabelle ueberhaupt nicht, deshalb bot der
  * Rechner zu einer Pre-Owned-Empfehlung immer Neu-CALs an.
  *
- * Jetzt kommen die Preise aus derselben Quelle wie beim Hardware-
- * Konfigurator: lizenzpreise.json, erzeugt aus dem Katalog. Die Seite
- * kann damit nicht mehr veralten, und neue Artikel sind von selbst dabei.
+ * Jetzt kommt alles aus dem Repo: Aufbau, Stile, Texte, Logik - und die
+ * Preise aus lizenzpreise.json, derselben Quelle wie beim Hardware-
+ * Konfigurator. In Ecwid steht nur noch eine leere Huelle:
  *
- * Gerechnet wird NETTO. Der Laden fuehrt Bruttopreise (die griechische
- * MwSt. ist eingerechnet), deshalb nimmt diese Datei preis_netto.
+ *     <div id="sof-rechner"><\/div>
+ *     <script src=".../softano_basis.js"><\/script>
+ *     <script src=".../softano_srv.js"><\/script>
  *
- * Aufbau: Texte, dann diese Bruecke, dann die unveraenderte Oberflaeche
- * der alten Seite. Die Oberflaeche startet erst, wenn die Preise da sind.
+ * Damit veraltet die Seite nicht mehr, neue Artikel sind von selbst
+ * dabei, und eine Korrektur am Aussehen ist ein Push statt einer
+ * Operation am Seiteninhalt.
+ *
+ * Gerechnet und ausgewiesen wird NETTO. Der Laden fuehrt Bruttopreise
+ * (griechische MwSt. eingerechnet), deshalb nimmt diese Datei preis_netto.
+ *
+ * Aufbau dieser Datei: Huelle und Stile, dann die Bruecke zur Preisdatei,
+ * dann die Texte, dann die Oberflaeche. Die Oberflaeche startet erst,
+ * wenn die Preise da sind - lieber ein Hinweis als eine falsche Zahl.
  */
 (function () {
   "use strict";
 
   var BASIS = "https://cdn.jsdelivr.net/gh/Softano/softano-shop@952daf5/lizenzen/";
+  var WURZEL = "sof-rechner";
 
-  /* Kanalnamen des Katalogs auf die der Oberflaeche. Retail bleibt aussen
-     vor: die Oberflaeche kennt nur diese drei Spalten. */
+  /* ================================================================
+     Stile, die nur dieser Rechner braucht. Alles Gemeinsame steht in
+     softano_basis.js; hier steht nur, was die zwei Spalten, die
+     Empfehlung und die Vergleichskacheln ausmacht.
+     ================================================================ */
+  var STIL = [
+    '#sof-rechner{display:block;padding:4px 0 40px;container-type:inline-size;container-name:rx;}',
+
+    /* ---- Kopf ---- */
+    '#sof-rechner .rx-kopf{margin:0 0 22px;}',
+    '#sof-rechner .rx-schritte{list-style:none;display:grid;gap:10px;margin:20px 0 0;padding:0;',
+    '  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}',
+    '#sof-rechner .rx-schritte li{display:flex;gap:11px;align-items:flex-start;',
+    '  background:var(--weiss);border:1px solid var(--linie);border-radius:var(--radius-klein);',
+    '  padding:12px 13px;}',
+    '#sof-rechner .rx-schritte b{display:flex;align-items:center;justify-content:center;',
+    '  flex:0 0 22px;height:22px;border-radius:50%;background:var(--tuerkis-hell);',
+    '  color:var(--tuerkis-dunkel);font-size:12px;font-weight:700;}',
+    '#sof-rechner .rx-schritte .rx-s-text{min-width:0;}',
+    '#sof-rechner .rx-schritte strong{display:block;font-size:13.5px;font-weight:600;margin-bottom:2px;}',
+    '#sof-rechner .rx-schritte span{font-size:12.5px;color:var(--grau);line-height:1.45;}',
+    '#sof-rechner .rx-legende{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}',
+    '#sof-rechner .rx-legende span{display:inline-flex;align-items:center;gap:6px;font-size:12px;',
+    '  color:var(--grau);}',
+    '#sof-rechner .rx-legende i{width:8px;height:8px;border-radius:50%;flex:0 0 8px;}',
+    '#sof-rechner .rx-l-csp i{background:var(--blau);}',
+    '#sof-rechner .rx-l-oem i{background:var(--grau-hell);}',
+    '#sof-rechner .rx-l-vol i{background:var(--tuerkis);}',
+
+    /* ---- zwei Spalten ---- */
+    '#sof-rechner .rx-spalten{display:grid;gap:18px;align-items:start;',
+    '  grid-template-columns:minmax(0,7fr) minmax(0,5fr);}',
+    '#sof-rechner .rx-rechts{position:sticky;top:16px;}',
+
+    /* ---- Serverkarten ---- */
+    '#sof-rechner #servers{display:grid;gap:12px;}',
+    '#sof-rechner .srv{position:relative;background:var(--flaeche);border:1px solid var(--linie);',
+    '  border-radius:var(--radius-klein);padding:13px 13px 14px;}',
+    '#sof-rechner .srv .tag{font-size:11px;font-weight:600;letter-spacing:.07em;',
+    '  text-transform:uppercase;color:var(--grau);margin-bottom:9px;}',
+    '#sof-rechner .srv .fields{display:grid;gap:11px;align-items:end;',
+    '  grid-template-columns:repeat(auto-fit,minmax(118px,1fr));}',
+    '#sof-rechner .srv .f{display:flex;flex-direction:column;gap:5px;min-width:0;}',
+    '#sof-rechner .srv .f label{font-size:11.5px;font-weight:500;color:var(--grau);line-height:1.3;min-height:2.6em;display:flex;align-items:flex-end;}',
+    '#sof-rechner .srv .rm{position:absolute;top:9px;right:9px;font:inherit;font-size:12px;',
+    '  cursor:pointer;background:transparent;border:0;color:var(--grau-hell);padding:3px 6px;',
+    '  border-radius:6px;}',
+    '#sof-rechner .srv .rm:hover{background:var(--weiss);color:#C0392B;}',
+
+    /* ---- Zugriff und SQL ---- */
+    '#sof-rechner .rx-zeile{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));}',
+    '#sof-rechner .rx-trenner{height:1px;background:var(--linie);margin:14px 0;}',
+    '#sof-rechner .hide{display:none !important;}',
+
+    /* ---- Empfehlung ---- */
+    '#sof-rechner .rx-ergebnis{padding:0;overflow:hidden;}',
+    '#sof-rechner .rx-e-kopf{padding:15px 17px 0;}',
+    '#sof-rechner #resultBody{padding:0 17px 17px;}',
+    '#sof-rechner .empty{color:var(--grau);font-size:14px;padding:10px 0 14px;}',
+    '#sof-rechner .rec{text-align:left;padding:12px 0 16px;border-bottom:1px solid var(--linie);',
+    '  margin-bottom:14px;}',
+    '#sof-rechner .rec .lab{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;',
+    '  text-transform:uppercase;color:var(--tuerkis-dunkel);background:var(--tuerkis-hell);',
+    '  padding:4px 9px;border-radius:999px;margin-bottom:9px;}',
+    '#sof-rechner .rec .big{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em;',
+    '  font-variant-numeric:tabular-nums;margin-bottom:6px;}',
+    '#sof-rechner .rec .verdict{font-size:13px;color:var(--grau);line-height:1.45;}',
+    '#sof-rechner .save-badge{display:inline-block;margin-top:10px;font-size:12px;font-weight:600;',
+    '  color:var(--tuerkis-dunkel);background:var(--tuerkis-hell);padding:5px 11px;border-radius:999px;}',
+
+    /* ---- Bloecke der Aufstellung ---- */
+    '#sof-rechner .block{padding:12px 0;border-bottom:1px solid var(--linie);}',
+    '#sof-rechner .block:last-of-type{border-bottom:0;}',
+    '#sof-rechner .block h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;',
+    '  margin:0 0 9px;font-size:13.5px;font-weight:600;}',
+    '#sof-rechner .block h3 .mono{font-variant-numeric:tabular-nums;white-space:nowrap;}',
+    '#sof-rechner .li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;',
+    '  padding:4px 0;font-size:13px;}',
+    '#sof-rechner .li .n{color:var(--blau-tief);min-width:0;}',
+    '#sof-rechner .li a.n,#sof-rechner a.plink{color:var(--blau);text-decoration:none;',
+    '  border-bottom:1px solid transparent;}',
+    '#sof-rechner .li a.n:hover,#sof-rechner a.plink:hover{border-bottom-color:currentColor;}',
+    '#sof-rechner .ext{font-size:11px;opacity:.6;}',
+    '#sof-rechner .li .q{color:var(--grau);white-space:nowrap;font-variant-numeric:tabular-nums;}',
+    '#sof-rechner .verdict{color:var(--grau);}',
+
+    /* ---- Kanalvergleich ---- */
+    '#sof-rechner .cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px;}',
+    '#sof-rechner .cmp>div{text-align:center;padding:9px 5px;border:1px solid var(--linie);',
+    '  border-radius:var(--radius-klein);background:var(--weiss);}',
+    '#sof-rechner .cmp .t{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;',
+    '  color:var(--grau);margin-bottom:3px;}',
+    '#sof-rechner .cmp .v{font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;}',
+    '#sof-rechner .cmp .win{background:var(--tuerkis);border-color:var(--tuerkis);}',
+    '#sof-rechner .cmp .win .t{color:rgba(255,255,255,.82);}',
+    '#sof-rechner .cmp .win .v{color:var(--weiss);}',
+
+    /* ---- Steuer, Summe, Abschluss ---- */
+    '#sof-rechner .taxsel{display:inline-flex;padding:3px;gap:3px;background:var(--flaeche);',
+    '  border:1px solid var(--linie);border-radius:var(--radius-klein);margin:14px 0 10px;}',
+    '#sof-rechner .taxsel button{font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;',
+    '  padding:6px 12px;border:0;border-radius:7px;background:transparent;color:var(--grau);}',
+    '#sof-rechner .taxsel button.on{background:var(--weiss);color:var(--blau-tief);font-weight:600;',
+    '  box-shadow:0 1px 3px rgba(30,58,138,.12);}',
+    '#sof-rechner .gt{display:flex;align-items:baseline;justify-content:space-between;gap:10px;',
+    '  padding-top:11px;border-top:1px solid var(--linie);font-size:15px;font-weight:700;}',
+    '#sof-rechner .gt .mono{font-variant-numeric:tabular-nums;}',
+    '#sof-rechner .cta{display:block;width:100%;margin-top:14px;font:inherit;font-size:15px;',
+    '  font-weight:600;cursor:pointer;padding:13px 18px;border:0;border-radius:var(--radius-klein);',
+    '  background:var(--tuerkis);color:var(--weiss);transition:background .15s;}',
+    '#sof-rechner .cta:hover{background:var(--tuerkis-dunkel);}',
+    '#sof-rechner .disc{margin:9px 0 0;font-size:11.5px;color:var(--grau-hell);line-height:1.5;}',
+
+    /* ---- Leiste auf dem Telefon ---- */
+    '#sof-rechner .rx-leiste{display:none;position:sticky;bottom:0;z-index:30;',
+    '  align-items:center;justify-content:space-between;gap:12px;margin-top:16px;',
+    '  background:var(--blau-tief);color:var(--weiss);padding:11px 14px;',
+    '  border-radius:var(--radius-klein);box-shadow:var(--schatten-hoch);}',
+    '#sof-rechner .rx-leiste .rx-l-summe{font-size:17px;font-weight:700;',
+    '  font-variant-numeric:tabular-nums;}',
+    '#sof-rechner .rx-leiste .rx-l-wort{font-size:11px;opacity:.72;display:block;}',
+    '#sof-rechner .rx-leiste button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;',
+    '  padding:10px 16px;border:0;border-radius:9px;background:var(--tuerkis);color:var(--weiss);}',
+
+    /* ---- Anfragedialog ---- */
+    '#leadDlg .rx-d-innen{padding:20px;}',
+    '#leadDlg h3{margin:0 0 4px;font-size:18px;font-weight:700;}',
+    '#leadDlg .rx-d-schliessen{position:absolute;top:12px;right:14px;font:inherit;font-size:20px;',
+    '  line-height:1;cursor:pointer;background:transparent;border:0;color:#8494A6;padding:4px;}',
+    '#leadDlg .fields{display:grid;gap:11px;grid-template-columns:1fr 1fr;margin-top:14px;}',
+    '#leadDlg .f{display:flex;flex-direction:column;gap:5px;min-width:0;}',
+    '#leadDlg .f label{font-size:12px;font-weight:500;color:#64748B;}',
+    '#leadDlg .f--breit{grid-column:1/-1;}',
+
+    /* ---- schmal ----
+       Zwei Abfragen mit demselben Inhalt. Die Container-Abfrage greift nach
+       der Breite des Kastens und ist die richtige: der Rechner kann in einem
+       schmalen Bereich stehen, auch wenn das Fenster breit ist. Die Medien-
+       abfrage bleibt als Rueckfall fuer aeltere Browser daneben. */
+    '@container rx (max-width:880px){',
+    '  #sof-rechner .rx-spalten{grid-template-columns:minmax(0,1fr);}',
+    '  #sof-rechner .rx-rechts{position:static;}',
+    '  #sof-rechner .rx-leiste{display:flex;}',
+    '}',
+    '@media (max-width:900px){',
+    '  #sof-rechner .rx-spalten{grid-template-columns:minmax(0,1fr);}',
+    '  #sof-rechner .rx-rechts{position:static;}',
+    '  #sof-rechner .rx-leiste{display:flex;}',
+    '  #leadDlg .fields{grid-template-columns:1fr;}',
+    '}'
+  ].join('\n');
+
+  /* ================================================================
+     Die Huelle. Jede Kennung hier wird von der Oberflaeche unten
+     gesucht - wer sie umbenennt, muss sie dort mit umbenennen.
+     ================================================================ */
+  function huelleBauen(wurzel) {
+    wurzel.className = (wurzel.className ? wurzel.className + ' ' : '') + 'sx';
+    wurzel.innerHTML = [
+      '<header class="rx-kopf">',
+      '  <h1 class="sx-titel" data-i18n="title"></h1>',
+      '  <p class="sx-unter" data-i18n="sub"></p>',
+      '  <ol class="rx-schritte">',
+      '    <li><b>1</b><span class="rx-s-text"><strong data-i18n="hiw1_t"></strong>',
+      '        <span data-i18n="hiw1_d"></span></span></li>',
+      '    <li><b>2</b><span class="rx-s-text"><strong data-i18n="hiw2_t"></strong>',
+      '        <span data-i18n="hiw2_d"></span></span></li>',
+      '    <li><b>3</b><span class="rx-s-text"><strong data-i18n="hiw3_t"></strong>',
+      '        <span data-i18n="hiw3_d"></span></span></li>',
+      '  </ol>',
+      '  <div class="rx-legende">',
+      '    <span class="rx-l-vol"><i></i><span data-i18n="leg_vol"></span></span>',
+      '    <span class="rx-l-oem"><i></i><span data-i18n="leg_oem"></span></span>',
+      '    <span class="rx-l-csp"><i></i><span data-i18n="leg_csp"></span></span>',
+      '  </div>',
+      '</header>',
+
+      '<div class="rx-spalten">',
+      '  <div class="rx-links">',
+
+      '    <section class="sx-karte">',
+      '      <div class="sx-kopf"><div><span class="sx-auge" data-i18n="s_server"></span>',
+      '        <p data-i18n="s_server_d"></p></div></div>',
+      '      <div id="servers"></div>',
+      '      <button type="button" id="addServer" class="sx-knopf sx-knopf--leise"',
+      '              style="margin-top:12px" data-i18n="addServer"></button>',
+      '    </section>',
+
+      '    <section class="sx-karte">',
+      '      <div class="sx-kopf"><div><span class="sx-auge" data-i18n="s_access"></span>',
+      '        <p data-i18n="s_access_d"></p></div></div>',
+      '      <div class="rx-zeile">',
+      '        <div class="sx-feld"><label data-i18n="users"></label>',
+      '          <input type="number" min="0" id="users" value="25"></div>',
+      '        <div class="sx-feld"><label data-i18n="devices"></label>',
+      '          <input type="number" min="0" id="devices" value="30"></div>',
+      '      </div>',
+      '      <div class="rx-trenner"></div>',
+      '      <label class="sx-schalter"><input type="checkbox" id="rds"><i></i>',
+      '        <span data-i18n="rds"></span></label>',
+      '    </section>',
+
+      '    <section class="sx-karte">',
+      '      <div class="sx-kopf"><div><span class="sx-auge" data-i18n="s_sql"></span>',
+      '        <p data-i18n="s_sql_d"></p></div></div>',
+      '      <label class="sx-schalter"><input type="checkbox" id="sqlEnable"><i></i>',
+      '        <span data-i18n="sqlEnable"></span></label>',
+      '      <div id="sqlFields" class="hide">',
+      '        <div class="rx-trenner"></div>',
+      '        <div class="rx-zeile">',
+      '          <div class="sx-feld"><label data-i18n="version"></label>',
+      '            <select id="sqlVersion"><option>2025</option><option>2022</option>',
+      '              <option>2019</option></select></div>',
+      '          <div class="sx-feld"><label data-i18n="edition"></label>',
+      '            <select id="sqlEdition"><option>Standard</option><option>Enterprise</option>',
+      '            </select></div>',
+      '          <div class="sx-feld"><label data-i18n="cpus"></label>',
+      '            <input type="number" min="1" id="sqlCpus" value="1"></div>',
+      '          <div class="sx-feld"><label data-i18n="sqlCores"></label>',
+      '            <input type="number" min="0" id="sqlCores" value="8"></div>',
+      '          <div class="sx-feld"><label data-i18n="sqlUsers"></label>',
+      '            <input type="number" min="0" id="sqlUsers" value="0"></div>',
+      '          <div class="sx-feld"><label data-i18n="sqlDevices"></label>',
+      '            <input type="number" min="0" id="sqlDevices" value="0"></div>',
+      '        </div>',
+      '      </div>',
+      '    </section>',
+
+      '  </div>',
+
+      '  <aside class="rx-rechts">',
+      '    <section class="sx-karte rx-ergebnis">',
+      '      <div class="rx-e-kopf"><span class="sx-auge" data-i18n="s_result"></span></div>',
+      '      <div id="resultBody"><div class="empty" data-i18n="empty"></div></div>',
+      '    </section>',
+      '  </aside>',
+      '</div>',
+
+      '<div class="rx-leiste">',
+      '  <div><span class="rx-l-wort" data-i18n="grandTotal"></span>',
+      '    <span class="rx-l-summe" id="mbarTotal">—</span></div>',
+      '  <button type="button" id="mbarCta" data-i18n="cta"></button>',
+      '</div>',
+
+      '<dialog id="leadDlg" class="sx-dialog sx">',
+      '  <div class="rx-d-innen">',
+      '    <button type="button" id="leadClose" class="rx-d-schliessen"',
+      '            aria-label="Schließen">×</button>',
+      '    <h3 data-i18n="leadTitle"></h3>',
+      '    <p class="sx-notiz" data-i18n="leadIntro"></p>',
+      '    <div id="leadForm">',
+      '      <div class="fields">',
+      '        <div class="f"><label data-i18n="leadName"></label><input type="text" id="lName"></div>',
+      '        <div class="f"><label data-i18n="leadCompany"></label><input type="text" id="lCompany"></div>',
+      '        <div class="f"><label data-i18n="leadEmail"></label><input type="email" id="lEmail"></div>',
+      '        <div class="f"><label data-i18n="leadPhone"></label><input type="text" id="lPhone"></div>',
+      '        <div class="f"><label data-i18n="leadVat"></label><input type="text" id="lVat"></div>',
+      '        <div class="f"><label data-i18n="leadCountry"></label><input type="text" id="lCountry"></div>',
+      '        <div class="f f--breit"><label data-i18n="leadMessage"></label>',
+      '          <textarea id="lMessage" rows="3"></textarea></div>',
+      '      </div>',
+      '      <div id="leadErr" class="hide"',
+      '           style="color:#C0392B;font-size:12.5px;margin:10px 0 0"></div>',
+      '      <button type="button" id="leadSend" class="sx-knopf sx-knopf--breit"',
+      '              style="margin-top:14px" data-i18n="leadSend"></button>',
+      '    </div>',
+      '    <div id="leadDone" class="hide"',
+      '         style="padding:22px 0;text-align:center;color:#0F7D70;font-weight:600"',
+      '         data-i18n="leadDone"></div>',
+      '  </div>',
+      '</dialog>'
+    ].join('\n');
+  }
+
+  /* ================================================================
+     Bruecke zur Preisdatei
+     ================================================================ */
   var KANAL = { "Volume": "Volumen", "OEM": "OEM", "CSP": "CSP" };
 
-  /* Welche Rolle hat ein Baustein in der Oberflaeche? Gibt [edition, rolle,
-     cores, pack] zurueck oder null, wenn die Seite damit nichts anfangen kann. */
   function rolle(b) {
     var f = b.familie, a = b.art;
     if (f === "Windows Server") {
@@ -43,10 +326,10 @@
     if (f === "Windows Server RDS CAL")
       return ["CAL", a === "cal_nutzer" ? "rds_user" : "rds_device", null, b.menge];
     if (f === "SQL Server") {
-      if (a === "server")                      return ["SQL", "sql_std", null, null];
+      if (a === "server")                             return ["SQL", "sql_std", null, null];
       if (a === "kern" && b.edition === "Enterprise") return ["SQL", "sql_ent2", null, null];
-      if (a === "kern")                        return ["SQL", "sql_std2", null, null];
-      return null;                             /* z. B. das Retail-Buendel */
+      if (a === "kern")                               return ["SQL", "sql_std2", null, null];
+      return null;                                    /* z. B. das Retail-Buendel */
     }
     if (f === "SQL Server CAL")
       return ["SQL", a === "cal_nutzer" ? "sql_cal_user" : "sql_cal_device", null, null];
@@ -56,29 +339,19 @@
   function bauen(datei) {
     var liste = [], slug = {}, nachCSP = {};
     (datei.bausteine || []).forEach(function (b) {
-      var typ = KANAL[b.kanal];
-      var r = rolle(b);
+      var typ = KANAL[b.kanal], r = rolle(b);
       if (!typ || !r || b.preis_netto == null) return;
-      var schluessel = b.version + "|" + r[0] + "|" + r[1] + "|" + typ
-                     + (r[3] ? "|p" + r[3] : "");
-      var eintrag = {
-        engine_key: schluessel,
-        version: b.version,
-        edition: r[0],
-        rolle: r[1],
-        typ: typ,
-        cores: r[2],
-        pack: r[3],
-        preis: b.preis_netto,
-        neupreis: b.streichpreis_netto != null ? b.streichpreis_netto : null,
-        sku: b.sku
-      };
-      liste.push(eintrag);
+      var schluessel = b.version + "|" + r[0] + "|" + r[1] + "|" + typ + (r[3] ? "|p" + r[3] : "");
+      liste.push({
+        engine_key: schluessel, version: b.version, edition: r[0], rolle: r[1], typ: typ,
+        cores: r[2], pack: r[3], preis: b.preis_netto,
+        neupreis: b.streichpreis_netto != null ? b.streichpreis_netto : null, sku: b.sku
+      });
       if (b.pfad) slug[schluessel] = b.pfad.replace(/^\/products\//, "");
       if (typ === "CSP") nachCSP[b.version + "|" + r[0] + "|" + r[1]] = b.preis_netto;
     });
     /* Ohne eigenen Streichpreis dient der CSP-Neupreis als Vergleich -
-       so war es in der alten Tabelle, und davon lebt "Sie sparen X %". */
+       davon lebt die Zeile "Sie sparen X %". */
     liste.forEach(function (e) {
       if (e.neupreis == null && e.typ !== "CSP")
         e.neupreis = nachCSP[e.version + "|" + e.edition + "|" + e.rolle] || null;
@@ -86,7 +359,35 @@
     return { liste: liste, slug: slug };
   }
 
+  function hinweisZeigen(wurzel) {
+    var sprache = (document.documentElement.lang || "de").slice(0, 2).toLowerCase();
+    var worte = {
+      de: "Die Preise lassen sich gerade nicht laden. Bitte laden Sie die Seite neu oder "
+        + "schreiben Sie uns an support@softano.eu — wir rechnen es für Sie.",
+      en: "Prices cannot be loaded right now. Please reload the page or write to "
+        + "support@softano.eu — we will work it out for you.",
+      el: "Οι τιμές δεν μπορούν "
+        + "να φορτωθούν αυτή τη "
+        + "στιγμή. Δοκιμάστε ξανά "
+        + "ή γράψτε μας στο support@softano.eu."
+    };
+    wurzel.className = (wurzel.className || "") + " sx";
+    wurzel.innerHTML = '<div class="sx-warnung" style="max-width:60ch"></div>';
+    wurzel.firstChild.textContent = worte[sprache] || worte.de;
+  }
+
   function los() {
+    var wurzel = document.getElementById(WURZEL);
+    if (!wurzel) return;
+    if (window.SofBasis && window.SofBasis.stilSetzen) window.SofBasis.stilSetzen(document);
+    if (!document.getElementById("sof-rechner-stil")) {
+      var s = document.createElement("style");
+      s.id = "sof-rechner-stil";
+      s.textContent = STIL;
+      (document.head || document.documentElement).appendChild(s);
+    }
+    huelleBauen(wurzel);
+
     fetch(BASIS + "lizenzpreise.json", { cache: "no-cache" })
       .then(function (a) { if (!a.ok) throw new Error("HTTP " + a.status); return a.json(); })
       .then(function (datei) {
@@ -99,32 +400,17 @@
         if (typeof window.__SRV_START === "function") window.__SRV_START();
       })
       .catch(function (f) {
-        /* Lieber keine Zahl als eine falsche: die Seite bleibt leer und
-           sagt es, statt mit veralteten Preisen weiterzurechnen. */
+        /* Lieber keine Zahl als eine falsche. */
         if (window.console) console.error("[Softano Lizenzrechner]", f);
-        var e = document.getElementById("servers");
-        if (e && e.parentNode) {
-          var h = document.createElement("div");
-          h.style.cssText = "padding:14px;border:1px solid #e3e6ef;border-radius:10px;"
-                          + "background:#fff;color:#6c7494;font-size:14px;";
-          h.textContent = ({
-            de: "Die Preise lassen sich gerade nicht laden. Bitte laden Sie die Seite neu "
-              + "oder schreiben Sie uns an support@softano.eu — wir rechnen es fuer Sie.",
-            en: "Prices cannot be loaded right now. Please reload the page or write to "
-              + "support@softano.eu — we will work it out for you.",
-            el: "Οι τιμές δεν μπορούν να φορτωθούν αυτή τη στιγμή. "
-              + "Δοκιμάστε ξανά ή γράψτε μας στο support@softano.eu."
-          })[(document.documentElement.lang || "de").slice(0, 2).toLowerCase()] || "";
-          e.parentNode.insertBefore(h, e);
-        }
+        hinweisZeigen(wurzel);
       });
   }
 
-  if (document.getElementById("servers")) los();
+  if (document.getElementById(WURZEL)) los();
   else document.addEventListener("DOMContentLoaded", los);
 })();
 
 /* ---------- Texte der Seite (dreisprachig) ---------- */
-window.__SRV_I18N={de:{title:"Windows Server Lizenz-Rechner",sub:"Finden Sie die passende und günstigste Lizenzierung — Microsoft-konform.",hiw:"So funktioniert’s",hiw1_t:"Konfigurieren",hiw1_d:"Server (Version, CPUs, Kerne), Benutzer-/Geräte-CALs, RDS, optional SQL Server angeben.",hiw2_t:"Vergleichen",hiw2_d:"Empfohlene Variante prüfen und die Preise für CSP, OEM und Volumen direkt nebeneinander sehen.",hiw3_t:"Anfragen",hiw3_d:"Unverbindliche Angebotsanfrage senden — wir prüfen die Konfiguration und erstellen Ihr Angebot.",leg_csp:"CSP = Neulizenz",leg_oem:"OEM = neu (Systembuilder-Lizenz)",leg_vol:"Volumen = geprüfte Gebrauchtlizenz",s_server:"Server",s_server_d:"Physische Server, die lizenziert werden.",addServer:"+ Server hinzufügen",removeServer:"Entfernen",version:"Version",cpus:"Prozessoren (CPUs)",cps:"Kerne pro CPU",vms:"Virtuelle Maschinen (VMs)",serverN:"Server",s_access:"Zugriff (CALs)",s_access_d:"Pro Benutzer oder Gerät, netzwerkweit.",users:"Benutzer",devices:"Geräte",rds:"Remote-Desktop-Zugriff (RDS)",s_sql:"SQL Server",s_sql_d:"Optional — separate Lizenzierung.",sqlEnable:"SQL Server hinzufügen",edition:"Edition",sqlCores:"SQL-Kerne (gesamt)",sqlUsers:"SQL-Benutzer",sqlDevices:"SQL-Geräte",s_result:"Ihre Empfehlung",recommended:"Empfohlen",total:"Gesamt (netto)",grandTotal:"Gesamtsumme",save:"Sie sparen",vsNew:"ggü. CSP-Neupreis",viewProduct:"Zum Produkt im Shop",perServer:"Pro Server",access:"Zugriff",sql:"SQL Server",editionCompare:"Standard vs. Datacenter",typeCompare:"Lizenztyp-Vergleich",cta:"Angebot anfragen",qty:"Stk",disclaimer:"Unverbindliche Orientierung nach Microsoft-Lizenzregeln. Bei komplexen Szenarien (Failover/HA, Virtualisierung mit SA) beraten wir Sie gern.",taxNote:"Preise netto — innergemeinschaftliche B2B-Lieferung, Steuerschuldnerschaft des Leistungsempfängers (Reverse-Charge).",taxNoteCY:"Bruttopreise inkl. 24 % griechischer MwSt. (Lieferung innerhalb Griechenlands).",taxCYLine:"24 % MwSt. (Griechenland)",taxGross:"Gesamt inkl. MwSt.",taxRC:"Reverse-Charge (netto)",taxCYbtn:"Griechenland 24 %",empty:"Geben Sie Ihre Server-Daten ein, um die Empfehlung zu sehen.",leadTitle:"Angebot anfragen",leadName:"Name",leadCompany:"Firma",leadEmail:"E-Mail",leadSend:"Anfrage senden",leadVat:"USt-IdNr.",leadCountry:"Land",leadPhone:"Telefon (optional)",leadMessage:"Nachricht (optional)",leadIntro:"Ihre Konfiguration wird automatisch mitgesendet.",leadSending:"Wird gesendet…",leadError:"Bitte Firma und gültige E-Mail angeben.",leadDone:"Danke — Ihre Konfiguration wurde übermittelt.",reasons:{STANDARD_CHEAPER_LOW_VM:"Standard mit Stacking ist hier günstiger als Datacenter.",DATACENTER_CHEAPER_HIGH_VM:"Datacenter ist bei dieser VM-Anzahl günstiger (unbegrenzte VMs).",USER_CAL_CHEAPER:"User-CALs sind günstiger (weniger Benutzer als Geräte).",DEVICE_CAL_CHEAPER:"Device-CALs sind günstiger (weniger Geräte als Benutzer).",SQL_PERCORE_CHEAPER:"Per-Core ist günstiger.",SQL_SERVERCAL_CHEAPER:"Server+CAL ist günstiger."},frag:{base:"Basislizenz",addon:"Zusatzlizenz",packSuffix:"er-Pack",typ:{CSP:"CSP",OEM:"OEM",Volumen:"Volumen · gebraucht"},cal:{cal_user:"User-CAL",cal_device:"Device-CAL",rds_user:"RDS-User-CAL",rds_device:"RDS-Device-CAL"},sqledition:{sql_std:"Standard Edition",sql_std2:"Standard 2-Core",sql_ent2:"Enterprise 2-Core",sql_cal_user:"User-CAL",sql_cal_device:"Device-CAL"}}},en:{title:"Windows Server License Calculator",sub:"Find the right, lowest-cost licensing — Microsoft-compliant.",hiw:"How it works",hiw1_t:"Configure",hiw1_d:"Enter servers (version, CPUs, cores), user/device CALs, RDS and optionally SQL Server.",hiw2_t:"Compare",hiw2_d:"Review the recommended option and see CSP, OEM and Volume prices side by side.",hiw3_t:"Request",hiw3_d:"Send a non-binding quote request — we confirm the configuration and prepare your offer.",leg_csp:"CSP = new licence",leg_oem:"OEM = new (system builder licence)",leg_vol:"Volume = verified pre-owned licence",s_server:"Servers",s_server_d:"Physical servers to be licensed.",addServer:"+ Add server",removeServer:"Remove",version:"Version",cpus:"Processors (CPUs)",cps:"Cores per CPU",vms:"Virtual machines (VMs)",serverN:"Server",s_access:"Access (CALs)",s_access_d:"Per user or device, network-wide.",users:"Users",devices:"Devices",rds:"Remote Desktop access (RDS)",s_sql:"SQL Server",s_sql_d:"Optional — licensed separately.",sqlEnable:"Add SQL Server",edition:"Edition",sqlCores:"SQL cores (total)",sqlUsers:"SQL users",sqlDevices:"SQL devices",s_result:"Your recommendation",recommended:"Recommended",total:"Total (net)",grandTotal:"Grand total",save:"You save",vsNew:"vs. CSP new price",viewProduct:"View product in shop",perServer:"Per server",access:"Access",sql:"SQL Server",editionCompare:"Standard vs. Datacenter",typeCompare:"License-type comparison",cta:"Request a quote",qty:"qty",disclaimer:"Non-binding guidance per Microsoft licensing rules. For complex scenarios (failover/HA, virtualization with SA) we are happy to advise.",taxNote:"Net prices — intra-EU B2B supply, reverse charge (recipient liable for VAT).",taxNoteCY:"Gross prices incl. 24 % Greek VAT (supply within Greece).",taxCYLine:"24 % VAT (Greece)",taxGross:"Total incl. VAT",taxRC:"Reverse charge (net)",taxCYbtn:"Greece 24 %",empty:"Enter your server details to see the recommendation.",leadTitle:"Request a quote",leadName:"Name",leadCompany:"Company",leadEmail:"Email",leadSend:"Send request",leadVat:"VAT ID",leadCountry:"Country",leadPhone:"Phone (optional)",leadMessage:"Message (optional)",leadIntro:"Your configuration is sent along automatically.",leadSending:"Sending…",leadError:"Please enter company and a valid email.",leadDone:"Thank you — your configuration has been submitted.",reasons:{STANDARD_CHEAPER_LOW_VM:"Standard with stacking is cheaper here than Datacenter.",DATACENTER_CHEAPER_HIGH_VM:"Datacenter is cheaper at this VM count (unlimited VMs).",USER_CAL_CHEAPER:"User CALs are cheaper (fewer users than devices).",DEVICE_CAL_CHEAPER:"Device CALs are cheaper (fewer devices than users).",SQL_PERCORE_CHEAPER:"Per-core is cheaper.",SQL_SERVERCAL_CHEAPER:"Server+CAL is cheaper."},frag:{base:"base license",addon:"add-on license",packSuffix:"-pack",typ:{CSP:"CSP",OEM:"OEM",Volumen:"Volume · pre-owned"},cal:{cal_user:"User CAL",cal_device:"Device CAL",rds_user:"RDS User CAL",rds_device:"RDS Device CAL"},sqledition:{sql_std:"Standard Edition",sql_std2:"Standard 2-Core",sql_ent2:"Enterprise 2-Core",sql_cal_user:"User CAL",sql_cal_device:"Device CAL"}}},el:{title:"Υπολογιστής αδειών Windows Server",sub:"Βρείτε τη σωστή και πιο οικονομική αδειοδότηση — σύμφωνα με τη Microsoft.",hiw:"Πώς λειτουργεί",hiw1_t:"Διαμορφώστε",hiw1_d:"Καταχωρίστε διακομιστές (έκδοση, CPU, πυρήνες), CAL χρηστών/συσκευών, RDS και προαιρετικά SQL Server.",hiw2_t:"Συγκρίνετε",hiw2_d:"Εξετάστε την προτεινόμενη επιλογή και δείτε δίπλα-δίπλα τις τιμές CSP, OEM και Volume.",hiw3_t:"Ζητήστε",hiw3_d:"Στείλτε μη δεσμευτικό αίτημα προσφοράς — επιβεβαιώνουμε τη διαμόρφωση και ετοιμάζουμε την προσφορά σας.",leg_csp:"CSP = νέα άδεια",leg_oem:"OEM = νέα (άδεια system builder)",leg_vol:"Volume = ελεγμένη μεταχειρισμένη άδεια",s_server:"Διακομιστές",s_server_d:"Φυσικοί διακομιστές προς αδειοδότηση.",addServer:"+ Προσθήκη διακομιστή",removeServer:"Αφαίρεση",version:"Έκδοση",cpus:"Επεξεργαστές (CPU)",cps:"Πυρήνες ανά CPU",vms:"Εικονικές μηχανές (VM)",serverN:"Διακομιστής",s_access:"Πρόσβαση (CAL)",s_access_d:"Ανά χρήστη ή συσκευή, σε όλο το δίκτυο.",users:"Χρήστες",devices:"Συσκευές",rds:"Πρόσβαση απομακρυσμένης επιφάνειας (RDS)",s_sql:"SQL Server",s_sql_d:"Προαιρετικά — ξεχωριστή αδειοδότηση.",sqlEnable:"Προσθήκη SQL Server",edition:"Έκδοση",sqlCores:"Πυρήνες SQL (σύνολο)",sqlUsers:"Χρήστες SQL",sqlDevices:"Συσκευές SQL",s_result:"Η πρότασή σας",recommended:"Προτεινόμενο",total:"Σύνολο (καθαρό)",grandTotal:"Γενικό σύνολο",save:"Εξοικονομείτε",vsNew:"έναντι τιμής CSP (νέο)",viewProduct:"Προβολή προϊόντος",perServer:"Ανά διακομιστή",access:"Πρόσβαση",sql:"SQL Server",editionCompare:"Standard vs. Datacenter",typeCompare:"Σύγκριση τύπου άδειας",cta:"Αίτημα προσφοράς",qty:"τεμ.",disclaimer:"Μη δεσμευτική καθοδήγηση βάσει των κανόνων αδειοδότησης της Microsoft. Για σύνθετα σενάρια (failover/HA, εικονικοποίηση με SA) είμαστε στη διάθεσή σας.",taxNote:"Καθαρές τιμές — ενδοκοινοτική παράδοση B2B, αντίστροφη χρέωση ΦΠΑ (Άρ. 196).",taxNoteCY:"Μικτές τιμές με 24 % ΦΠΑ Ελλάδας (παράδοση εντός Ελλάδας).",taxCYLine:"24 % ΦΠΑ (Ελλάδα)",taxGross:"Σύνολο με ΦΠΑ",taxRC:"Απαλλαγή ΦΠΑ (Reverse Charge)",taxCYbtn:"Ελλάδα 24 %",empty:"Εισαγάγετε τα στοιχεία του διακομιστή για να δείτε την πρόταση.",leadTitle:"Αίτημα προσφοράς",leadName:"Όνομα",leadCompany:"Εταιρεία",leadEmail:"Email",leadSend:"Αποστολή αιτήματος",leadVat:"ΑΦΜ / VAT",leadCountry:"Χώρα",leadPhone:"Τηλέφωνο (προαιρετικό)",leadMessage:"Μήνυμα (προαιρετικό)",leadIntro:"Η διαμόρφωσή σας αποστέλλεται αυτόματα.",leadSending:"Αποστολή…",leadError:"Συμπληρώστε εταιρεία και έγκυρο email.",leadDone:"Ευχαριστούμε — η διαμόρφωσή σας υποβλήθηκε.",reasons:{STANDARD_CHEAPER_LOW_VM:"Η Standard με stacking είναι εδώ φθηνότερη από τη Datacenter.",DATACENTER_CHEAPER_HIGH_VM:"Η Datacenter είναι φθηνότερη σε αυτόν τον αριθμό VM (απεριόριστες VM).",USER_CAL_CHEAPER:"Οι User CAL είναι φθηνότερες (λιγότεροι χρήστες από συσκευές).",DEVICE_CAL_CHEAPER:"Οι Device CAL είναι φθηνότερες (λιγότερες συσκευές από χρήστες).",SQL_PERCORE_CHEAPER:"Το Per-Core είναι φθηνότερο.",SQL_SERVERCAL_CHEAPER:"Το Server+CAL είναι φθηνότερο."},frag:{base:"άδεια βάσης",addon:"πρόσθετη άδεια",packSuffix:" τεμ.",typ:{CSP:"CSP",OEM:"OEM",Volumen:"Volume · μεταχειρισμένο"},cal:{cal_user:"User CAL",cal_device:"Device CAL",rds_user:"RDS User CAL",rds_device:"RDS Device CAL"},sqledition:{sql_std:"Standard Edition",sql_std2:"Standard 2-Core",sql_ent2:"Enterprise 2-Core",sql_cal_user:"User CAL",sql_cal_device:"Device CAL"}}}};
+window.__SRV_I18N={de:{title:"Windows Server Lizenz-Rechner",sub:"Finden Sie die passende und günstigste Lizenzierung — Microsoft-konform.",hiw:"So funktioniert’s",hiw1_t:"Konfigurieren",hiw1_d:"Server (Version, CPUs, Kerne), Benutzer-/Geräte-CALs, RDS, optional SQL Server angeben.",hiw2_t:"Vergleichen",hiw2_d:"Empfohlene Variante prüfen und die Preise für CSP, OEM und Volumen direkt nebeneinander sehen.",hiw3_t:"Anfragen",hiw3_d:"Unverbindliche Angebotsanfrage senden — wir prüfen die Konfiguration und erstellen Ihr Angebot.",leg_csp:"CSP = Neulizenz",leg_oem:"OEM = neu (Systembuilder-Lizenz)",leg_vol:"Volumen = geprüfte Gebrauchtlizenz",s_server:"Server",s_server_d:"Physische Server, die lizenziert werden.",addServer:"+ Server hinzufügen",removeServer:"Entfernen",version:"Version",cpus:"Prozessoren (CPUs)",cps:"Kerne pro CPU",vms:"Virtuelle Maschinen (VMs)",serverN:"Server",s_access:"Zugriff (CALs)",s_access_d:"Pro Benutzer oder Gerät, netzwerkweit.",users:"Benutzer",devices:"Geräte",rds:"Remote-Desktop-Zugriff (RDS)",s_sql:"SQL Server",s_sql_d:"Optional — separate Lizenzierung.",sqlEnable:"SQL Server hinzufügen",edition:"Edition",sqlCores:"SQL-Kerne (gesamt)",sqlUsers:"SQL-Benutzer",sqlDevices:"SQL-Geräte",s_result:"Ihre Empfehlung",recommended:"Empfohlen",total:"Gesamt (netto)",grandTotal:"Gesamtsumme",save:"Sie sparen",vsNew:"ggü. CSP-Neupreis",viewProduct:"Zum Produkt im Shop",perServer:"Pro Server",access:"Zugriff",sql:"SQL Server",editionCompare:"Standard vs. Datacenter",typeCompare:"Lizenztyp-Vergleich",cta:"Angebot anfragen",qty:"Stk",disclaimer:"Unverbindliche Orientierung nach Microsoft-Lizenzregeln. Bei komplexen Szenarien (Failover/HA, Virtualisierung mit SA) beraten wir Sie gern.",taxNote:"Preise netto — innergemeinschaftliche B2B-Lieferung, Steuerschuldnerschaft des Leistungsempfängers (Reverse-Charge).",taxNoteCY:"Bruttopreise inkl. 24 % griechischer MwSt. (Lieferung innerhalb Griechenlands).",taxCYLine:"24 % MwSt. (Griechenland)",taxGross:"Gesamt inkl. MwSt.",taxRC:"Reverse-Charge (netto)",taxCYbtn:"Griechenland 24 %",empty:"Geben Sie Ihre Server-Daten ein, um die Empfehlung zu sehen.",leadTitle:"Angebot anfragen",leadName:"Name",leadCompany:"Firma",leadEmail:"E-Mail",leadSend:"Anfrage senden",leadVat:"USt-IdNr.",leadCountry:"Land",leadPhone:"Telefon (optional)",leadMessage:"Nachricht (optional)",leadIntro:"Ihre Konfiguration wird automatisch mitgesendet.",leadSending:"Wird gesendet…",leadError:"Bitte Firma und gültige E-Mail angeben.",leadDone:"Danke — Ihre Konfiguration wurde übermittelt.",reasons:{STANDARD_CHEAPER_LOW_VM:"Standard mit Stacking ist hier günstiger als Datacenter.",DATACENTER_CHEAPER_HIGH_VM:"Datacenter ist bei dieser VM-Anzahl günstiger (unbegrenzte VMs).",USER_CAL_CHEAPER:"User-CALs sind in dieser Konfiguration günstiger als Device-CALs.",DEVICE_CAL_CHEAPER:"Device-CALs sind in dieser Konfiguration günstiger als User-CALs.",SQL_PERCORE_CHEAPER:"Per-Core ist günstiger.",SQL_SERVERCAL_CHEAPER:"Server+CAL ist günstiger."},frag:{base:"Basislizenz",addon:"Zusatzlizenz",packSuffix:"er-Pack",typ:{CSP:"CSP",OEM:"OEM",Volumen:"Volumen · gebraucht"},cal:{cal_user:"User-CAL",cal_device:"Device-CAL",rds_user:"RDS-User-CAL",rds_device:"RDS-Device-CAL"},sqledition:{sql_std:"Standard Edition",sql_std2:"Standard 2-Core",sql_ent2:"Enterprise 2-Core",sql_cal_user:"User-CAL",sql_cal_device:"Device-CAL"}}},en:{title:"Windows Server License Calculator",sub:"Find the right, lowest-cost licensing — Microsoft-compliant.",hiw:"How it works",hiw1_t:"Configure",hiw1_d:"Enter servers (version, CPUs, cores), user/device CALs, RDS and optionally SQL Server.",hiw2_t:"Compare",hiw2_d:"Review the recommended option and see CSP, OEM and Volume prices side by side.",hiw3_t:"Request",hiw3_d:"Send a non-binding quote request — we confirm the configuration and prepare your offer.",leg_csp:"CSP = new licence",leg_oem:"OEM = new (system builder licence)",leg_vol:"Volume = verified pre-owned licence",s_server:"Servers",s_server_d:"Physical servers to be licensed.",addServer:"+ Add server",removeServer:"Remove",version:"Version",cpus:"Processors (CPUs)",cps:"Cores per CPU",vms:"Virtual machines (VMs)",serverN:"Server",s_access:"Access (CALs)",s_access_d:"Per user or device, network-wide.",users:"Users",devices:"Devices",rds:"Remote Desktop access (RDS)",s_sql:"SQL Server",s_sql_d:"Optional — licensed separately.",sqlEnable:"Add SQL Server",edition:"Edition",sqlCores:"SQL cores (total)",sqlUsers:"SQL users",sqlDevices:"SQL devices",s_result:"Your recommendation",recommended:"Recommended",total:"Total (net)",grandTotal:"Grand total",save:"You save",vsNew:"vs. CSP new price",viewProduct:"View product in shop",perServer:"Per server",access:"Access",sql:"SQL Server",editionCompare:"Standard vs. Datacenter",typeCompare:"License-type comparison",cta:"Request a quote",qty:"qty",disclaimer:"Non-binding guidance per Microsoft licensing rules. For complex scenarios (failover/HA, virtualization with SA) we are happy to advise.",taxNote:"Net prices — intra-EU B2B supply, reverse charge (recipient liable for VAT).",taxNoteCY:"Gross prices incl. 24 % Greek VAT (supply within Greece).",taxCYLine:"24 % VAT (Greece)",taxGross:"Total incl. VAT",taxRC:"Reverse charge (net)",taxCYbtn:"Greece 24 %",empty:"Enter your server details to see the recommendation.",leadTitle:"Request a quote",leadName:"Name",leadCompany:"Company",leadEmail:"Email",leadSend:"Send request",leadVat:"VAT ID",leadCountry:"Country",leadPhone:"Phone (optional)",leadMessage:"Message (optional)",leadIntro:"Your configuration is sent along automatically.",leadSending:"Sending…",leadError:"Please enter company and a valid email.",leadDone:"Thank you — your configuration has been submitted.",reasons:{STANDARD_CHEAPER_LOW_VM:"Standard with stacking is cheaper here than Datacenter.",DATACENTER_CHEAPER_HIGH_VM:"Datacenter is cheaper at this VM count (unlimited VMs).",USER_CAL_CHEAPER:"User CALs are the cheaper option for this configuration.",DEVICE_CAL_CHEAPER:"Device CALs are the cheaper option for this configuration.",SQL_PERCORE_CHEAPER:"Per-core is cheaper.",SQL_SERVERCAL_CHEAPER:"Server+CAL is cheaper."},frag:{base:"base license",addon:"add-on license",packSuffix:"-pack",typ:{CSP:"CSP",OEM:"OEM",Volumen:"Volume · pre-owned"},cal:{cal_user:"User CAL",cal_device:"Device CAL",rds_user:"RDS User CAL",rds_device:"RDS Device CAL"},sqledition:{sql_std:"Standard Edition",sql_std2:"Standard 2-Core",sql_ent2:"Enterprise 2-Core",sql_cal_user:"User CAL",sql_cal_device:"Device CAL"}}},el:{title:"Υπολογιστής αδειών Windows Server",sub:"Βρείτε τη σωστή και πιο οικονομική αδειοδότηση — σύμφωνα με τη Microsoft.",hiw:"Πώς λειτουργεί",hiw1_t:"Διαμορφώστε",hiw1_d:"Καταχωρίστε διακομιστές (έκδοση, CPU, πυρήνες), CAL χρηστών/συσκευών, RDS και προαιρετικά SQL Server.",hiw2_t:"Συγκρίνετε",hiw2_d:"Εξετάστε την προτεινόμενη επιλογή και δείτε δίπλα-δίπλα τις τιμές CSP, OEM και Volume.",hiw3_t:"Ζητήστε",hiw3_d:"Στείλτε μη δεσμευτικό αίτημα προσφοράς — επιβεβαιώνουμε τη διαμόρφωση και ετοιμάζουμε την προσφορά σας.",leg_csp:"CSP = νέα άδεια",leg_oem:"OEM = νέα (άδεια system builder)",leg_vol:"Volume = ελεγμένη μεταχειρισμένη άδεια",s_server:"Διακομιστές",s_server_d:"Φυσικοί διακομιστές προς αδειοδότηση.",addServer:"+ Προσθήκη διακομιστή",removeServer:"Αφαίρεση",version:"Έκδοση",cpus:"Επεξεργαστές (CPU)",cps:"Πυρήνες ανά CPU",vms:"Εικονικές μηχανές (VM)",serverN:"Διακομιστής",s_access:"Πρόσβαση (CAL)",s_access_d:"Ανά χρήστη ή συσκευή, σε όλο το δίκτυο.",users:"Χρήστες",devices:"Συσκευές",rds:"Πρόσβαση απομακρυσμένης επιφάνειας (RDS)",s_sql:"SQL Server",s_sql_d:"Προαιρετικά — ξεχωριστή αδειοδότηση.",sqlEnable:"Προσθήκη SQL Server",edition:"Έκδοση",sqlCores:"Πυρήνες SQL (σύνολο)",sqlUsers:"Χρήστες SQL",sqlDevices:"Συσκευές SQL",s_result:"Η πρότασή σας",recommended:"Προτεινόμενο",total:"Σύνολο (καθαρό)",grandTotal:"Γενικό σύνολο",save:"Εξοικονομείτε",vsNew:"έναντι τιμής CSP (νέο)",viewProduct:"Προβολή προϊόντος",perServer:"Ανά διακομιστή",access:"Πρόσβαση",sql:"SQL Server",editionCompare:"Standard vs. Datacenter",typeCompare:"Σύγκριση τύπου άδειας",cta:"Αίτημα προσφοράς",qty:"τεμ.",disclaimer:"Μη δεσμευτική καθοδήγηση βάσει των κανόνων αδειοδότησης της Microsoft. Για σύνθετα σενάρια (failover/HA, εικονικοποίηση με SA) είμαστε στη διάθεσή σας.",taxNote:"Καθαρές τιμές — ενδοκοινοτική παράδοση B2B, αντίστροφη χρέωση ΦΠΑ (Άρ. 196).",taxNoteCY:"Μικτές τιμές με 24 % ΦΠΑ Ελλάδας (παράδοση εντός Ελλάδας).",taxCYLine:"24 % ΦΠΑ (Ελλάδα)",taxGross:"Σύνολο με ΦΠΑ",taxRC:"Απαλλαγή ΦΠΑ (Reverse Charge)",taxCYbtn:"Ελλάδα 24 %",empty:"Εισαγάγετε τα στοιχεία του διακομιστή για να δείτε την πρόταση.",leadTitle:"Αίτημα προσφοράς",leadName:"Όνομα",leadCompany:"Εταιρεία",leadEmail:"Email",leadSend:"Αποστολή αιτήματος",leadVat:"ΑΦΜ / VAT",leadCountry:"Χώρα",leadPhone:"Τηλέφωνο (προαιρετικό)",leadMessage:"Μήνυμα (προαιρετικό)",leadIntro:"Η διαμόρφωσή σας αποστέλλεται αυτόματα.",leadSending:"Αποστολή…",leadError:"Συμπληρώστε εταιρεία και έγκυρο email.",leadDone:"Ευχαριστούμε — η διαμόρφωσή σας υποβλήθηκε.",reasons:{STANDARD_CHEAPER_LOW_VM:"Η Standard με stacking είναι εδώ φθηνότερη από τη Datacenter.",DATACENTER_CHEAPER_HIGH_VM:"Η Datacenter είναι φθηνότερη σε αυτόν τον αριθμό VM (απεριόριστες VM).",USER_CAL_CHEAPER:"Οι User CAL είναι η πιο οικονομική επιλογή για αυτή τη διαμόρφωση.",DEVICE_CAL_CHEAPER:"Οι Device CAL είναι η πιο οικονομική επιλογή για αυτή τη διαμόρφωση.",SQL_PERCORE_CHEAPER:"Το Per-Core είναι φθηνότερο.",SQL_SERVERCAL_CHEAPER:"Το Server+CAL είναι φθηνότερο."},frag:{base:"άδεια βάσης",addon:"πρόσθετη άδεια",packSuffix:" τεμ.",typ:{CSP:"CSP",OEM:"OEM",Volumen:"Volume · μεταχειρισμένο"},cal:{cal_user:"User CAL",cal_device:"Device CAL",rds_user:"RDS User CAL",rds_device:"RDS Device CAL"},sqledition:{sql_std:"Standard Edition",sql_std2:"Standard 2-Core",sql_ent2:"Enterprise 2-Core",sql_cal_user:"User CAL",sql_cal_device:"Device CAL"}}}};
 /* ---------- Oberflaeche und Ablauf der Seite ---------- */
-window.__SRV_START=function(){"use strict";const e=window.__SRV_CATALOG,s=window.__SRV_EKSLUG,t=window.__SRV_I18N;var n=(document.documentElement.lang||"de").slice(0,2).toLowerCase();"en"!==n&&"el"!==n&&(n="de");const r=e=>e%2==0?e:e+1;function a(e,s,t){return[...new Set(e.filter(e=>e.version===s&&e.edition===t&&(String(e.rolle).startsWith("base")||String(e.rolle).startsWith("addon"))).map(e=>e.typ))]}function o(e,s){if(e<=0||!s.length)return{cost:0,items:[]};const t=new Array(e+1).fill(1/0),n=new Array(e+1).fill(null);t[0]=0;for(let r=1;r<=e;r++)for(const e of s){const s=Math.max(0,r-e.cores);t[s]+e.preis<t[r]&&(t[r]=t[s]+e.preis,n[r]=e)}const r={};let a=e;for(;a>0&&n[a];){const e=n[a];r[e.cores]=r[e.cores]||{...e,qty:0},r[e.cores].qty++,a=Math.max(0,a-e.cores)}const o=Object.values(r).sort((e,s)=>s.cores-e.cores),l=o.reduce((e,s)=>e+s.cores*s.qty,0);return{cost:Math.round(100*t[e])/100,items:o,coversCores:l}}function l(e,s,t,n){const r=e.filter(e=>e.version===s&&e.edition===t&&e.typ===n&&null!=e.preis&&null!=e.cores),a=[],o=[];for(const e of r){const s={cores:e.cores,preis:e.preis,rolle:e.rolle,engine_key:e.engine_key,neupreis:e.neupreis};String(e.rolle).startsWith("base")?a.push(s):String(e.rolle).startsWith("addon")&&o.push(s)}return{bases:a,addons:o}}function i(e,s){if(e<=0||!s.length)return{cost:0,items:[]};const t=[...s].sort((e,s)=>s.cores-e.cores),n=new Array(e+1).fill(1/0),r=new Array(e+1).fill(null);n[0]=0;for(let s=1;s<=e;s++)for(const e of t){const t=Math.max(0,s-e.cores);n[t]+e.preis<n[s]&&(n[s]=n[t]+e.preis,r[s]=e)}const a={};let o=e;for(;o>0&&r[o];){const e=r[o];a[e.cores]=a[e.cores]||{...e,qty:0},a[e.cores].qty++,o=Math.max(0,o-e.cores)}return{cost:n[e],items:Object.values(a).sort((e,s)=>s.cores-e.cores)}}function c(e,s,t){let n=null;for(const r of s){const s=i(Math.max(0,e-r.cores),t),a=Math.round(100*(r.preis+s.cost))/100,o=[{...r,qty:1},...s.items],l=r.cores+s.items.reduce((e,s)=>e+s.cores*s.qty,0);(!n||a<n.cost)&&(n={cost:a,items:o,coversCores:l})}if(!n){const s=i(e,t);n={cost:Math.round(100*s.cost)/100,items:s.items,coversCores:e}}return n}function d(e,s){const t=s.version||"2025",n=Math.max(1,s.vms||1),o=function(e){const s=e.cpus||1,t=null!=e.totalCores?e.totalCores:s*(e.coresPerCpu||0);return r(Math.max(16,t,8*s))}(s),i=Math.max(1,Math.ceil(n/2)),d=o*i,u=o,p=[];for(const s of["Standard","Datacenter"]){const n="Standard"===s?d:u;for(const r of a(e,t,s)){const{bases:a,addons:o}=l(e,t,s,r),d=c(n,a,o);d.cost>0&&p.push({edition:s,typ:r,coresNeeded:n,cost:d.cost,items:d.items,stdSets:"Standard"===s?i:null})}}p.sort((e,s)=>e.cost-s.cost);const v=p[0],m=e=>p.filter(s=>s.edition===e).sort((e,s)=>e.cost-s.cost)[0]||null,g=v.edition,f=p.find(e=>e.edition===g&&"Volumen"===e.typ),h=p.find(e=>e.edition===g&&"CSP"===e.typ),y=f&&h&&h.cost>0?{absolute:Math.round(100*(h.cost-f.cost))/100,prozent:Math.round(100*(1-f.cost/h.cost))}:null;return{licensedCores:o,vms:n,stdSets:i,reasonKey:"Datacenter"===v.edition?"DATACENTER_CHEAPER_HIGH_VM":"STANDARD_CHEAPER_LOW_VM",recommended:v,alternatives:p.slice(1),editionCompare:{Standard:m("Standard"),Datacenter:m("Datacenter")},preOwnedSavings:y}}function u(e,s,t,k){const _a=e.filter(e=>e.version===s&&"CAL"===e.edition&&e.rolle===t&&null!=e.preis&&e.pack),_b=k?_a.filter(e=>e.typ===k):_a;return (_b.length?_b:_a).map(e=>({cores:e.pack,preis:e.preis,rolle:e.rolle,engine_key:e.engine_key})).sort((e,s)=>s.cores-e.cores)}function p(e,s,t,n){return e.find(e=>e.version===s&&"SQL"===e.edition&&e.rolle===t&&e.typ===n)||null}function v(e,s){const t=(e.servers||[]).map(e=>({input:e,...d(s,e)})),n=Math.round(100*t.reduce((e,s)=>e+s.recommended.cost,0))/100;let a=null;e.cals&&(e.cals.users||e.cals.devices)&&(a=function(e,{version:s="2025",users:t=0,devices:n=0,rds:r=!1,typ:k=""}){const a=o(t,u(e,s,"cal_user",k)),l=o(n,u(e,s,"cal_device",k)),i=a.cost<=l.cost&&t>0||0===n?"user":"device",c="user"===i?a:l,d="user"===i?t:n;let p=null;r&&(p={count:d,...o(d,u(e,s,"user"===i?"rds_user":"rds_device",k))});const v=Math.round(100*(c.cost+(p?p.cost:0)))/100;return{basis:i,reasonKey:"user"===i?"USER_CAL_CHEAPER":"DEVICE_CAL_CHEAPER",count:d,accessCals:c,rds:p,compare:{user:a.cost,device:l.cost},cost:v}}(s,Object.assign({},e.cals,{typ:(t[0]&&t[0].recommended&&t[0].recommended.typ)||""})));let l=null;return e.sql&&e.sql.enabled&&(l=function(e,{version:s="2025",edition:t="Standard",cpus:n=1,totalCores:a=0,users:o=0,devices:l=0,typ:i="Volumen"}){const c=r(Math.max(4*n,a)),d=p(e,s,"Enterprise"===t?"sql_ent2":"sql_std2",i),u=d?{cores:c,packs:Math.ceil(c/2),preisJe:d.preis,cost:Math.round(Math.ceil(c/2)*d.preis*100)/100,neupreis:d.neupreis,engine_key:d.engine_key}:null;let v=null;if("Standard"===t){const t=p(e,s,"sql_std",i),n=p(e,s,"sql_cal_user",i),r=p(e,s,"sql_cal_device",i);if(t&&n&&r){const e=o>0&&(o<=l||0===l)?"user":"device",s="user"===e?o:l,a="user"===e?n.preis:r.preis,i=Math.round(100*(t.preis+s*a))/100;v={server:t.preis,calBasis:e,calCount:s,calPrice:a,cost:i,engine_key:t.engine_key,calEngineKey:"user"===e?n.engine_key:r.engine_key}}}const m=[];return u&&m.push({modell:"per_core",...u}),v&&m.push({modell:"server_cal",...v}),m.sort((e,s)=>e.cost-s.cost),{edition:t,typ:i,gewaehlt:m[0]||null,alternativen:m.slice(1),reasonKey:m[0]?"per_core"===m[0].modell?"SQL_PERCORE_CHEAPER":"SQL_SERVERCAL_CHEAPER":"SQL_NO_OPTION"}}(s,e.sql)),{servers:t,serverTotal:n,cals:a,sql:l,grandTotal:Math.round(100*(n+(a?a.cost:0)+(l&&l.gewaehlt?l.gewaehlt.cost:0)))/100}}function m(e){const t=s[e];return t?"https://softano.eu"+("en"===f.lang?"":"/"+f.lang)+"/products/"+t:null}const g={};e.forEach(e=>g[e.engine_key]=e);const f={lang:n,taxCY:!1,servers:[{version:"2025",cpus:2,coresPerCpu:8,vms:2}],last:null},h=e=>document.querySelector(e),y=e=>[...document.querySelectorAll(e)],C=()=>t[f.lang],$=e=>null==e?"—":new Intl.NumberFormat("en"===f.lang?"en-US":"de-DE",{style:"currency",currency:"EUR"}).format(e);function q(e){const s=C().frag,t=e.version,n=e.edition,r=e.typ,a=e.rolle,o=(s.typ[r]||"").split(" · ")[0];if("CAL"===n){const n=e.pack>1?` ${e.pack}${s.packSuffix}`:"";return`Windows Server ${t} ${s.cal[a]}${n}`}if("SQL"===n)return`SQL Server ${t} ${s.sqledition[a]||a} ${o}`;if("Essentials"===n)return`Windows Server ${t} Essentials ${o}`;const l=a.startsWith("addon")?" Add-On":"";return`Windows Server ${t} ${n} ${e.cores}-Core${l} ${o}`}function _(e,s){const t=C();return`<div class="srv" data-i="${s}">\n  ${f.servers.length>1?`<button class="rm" data-rm="${s}">${t.removeServer}</button>`:""}\n  <div class="tag">${t.serverN} ${s+1}</div>\n  <div class="fields">\n   <div class="f"><label>${t.version}</label><select data-k="version">${["2025","2022","2019"].map(s=>`<option ${e.version==s?"selected":""}>${s}</option>`).join("")}</select></div>\n   <div class="f"><label>${t.vms}</label><input type="number" min="1" data-k="vms" value="${e.vms}"></div>\n   <div class="f"><label>${t.cpus}</label><input type="number" min="1" data-k="cpus" value="${e.cpus}"></div>\n   <div class="f"><label>${t.cps}</label><input type="number" min="1" data-k="coresPerCpu" value="${e.coresPerCpu}"></div>\n  </div></div>`}function E(){const e=h("#sqlEnable").checked?{enabled:!0,version:h("#sqlVersion").value,edition:h("#sqlEdition").value,cpus:+h("#sqlCpus").value||1,totalCores:+h("#sqlCores").value||0,users:+h("#sqlUsers").value||0,devices:+h("#sqlDevices").value||0,typ:"Volumen"}:null;return{servers:f.servers.map(e=>({version:e.version,cpus:+e.cpus||1,coresPerCpu:+e.coresPerCpu||1,vms:+e.vms||1})),cals:{version:f.servers[0]?.version||"2025",users:+h("#users").value||0,devices:+h("#devices").value||0,rds:h("#rds").checked},sql:e}}function S(e){return e.map(e=>{const s=g[e.engine_key]||e,t=m(e.engine_key);return`<div class="li">${t?`<a class="n plink" href="${t}" target="_blank" rel="noopener" title="${C().viewProduct}">${q(s)} <span class="ext">↗</span></a>`:`<span class="n">${q(s)}</span>`}<span class="q mono">${e.qty}&times; ${$(e.preis)}</span></div>`}).join("")}function b(){const s=C(),t=E(),n=v(t,e);f.last={inp:t,r:n};let r="";const a=n.servers[0];if(r+=`<div class="rec"><span class="lab">${s.recommended}</span>\n   <div class="big mono">${$(n.grandTotal)}</div>\n   <div class="verdict">${s.reasons[a.reasonKey]||""}</div>\n   ${a.preOwnedSavings?`<span class="save-badge">${s.save} ${a.preOwnedSavings.prozent}% ${s.vsNew}</span>`:""}\n </div>`,n.servers.forEach((e,t)=>{const n=e.recommended;r+=`<div class="block"><h3><span>${s.serverN} ${t+1}: ${n.edition} · ${C().frag.typ[n.typ]}</span><span class="mono">${$(n.cost)}</span></h3>\n    ${S(n.items)}\n    <div class="cmp">${["CSP","OEM","Volumen"].map(s=>{e.editionCompare[n.edition];const t=[e.recommended,...e.alternatives].find(e=>e.edition===n.edition&&e.typ===s);return t?`<div class="${s===n.typ?"win":""}"><div class="t">${C().frag.typ[s].split(" ")[0]}</div><div class="v mono">${$(t.cost)}</div></div>`:""}).join("")}</div>\n  </div>`}),n.cals&&(r+=`<div class="block"><h3><span>${s.access} · ${"user"===n.cals.basis?s.users:s.devices}</span><span class="mono">${$(n.cals.cost)}</span></h3>\n   <div class="verdict" style="font-size:12px;margin-bottom:6px">${s.reasons[n.cals.reasonKey]}</div>\n   ${S(n.cals.accessCals.items)}${n.cals.rds?S(n.cals.rds.items):""}</div>`),n.sql&&n.sql.gewaehlt){const e=n.sql.gewaehlt,t=m(e.engine_key),a="server_cal"===e.modell?[{engine_key:e.engine_key,qty:1,preis:e.server}].concat(e.calCount>0?[{engine_key:e.calEngineKey,qty:e.calCount,preis:e.calPrice}]:[]):[{engine_key:e.engine_key,qty:e.packs,preis:e.preisJe}];r+=`<div class="block"><h3>${t?`<a class="plink" href="${t}" target="_blank" rel="noopener" title="${s.viewProduct}">${s.sql} · ${n.sql.edition} <span class="ext">↗</span></a>`:`<span>${s.sql} · ${n.sql.edition}</span>`}<span class="mono">${$(e.cost)}</span></h3>\n   ${S(a)}\n   <div class="verdict" style="font-size:12px">${s.reasons[n.sql.reasonKey]}</div></div>`}const o=f.taxCY?Math.round(SRV_MWST*n.grandTotal*100)/100:0,l=Math.round(100*(n.grandTotal+o))/100;r+=`<div class="taxsel"><button id="taxRC" class="${f.taxCY?"":"on"}">${s.taxRC}</button><button id="taxCYbtn" class="${f.taxCY?"on":""}">${s.taxCYbtn}</button></div>`,r+=`<div class="gt"><span>${s.grandTotal}</span><span class="mono">${$(n.grandTotal)}</span></div>`,f.taxCY&&(r+=`<div class="gt" style="font-weight:500;font-size:13px;border-top:0;margin-top:4px;padding-top:4px"><span>${s.taxCYLine}</span><span class="mono">${$(o)}</span></div>`,r+=`<div class="gt"><span>${s.taxGross}</span><span class="mono">${$(l)}</span></div>`),r+=`<p class="disc" style="margin-top:6px;font-size:11px;opacity:.85">${f.taxCY?s.taxNoteCY:s.taxNote}</p>\n   <button class="cta" id="ctaBtn">${s.cta}</button>\n   <p class="disc">${s.disclaimer}</p>`,h("#resultBody").innerHTML=r,h("#mbarTotal").textContent=$(n.grandTotal),h("#ctaBtn").onclick=k}function k(){h("#leadForm").classList.remove("hide"),h("#leadDone").classList.add("hide");const e=h("#leadErr");e&&(e.textContent="",e.classList.add("hide")),h("#leadDlg").showModal()}function x(){const s=C(),t=f.last&&f.last.inp||E(),n=f.last&&f.last.r||v(t,e),r=[...new Set(t.servers.map(e=>e.version))].join(", "),a=t.servers.map(e=>(+e.cpus||1)*(+e.coresPerCpu||1)).join(", "),o=[...new Set(n.servers.map(e=>e.recommended.edition))].join(", ");let l=[];n.servers.forEach((e,s)=>{const t=e.recommended;l.push("Server "+(s+1)+": "+t.edition+" · "+C().frag.typ[t.typ]+" — "+$(t.cost)),t.items.forEach(e=>{const s=g[e.engine_key]||e;l.push("   "+e.qty+"× "+q(s)+" ("+$(e.preis)+")")})}),n.cals&&(l.push("Zugriff ("+("user"===n.cals.basis?s.users:s.devices)+") — "+$(n.cals.cost)),[...n.cals.accessCals&&n.cals.accessCals.items||[],...n.cals.rds&&n.cals.rds.items||[]].forEach(e=>{const s=g[e.engine_key]||e;l.push("   "+e.qty+"× "+q(s)+" ("+$(e.preis)+")")})),n.sql&&n.sql.gewaehlt&&l.push("SQL Server "+n.sql.edition+" — "+$(n.sql.gewaehlt.cost)),l.push("Gesamt (netto): "+$(n.grandTotal)),l.push("Richtpreis −10%: "+$(function(e){const s=e=>Math.round(20*(parseFloat(e)||0))/20,t=e=>s(.9*(+e||0)),n=e=>{const s=g[e];return s?s.preis:0};let r=0;if(e.servers.forEach(e=>e.recommended.items.forEach(e=>{r+=e.qty*t(n(e.engine_key))})),e.cals&&[...e.cals.accessCals&&e.cals.accessCals.items||[],...e.cals.rds&&e.cals.rds.items||[]].forEach(e=>{r+=e.qty*t(n(e.engine_key))}),e.sql&&e.sql.gewaehlt){const s=e.sql.gewaehlt;"per_core"===s.modell?r+=s.packs*t(n(s.engine_key)):(r+=1*t(n(s.engine_key)),s.calCount>0&&(r+=s.calCount*t(n(s.calEngineKey))))}return s(r)}(n)));const i=h("#lMessage")?h("#lMessage").value.trim():"",c=(i?i+"\n\n":"")+"— Konfiguration (Serverrechner) —\n"+l.join("\n");return{action:"submitRequest",name:h("#lName").value.trim(),company:h("#lCompany").value.trim(),email:h("#lEmail").value.trim(),vat:h("#lVat")?h("#lVat").value.trim():"",country:h("#lCountry")?h("#lCountry").value.trim():"",phone:h("#lPhone")?h("#lPhone").value.trim():"",servers:t.servers.length,coresPerServer:a,serverEdition:o,serverVersion:r,users:t.cals?t.cals.users:"",devices:t.cals?t.cals.devices:"",remoteDesktop:t.cals&&t.cals.rds?"Ja":"Nein",rdsUsers:t.cals&&t.cals.rds&&(t.cals.users||t.cals.devices)||"",sqlServer:t.sql?"Ja":"Nein",sqlEdition:t.sql?t.sql.edition:"",sqlVersion:t.sql?t.sql.version:"",sqlCores:t.sql?t.sql.totalCores:"",sqlUsers:t.sql?t.sql.users:"",sqlDevices:t.sql?t.sql.devices:"",message:c,language:f.lang}}function w(){h("#servers").innerHTML=f.servers.map(_).join(""),y("[data-i18n]").forEach(e=>{const s=C()[e.dataset.i18n];"string"==typeof s&&(e.textContent=s)}),y(".langs button").forEach(e=>e.classList.toggle("on",e.dataset.lang===f.lang)),b()}function L(){w()}document.addEventListener("input",e=>{const s=e.target.closest(".srv");if(s){const t=+s.dataset.i,n=e.target.dataset.k;if(n)return f.servers[t][n]=e.target.value,void b()}["users","devices","sqlCores","sqlCpus","sqlUsers","sqlDevices"].includes(e.target.id)&&b()}),document.addEventListener("change",e=>{if(e.target.dataset.k){const s=e.target.closest(".srv");f.servers[+s.dataset.i][e.target.dataset.k]=e.target.value,b()}"rds"===e.target.id&&b(),"sqlEnable"===e.target.id&&(h("#sqlFields").classList.toggle("hide",!e.target.checked),b()),["sqlVersion","sqlEdition"].includes(e.target.id)&&b()}),document.addEventListener("click",e=>{"addServer"===e.target.id&&(f.servers.push({version:"2025",cpus:2,coresPerCpu:8,vms:2}),w()),null!=e.target.dataset.rm&&(f.servers.splice(+e.target.dataset.rm,1),w()),e.target.dataset.lang&&(f.lang=e.target.dataset.lang,w()),"taxRC"===e.target.id&&(f.taxCY=!1,b()),"taxCYbtn"===e.target.id&&(f.taxCY=!0,b()),"leadClose"===e.target.id&&h("#leadDlg").close(),"mbarCta"===e.target.id&&k(),"leadSend"===e.target.id&&function(){const e=C(),s=h("#lEmail").value.trim(),t=h("#lCompany").value.trim(),n=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s),r=h("#leadErr");if(!t||!n)return void(r&&(r.textContent=e.leadError,r.classList.remove("hide")));r&&(r.textContent="",r.classList.add("hide"));const a=h("#leadSend");a.disabled=!0;const o=a.textContent;a.textContent=e.leadSending,fetch("https://script.google.com/macros/s/AKfycbzfwHHT_mcwVDmQvL5wl2U-j1dS5_CAmr5hiiQWe2nGqO13PPzexukEk-ZZl2plfJxH/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(x())}).then(()=>{h("#leadForm").classList.add("hide"),h("#leadDone").classList.remove("hide")}).catch(()=>{r&&(r.textContent=e.leadError,r.classList.remove("hide"))}).finally(()=>{a.disabled=!1,a.textContent=o})}()}),document.getElementById("servers")?L():document.addEventListener("DOMContentLoaded",L)};
+window.__SRV_START=function(){"use strict";const e=window.__SRV_CATALOG,s=window.__SRV_EKSLUG,t=window.__SRV_I18N;var n=(document.documentElement.lang||"de").slice(0,2).toLowerCase();"en"!==n&&"el"!==n&&(n="de");const r=e=>e%2==0?e:e+1;function a(e,s,t){return[...new Set(e.filter(e=>e.version===s&&e.edition===t&&(String(e.rolle).startsWith("base")||String(e.rolle).startsWith("addon"))).map(e=>e.typ))]}function o(e,s){if(e<=0||!s.length)return{cost:0,items:[]};const t=new Array(e+1).fill(1/0),n=new Array(e+1).fill(null);t[0]=0;for(let r=1;r<=e;r++)for(const e of s){const s=Math.max(0,r-e.cores);t[s]+e.preis<t[r]&&(t[r]=t[s]+e.preis,n[r]=e)}const r={};let a=e;for(;a>0&&n[a];){const e=n[a];r[e.cores]=r[e.cores]||{...e,qty:0},r[e.cores].qty++,a=Math.max(0,a-e.cores)}const o=Object.values(r).sort((e,s)=>s.cores-e.cores),l=o.reduce((e,s)=>e+s.cores*s.qty,0);return{cost:Math.round(100*t[e])/100,items:o,coversCores:l}}function l(e,s,t,n){const r=e.filter(e=>e.version===s&&e.edition===t&&e.typ===n&&null!=e.preis&&null!=e.cores),a=[],o=[];for(const e of r){const s={cores:e.cores,preis:e.preis,rolle:e.rolle,engine_key:e.engine_key,neupreis:e.neupreis};String(e.rolle).startsWith("base")?a.push(s):String(e.rolle).startsWith("addon")&&o.push(s)}return{bases:a,addons:o}}function i(e,s){if(e<=0||!s.length)return{cost:0,items:[]};const t=[...s].sort((e,s)=>s.cores-e.cores),n=new Array(e+1).fill(1/0),r=new Array(e+1).fill(null);n[0]=0;for(let s=1;s<=e;s++)for(const e of t){const t=Math.max(0,s-e.cores);n[t]+e.preis<n[s]&&(n[s]=n[t]+e.preis,r[s]=e)}const a={};let o=e;for(;o>0&&r[o];){const e=r[o];a[e.cores]=a[e.cores]||{...e,qty:0},a[e.cores].qty++,o=Math.max(0,o-e.cores)}return{cost:n[e],items:Object.values(a).sort((e,s)=>s.cores-e.cores)}}function c(e,s,t){let n=null;for(const r of s){const s=i(Math.max(0,e-r.cores),t),a=Math.round(100*(r.preis+s.cost))/100,o=[{...r,qty:1},...s.items],l=r.cores+s.items.reduce((e,s)=>e+s.cores*s.qty,0);(!n||a<n.cost)&&(n={cost:a,items:o,coversCores:l})}if(!n){const s=i(e,t);n={cost:Math.round(100*s.cost)/100,items:s.items,coversCores:e}}return n}function d(e,s){const t=s.version||"2025",n=Math.max(1,s.vms||1),o=function(e){const s=e.cpus||1,t=null!=e.totalCores?e.totalCores:s*(e.coresPerCpu||0);return r(Math.max(16,t,8*s))}(s),i=Math.max(1,Math.ceil(n/2)),d=o*i,u=o,p=[];for(const s of["Standard","Datacenter"]){const n="Standard"===s?d:u;for(const r of a(e,t,s)){const{bases:a,addons:o}=l(e,t,s,r),d=c(n,a,o);d.cost>0&&p.push({edition:s,typ:r,coresNeeded:n,cost:d.cost,items:d.items,stdSets:"Standard"===s?i:null})}}p.sort((e,s)=>e.cost-s.cost);const v=p[0],m=e=>p.filter(s=>s.edition===e).sort((e,s)=>e.cost-s.cost)[0]||null,g=v.edition,f=p.find(e=>e.edition===g&&"Volumen"===e.typ),h=p.find(e=>e.edition===g&&"CSP"===e.typ),y=f&&h&&h.cost>0?{absolute:Math.round(100*(h.cost-f.cost))/100,prozent:Math.round(100*(1-f.cost/h.cost))}:null;return{licensedCores:o,vms:n,stdSets:i,reasonKey:"Datacenter"===v.edition?"DATACENTER_CHEAPER_HIGH_VM":"STANDARD_CHEAPER_LOW_VM",recommended:v,alternatives:p.slice(1),editionCompare:{Standard:m("Standard"),Datacenter:m("Datacenter")},preOwnedSavings:y}}function u(e,s,t,k){const _a=e.filter(e=>e.version===s&&"CAL"===e.edition&&e.rolle===t&&null!=e.preis&&e.pack),_b=k?_a.filter(e=>e.typ===k):_a;return (_b.length?_b:_a).map(e=>({cores:e.pack,preis:e.preis,rolle:e.rolle,engine_key:e.engine_key})).sort((e,s)=>s.cores-e.cores)}function p(e,s,t,n){return e.find(e=>e.version===s&&"SQL"===e.edition&&e.rolle===t&&e.typ===n)||null}function v(e,s){const t=(e.servers||[]).map(e=>({input:e,...d(s,e)})),n=Math.round(100*t.reduce((e,s)=>e+s.recommended.cost,0))/100;let a=null;e.cals&&(e.cals.users||e.cals.devices)&&(a=function(e,{version:s="2025",users:t=0,devices:n=0,rds:r=!1,typ:k=""}){const a=o(t,u(e,s,"cal_user",k)),l=o(n,u(e,s,"cal_device",k)),i=a.cost<=l.cost&&t>0||0===n?"user":"device",c="user"===i?a:l,d="user"===i?t:n;let p=null;r&&(p={count:d,...o(d,u(e,s,"user"===i?"rds_user":"rds_device",k))});const v=Math.round(100*(c.cost+(p?p.cost:0)))/100;return{basis:i,reasonKey:"user"===i?"USER_CAL_CHEAPER":"DEVICE_CAL_CHEAPER",count:d,accessCals:c,rds:p,compare:{user:a.cost,device:l.cost},cost:v}}(s,Object.assign({},e.cals,{typ:(t[0]&&t[0].recommended&&t[0].recommended.typ)||""})));let l=null;return e.sql&&e.sql.enabled&&(l=function(e,{version:s="2025",edition:t="Standard",cpus:n=1,totalCores:a=0,users:o=0,devices:l=0,typ:i="Volumen"}){const c=r(Math.max(4*n,a)),d=p(e,s,"Enterprise"===t?"sql_ent2":"sql_std2",i),u=d?{cores:c,packs:Math.ceil(c/2),preisJe:d.preis,cost:Math.round(Math.ceil(c/2)*d.preis*100)/100,neupreis:d.neupreis,engine_key:d.engine_key}:null;let v=null;if("Standard"===t){const t=p(e,s,"sql_std",i),n=p(e,s,"sql_cal_user",i),r=p(e,s,"sql_cal_device",i);if(t&&n&&r){const e=o>0&&(o<=l||0===l)?"user":"device",s="user"===e?o:l,a="user"===e?n.preis:r.preis,i=Math.round(100*(t.preis+s*a))/100;v={server:t.preis,calBasis:e,calCount:s,calPrice:a,cost:i,engine_key:t.engine_key,calEngineKey:"user"===e?n.engine_key:r.engine_key}}}const m=[];return u&&m.push({modell:"per_core",...u}),v&&m.push({modell:"server_cal",...v}),m.sort((e,s)=>e.cost-s.cost),{edition:t,typ:i,gewaehlt:m[0]||null,alternativen:m.slice(1),reasonKey:m[0]?"per_core"===m[0].modell?"SQL_PERCORE_CHEAPER":"SQL_SERVERCAL_CHEAPER":"SQL_NO_OPTION"}}(s,e.sql)),{servers:t,serverTotal:n,cals:a,sql:l,grandTotal:Math.round(100*(n+(a?a.cost:0)+(l&&l.gewaehlt?l.gewaehlt.cost:0)))/100}}function m(e){const t=s[e];return t?"https://softano.eu"+("en"===f.lang?"":"/"+f.lang)+"/products/"+t:null}const g={};e.forEach(e=>g[e.engine_key]=e);const f={lang:n,taxCY:!1,servers:[{version:"2025",cpus:2,coresPerCpu:8,vms:2}],last:null},h=e=>document.querySelector(e),y=e=>[...document.querySelectorAll(e)],C=()=>t[f.lang],$=e=>null==e?"—":new Intl.NumberFormat("en"===f.lang?"en-US":"de-DE",{style:"currency",currency:"EUR"}).format(e);function q(e){const s=C().frag,t=e.version,n=e.edition,r=e.typ,a=e.rolle,o=(s.typ[r]||"").split(" · ")[0];if("CAL"===n){const n=e.pack>1?` ${e.pack}${s.packSuffix}`:"";return`Windows Server ${t} ${s.cal[a]}${n}`}if("SQL"===n)return`SQL Server ${t} ${s.sqledition[a]||a} ${o}`;if("Essentials"===n)return`Windows Server ${t} Essentials ${o}`;const l=a.startsWith("addon")?" Add-On":"";return`Windows Server ${t} ${n} ${e.cores}-Core${l} ${o}`}function _(e,s){const t=C();return`<div class="srv" data-i="${s}">\n  ${f.servers.length>1?`<button class="rm" data-rm="${s}">${t.removeServer}</button>`:""}\n  <div class="tag">${t.serverN} ${s+1}</div>\n  <div class="fields">\n   <div class="f"><label>${t.version}</label><select data-k="version">${["2025","2022","2019"].map(s=>`<option ${e.version==s?"selected":""}>${s}</option>`).join("")}</select></div>\n   <div class="f"><label>${t.vms}</label><input type="number" min="1" data-k="vms" value="${e.vms}"></div>\n   <div class="f"><label>${t.cpus}</label><input type="number" min="1" data-k="cpus" value="${e.cpus}"></div>\n   <div class="f"><label>${t.cps}</label><input type="number" min="1" data-k="coresPerCpu" value="${e.coresPerCpu}"></div>\n  </div></div>`}function E(){const e=h("#sqlEnable").checked?{enabled:!0,version:h("#sqlVersion").value,edition:h("#sqlEdition").value,cpus:+h("#sqlCpus").value||1,totalCores:+h("#sqlCores").value||0,users:+h("#sqlUsers").value||0,devices:+h("#sqlDevices").value||0,typ:"Volumen"}:null;return{servers:f.servers.map(e=>({version:e.version,cpus:+e.cpus||1,coresPerCpu:+e.coresPerCpu||1,vms:+e.vms||1})),cals:{version:f.servers[0]?.version||"2025",users:+h("#users").value||0,devices:+h("#devices").value||0,rds:h("#rds").checked},sql:e}}function S(e){return e.map(e=>{const s=g[e.engine_key]||e,t=m(e.engine_key);return`<div class="li">${t?`<a class="n plink" href="${t}" target="_blank" rel="noopener" title="${C().viewProduct}">${q(s)} <span class="ext">↗</span></a>`:`<span class="n">${q(s)}</span>`}<span class="q mono">${e.qty}&times; ${$(e.preis)}</span></div>`}).join("")}function b(){const s=C(),t=E(),n=v(t,e);f.last={inp:t,r:n};let r="";const a=n.servers[0];if(r+=`<div class="rec"><span class="lab">${s.recommended}</span>\n   <div class="big mono">${$(n.grandTotal)}</div>\n   <div class="verdict">${s.reasons[a.reasonKey]||""}</div>\n   ${a.preOwnedSavings?`<span class="save-badge">${s.save} ${a.preOwnedSavings.prozent}% ${s.vsNew}</span>`:""}\n </div>`,n.servers.forEach((e,t)=>{const n=e.recommended;r+=`<div class="block"><h3><span>${s.serverN} ${t+1}: ${n.edition} · ${C().frag.typ[n.typ]}</span><span class="mono">${$(n.cost)}</span></h3>\n    ${S(n.items)}\n    <div class="cmp">${["Volumen","OEM","CSP"].map(s=>{e.editionCompare[n.edition];const t=[e.recommended,...e.alternatives].find(e=>e.edition===n.edition&&e.typ===s);return t?`<div class="${s===n.typ?"win":""}"><div class="t">${C().frag.typ[s].split(" ")[0]}</div><div class="v mono">${$(t.cost)}</div></div>`:""}).join("")}</div>\n  </div>`}),n.cals&&(r+=`<div class="block"><h3><span>${s.access} · ${"user"===n.cals.basis?s.users:s.devices}</span><span class="mono">${$(n.cals.cost)}</span></h3>\n   <div class="verdict" style="font-size:12px;margin-bottom:6px">${s.reasons[n.cals.reasonKey]}</div>\n   ${S(n.cals.accessCals.items)}${n.cals.rds?S(n.cals.rds.items):""}</div>`),n.sql&&n.sql.gewaehlt){const e=n.sql.gewaehlt,t=m(e.engine_key),a="server_cal"===e.modell?[{engine_key:e.engine_key,qty:1,preis:e.server}].concat(e.calCount>0?[{engine_key:e.calEngineKey,qty:e.calCount,preis:e.calPrice}]:[]):[{engine_key:e.engine_key,qty:e.packs,preis:e.preisJe}];r+=`<div class="block"><h3>${t?`<a class="plink" href="${t}" target="_blank" rel="noopener" title="${s.viewProduct}">${s.sql} · ${n.sql.edition} <span class="ext">↗</span></a>`:`<span>${s.sql} · ${n.sql.edition}</span>`}<span class="mono">${$(e.cost)}</span></h3>\n   ${S(a)}\n   <div class="verdict" style="font-size:12px">${s.reasons[n.sql.reasonKey]}</div></div>`}const o=f.taxCY?Math.round(SRV_MWST*n.grandTotal*100)/100:0,l=Math.round(100*(n.grandTotal+o))/100;r+=`<div class="taxsel"><button id="taxRC" class="${f.taxCY?"":"on"}">${s.taxRC}</button><button id="taxCYbtn" class="${f.taxCY?"on":""}">${s.taxCYbtn}</button></div>`,r+=`<div class="gt"><span>${s.grandTotal}</span><span class="mono">${$(n.grandTotal)}</span></div>`,f.taxCY&&(r+=`<div class="gt" style="font-weight:500;font-size:13px;border-top:0;margin-top:4px;padding-top:4px"><span>${s.taxCYLine}</span><span class="mono">${$(o)}</span></div>`,r+=`<div class="gt"><span>${s.taxGross}</span><span class="mono">${$(l)}</span></div>`),r+=`<p class="disc" style="margin-top:6px;font-size:11px;opacity:.85">${f.taxCY?s.taxNoteCY:s.taxNote}</p>\n   <button class="cta" id="ctaBtn">${s.cta}</button>\n   <p class="disc">${s.disclaimer}</p>`,h("#resultBody").innerHTML=r,h("#mbarTotal").textContent=$(n.grandTotal),h("#ctaBtn").onclick=k}function k(){h("#leadForm").classList.remove("hide"),h("#leadDone").classList.add("hide");const e=h("#leadErr");e&&(e.textContent="",e.classList.add("hide")),h("#leadDlg").showModal()}function x(){const s=C(),t=f.last&&f.last.inp||E(),n=f.last&&f.last.r||v(t,e),r=[...new Set(t.servers.map(e=>e.version))].join(", "),a=t.servers.map(e=>(+e.cpus||1)*(+e.coresPerCpu||1)).join(", "),o=[...new Set(n.servers.map(e=>e.recommended.edition))].join(", ");let l=[];n.servers.forEach((e,s)=>{const t=e.recommended;l.push("Server "+(s+1)+": "+t.edition+" · "+C().frag.typ[t.typ]+" — "+$(t.cost)),t.items.forEach(e=>{const s=g[e.engine_key]||e;l.push("   "+e.qty+"× "+q(s)+" ("+$(e.preis)+")")})}),n.cals&&(l.push("Zugriff ("+("user"===n.cals.basis?s.users:s.devices)+") — "+$(n.cals.cost)),[...n.cals.accessCals&&n.cals.accessCals.items||[],...n.cals.rds&&n.cals.rds.items||[]].forEach(e=>{const s=g[e.engine_key]||e;l.push("   "+e.qty+"× "+q(s)+" ("+$(e.preis)+")")})),n.sql&&n.sql.gewaehlt&&l.push("SQL Server "+n.sql.edition+" — "+$(n.sql.gewaehlt.cost)),l.push("Gesamt (netto): "+$(n.grandTotal)),l.push("Richtpreis −10%: "+$(function(e){const s=e=>Math.round(20*(parseFloat(e)||0))/20,t=e=>s(.9*(+e||0)),n=e=>{const s=g[e];return s?s.preis:0};let r=0;if(e.servers.forEach(e=>e.recommended.items.forEach(e=>{r+=e.qty*t(n(e.engine_key))})),e.cals&&[...e.cals.accessCals&&e.cals.accessCals.items||[],...e.cals.rds&&e.cals.rds.items||[]].forEach(e=>{r+=e.qty*t(n(e.engine_key))}),e.sql&&e.sql.gewaehlt){const s=e.sql.gewaehlt;"per_core"===s.modell?r+=s.packs*t(n(s.engine_key)):(r+=1*t(n(s.engine_key)),s.calCount>0&&(r+=s.calCount*t(n(s.calEngineKey))))}return s(r)}(n)));const i=h("#lMessage")?h("#lMessage").value.trim():"",c=(i?i+"\n\n":"")+"— Konfiguration (Serverrechner) —\n"+l.join("\n");return{action:"submitRequest",name:h("#lName").value.trim(),company:h("#lCompany").value.trim(),email:h("#lEmail").value.trim(),vat:h("#lVat")?h("#lVat").value.trim():"",country:h("#lCountry")?h("#lCountry").value.trim():"",phone:h("#lPhone")?h("#lPhone").value.trim():"",servers:t.servers.length,coresPerServer:a,serverEdition:o,serverVersion:r,users:t.cals?t.cals.users:"",devices:t.cals?t.cals.devices:"",remoteDesktop:t.cals&&t.cals.rds?"Ja":"Nein",rdsUsers:t.cals&&t.cals.rds&&(t.cals.users||t.cals.devices)||"",sqlServer:t.sql?"Ja":"Nein",sqlEdition:t.sql?t.sql.edition:"",sqlVersion:t.sql?t.sql.version:"",sqlCores:t.sql?t.sql.totalCores:"",sqlUsers:t.sql?t.sql.users:"",sqlDevices:t.sql?t.sql.devices:"",message:c,language:f.lang}}function w(){h("#servers").innerHTML=f.servers.map(_).join(""),y("[data-i18n]").forEach(e=>{const s=C()[e.dataset.i18n];"string"==typeof s&&(e.textContent=s)}),y(".langs button").forEach(e=>e.classList.toggle("on",e.dataset.lang===f.lang)),b()}function L(){w()}document.addEventListener("input",e=>{const s=e.target.closest(".srv");if(s){const t=+s.dataset.i,n=e.target.dataset.k;if(n)return f.servers[t][n]=e.target.value,void b()}["users","devices","sqlCores","sqlCpus","sqlUsers","sqlDevices"].includes(e.target.id)&&b()}),document.addEventListener("change",e=>{if(e.target.dataset.k){const s=e.target.closest(".srv");f.servers[+s.dataset.i][e.target.dataset.k]=e.target.value,b()}"rds"===e.target.id&&b(),"sqlEnable"===e.target.id&&(h("#sqlFields").classList.toggle("hide",!e.target.checked),b()),["sqlVersion","sqlEdition"].includes(e.target.id)&&b()}),document.addEventListener("click",e=>{"addServer"===e.target.id&&(f.servers.push({version:"2025",cpus:2,coresPerCpu:8,vms:2}),w()),null!=e.target.dataset.rm&&(f.servers.splice(+e.target.dataset.rm,1),w()),e.target.dataset.lang&&(f.lang=e.target.dataset.lang,w()),"taxRC"===e.target.id&&(f.taxCY=!1,b()),"taxCYbtn"===e.target.id&&(f.taxCY=!0,b()),"leadClose"===e.target.id&&h("#leadDlg").close(),"mbarCta"===e.target.id&&k(),"leadSend"===e.target.id&&function(){const e=C(),s=h("#lEmail").value.trim(),t=h("#lCompany").value.trim(),n=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s),r=h("#leadErr");if(!t||!n)return void(r&&(r.textContent=e.leadError,r.classList.remove("hide")));r&&(r.textContent="",r.classList.add("hide"));const a=h("#leadSend");a.disabled=!0;const o=a.textContent;a.textContent=e.leadSending,fetch("https://script.google.com/macros/s/AKfycbzfwHHT_mcwVDmQvL5wl2U-j1dS5_CAmr5hiiQWe2nGqO13PPzexukEk-ZZl2plfJxH/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(x())}).then(()=>{h("#leadForm").classList.add("hide"),h("#leadDone").classList.remove("hide")}).catch(()=>{r&&(r.textContent=e.leadError,r.classList.remove("hide"))}).finally(()=>{a.disabled=!1,a.textContent=o})}()}),document.getElementById("servers")?L():document.addEventListener("DOMContentLoaded",L)};
