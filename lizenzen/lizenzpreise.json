@@ -1,7 +1,7 @@
 {
 "stand": "2026-12-10",
 "waehrung": "EUR",
-"rabatt_b2b": 0.1,
+"rabatt_b2b": 0.0,
 "mwst": 0.24,
 "regel": {
 "Windows Server": {
@@ -13,7 +13,7 @@
 "grundlizenz": false
 }
 },
-"hinweis": "preis ist der Listenpreis des Ladens und enthaelt die griechische MwSt. (pricesIncludeTax). preis_netto ist derselbe Betrag ohne MwSt. - das ist der Betrag fuer eine B2B-Lieferung mit Reverse-Charge. Wer netto ausweist, rechnet mit preis_netto. Der B2B-Rabatt wird vom Rechner selbst abgezogen und je Zeile gerundet.",
+"hinweis": "preis ist der Preis, den der Shop zeigt: brutto, mit griechischer MwSt. (pricesIncludeTax). Die Rechner weisen denselben Betrag aus, damit Shop, Warenkorb und Rechner dieselbe Zahl nennen. preis_netto liegt daneben fuer die Umschaltung auf Reverse-Charge; abgezogen wird die Steuer aber erst in der Kasse, nach Pruefung der USt-IdNr. eines Kunden aus einem anderen EU-Land.",
 "bausteine": [
 {
 "sku": "30000",

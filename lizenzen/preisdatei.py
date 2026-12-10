@@ -33,7 +33,9 @@ WURZEL = 'https://app.ecwid.com/api/v3/%s' % LADEN
 HIER = os.path.dirname(os.path.abspath(__file__))
 ZIEL = os.path.join(HIER, 'lizenzpreise.json')
 SPERRE = 0.15                      # mehr Abweichung wird gemeldet, nicht geschrieben
-RABATT_B2B = 0.10                  # Firmenrabatt der B2B-Seite
+RABATT_B2B = 0.00                  # Die Rechner zeigen denselben Preis wie
+                                   # der Shop. Ein Nachlass wird im Angebot
+                                   # verhandelt, nicht vorab ausgewiesen.
 MWST = 0.24                        # griechische MwSt.; der Laden fuehrt
                                    # Bruttopreise (pricesIncludeTax=True),
                                    # deshalb steht netto hier daneben
@@ -219,12 +221,13 @@ def bauen(trotzdem=False):
         'rabatt_b2b': RABATT_B2B,
         'mwst': MWST,
         'regel': REGEL,
-        'hinweis': ('preis ist der Listenpreis des Ladens und enthaelt die '
-                    'griechische MwSt. (pricesIncludeTax). preis_netto ist '
-                    'derselbe Betrag ohne MwSt. - das ist der Betrag fuer '
-                    'eine B2B-Lieferung mit Reverse-Charge. Wer netto '
-                    'ausweist, rechnet mit preis_netto. Der B2B-Rabatt wird '
-                    'vom Rechner selbst abgezogen und je Zeile gerundet.'),
+        'hinweis': ('preis ist der Preis, den der Shop zeigt: brutto, mit '
+                    'griechischer MwSt. (pricesIncludeTax). Die Rechner '
+                    'weisen denselben Betrag aus, damit Shop, Warenkorb und '
+                    'Rechner dieselbe Zahl nennen. preis_netto liegt daneben '
+                    'fuer die Umschaltung auf Reverse-Charge; abgezogen wird '
+                    'die Steuer aber erst in der Kasse, nach Pruefung der '
+                    'USt-IdNr. eines Kunden aus einem anderen EU-Land.'),
         'bausteine': neu,
     }
     io.open(ZIEL, 'w', encoding='utf-8').write(

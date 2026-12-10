@@ -18,14 +18,12 @@
 
   function runde(x) { return Math.round(x * 100) / 100; }
 
-  /* Der Laden fuehrt Bruttopreise (griechische MwSt. ist eingerechnet).
-     Gerechnet und ausgewiesen wird netto - das ist der Betrag einer
-     B2B-Lieferung mit Reverse-Charge. Aeltere Preisdateien ohne
-     preis_netto werden weiter bedient, damit nichts stehenbleibt. */
-  function netto(b) {
-    return (b && b.preis_netto !== undefined && b.preis_netto !== null)
-             ? b.preis_netto : (b ? b.preis : 0);
-  }
+  /* Gerechnet wird mit dem Preis, den der Shop zeigt: brutto, mit
+     griechischer MwSt. So nennen Shop, Warenkorb und Rechner dieselbe
+     Zahl. Die Steuer wird erst in der Kasse abgezogen, wenn ein Kunde
+     aus einem anderen EU-Land eine gueltige USt-IdNr. eingibt.
+     Wer netto ausweisen will, teilt die Summe durch (1 + datei.mwst). */
+  function preisVon(b) { return b ? (b.preis || 0) : 0; }
 
   /* Preis einer Zeile: Rabatt auf den Einzelpreis, dann runden, dann
      malnehmen. Sonst geht die Rechnung beim Nachaddieren nicht auf. */
@@ -102,11 +100,11 @@
         var hoechstens = Math.ceil(offen / b.menge);
         for (var n = hoechstens; n >= 0; n--) {
           if (n) teile.push({ baustein: b, anzahl: n });
-          suche(i + 1, offen - n * b.menge, teile, summe + n * netto(b));
+          suche(i + 1, offen - n * b.menge, teile, summe + n * preisVon(b));
           if (n) teile.pop();
         }
       }
-      suche(0, rest, [], g ? netto(g) : 0);
+      suche(0, rest, [], g ? preisVon(g) : 0);
     });
 
     if (!bestes) return null;
@@ -139,7 +137,7 @@
       var hoechstens = Math.ceil(offen / p.menge);
       for (var n = hoechstens; n >= 0; n--) {
         if (n) teile.push({ baustein: p, anzahl: n });
-        suche(i + 1, offen - n * p.menge, teile, summe + n * netto(p));
+        suche(i + 1, offen - n * p.menge, teile, summe + n * preisVon(p));
         if (n) teile.pop();
       }
     }
@@ -149,11 +147,11 @@
 
   function bauzeilen(zeilen, rabatt, art) {
     var summe = 0, liste = zeilen.map(function (z) {
-      var p = zeilenpreis(netto(z.baustein), z.anzahl, rabatt);
+      var p = zeilenpreis(preisVon(z.baustein), z.anzahl, rabatt);
       summe = runde(summe + p);
       return { sku: z.baustein.sku, name: z.baustein.name, anzahl: z.anzahl,
-               einzel: runde(netto(z.baustein) * (1 - rabatt)),
-               liste_einzel: netto(z.baustein), preis: p,
+               einzel: runde(preisVon(z.baustein) * (1 - rabatt)),
+               liste_einzel: preisVon(z.baustein), preis: p,
                menge: z.baustein.menge, zusatz: !!z.baustein.zusatz };
     });
     return { kanal: art.kanal, zustand: art.zustand, zeilen: liste, summe: summe };
