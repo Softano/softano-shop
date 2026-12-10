@@ -67,10 +67,10 @@
     perm2:{ de: "Dauerhaft",    en: "Permanent",         el: "\u039c\u03cc\u03bd\u03b9\u03bc\u03b7" },
     kEd:  { de: "Edition",      en: "Edition",           el: "\u0388\u03ba\u03b4\u03bf\u03c3\u03b7" },
     kCo:  { de: "Kerne",        en: "Cores",             el: "\u03a0\u03c5\u03c1\u03ae\u03bd\u03b5\u03c2" },
-    kLt:  { de: "Lizenztyp",    en: "Licence type",      el: "\u03a4\u03cd\u03c0\u03bf\u03c2 \u03ac\u03b4\u03b5\u03b9\u03b1\u03c2" },
+    kLt:  { de: "Lizenztyp",    en: "License type",      el: "\u03a4\u03cd\u03c0\u03bf\u03c2 \u03ac\u03b4\u03b5\u03b9\u03b1\u03c2" },
     kLa:  { de: "Sprache",      en: "Language",          el: "\u0393\u03bb\u03ce\u03c3\u03c3\u03b1" },
     kAk:  { de: "Aktivierung",  en: "Activation",        el: "\u0395\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7" },
-    kLz:  { de: "Lizenz",       en: "Licence",           el: "\u0386\u03b4\u03b5\u03b9\u03b1" },
+    kLz:  { de: "Lizenz",       en: "License",           el: "\u0386\u03b4\u03b5\u03b9\u03b1" },
     kLm:  { de: "Limits",       en: "Limits",            el: "\u038c\u03c1\u03b9\u03b1" }
   };
 

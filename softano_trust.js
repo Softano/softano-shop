@@ -111,7 +111,7 @@
            ["Digitale Lieferung",        "Lizenzschlüssel und Zertifikat per E-Mail"],
            ["Geprüfte Lizenzen",         "Rechtssicher und auditkonform"]],
       en: [["Free licensing advice", "Thorough and vendor-independent"],
-           ["Digital delivery",      "Licence key and certificate by e-mail"],
+           ["Digital delivery",      "License key and certificate by e-mail"],
            ["Verified licences",     "Legally sound and audit-compliant"]],
       el: [["Δωρεάν συμβουλές αδειοδότησης", "Αναλυτικά και ανεξάρτητα"],
            ["Ψηφιακή παράδοση",              "Κλειδί και πιστοποιητικό με e-mail"],

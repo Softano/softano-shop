@@ -76,22 +76,24 @@
     line:      ["Product line", "Produktlinie", "Σειρά", "Σειρά προϊόντος"],
     variant:   ["Variant", "Variante", "Παραλλαγή"],
     condition: ["Condition", "Zustand", "Κατάσταση"],
-    channel:   ["Licence channel", "Lizenzform", "Κανάλι αδειοδότησης"],
+    channel:   ["Licence channel", "License channel", "Lizenzform",
+                "Κανάλι αδειοδότησης"],
     edition:   ["Edition", "Edition", "Edition"],
-    quantity:  ["Licence quantity", "Lizenzumfang", "Εύρος αδειοδότησης",
-                "Ποσότητα άδειας"],
+    quantity:  ["Licence quantity", "License quantity", "Lizenzumfang",
+                "Εύρος αδειοδότησης", "Ποσότητα άδειας"],
     platform:  ["Platform", "Plattform", "Πλατφόρμα"],
     /* v30: nur fuer die Chipzeile der Zugriffslizenzen gebraucht. */
     fam:       ["Product family", "Produktfamilie",
                 "Οικογένεια προϊόντων"],
     nutzung:   ["Licensing", "Lizenzierung", "Αδειοδότηση"],
     language:  ["Interface language", "Sprachversion", "Γλώσσα διεπαφής"],
-    model:     ["Licence model", "Lizenzmodell", "Μοντέλο αδειοδότησης",
-                "Μοντέλο άδειας"],
+    model:     ["Licence model", "License model", "Lizenzmodell",
+                "Μοντέλο αδειοδότησης", "Μοντέλο άδειας"],
     activation:["Activation", "Aktivierung", "Ενεργοποίηση"],
     downgrade: ["Downgrade rights", "Downgrade-Rechte",
                 "Δικαιώματα downgrade"],
-    term:      ["Licence term", "Nutzungsdauer", "Διάρκεια χρήσης"],
+    term:      ["Licence term", "License term", "Nutzungsdauer",
+                "Διάρκεια χρήσης"],
     lzeit:     ["Delivery time", "Lieferzeit", "Χρόνος παράδοσης"],
     offer:     ["Offer type", "Angebotsart", "Τύπος προσφοράς"],
     /* v29: Auszeichnung am Kaufpunkt. Der Text steht im Merkmalswert,
@@ -114,11 +116,11 @@
   /* ---- Beschriftungen im Facts-Grid ---- */
   var T = {
     kEd: { de: "Edition",          en: "Edition",          el: "Edition" },
-    kQt: { de: "Lizenzumfang",     en: "Licence quantity", el: "Εύρος αδειοδότησης" },
-    kLt: { de: "Lizenzform",       en: "Licence channel",  el: "Κανάλι αδειοδότησης" },
+    kQt: { de: "Lizenzumfang",     en: "License quantity", el: "Εύρος αδειοδότησης" },
+    kLt: { de: "Lizenzform",       en: "License channel",  el: "Κανάλι αδειοδότησης" },
     kAk: { de: "Aktivierung",      en: "Activation",       el: "Ενεργοποίηση" },
     kDg: { de: "Downgrade-Rechte", en: "Downgrade rights", el: "Δικαιώματα downgrade" },
-    kTe: { de: "Nutzungsdauer",    en: "Licence term",     el: "Διάρκεια χρήσης" }
+    kTe: { de: "Nutzungsdauer",    en: "License term",     el: "Διάρκεια χρήσης" }
   };
 
   /* ---- Zertifikat-Hinweis, nur bei Pre-Owned (v14) ---- */

@@ -66,9 +66,10 @@
      Die beiden sind dieselben zwei Angaben, die auch der Wettbewerb
      (Serverhero) auf seine Kacheln schreibt. */
   var KEYS = {
-    de: [["Lizenzform", "Licence channel"], ["Edition"], ["Lizenzumfang"],
+    de: [["Lizenzform", "Licence channel", "License channel"], ["Edition"], ["Lizenzumfang"],
          ["Gehäusetyp"], ["Generation"]],
-    en: [["Licence channel"], ["Edition"], ["Licence quantity"],
+    en: [["Licence channel", "License channel"], ["Edition"],
+         ["Licence quantity", "License quantity"],
          ["Form factor"], ["Generation"]],
     el: [["Κανάλι αδειοδότησης", "Lizenzform"], ["Edition"],
          ["Εύρος αδειοδότησης", "Ποσότητα άδειας"],
