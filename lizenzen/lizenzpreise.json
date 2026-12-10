@@ -1,7 +1,8 @@
 {
-"stand": "2026-12-09",
+"stand": "2026-12-10",
 "waehrung": "EUR",
 "rabatt_b2b": 0.1,
+"mwst": 0.24,
 "regel": {
 "Windows Server": {
 "mindestens": 16,
@@ -12,11 +13,14 @@
 "grundlizenz": false
 }
 },
-"hinweis": "Preise netto, Listenpreis. Der Konfigurator zieht den B2B-Rabatt selbst ab und rundet je Zeile.",
+"hinweis": "preis ist der Listenpreis des Ladens und enthaelt die griechische MwSt. (pricesIncludeTax). preis_netto ist derselbe Betrag ohne MwSt. - das ist der Betrag fuer eine B2B-Lieferung mit Reverse-Charge. Wer netto ausweist, rechnet mit preis_netto. Der B2B-Rabatt wird vom Rechner selbst abgezogen und je Zeile gerundet.",
 "bausteine": [
 {
 "sku": "30000",
 "preis": 1599.95,
+"preis_netto": 1290.28,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server",
@@ -37,6 +41,9 @@
 {
 "sku": "30010",
 "preis": 197.95,
+"preis_netto": 159.64,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server",
@@ -57,6 +64,9 @@
 {
 "sku": "30014",
 "preis": 1599.95,
+"preis_netto": 1290.28,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server",
@@ -77,6 +87,9 @@
 {
 "sku": "30020",
 "preis": 379.95,
+"preis_netto": 306.41,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -97,6 +110,9 @@
 {
 "sku": "30030",
 "preis": 8729.95,
+"preis_netto": 7040.28,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server",
@@ -117,6 +133,9 @@
 {
 "sku": "30040",
 "preis": 1087.95,
+"preis_netto": 877.38,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server",
@@ -137,6 +156,9 @@
 {
 "sku": "30044",
 "preis": 8729.95,
+"preis_netto": 7040.28,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server",
@@ -157,6 +179,9 @@
 {
 "sku": "30120",
 "preis": 329.95,
+"preis_netto": 266.09,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -177,6 +202,9 @@
 {
 "sku": "30170",
 "preis": 239.95,
+"preis_netto": 193.51,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -197,6 +225,9 @@
 {
 "sku": "30200",
 "preis": 1257.95,
+"preis_netto": 1014.48,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "SQL Server",
@@ -217,6 +248,9 @@
 {
 "sku": "30210",
 "preis": 5029.95,
+"preis_netto": 4056.41,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "SQL Server",
@@ -237,6 +271,9 @@
 {
 "sku": "30220",
 "preis": 6999.95,
+"preis_netto": 5645.12,
+"streichpreis": 14999.95,
+"streichpreis_netto": 12096.73,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "SQL Server",
@@ -257,6 +294,9 @@
 {
 "sku": "30290",
 "preis": 64.95,
+"preis_netto": 52.38,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server CAL",
@@ -277,6 +317,9 @@
 {
 "sku": "30291",
 "preis": 229.95,
+"preis_netto": 185.44,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server CAL",
@@ -297,6 +340,9 @@
 {
 "sku": "30292",
 "preis": 459.95,
+"preis_netto": 370.93,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server CAL",
@@ -317,6 +363,9 @@
 {
 "sku": "30300",
 "preis": 49.95,
+"preis_netto": 40.28,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server CAL",
@@ -337,6 +386,9 @@
 {
 "sku": "30301",
 "preis": 189.95,
+"preis_netto": 153.19,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server CAL",
@@ -357,6 +409,9 @@
 {
 "sku": "30302",
 "preis": 349.95,
+"preis_netto": 282.22,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "Windows Server CAL",
@@ -377,6 +432,9 @@
 {
 "sku": "30410",
 "preis": 289.95,
+"preis_netto": 233.83,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "SQL Server CAL",
@@ -397,6 +455,9 @@
 {
 "sku": "30420",
 "preis": 289.95,
+"preis_netto": 233.83,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "CSP",
 "familie": "SQL Server CAL",
@@ -417,6 +478,9 @@
 {
 "sku": "31000",
 "preis": 1079.95,
+"preis_netto": 870.93,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -437,6 +501,9 @@
 {
 "sku": "31005",
 "preis": 1629.95,
+"preis_netto": 1314.48,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -457,6 +524,9 @@
 {
 "sku": "31010",
 "preis": 132.95,
+"preis_netto": 107.22,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -477,6 +547,9 @@
 {
 "sku": "31012",
 "preis": 264.95,
+"preis_netto": 213.67,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -497,6 +570,9 @@
 {
 "sku": "31014",
 "preis": 1079.95,
+"preis_netto": 870.93,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -517,6 +593,9 @@
 {
 "sku": "31030",
 "preis": 5579.95,
+"preis_netto": 4499.96,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -537,6 +616,9 @@
 {
 "sku": "31035",
 "preis": 7869.95,
+"preis_netto": 6346.73,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -557,6 +639,9 @@
 {
 "sku": "31040",
 "preis": 697.95,
+"preis_netto": 562.86,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -577,6 +662,9 @@
 {
 "sku": "31042",
 "preis": 1384.95,
+"preis_netto": 1116.9,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -597,6 +685,9 @@
 {
 "sku": "31044",
 "preis": 5579.95,
+"preis_netto": 4499.96,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -617,6 +708,9 @@
 {
 "sku": "31100",
 "preis": 989.95,
+"preis_netto": 798.35,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -637,6 +731,9 @@
 {
 "sku": "31105",
 "preis": 1509.95,
+"preis_netto": 1217.7,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -657,6 +754,9 @@
 {
 "sku": "31110",
 "preis": 122.95,
+"preis_netto": 99.15,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -677,6 +777,9 @@
 {
 "sku": "31112",
 "preis": 243.95,
+"preis_netto": 196.73,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -697,6 +800,9 @@
 {
 "sku": "31114",
 "preis": 989.95,
+"preis_netto": 798.35,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -717,6 +823,9 @@
 {
 "sku": "31130",
 "preis": 4849.95,
+"preis_netto": 3911.25,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -737,6 +846,9 @@
 {
 "sku": "31135",
 "preis": 7149.95,
+"preis_netto": 5766.09,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -757,6 +869,9 @@
 {
 "sku": "31140",
 "preis": 602.95,
+"preis_netto": 486.25,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -777,6 +892,9 @@
 {
 "sku": "31142",
 "preis": 1204.95,
+"preis_netto": 971.73,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -797,6 +915,9 @@
 {
 "sku": "31144",
 "preis": 4849.95,
+"preis_netto": 3911.25,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -817,6 +938,9 @@
 {
 "sku": "31150",
 "preis": 869.95,
+"preis_netto": 701.57,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -837,6 +961,9 @@
 {
 "sku": "31155",
 "preis": 1304.95,
+"preis_netto": 1052.38,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -857,6 +984,9 @@
 {
 "sku": "31160",
 "preis": 108.95,
+"preis_netto": 87.86,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -877,6 +1007,9 @@
 {
 "sku": "31162",
 "preis": 214.95,
+"preis_netto": 173.35,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -897,6 +1030,9 @@
 {
 "sku": "31164",
 "preis": 869.95,
+"preis_netto": 701.57,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -917,6 +1053,9 @@
 {
 "sku": "31180",
 "preis": 3899.95,
+"preis_netto": 3145.12,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -937,6 +1076,9 @@
 {
 "sku": "31185",
 "preis": 5849.95,
+"preis_netto": 4717.7,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -957,6 +1099,9 @@
 {
 "sku": "31190",
 "preis": 482.95,
+"preis_netto": 389.48,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -977,6 +1122,9 @@
 {
 "sku": "31192",
 "preis": 964.95,
+"preis_netto": 778.19,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -997,6 +1145,9 @@
 {
 "sku": "31194",
 "preis": 3899.95,
+"preis_netto": 3145.12,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server",
@@ -1017,6 +1168,9 @@
 {
 "sku": "31230",
 "preis": 759.95,
+"preis_netto": 612.86,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "SQL Server",
@@ -1037,6 +1191,9 @@
 {
 "sku": "31240",
 "preis": 3899.95,
+"preis_netto": 3145.12,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "SQL Server",
@@ -1057,6 +1214,9 @@
 {
 "sku": "31310",
 "preis": 44.95,
+"preis_netto": 36.25,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server CAL",
@@ -1077,6 +1237,9 @@
 {
 "sku": "31311",
 "preis": 217.95,
+"preis_netto": 175.77,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server CAL",
@@ -1097,6 +1260,9 @@
 {
 "sku": "31312",
 "preis": 379.95,
+"preis_netto": 306.41,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server CAL",
@@ -1117,6 +1283,9 @@
 {
 "sku": "31320",
 "preis": 39.95,
+"preis_netto": 32.22,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server CAL",
@@ -1137,6 +1306,9 @@
 {
 "sku": "31321",
 "preis": 193.95,
+"preis_netto": 156.41,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server CAL",
@@ -1157,6 +1329,9 @@
 {
 "sku": "31322",
 "preis": 339.95,
+"preis_netto": 274.15,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server CAL",
@@ -1177,6 +1352,9 @@
 {
 "sku": "31330",
 "preis": 34.95,
+"preis_netto": 28.19,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server CAL",
@@ -1197,6 +1375,9 @@
 {
 "sku": "31331",
 "preis": 149.95,
+"preis_netto": 120.93,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server CAL",
@@ -1217,6 +1398,9 @@
 {
 "sku": "31332",
 "preis": 279.95,
+"preis_netto": 225.77,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server CAL",
@@ -1237,6 +1421,9 @@
 {
 "sku": "31340",
 "preis": 34.95,
+"preis_netto": 28.19,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server CAL",
@@ -1257,6 +1444,9 @@
 {
 "sku": "31341",
 "preis": 129.95,
+"preis_netto": 104.8,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server CAL",
@@ -1277,6 +1467,9 @@
 {
 "sku": "31342",
 "preis": 249.95,
+"preis_netto": 201.57,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server CAL",
@@ -1297,6 +1490,9 @@
 {
 "sku": "31350",
 "preis": 219.95,
+"preis_netto": 177.38,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server RDS CAL",
@@ -1317,6 +1513,9 @@
 {
 "sku": "31351",
 "preis": 1066.95,
+"preis_netto": 860.44,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server RDS CAL",
@@ -1337,6 +1536,9 @@
 {
 "sku": "31352",
 "preis": 2089.95,
+"preis_netto": 1685.44,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server RDS CAL",
@@ -1357,6 +1559,9 @@
 {
 "sku": "31353",
 "preis": 10227.95,
+"preis_netto": 8248.35,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server RDS CAL",
@@ -1377,6 +1582,9 @@
 {
 "sku": "31360",
 "preis": 219.95,
+"preis_netto": 177.38,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server RDS CAL",
@@ -1397,6 +1605,9 @@
 {
 "sku": "31361",
 "preis": 1066.95,
+"preis_netto": 860.44,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server RDS CAL",
@@ -1417,6 +1628,9 @@
 {
 "sku": "31362",
 "preis": 2089.95,
+"preis_netto": 1685.44,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server RDS CAL",
@@ -1437,6 +1651,9 @@
 {
 "sku": "31363",
 "preis": 10227.95,
+"preis_netto": 8248.35,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server RDS CAL",
@@ -1457,6 +1674,9 @@
 {
 "sku": "31370",
 "preis": 179.95,
+"preis_netto": 145.12,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server RDS CAL",
@@ -1477,6 +1697,9 @@
 {
 "sku": "31371",
 "preis": 872.95,
+"preis_netto": 703.99,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server RDS CAL",
@@ -1497,6 +1720,9 @@
 {
 "sku": "31372",
 "preis": 1709.95,
+"preis_netto": 1378.99,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server RDS CAL",
@@ -1517,6 +1743,9 @@
 {
 "sku": "31373",
 "preis": 8367.95,
+"preis_netto": 6748.35,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server RDS CAL",
@@ -1537,6 +1766,9 @@
 {
 "sku": "31380",
 "preis": 179.95,
+"preis_netto": 145.12,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server RDS CAL",
@@ -1557,6 +1789,9 @@
 {
 "sku": "31381",
 "preis": 872.95,
+"preis_netto": 703.99,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server RDS CAL",
@@ -1577,6 +1812,9 @@
 {
 "sku": "31382",
 "preis": 1709.95,
+"preis_netto": 1378.99,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server RDS CAL",
@@ -1597,6 +1835,9 @@
 {
 "sku": "31383",
 "preis": 8367.95,
+"preis_netto": 6748.35,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "Windows Server RDS CAL",
@@ -1617,6 +1858,9 @@
 {
 "sku": "31430",
 "preis": 259.95,
+"preis_netto": 209.64,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "SQL Server CAL",
@@ -1637,6 +1881,9 @@
 {
 "sku": "31440",
 "preis": 259.95,
+"preis_netto": 209.64,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "OEM",
 "familie": "SQL Server CAL",
@@ -1657,6 +1904,9 @@
 {
 "sku": "32200",
 "preis": 2199.95,
+"preis_netto": 1774.15,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "neu",
 "kanal": "Retail",
 "familie": "SQL Server",
@@ -1677,6 +1927,9 @@
 {
 "sku": "33000",
 "preis": 729.95,
+"preis_netto": 588.67,
+"streichpreis": 1499.95,
+"streichpreis_netto": 1209.64,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1697,6 +1950,9 @@
 {
 "sku": "33010",
 "preis": 89.95,
+"preis_netto": 72.54,
+"streichpreis": 159.95,
+"streichpreis_netto": 128.99,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1717,6 +1973,9 @@
 {
 "sku": "33012",
 "preis": 179.95,
+"preis_netto": 145.12,
+"streichpreis": 269.95,
+"streichpreis_netto": 217.7,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1737,6 +1996,9 @@
 {
 "sku": "33014",
 "preis": 729.95,
+"preis_netto": 588.67,
+"streichpreis": 1499.95,
+"streichpreis_netto": 1209.64,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1757,6 +2019,9 @@
 {
 "sku": "33030",
 "preis": 2899.95,
+"preis_netto": 2338.67,
+"streichpreis": 8629.95,
+"streichpreis_netto": 6959.64,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1777,6 +2042,9 @@
 {
 "sku": "33040",
 "preis": 359.95,
+"preis_netto": 290.28,
+"streichpreis": 1074.95,
+"streichpreis_netto": 866.9,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1797,6 +2065,9 @@
 {
 "sku": "33042",
 "preis": 719.95,
+"preis_netto": 580.6,
+"streichpreis": 2149.95,
+"streichpreis_netto": 1733.83,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1817,6 +2088,9 @@
 {
 "sku": "33044",
 "preis": 2899.95,
+"preis_netto": 2338.67,
+"streichpreis": 8629.95,
+"streichpreis_netto": 6959.64,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1837,6 +2111,9 @@
 {
 "sku": "33100",
 "preis": 599.95,
+"preis_netto": 483.83,
+"streichpreis": 1419.95,
+"streichpreis_netto": 1145.12,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1857,6 +2134,9 @@
 {
 "sku": "33110",
 "preis": 74.95,
+"preis_netto": 60.44,
+"streichpreis": 179.95,
+"streichpreis_netto": 145.12,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1877,6 +2157,9 @@
 {
 "sku": "33112",
 "preis": 148.95,
+"preis_netto": 120.12,
+"streichpreis": 359.95,
+"streichpreis_netto": 290.28,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1897,6 +2180,9 @@
 {
 "sku": "33114",
 "preis": 599.95,
+"preis_netto": 483.83,
+"streichpreis": 1419.95,
+"streichpreis_netto": 1145.12,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1917,6 +2203,9 @@
 {
 "sku": "33130",
 "preis": 2399.95,
+"preis_netto": 1935.44,
+"streichpreis": 7839.95,
+"streichpreis_netto": 6322.54,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1937,6 +2226,9 @@
 {
 "sku": "33140",
 "preis": 299.95,
+"preis_netto": 241.9,
+"streichpreis": 979.95,
+"streichpreis_netto": 790.28,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1957,6 +2249,9 @@
 {
 "sku": "33142",
 "preis": 599.95,
+"preis_netto": 483.83,
+"streichpreis": 1959.95,
+"streichpreis_netto": 1580.6,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1977,6 +2272,9 @@
 {
 "sku": "33144",
 "preis": 2399.95,
+"preis_netto": 1935.44,
+"streichpreis": 7839.95,
+"streichpreis_netto": 6322.54,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -1997,6 +2295,9 @@
 {
 "sku": "33150",
 "preis": 449.95,
+"preis_netto": 362.86,
+"streichpreis": 1299.95,
+"streichpreis_netto": 1048.35,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2017,6 +2318,9 @@
 {
 "sku": "33160",
 "preis": 47.95,
+"preis_netto": 38.67,
+"streichpreis": 58.95,
+"streichpreis_netto": 47.54,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2037,6 +2341,9 @@
 {
 "sku": "33162",
 "preis": 94.95,
+"preis_netto": 76.57,
+"streichpreis": 119.95,
+"streichpreis_netto": 96.73,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2057,6 +2364,9 @@
 {
 "sku": "33164",
 "preis": 449.95,
+"preis_netto": 362.86,
+"streichpreis": 1299.95,
+"streichpreis_netto": 1048.35,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2077,6 +2387,9 @@
 {
 "sku": "33180",
 "preis": 1779.95,
+"preis_netto": 1435.44,
+"streichpreis": 5799.95,
+"streichpreis_netto": 4677.38,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2097,6 +2410,9 @@
 {
 "sku": "33190",
 "preis": 219.95,
+"preis_netto": 177.38,
+"streichpreis": 724.95,
+"streichpreis_netto": 584.64,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2117,6 +2433,9 @@
 {
 "sku": "33192",
 "preis": 438.95,
+"preis_netto": 353.99,
+"streichpreis": 1447.95,
+"streichpreis_netto": 1167.7,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2137,6 +2456,9 @@
 {
 "sku": "33194",
 "preis": 1779.95,
+"preis_netto": 1435.44,
+"streichpreis": 5799.95,
+"streichpreis_netto": 4677.38,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server",
@@ -2157,6 +2479,9 @@
 {
 "sku": "33200",
 "preis": 849.95,
+"preis_netto": 685.44,
+"streichpreis": 1257.95,
+"streichpreis_netto": 1014.48,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2177,6 +2502,9 @@
 {
 "sku": "33210",
 "preis": 3499.95,
+"preis_netto": 2822.54,
+"streichpreis": 5029.95,
+"streichpreis_netto": 4056.41,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2197,6 +2525,9 @@
 {
 "sku": "33220",
 "preis": 6999.95,
+"preis_netto": 5645.12,
+"streichpreis": 19280.95,
+"streichpreis_netto": 15549.15,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2217,6 +2548,9 @@
 {
 "sku": "33230",
 "preis": 549.95,
+"preis_netto": 443.51,
+"streichpreis": 759.95,
+"streichpreis_netto": 612.86,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2237,6 +2571,9 @@
 {
 "sku": "33240",
 "preis": 2399.95,
+"preis_netto": 1935.44,
+"streichpreis": 3899.95,
+"streichpreis_netto": 3145.12,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2257,6 +2594,9 @@
 {
 "sku": "33250",
 "preis": 5499.95,
+"preis_netto": 4435.44,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2277,6 +2617,9 @@
 {
 "sku": "33260",
 "preis": 459.95,
+"preis_netto": 370.93,
+"streichpreis": 629.95,
+"streichpreis_netto": 508.02,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2297,6 +2640,9 @@
 {
 "sku": "33270",
 "preis": 1899.95,
+"preis_netto": 1532.22,
+"streichpreis": 2849.95,
+"streichpreis_netto": 2298.35,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2317,6 +2663,9 @@
 {
 "sku": "33280",
 "preis": 2470.95,
+"preis_netto": 1992.7,
+"streichpreis": 3799.95,
+"streichpreis_netto": 3064.48,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server",
@@ -2337,6 +2686,9 @@
 {
 "sku": "33290",
 "preis": 39.95,
+"preis_netto": 32.22,
+"streichpreis": 64.95,
+"streichpreis_netto": 52.38,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2357,6 +2709,9 @@
 {
 "sku": "33291",
 "preis": 179.95,
+"preis_netto": 145.12,
+"streichpreis": 229.95,
+"streichpreis_netto": 185.44,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2377,6 +2732,9 @@
 {
 "sku": "33292",
 "preis": 339.95,
+"preis_netto": 274.15,
+"streichpreis": 459.95,
+"streichpreis_netto": 370.93,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2397,6 +2755,9 @@
 {
 "sku": "33300",
 "preis": 34.95,
+"preis_netto": 28.19,
+"streichpreis": 49.95,
+"streichpreis_netto": 40.28,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2417,6 +2778,9 @@
 {
 "sku": "33301",
 "preis": 155.95,
+"preis_netto": 125.77,
+"streichpreis": 189.95,
+"streichpreis_netto": 153.19,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2437,6 +2801,9 @@
 {
 "sku": "33302",
 "preis": 296.95,
+"preis_netto": 239.48,
+"streichpreis": 349.95,
+"streichpreis_netto": 282.22,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2457,6 +2824,9 @@
 {
 "sku": "33310",
 "preis": 29.95,
+"preis_netto": 24.15,
+"streichpreis": 44.95,
+"streichpreis_netto": 36.25,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2477,6 +2847,9 @@
 {
 "sku": "33311",
 "preis": 134.95,
+"preis_netto": 108.83,
+"streichpreis": 217.95,
+"streichpreis_netto": 175.77,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2497,6 +2870,9 @@
 {
 "sku": "33312",
 "preis": 237.95,
+"preis_netto": 191.9,
+"streichpreis": 379.95,
+"streichpreis_netto": 306.41,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2517,6 +2893,9 @@
 {
 "sku": "33320",
 "preis": 27.95,
+"preis_netto": 22.54,
+"streichpreis": 39.95,
+"streichpreis_netto": 32.22,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2537,6 +2916,9 @@
 {
 "sku": "33321",
 "preis": 124.95,
+"preis_netto": 100.77,
+"streichpreis": 193.95,
+"streichpreis_netto": 156.41,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2557,6 +2939,9 @@
 {
 "sku": "33322",
 "preis": 237.95,
+"preis_netto": 191.9,
+"streichpreis": 339.95,
+"streichpreis_netto": 274.15,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2577,6 +2962,9 @@
 {
 "sku": "33330",
 "preis": 24.95,
+"preis_netto": 20.12,
+"streichpreis": 34.95,
+"streichpreis_netto": 28.19,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2597,6 +2985,9 @@
 {
 "sku": "33331",
 "preis": 112.95,
+"preis_netto": 91.09,
+"streichpreis": 149.95,
+"streichpreis_netto": 120.93,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2617,6 +3008,9 @@
 {
 "sku": "33332",
 "preis": 211.95,
+"preis_netto": 170.93,
+"streichpreis": 279.95,
+"streichpreis_netto": 225.77,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2637,6 +3031,9 @@
 {
 "sku": "33340",
 "preis": 22.95,
+"preis_netto": 18.51,
+"streichpreis": 34.95,
+"streichpreis_netto": 28.19,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2657,6 +3054,9 @@
 {
 "sku": "33341",
 "preis": 104.95,
+"preis_netto": 84.64,
+"streichpreis": 129.95,
+"streichpreis_netto": 104.8,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2677,6 +3077,9 @@
 {
 "sku": "33342",
 "preis": 199.95,
+"preis_netto": 161.25,
+"streichpreis": 249.95,
+"streichpreis_netto": 201.57,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server CAL",
@@ -2697,6 +3100,9 @@
 {
 "sku": "33350",
 "preis": 99.95,
+"preis_netto": 80.6,
+"streichpreis": 219.95,
+"streichpreis_netto": 177.38,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -2717,6 +3123,9 @@
 {
 "sku": "33351",
 "preis": 449.95,
+"preis_netto": 362.86,
+"streichpreis": 1066.95,
+"streichpreis_netto": 860.44,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -2737,6 +3146,9 @@
 {
 "sku": "33352",
 "preis": 849.95,
+"preis_netto": 685.44,
+"streichpreis": 2089.95,
+"streichpreis_netto": 1685.44,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -2757,6 +3169,9 @@
 {
 "sku": "33353",
 "preis": 3999.95,
+"preis_netto": 3225.77,
+"streichpreis": 10227.95,
+"streichpreis_netto": 8248.35,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -2777,6 +3192,9 @@
 {
 "sku": "33360",
 "preis": 99.95,
+"preis_netto": 80.6,
+"streichpreis": 219.95,
+"streichpreis_netto": 177.38,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -2797,6 +3215,9 @@
 {
 "sku": "33361",
 "preis": 449.95,
+"preis_netto": 362.86,
+"streichpreis": 1066.95,
+"streichpreis_netto": 860.44,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -2817,6 +3238,9 @@
 {
 "sku": "33362",
 "preis": 849.95,
+"preis_netto": 685.44,
+"streichpreis": 2089.95,
+"streichpreis_netto": 1685.44,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -2837,6 +3261,9 @@
 {
 "sku": "33363",
 "preis": 3999.95,
+"preis_netto": 3225.77,
+"streichpreis": 10227.95,
+"streichpreis_netto": 8248.35,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -2857,6 +3284,9 @@
 {
 "sku": "33370",
 "preis": 69.95,
+"preis_netto": 56.41,
+"streichpreis": 179.95,
+"streichpreis_netto": 145.12,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -2877,6 +3307,9 @@
 {
 "sku": "33371",
 "preis": 314.95,
+"preis_netto": 253.99,
+"streichpreis": 872.95,
+"streichpreis_netto": 703.99,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -2897,6 +3330,9 @@
 {
 "sku": "33372",
 "preis": 594.95,
+"preis_netto": 479.8,
+"streichpreis": 1709.95,
+"streichpreis_netto": 1378.99,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -2917,6 +3353,9 @@
 {
 "sku": "33373",
 "preis": 2798.95,
+"preis_netto": 2257.22,
+"streichpreis": 8367.95,
+"streichpreis_netto": 6748.35,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -2937,6 +3376,9 @@
 {
 "sku": "33380",
 "preis": 69.95,
+"preis_netto": 56.41,
+"streichpreis": 179.95,
+"streichpreis_netto": 145.12,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -2957,6 +3399,9 @@
 {
 "sku": "33381",
 "preis": 314.95,
+"preis_netto": 253.99,
+"streichpreis": 872.95,
+"streichpreis_netto": 703.99,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -2977,6 +3422,9 @@
 {
 "sku": "33382",
 "preis": 594.95,
+"preis_netto": 479.8,
+"streichpreis": 1709.95,
+"streichpreis_netto": 1378.99,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -2997,6 +3445,9 @@
 {
 "sku": "33383",
 "preis": 2798.95,
+"preis_netto": 2257.22,
+"streichpreis": 8367.95,
+"streichpreis_netto": 6748.35,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -3017,6 +3468,9 @@
 {
 "sku": "33390",
 "preis": 19.95,
+"preis_netto": 16.09,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -3037,6 +3491,9 @@
 {
 "sku": "33391",
 "preis": 89.95,
+"preis_netto": 72.54,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -3057,6 +3514,9 @@
 {
 "sku": "33392",
 "preis": 169.95,
+"preis_netto": 137.06,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -3077,6 +3537,9 @@
 {
 "sku": "33393",
 "preis": 798.95,
+"preis_netto": 644.31,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -3097,6 +3560,9 @@
 {
 "sku": "33400",
 "preis": 19.95,
+"preis_netto": 16.09,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -3117,6 +3583,9 @@
 {
 "sku": "33401",
 "preis": 89.95,
+"preis_netto": 72.54,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -3137,6 +3606,9 @@
 {
 "sku": "33402",
 "preis": 169.95,
+"preis_netto": 137.06,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -3157,6 +3629,9 @@
 {
 "sku": "33403",
 "preis": 798.95,
+"preis_netto": 644.31,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "Windows Server RDS CAL",
@@ -3177,6 +3652,9 @@
 {
 "sku": "33410",
 "preis": 179.95,
+"preis_netto": 145.12,
+"streichpreis": 289.95,
+"streichpreis_netto": 233.83,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server CAL",
@@ -3197,6 +3675,9 @@
 {
 "sku": "33420",
 "preis": 179.95,
+"preis_netto": 145.12,
+"streichpreis": 289.95,
+"streichpreis_netto": 233.83,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server CAL",
@@ -3217,6 +3698,9 @@
 {
 "sku": "33430",
 "preis": 114.95,
+"preis_netto": 92.7,
+"streichpreis": 259.95,
+"streichpreis_netto": 209.64,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server CAL",
@@ -3237,6 +3721,9 @@
 {
 "sku": "33440",
 "preis": 114.95,
+"preis_netto": 92.7,
+"streichpreis": 259.95,
+"streichpreis_netto": 209.64,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server CAL",
@@ -3257,6 +3744,9 @@
 {
 "sku": "33450",
 "preis": 89.95,
+"preis_netto": 72.54,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server CAL",
@@ -3277,6 +3767,9 @@
 {
 "sku": "33460",
 "preis": 89.95,
+"preis_netto": 72.54,
+"streichpreis": null,
+"streichpreis_netto": null,
 "zustand": "gebraucht",
 "kanal": "Volume",
 "familie": "SQL Server CAL",

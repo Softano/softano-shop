@@ -34,6 +34,9 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 ZIEL = os.path.join(HIER, 'lizenzpreise.json')
 SPERRE = 0.15                      # mehr Abweichung wird gemeldet, nicht geschrieben
 RABATT_B2B = 0.10                  # Firmenrabatt der B2B-Seite
+MWST = 0.24                        # griechische MwSt.; der Laden fuehrt
+                                   # Bruttopreise (pricesIncludeTax=True),
+                                   # deshalb steht netto hier daneben
 
 # Nummernkreise der Microsoft-Lizenzen. 6xxxx (Proxmox, Acronis, Veeam, VMware)
 # kommen spaeter dazu - die rechnen nicht nach Kernen und brauchen keine Logik.
@@ -56,8 +59,8 @@ def _ruf(weg):
 
 def katalog():
     raus, weg = [], 0
-    felder = ('items(id,sku,name,nameTranslated,price,enabled,url,'
-              'attributes(name,value)),total')
+    felder = ('items(id,sku,name,nameTranslated,price,compareToPrice,'
+              'enabled,url,attributes(name,value)),total')
     while True:
         d = _ruf('/products?limit=100&offset=%d&responseFields=%s' % (weg, felder))
         raus += d['items']
@@ -155,6 +158,11 @@ def baustein(p):
     return {
         'sku': p['sku'],
         'preis': round(float(p['price']), 2),
+        'preis_netto': round(float(p['price']) / (1 + MWST), 2),
+        'streichpreis': (round(float(p['compareToPrice']), 2)
+                         if p.get('compareToPrice') else None),
+        'streichpreis_netto': (round(float(p['compareToPrice']) / (1 + MWST), 2)
+                               if p.get('compareToPrice') else None),
         'zustand': 'gebraucht' if m.get('Condition') == 'Pre-Owned' else 'neu',
         'kanal': m.get('Licence channel') or '',
         'familie': familie,
@@ -209,9 +217,14 @@ def bauen(trotzdem=False):
         'stand': datetime.date.today().isoformat(),
         'waehrung': 'EUR',
         'rabatt_b2b': RABATT_B2B,
+        'mwst': MWST,
         'regel': REGEL,
-        'hinweis': ('Preise netto, Listenpreis. Der Konfigurator zieht den '
-                    'B2B-Rabatt selbst ab und rundet je Zeile.'),
+        'hinweis': ('preis ist der Listenpreis des Ladens und enthaelt die '
+                    'griechische MwSt. (pricesIncludeTax). preis_netto ist '
+                    'derselbe Betrag ohne MwSt. - das ist der Betrag fuer '
+                    'eine B2B-Lieferung mit Reverse-Charge. Wer netto '
+                    'ausweist, rechnet mit preis_netto. Der B2B-Rabatt wird '
+                    'vom Rechner selbst abgezogen und je Zeile gerundet.'),
         'bausteine': neu,
     }
     io.open(ZIEL, 'w', encoding='utf-8').write(
