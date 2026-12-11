@@ -78,7 +78,7 @@
     condition: ["Condition", "Zustand", "Κατάσταση"],
     channel:   ["Licence channel", "License channel", "Lizenzform",
                 "Κανάλι αδειοδότησης"],
-    edition:   ["Edition", "Edition", "Edition"],
+    edition:   ["Edition", "Έκδοση προϊόντος"],
     quantity:  ["Licence quantity", "License quantity", "Lizenzumfang",
                 "Εύρος αδειοδότησης", "Ποσότητα άδειας"],
     platform:  ["Platform", "Plattform", "Πλατφόρμα"],
@@ -115,7 +115,7 @@
 
   /* ---- Beschriftungen im Facts-Grid ---- */
   var T = {
-    kEd: { de: "Edition",          en: "Edition",          el: "Edition" },
+    kEd: { de: "Edition",          en: "Edition",          el: "Έκδοση προϊόντος" },
     kQt: { de: "Lizenzumfang",     en: "License quantity", el: "Εύρος αδειοδότησης" },
     kLt: { de: "Lizenzform",       en: "License channel",  el: "Κανάλι αδειοδότησης" },
     kAk: { de: "Aktivierung",      en: "Activation",       el: "Ενεργοποίηση" },

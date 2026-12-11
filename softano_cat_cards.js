@@ -71,7 +71,7 @@
     en: [["Licence channel", "License channel"], ["Edition"],
          ["Licence quantity", "License quantity"],
          ["Form factor"], ["Generation"]],
-    el: [["Κανάλι αδειοδότησης", "Lizenzform"], ["Edition"],
+    el: [["Κανάλι αδειοδότησης", "Lizenzform"], ["Edition", "Έκδοση προϊόντος"],
          ["Εύρος αδειοδότησης", "Ποσότητα άδειας"],
          ["Τύπος πλαισίου"], ["Γενιά"]]
   };
