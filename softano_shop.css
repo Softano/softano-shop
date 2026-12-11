@@ -4329,3 +4329,38 @@ html:lang(de) .ins-cookie-banner__title-inner::after {
 /* ==========================================================
    END · Softano v5.98
    ========================================================== */
+
+/* ==========================================================
+   Softano v5.99 — Einstellungsleiste der Einwilligung
+   Stand: 12.12.2026
+
+   Ergaenzt v5.98: Dieselbe Ueberschrift steht ein zweites Mal in der
+   Leiste hinter "Cookie Einstellungen" / «Ρυθμίσεις cookies».
+   Sie sitzt in .ins-side-bar__title — einer Klasse, die auch andere
+   Leisten benutzen koennten. Deshalb ueber :has(.ins-cookie-settings)
+   nur auf die Einwilligungs-Leiste eingegrenzt.
+   ========================================================== */
+
+html:lang(el) .ins-side-bar:has(.ins-cookie-settings) .ins-side-bar__title {
+    font-size: 0 !important;
+}
+html:lang(el) .ins-side-bar:has(.ins-cookie-settings) .ins-side-bar__title::after {
+    content: "Απόρρητο & cookies";
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 28px;
+}
+
+html:lang(de) .ins-side-bar:has(.ins-cookie-settings) .ins-side-bar__title {
+    font-size: 0 !important;
+}
+html:lang(de) .ins-side-bar:has(.ins-cookie-settings) .ins-side-bar__title::after {
+    content: "Datenschutz & Cookies";
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 28px;
+}
+
+/* ==========================================================
+   END · Softano v5.99
+   ========================================================== */
