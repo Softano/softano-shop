@@ -599,8 +599,10 @@ body footer div.grid.grid-cols-subgrid:has(> a.ins-tile__link[href*="/pages/term
     align-items: center !important;
 }
 
-body footer div.grid.grid-cols-subgrid > a.ins-tile__link,
-body footer div.grid.grid-cols-subgrid > button.ins-tile__link {
+body footer div.grid.grid-cols-subgrid:has(> button.ins-tile__link[aria-label*="Cookie"]) > a.ins-tile__link,
+body footer div.grid.grid-cols-subgrid:has(> button.ins-tile__link[aria-label*="Cookie"]) > button.ins-tile__link,
+body footer div.grid.grid-cols-subgrid:has(> a.ins-tile__link[href*="/pages/terms"]) > a.ins-tile__link,
+body footer div.grid.grid-cols-subgrid:has(> a.ins-tile__link[href*="/pages/terms"]) > button.ins-tile__link {
     white-space: nowrap !important;
 }
 
@@ -859,7 +861,13 @@ body footer.ins-tile--footer .md\:text-\[12px\] {
 
 /* Trust-Block ::after: weit nach rechts über alle anderen Spalten */
 .ins-tile--footer .ins-tile__contacts::after {
-    left: calc(400% + 180px) !important;
+    /* 11.12.2026: war calc(400% + 180px). Die Prozentangabe bezog sich auf
+       .ins-tile__contacts, und dessen Breite haengt vom Text ab — also von der
+       Sprache (el 153px, de 164px). Der Block landete dadurch je Sprache
+       woanders und ragte in die 4. Spalte (el 81px, de 38px).
+       Jetzt fest am Raster: 4 Spalten x (200px + 24px Abstand) = 896px.
+       Der Block beginnt damit bei Rasterspalte 5 und endet vor dem Container. */
+    left: 896px !important;
     right: auto !important;
 }
 
