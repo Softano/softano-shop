@@ -4256,3 +4256,28 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
 /* ==========================================================
    END · Softano v5.93
    ========================================================== */
+
+/* ==========================================================
+   Softano v5.97 — Filter: "Loeschen" legt sich auf die Ueberschrift
+   Stand: 12.12.2026
+
+   Ecwid positioniert den Loeschen-Link eines aktiven Filters absolut
+   mit right:0 im Kopf des Filters. Ist die Ueberschrift lang, laufen
+   beide ineinander — in BEIDEN Sprachen, nicht nur auf Griechisch:
+     de  "Nach einer Phrase suchen" + "Loeschen"      -> 14px Ueberlappung
+     el  "Αναζήτηση κατά φράση"    + "Εκκαθάριση"     -> 23px Ueberlappung
+   Gemessen am 11.12.2026 abends auf /products/search mit aktivem Filter.
+
+   Fix: im Kopf Platz fuer den Link freihalten, damit die Ueberschrift
+   vorher umbricht. 96px, weil «Εκκαθάριση» 87px breit ist (de 71px).
+   Nur bei .ec-filter--applied, damit die uebrigen Filterueberschriften
+   ihre volle Breite behalten.
+   ========================================================== */
+
+.ec-filter--applied .ec-filter__name {
+    padding-right: 96px !important;
+}
+
+/* ==========================================================
+   END · Softano v5.97
+   ========================================================== */
