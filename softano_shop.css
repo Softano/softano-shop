@@ -4281,3 +4281,51 @@ html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
 /* ==========================================================
    END · Softano v5.97
    ========================================================== */
+
+/* ==========================================================
+   Softano v5.98 — Banner-Ueberschrift fuer die Einwilligung
+   Stand: 12.12.2026
+
+   Der Anwalt hat am 11.12.2026 verlangt, die Ueberschrift des
+   Einwilligungs-Banners umzubenennen (Punkt 13):
+     de  "Datenschutzerklaerung"  ->  "Datenschutz & Cookies"
+     el  «Προσωπικά Δεδομένα»     ->  «Απόρρητο & cookies»
+
+   Das Ecwid-Label Notice.TrackingConsent.title wurde dafuer gesetzt —
+   es steuert diese Ueberschrift aber NICHT. Das sichtbare Banner
+   gehoert der Instant Site (.ins-cookie-banner), und sein Titel ist
+   weder im Instant-Site-Editor unter #/tracking-settings (dort gibt
+   es nur zwei Schalter, kein Textfeld) noch in der Uebersetzungs-
+   ansicht noch in den Shop-Labels hinterlegt. Er ist fest eingebaut.
+
+   Deshalb hier ueberschrieben. .ins-cookie-banner__title-inner kommt
+   genau einmal je Seite vor; unser CSS und html:lang sind auf
+   normalen Seiten vorhanden (auf der 404-Seite nicht — die laedt
+   weder unser CSS noch unsere Skripte).
+
+   Englisch bleibt, wie Ecwid es liefert.
+   ========================================================== */
+
+html:lang(el) .ins-cookie-banner__title-inner {
+    font-size: 0 !important;
+}
+html:lang(el) .ins-cookie-banner__title-inner::after {
+    content: "Απόρρητο & cookies";
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 28px;
+}
+
+html:lang(de) .ins-cookie-banner__title-inner {
+    font-size: 0 !important;
+}
+html:lang(de) .ins-cookie-banner__title-inner::after {
+    content: "Datenschutz & Cookies";
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 28px;
+}
+
+/* ==========================================================
+   END · Softano v5.98
+   ========================================================== */
