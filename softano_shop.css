@@ -4364,3 +4364,34 @@ html:lang(de) .ins-side-bar:has(.ins-cookie-settings) .ins-side-bar__title::afte
 /* ==========================================================
    END · Softano v5.99
    ========================================================== */
+
+/* ==========================================================
+   Softano v6.00 — Schreibweise des Einstellungen-Knopfs (de)
+   Stand: 12.12.2026
+
+   Anwaltspunkt 7: die drei Schreibweisen vereinheitlichen.
+   Der Knopf im Banner hiess "Cookie Einstellungen" ohne
+   Bindestrich, waehrend der Banner-Text, der Fussbereich und das
+   Ecwid-Label alle "Cookie-Einstellungen" schreiben.
+
+   Wie die Ueberschrift (v5.98) ist auch dieser Knopf ein
+   Instant-Site-Text ohne Einstellmoeglichkeit, deshalb hier
+   ueberschrieben. .ins-control__text--settings kommt genau einmal
+   je Seite vor.
+
+   Griechisch braucht nichts: dort steht ueberall «Ρυθμίσεις cookies».
+   ========================================================== */
+
+html:lang(de) .ins-cookie-banner .ins-control__text--settings {
+    font-size: 0 !important;
+}
+html:lang(de) .ins-cookie-banner .ins-control__text--settings::after {
+    content: "Cookie-Einstellungen";
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+/* ==========================================================
+   END · Softano v6.00
+   ========================================================== */
