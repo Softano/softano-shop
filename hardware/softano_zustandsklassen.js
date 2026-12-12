@@ -39,7 +39,7 @@
   var T = {
     de: {
       klein: "Hardware",
-      gross: "Zustandsklassen",
+      gross: "Zustandsklassen für Hardware",
       unter: "Was Zustandsklasse A bei Softano bedeutet — und was Klasse A+ zusätzlich leistet. Die Einteilung gilt verbindlich nach § 17 unserer AGB.",
       aAuge: "Standard",
       aTitel: "Klasse A — sehr gut",
@@ -60,13 +60,15 @@
         ["Aufbereitet", "Reinigung und, wo erforderlich, Instandsetzung."],
         ["Geliefert", "Voll funktionsfähig, mit Rechnung und Herstellerunterlagen, Garantie bis zu 5 Jahre."]
       ],
+      nurHwTitel: "Gilt nur für Hardware",
+      nurHwText: "Diese Zustandsklassen beschreiben refurbished Server und Speichersysteme. Softwarelizenzen führen wir als Neu oder Pre-Owned — das ist eine andere Einteilung.",
       agbTitel: "Verbindliche Fassung",
       agbText: "Maßgeblich ist § 17 unserer Allgemeinen Geschäftsbedingungen. Diese Seite gibt ihn in gleicher Bedeutung wieder.",
       agbLink: "§ 17 der AGB lesen"
     },
     en: {
       klein: "Hardware",
-      gross: "Condition grades",
+      gross: "Condition grades for hardware",
       unter: "What condition grade A means at Softano — and what grade A+ adds. The classification applies as set out in § 17 of our Terms.",
       aAuge: "Standard",
       aTitel: "Grade A — very good",
@@ -87,13 +89,15 @@
         ["Reconditioned", "Cleaning and, where necessary, repair."],
         ["Delivered", "In full working order, with invoice and manufacturer documentation, warranty up to 5 years."]
       ],
+      nurHwTitel: "Applies to hardware only",
+      nurHwText: "These condition grades describe refurbished servers and storage systems. Software licenses are supplied as new or pre-owned — that is a different classification.",
       agbTitel: "Binding version",
       agbText: "§ 17 of our Terms & Conditions governs. This page restates it with the same meaning.",
       agbLink: "Read § 17 of the Terms"
     },
     el: {
       klein: "Εξοπλισμός",
-      gross: "Κατηγορίες κατάστασης",
+      gross: "Κατηγορίες κατάστασης εξοπλισμού",
       unter: "Τι σημαίνει η κατηγορία κατάστασης A στη Softano — και τι προσφέρει επιπλέον η κατηγορία A+. Η κατάταξη ισχύει δεσμευτικά σύμφωνα με το § 17 των Όρων μας.",
       aAuge: "Προεπιλογή",
       aTitel: "Κατηγορία A — πολύ καλή",
@@ -114,6 +118,8 @@
         ["Ανακατασκευή", "Καθαρισμός και, όπου απαιτείται, επισκευή."],
         ["Παράδοση", "Πλήρως λειτουργικό, με τιμολόγιο και τεκμηρίωση κατασκευαστή, εγγύηση έως 5 έτη."]
       ],
+      nurHwTitel: "Ισχύει μόνο για τον εξοπλισμό",
+      nurHwText: "Οι κατηγορίες κατάστασης αφορούν ανακατασκευασμένους διακομιστές και συστήματα αποθήκευσης. Οι άδειες λογισμικού διατίθενται ως νέες ή Pre-Owned — πρόκειται για διαφορετική κατάταξη.",
       agbTitel: "Δεσμευτική διατύπωση",
       agbText: "Ισχύει το § 17 των Όρων και Προϋποθέσεων. Η παρούσα σελίδα το αποδίδει με το ίδιο περιεχόμενο.",
       agbLink: "Ανάγνωση του § 17 των Όρων"
@@ -212,6 +218,12 @@
         "</div>" +
       "</section>";
 
+    var nurHw =
+      '<section class="sx-karte" style="margin-top:14px;">' +
+        "<h3 style=\"margin:0 0 6px;font-size:16px;font-weight:600;\">" + sicher(t.nurHwTitel) + "</h3>" +
+        '<p class="sx-unter">' + sicher(t.nurHwText) + "</p>" +
+      "</section>";
+
     var agb =
       '<section class="sx-karte zk-agb">' +
         "<h3 style=\"margin:0 0 6px;font-size:16px;font-weight:600;\">" + sicher(t.agbTitel) + "</h3>" +
@@ -221,7 +233,7 @@
 
     ziel.className = "sx";
     ziel.setAttribute("lang", lang());
-    ziel.innerHTML = kopf + karten + technik + ablauf + agb;
+    ziel.innerHTML = kopf + karten + technik + ablauf + nurHw + agb;
   }
 
   function start() {
