@@ -57,7 +57,7 @@
           zeit: "Mon - Fri 10 a.m. - 6 p.m." },
     el: { nummer: "+30 2311 768203",     link: "tel:+302311768203",
           hint: "[χρέωση ελληνικού σταθερού]",
-          zeit: "Δε - Πα 10:00 - 18:00" }
+          zeit: "Δευ–Παρ 10:00 - 18:00" }
   };
 
   /* Zielseite des Knopfes, je Sprache */
@@ -138,13 +138,13 @@
     },
     hardware: {
       de: [["Kostenlose Konfigurationsberatung", "Passend zu Ihrer Infrastruktur"],
-           ["Geprüfte Hardware",                 "Neuware und Refurbished"],
+           ["Geprüfte Hardware",                 "Refurbished, Zustandsklasse A"],
            ["Lieferung mit Nachweis",            "Rechnung und Herstellerunterlagen"]],
       en: [["Free configuration advice", "Matched to your infrastructure"],
-           ["Verified hardware",         "New and refurbished"],
+           ["Verified hardware",         "Refurbished, condition grade A"],
            ["Documented delivery",       "Invoice and manufacturer papers"]],
       el: [["Δωρεάν συμβουλές διαμόρφωσης", "Προσαρμοσμένες στην υποδομή σας"],
-           ["Ελεγμένος εξοπλισμός",         "Καινούριος και refurbished"],
+           ["Ελεγμένος εξοπλισμός",         "Refurbished, κατηγορία κατάστασης A"],
            ["Παράδοση με τεκμηρίωση",       "Τιμολόγιο και έγγραφα κατασκευαστή"]]
     },
     system: {
