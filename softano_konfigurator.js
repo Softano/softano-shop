@@ -47,7 +47,7 @@
       vergleich: "dieselbe Lizenzierung neu als CSP", vorteil: "Ihr Vorteil",
       rabattnote: "Preise wie im Shop, inkl. 24 % MwSt. — Abzug im Bestellvorgang mit gültiger USt-IdNr. (EU-Ausland)",
       stand: "Preise vom", bestaetigt: "im Angebot verbindlich bestätigt",
-      gebraucht: "gebraucht, auditkonform", neu: "neu",
+      gebraucht: "Pre-Owned, auditkonform", neu: "neu",
       firma: "Firma", ustid: "USt-IdNr.", name: "Ansprechpartner",
       mail: "E-Mail", telefon: "Telefon", adresse: "Liefer- und Rechnungsadresse",
       pflicht: "Bitte ausfüllen",
