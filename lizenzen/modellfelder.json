@@ -2924,6 +2924,196 @@
 ],
 "speicher_max_gb": 4096
 },
+"50130": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"HBA355i",
+"HBA355e",
+"PERC H355",
+"PERC H755",
+"PERC H755N",
+"PERC H965i",
+"PERC H965e",
+"S160"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen",
+"Intel Xeon Scalable 5. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32,
+40,
+48,
+56,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "R660",
+"name": {
+"de": "Dell PowerEdge R660 – 1U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R660 – Διακομιστής rack 1U (Refurbished)",
+"en": "Dell PowerEdge R660 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"700 W Titanium",
+"800 W Platinum",
+"1100 W Titanium",
+"1400 W Platinum",
+"1400 W Titanium",
+"1800 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 4096
+},
+"50131": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA A30",
+"NVIDIA A40",
+"NVIDIA A100",
+"NVIDIA H100"
+],
+"controller": [
+"HBA355i",
+"HBA355e",
+"PERC H345",
+"PERC H745",
+"PERC H755",
+"PERC H755N",
+"PERC H840",
+"S150"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 3. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32,
+40
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 6,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R750xa",
+"name": {
+"de": "Dell PowerEdge R750xa – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R750xa – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R750xa – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"1400 W Platinum",
+"2400 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 2048
+},
 "50201": {
 "bauform": "Tower",
 "beschleuniger": [],
