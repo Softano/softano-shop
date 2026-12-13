@@ -35,6 +35,30 @@
       prozessoren: "Prozessoren", kerne: "Kerne je Prozessor",
       speicher: "Arbeitsspeicher", laufwerke: "Laufwerke",
       controller: "RAID oder HBA", netzteile: "Netzteile", gpu: "Grafikbeschleuniger",
+      netzwerk: "Netzwerkkarten",
+      netzwerkwerte: ["keine zusätzliche", "2× 1 GbE", "4× 1 GbE", "2× 10 GbE RJ45",
+                      "2× 10 GbE SFP+", "4× 10 GbE SFP+", "2× 25 GbE SFP28",
+                      "2× 100 GbE QSFP28", "Fibre Channel 16/32 Gbit"],
+      boot: "Boot-Modul",
+      bootwerte: ["keines", "BOSS oder M.2 mit einer SSD", "BOSS oder M.2 gespiegelt (zwei SSD)",
+                  "SD-Karten-Modul"],
+      schienen: "Schienen",
+      schienenwerte: ["ohne Schienen", "Gleitschienen", "Gleitschienen mit Kabelführungsarm",
+                      "Festschienen"],
+      gehaeuse: "Erweiterungsgehäuse",
+      gehaeusewerte: ["keines", "ein Erweiterungsgehäuse", "zwei Erweiterungsgehäuse",
+                      "Anbindung an vorhandenes Speichersystem"],
+      zustand: "Zustand",
+      zustandwerte: ["Refurbished, Klasse A", "Refurbished, Klasse A+", "neu"],
+      os: "Betriebssystem vorinstalliert",
+      oswerte: ["ohne Betriebssystem", "Windows Server 2025", "Windows Server 2022",
+                "Windows Server 2019", "VMware vSphere", "Proxmox VE", "Linux"],
+      service: "Gewünschtes Serviceniveau",
+      servicewerte: ["Standard (Einsendung)", "Vor-Ort-Service am nächsten Werktag",
+                     "Vor-Ort-Service binnen vier Stunden"],
+      land: "Lieferland",
+      landwerte: ["Deutschland", "Griechenland", "Österreich", "Schweiz",
+                  "anderes EU-Land", "außerhalb der EU"],
       garantie: "Garantielaufzeit", garantiewerte: ["1 Jahr", "2 Jahre", "3 Jahre", "4 Jahre", "5 Jahre"],
       frei: "Weitere Wünsche",
       lizenzfrage: "Lizenzen mit anbieten?", ja: "Ja", nein: "Nein",
@@ -72,6 +96,30 @@
       prozessoren: "Processors", kerne: "Cores per processor",
       speicher: "Memory", laufwerke: "Drives",
       controller: "RAID or HBA", netzteile: "Power supplies", gpu: "Accelerators",
+      netzwerk: "Network adapters",
+      netzwerkwerte: ["none additional", "2× 1 GbE", "4× 1 GbE", "2× 10 GbE RJ45",
+                      "2× 10 GbE SFP+", "4× 10 GbE SFP+", "2× 25 GbE SFP28",
+                      "2× 100 GbE QSFP28", "Fibre Channel 16/32 Gbit"],
+      boot: "Boot module",
+      bootwerte: ["none", "BOSS or M.2 with one SSD", "BOSS or M.2 mirrored (two SSDs)",
+                  "SD card module"],
+      schienen: "Rails",
+      schienenwerte: ["no rails", "sliding rails", "sliding rails with cable management arm",
+                      "static rails"],
+      gehaeuse: "Expansion enclosure",
+      gehaeusewerte: ["none", "one expansion enclosure", "two expansion enclosures",
+                      "connection to existing storage"],
+      zustand: "Condition",
+      zustandwerte: ["Refurbished, class A", "Refurbished, class A+", "new"],
+      os: "Operating system preinstalled",
+      oswerte: ["without operating system", "Windows Server 2025", "Windows Server 2022",
+                "Windows Server 2019", "VMware vSphere", "Proxmox VE", "Linux"],
+      service: "Service level required",
+      servicewerte: ["standard (return to base)", "on-site next business day",
+                     "on-site within four hours"],
+      land: "Delivery country",
+      landwerte: ["Germany", "Greece", "Austria", "Switzerland",
+                  "other EU country", "outside the EU"],
       garantie: "Warranty term", garantiewerte: ["1 year", "2 years", "3 years", "4 years", "5 years"],
       frei: "Anything else",
       lizenzfrage: "Include licenses?", ja: "Yes", nein: "No",
@@ -109,6 +157,30 @@
       prozessoren: "Επεξεργαστές", kerne: "Πυρήνες ανά επεξεργαστή",
       speicher: "Μνήμη", laufwerke: "Δίσκοι",
       controller: "RAID ή HBA", netzteile: "Τροφοδοτικά", gpu: "Επιταχυντές",
+      netzwerk: "Κάρτες δικτύου",
+      netzwerkwerte: ["καμία επιπλέον", "2× 1 GbE", "4× 1 GbE", "2× 10 GbE RJ45",
+                      "2× 10 GbE SFP+", "4× 10 GbE SFP+", "2× 25 GbE SFP28",
+                      "2× 100 GbE QSFP28", "Fibre Channel 16/32 Gbit"],
+      boot: "Μονάδα εκκίνησης",
+      bootwerte: ["καμία", "BOSS ή M.2 με έναν SSD", "BOSS ή M.2 σε mirror (δύο SSD)",
+                  "μονάδα κάρτας SD"],
+      schienen: "Ράγες",
+      schienenwerte: ["χωρίς ράγες", "συρόμενες ράγες",
+                      "συρόμενες ράγες με βραχίονα καλωδίων", "σταθερές ράγες"],
+      gehaeuse: "Περίβλημα επέκτασης",
+      gehaeusewerte: ["κανένα", "ένα περίβλημα επέκτασης", "δύο περιβλήματα επέκτασης",
+                      "σύνδεση σε υπάρχον σύστημα αποθήκευσης"],
+      zustand: "Κατάσταση",
+      zustandwerte: ["Refurbished, κατηγορία A", "Refurbished, κατηγορία A+", "καινούργιο"],
+      os: "Προεγκατεστημένο λειτουργικό σύστημα",
+      oswerte: ["χωρίς λειτουργικό σύστημα", "Windows Server 2025", "Windows Server 2022",
+                "Windows Server 2019", "VMware vSphere", "Proxmox VE", "Linux"],
+      service: "Επιθυμητό επίπεδο υποστήριξης",
+      servicewerte: ["βασικό (αποστολή για επισκευή)", "επιτόπια την επόμενη εργάσιμη",
+                     "επιτόπια εντός τεσσάρων ωρών"],
+      land: "Χώρα παράδοσης",
+      landwerte: ["Γερμανία", "Ελλάδα", "Αυστρία", "Ελβετία",
+                  "άλλη χώρα της ΕΕ", "εκτός ΕΕ"],
       garantie: "Διάρκεια εγγύησης", garantiewerte: ["1 έτος", "2 έτη", "3 έτη", "4 έτη", "5 έτη"],
       frei: "Πρόσθετες επιθυμίες",
       lizenzfrage: "Να συμπεριληφθούν άδειες χρήσης;", ja: "Ναι", nein: "Όχι",
@@ -522,8 +594,14 @@
       : B.zahl(s.kerne, function (v) { s.kerne = v; tippe(); }, 1)));
     leib.appendChild(zwei);
 
-    leib.appendChild(B.feld(w.speicher, (m.speicher_gb && m.speicher_gb.length)
-      ? B.auswahl(m.speicher_gb.map(function (g) {
+    /* Die Stufen endeten unter dem, was das Modell kann - beim DL380 Gen10
+       bei 2 TB statt 3 TB. Fehlt die Hoechststufe, wird sie ergaenzt. */
+    var stufen = (m.speicher_gb || []).slice();
+    if (stufen.length && m.speicher_max_gb && m.speicher_max_gb > stufen[stufen.length - 1]) {
+      stufen.push(m.speicher_max_gb);
+    }
+    leib.appendChild(B.feld(w.speicher, stufen.length
+      ? B.auswahl(stufen.map(function (g) {
             return { wert: g, text: (g >= 1024 ? (g / 1024) + " TB" : g + " GB") };
           }), s.speicher_gb,
           function (v) { s.speicher_gb = parseInt(v, 10) || null; tippe(); }, "—")
@@ -545,6 +623,34 @@
       leib.appendChild(B.feld(w.netzteile, B.auswahl(m.netzteile, s.netzteile,
         function (v) { s.netzteile = v; }, "—")));
     }
+    /* Beschleuniger: war in allen drei Sprachen beschriftet, wurde aber nie
+       gebaut. 18 der 83 Modelle haben Daten - nur dort wird das Feld gezeigt. */
+    if (m.beschleuniger && m.beschleuniger.length) {
+      leib.appendChild(B.feld(w.gpu, B.auswahl(m.beschleuniger, s.gpu,
+        function (v) { s.gpu = v; }, "—")));
+    }
+    /* Die folgenden Felder sind bewusst NICHT modellgenau. Welche Karte genau
+       in dieses Gehaeuse passt, entscheidet der Lieferant beim Angebot -
+       erfasst wird der Bedarf, nicht die Teilenummer. */
+    leib.appendChild(B.feld(w.netzwerk, B.auswahl(w.netzwerkwerte, s.netzwerk,
+      function (v) { s.netzwerk = v; }, "—")));
+    leib.appendChild(B.feld(w.boot, B.auswahl(w.bootwerte, s.boot,
+      function (v) { s.boot = v; }, "—")));
+    /* Schienen nur bei Rack-Geraeten - ein Tower braucht keine. */
+    if (m.bauform && /rack/i.test(m.bauform)) {
+      leib.appendChild(B.feld(w.schienen, B.auswahl(w.schienenwerte, s.schienen,
+        function (v) { s.schienen = v; }, "—")));
+    }
+    leib.appendChild(B.feld(w.gehaeuse, B.auswahl(w.gehaeusewerte, s.gehaeuse,
+      function (v) { s.gehaeuse = v; }, "—")));
+    leib.appendChild(B.feld(w.zustand, B.auswahl(w.zustandwerte, s.zustand,
+      function (v) { s.zustand = v; }, "—")));
+    leib.appendChild(B.feld(w.os, B.auswahl(w.oswerte, s.os,
+      function (v) { s.os = v; }, "—")));
+    leib.appendChild(B.feld(w.service, B.auswahl(w.servicewerte, s.service,
+      function (v) { s.service = v; }, "—")));
+    leib.appendChild(B.feld(w.land, B.auswahl(w.landwerte, s.land,
+      function (v) { s.land = v; }, "—")));
     leib.appendChild(B.feld(w.garantie, B.auswahl(w.garantiewerte, s.garantie,
       function (v) { s.garantie = v; }, "—")));
     var ta = document.createElement("textarea");
@@ -706,7 +812,11 @@
     p(w.prozessoren, s.prozessoren); p(w.kerne, s.kerne);
     p(w.speicher, s.speicher_gb ? s.speicher_gb + " GB" : null);
     p(w.laufwerke, s.laufwerke); p(w.controller, s.controller);
-    p(w.netzteile, s.netzteile); p(w.garantie, s.garantie);
+    p(w.netzteile, s.netzteile); p(w.gpu, s.gpu);
+    p(w.netzwerk, s.netzwerk); p(w.boot, s.boot);
+    p(w.schienen, s.schienen); p(w.gehaeuse, s.gehaeuse);
+    p(w.zustand, s.zustand); p(w.os, s.os);
+    p(w.garantie, s.garantie); p(w.service, s.service); p(w.land, s.land);
     p(w.frei, s.frei);
     z.push("   " + w.aufanfrage);
     var r = s.lizenzen ? K.softwarerechnung(K.zustand().daten.preise, s, window.SofLizenz) : null;
