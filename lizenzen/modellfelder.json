@@ -8649,6 +8649,610 @@
 1536
 ],
 "speicher_max_gb": 1536
+},
+"52105": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard SATA/NVMe (Intel VROC)",
+"NVMe-Retimer"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen",
+"Intel Xeon Scalable 5. Gen"
+],
+"hersteller": "Lenovo",
+"kerne": [
+8,
+12,
+16,
+20,
+24,
+28,
+32,
+36,
+44,
+48,
+52,
+56,
+60,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "SR650 V3",
+"name": {
+"de": "Lenovo ThinkSystem SR650 V3 – 2U Rack-Server (Refurbished)",
+"el": "Lenovo ThinkSystem SR650 V3 – Διακομιστής rack 2U (Refurbished)",
+"en": "Lenovo ThinkSystem SR650 V3 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"750 W Platinum",
+"1100 W Platinum",
+"1800 W Platinum",
+"2400 W Platinum",
+"2600 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"52106": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"RAID 530-8i",
+"RAID 530-16i",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard SATA/NVMe"
+],
+"cpu_familien": [
+"AMD EPYC 7002",
+"AMD EPYC 7003"
+],
+"hersteller": "Lenovo",
+"kerne": [
+8,
+12,
+16,
+24,
+28,
+32,
+48,
+56,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "SR645",
+"name": {
+"de": "Lenovo ThinkSystem SR645 – 1U Rack-Server (Refurbished)",
+"el": "Lenovo ThinkSystem SR645 – Διακομιστής rack 1U (Refurbished)",
+"en": "Lenovo ThinkSystem SR645 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"750 W Platinum",
+"750 W Titanium",
+"1100 W Platinum",
+"1800 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"52107": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard SATA/NVMe",
+"NVMe-Retimer"
+],
+"cpu_familien": [
+"AMD EPYC 9004",
+"AMD EPYC 9005"
+],
+"hersteller": "Lenovo",
+"kerne": [
+16,
+24,
+32,
+48,
+64,
+84,
+96,
+112,
+128,
+160
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "SR645 V3",
+"name": {
+"de": "Lenovo ThinkSystem SR645 V3 – 1U Rack-Server (Refurbished)",
+"el": "Lenovo ThinkSystem SR645 V3 – Διακομιστής rack 1U (Refurbished)",
+"en": "Lenovo ThinkSystem SR645 V3 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"750 W Platinum",
+"1100 W Platinum",
+"1100 W Titanium",
+"1800 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+6144
+],
+"speicher_max_gb": 6144
+},
+"52108": {
+"bauform": "4U Rack",
+"beschleuniger": [],
+"controller": [
+"RAID 530i",
+"RAID 730-8i 1 GB Cache",
+"RAID 730-8i 2 GB Flash-Cache",
+"HBA 12 Gbit/s SAS/SATA"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 2. Gen"
+],
+"hersteller": "Lenovo",
+"hoeheneinheiten": 4,
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+14,
+16,
+18,
+20,
+22,
+24,
+26,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "SR950",
+"name": {
+"de": "Lenovo ThinkSystem SR950 – 4U Rack-Server (Refurbished)",
+"el": "Lenovo ThinkSystem SR950 – Διακομιστής rack 4U (Refurbished)",
+"en": "Lenovo ThinkSystem SR950 – 4U Rack Server (Refurbished)"
+},
+"netzteile": [
+"1100 W Platinum",
+"1600 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 8,
+"speicher_gb": [
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+6144,
+12288,
+24576
+],
+"speicher_max_gb": 24576
+},
+"52109": {
+"bauform": "4U Rack",
+"beschleuniger": [],
+"controller": [
+"ServeRAID im Storage Book",
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA"
+],
+"cpu_familien": [
+"Intel Xeon E7-4800 v4",
+"Intel Xeon E7-8800 v4"
+],
+"hersteller": "Lenovo",
+"hoeheneinheiten": 4,
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+14,
+16,
+18,
+20,
+22,
+24
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SSD"
+],
+"zoll": 1.8,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "x3850 X6",
+"name": {
+"de": "Lenovo System x3850 X6 – 4U Rack-Server (Refurbished)",
+"el": "Lenovo System x3850 X6 – Διακομιστής rack 4U (Refurbished)",
+"en": "Lenovo System x3850 X6 – 4U Rack Server (Refurbished)"
+},
+"netzteile": [
+"900 W Platinum",
+"1400 W Platinum",
+"750 W -48 V DC"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 4,
+"speicher_gb": [
+64,
+128,
+256,
+512,
+1024,
+2048,
+3072,
+6144,
+12288
+],
+"speicher_max_gb": 12288
+},
+"52201": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"Onboard SATA (AHCI/Intel RSTe)",
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"M.2-Adapter"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 1. Gen",
+"Intel Xeon Scalable 2. Gen"
+],
+"hersteller": "Lenovo",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 20,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "ST550",
+"name": {
+"de": "Lenovo ThinkSystem ST550 – Tower-Server (Refurbished)",
+"el": "Lenovo ThinkSystem ST550 – Διακομιστής tower (Refurbished)",
+"en": "Lenovo ThinkSystem ST550 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"550 W Platinum",
+"750 W Platinum",
+"750 W Titanium",
+"1100 W Platinum",
+"450 W "
+],
+"schaechte_vorn": {
+"anzahl": 20,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+768
+],
+"speicher_max_gb": 768
 }
 },
 "stand": "2026-12-13"
