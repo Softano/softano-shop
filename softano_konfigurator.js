@@ -34,6 +34,7 @@
       genau: "Genau konfigurieren", genauhin: "etwa fünf Minuten",
       prozessoren: "Prozessoren", kerne: "Kerne je Prozessor",
       speicher: "Arbeitsspeicher", laufwerke: "Laufwerke",
+      lage: { mid: "Mitte", rear: "hinten" }, zusatz: "zusätzlich",
       controller: "RAID oder HBA", netzteile: "Netzteile", gpu: "Grafikbeschleuniger",
       netzwerk: "Netzwerkkarten",
       netzwerkwerte: ["keine zusätzliche", "2× 1 GbE", "4× 1 GbE", "2× 10 GbE RJ45",
@@ -100,6 +101,7 @@
       genau: "Configure in detail", genauhin: "about five minutes",
       prozessoren: "Processors", kerne: "Cores per processor",
       speicher: "Memory", laufwerke: "Drives",
+      lage: { mid: "mid", rear: "rear" }, zusatz: "additional",
       controller: "RAID or HBA", netzteile: "Power supplies", gpu: "Accelerators",
       netzwerk: "Network adapters",
       netzwerkwerte: ["none additional", "2× 1 GbE", "4× 1 GbE", "2× 10 GbE RJ45",
@@ -166,6 +168,7 @@
       genau: "Αναλυτική διαμόρφωση", genauhin: "περίπου πέντε λεπτά",
       prozessoren: "Επεξεργαστές", kerne: "Πυρήνες ανά επεξεργαστή",
       speicher: "Μνήμη", laufwerke: "Δίσκοι",
+      lage: { mid: "μεσαία", rear: "πίσω" }, zusatz: "επιπλέον",
       controller: "RAID ή HBA", netzteile: "Τροφοδοτικά", gpu: "Επιταχυντές",
       netzwerk: "Κάρτες δικτύου",
       netzwerkwerte: ["καμία επιπλέον", "2× 1 GbE", "4× 1 GbE", "2× 10 GbE RJ45",
@@ -672,8 +675,17 @@
 
     if (m.laufwerke && m.laufwerke.length) {
       var lw = m.laufwerke.map(function (g) {
-        return g.anzahl + "× " + (g.zoll ? g.zoll + '"' : "") +
-               (g.typen && g.typen.length ? " " + g.typen.join("/") : "");
+        /* Zoll mit dem Dezimalzeichen der Sprache: 2,5" statt 2.5" in DE und EL.
+           Einbaulage und Zusatzkaefig stehen mit dabei, sonst sehen zwei
+           verschiedene Eintraege gleich aus (z. B. zweimal 8x 2,5" NVMe). */
+        var zusatz = [];
+        if (g.pos && w.lage && w.lage[g.pos]) zusatz.push(w.lage[g.pos]);
+        if (g.zusammen_mit !== null && g.zusammen_mit !== undefined) zusatz.push(w.zusatz);
+        return g.anzahl + "× " + (g.zoll
+                 ? String(g.zoll).replace(".", K.lang() === "en" ? "." : ",") + '"'
+                 : "") +
+               (g.typen && g.typen.length ? " " + g.typen.join("/") : "") +
+               (zusatz.length ? " · " + zusatz.join(" · ") : "");
       });
       leib.appendChild(B.feld(w.laufwerke, B.auswahl(lw, s.laufwerke,
         function (v) { s.laufwerke = v; }, "—")));
