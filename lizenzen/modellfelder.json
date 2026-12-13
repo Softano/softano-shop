@@ -3114,6 +3114,171 @@
 ],
 "speicher_max_gb": 2048
 },
+"50132": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA T4 16GB"
+],
+"controller": [
+"HBA330",
+"PERC H330",
+"PERC H730P",
+"PERC H740P",
+"PERC H840",
+"12 Gbps SAS HBA",
+"S150"
+],
+"cpu_familien": [
+"AMD EPYC 2. Gen SP3",
+"AMD EPYC 3. Gen SP3"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32,
+40,
+48,
+56,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "R6515",
+"name": {
+"de": "Dell PowerEdge R6515 – 1U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R6515 – Διακομιστής rack 1U (Refurbished)",
+"en": "Dell PowerEdge R6515 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"550 W Platinum",
+"700 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024
+],
+"speicher_max_gb": 1024
+},
+"50133": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"HBA355i",
+"HBA355e",
+"PERC H355",
+"PERC H755",
+"S160"
+],
+"cpu_familien": [
+"Intel Xeon E-2400",
+"Intel Xeon 6300",
+"Intel Pentium G7400"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 6,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 2,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "R260",
+"name": {
+"de": "Dell PowerEdge R260 – 1U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R260 – Διακομιστής rack 1U (Refurbished)",
+"en": "Dell PowerEdge R260 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"450 W Platinum",
+"700 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 6,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
+},
 "50201": {
 "bauform": "Tower",
 "beschleuniger": [],
@@ -4285,6 +4450,87 @@
 1024
 ],
 "speicher_max_gb": 1024
+},
+"50215": {
+"bauform": "Tower",
+"beschleuniger": [
+"NVIDIA A2"
+],
+"controller": [
+"HBA355i",
+"HBA355e",
+"PERC H355",
+"PERC H755",
+"S160"
+],
+"cpu_familien": [
+"Intel Xeon E-2400",
+"Intel Xeon 6300",
+"Intel Pentium G7400"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "T360",
+"name": {
+"de": "Dell PowerEdge T360 – Tower-Server (Refurbished)",
+"el": "Dell PowerEdge T360 – Διακομιστής Tower (Refurbished)",
+"en": "Dell PowerEdge T360 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"450 W Platinum",
+"600 W Platinum",
+"700 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
 },
 "50301": {
 "bauform": "2U Shelf",
