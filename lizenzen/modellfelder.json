@@ -8232,6 +8232,423 @@
 "sockel": 0,
 "speicher_gb": [],
 "speicher_max_gb": null
+},
+"52101": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard NVMe (Intel VROC)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 1. Gen",
+"Intel Xeon Scalable 2. Gen"
+],
+"hersteller": "Lenovo",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": 1
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "SR630",
+"name": {
+"de": "Lenovo ThinkSystem SR630 – 1U Rack-Server (Refurbished)",
+"el": "Lenovo ThinkSystem SR630 – Διακομιστής rack 1U (Refurbished)",
+"en": "Lenovo ThinkSystem SR630 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"550 W Platinum",
+"750 W Platinum",
+"1100 W Platinum",
+"750 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+3072
+],
+"speicher_max_gb": 3072
+},
+"52102": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard NVMe (Intel VROC)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 1. Gen",
+"Intel Xeon Scalable 2. Gen"
+],
+"hersteller": "Lenovo",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "SR650",
+"name": {
+"de": "Lenovo ThinkSystem SR650 – 2U Rack-Server (Refurbished)",
+"el": "Lenovo ThinkSystem SR650 – Διακομιστής rack 2U (Refurbished)",
+"en": "Lenovo ThinkSystem SR650 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"550 W Platinum",
+"750 W Platinum",
+"1100 W Platinum",
+"750 W Titanium",
+"1600 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+3072
+],
+"speicher_max_gb": 3072
+},
+"52103": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"ServeRAID M1215",
+"ServeRAID M5210",
+"N2215 HBA",
+"Onboard SATA 6 Gbit/s"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600 v3",
+"Intel Xeon E5-2600 v4"
+],
+"hersteller": "Lenovo",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+14,
+16,
+18,
+20,
+22
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "x3550 M5",
+"name": {
+"de": "Lenovo System x3550 M5 – 1U Rack-Server (Refurbished)",
+"el": "Lenovo System x3550 M5 – Διακομιστής rack 1U (Refurbished)",
+"en": "Lenovo System x3550 M5 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"550 W Platinum",
+"750 W Platinum",
+"900 W Platinum",
+"1500 W Platinum",
+"750 W Titanium",
+"900 W -48 V DC"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+768,
+1536
+],
+"speicher_max_gb": 1536
+},
+"52104": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"ServeRAID M1215",
+"ServeRAID M5210",
+"N2215 HBA",
+"Onboard SATA 6 Gbit/s"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600 v3",
+"Intel Xeon E5-2600 v4"
+],
+"hersteller": "Lenovo",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+14,
+16,
+18,
+20,
+22
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "x3650 M5",
+"name": {
+"de": "Lenovo System x3650 M5 – 2U Rack-Server (Refurbished)",
+"el": "Lenovo System x3650 M5 – Διακομιστής rack 2U (Refurbished)",
+"en": "Lenovo System x3650 M5 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"550 W Platinum",
+"750 W Platinum",
+"900 W Platinum",
+"1500 W Platinum",
+"750 W Titanium",
+"900 W -48 V DC",
+"1300 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+768,
+1536
+],
+"speicher_max_gb": 1536
 }
 },
 "stand": "2026-12-13"
