@@ -474,7 +474,9 @@
 "Intel Pentium G4600"
 ],
 "hersteller": "Dell",
-"kerne": [],
+"kerne": [
+4
+],
 "laufwerke": [
 {
 "alternativ": false,
@@ -634,8 +636,13 @@
 "zoll": 2.5
 },
 "sockel": 2,
-"speicher_gb": [],
-"speicher_max_gb": null
+"speicher_gb": [
+32,
+64,
+128,
+256
+],
+"speicher_max_gb": 384
 },
 "50109": {
 "bauform": "2U Rack",
@@ -694,8 +701,13 @@
 "zoll": 3.5
 },
 "sockel": 2,
-"speicher_gb": [],
-"speicher_max_gb": null
+"speicher_gb": [
+32,
+64,
+128,
+256
+],
+"speicher_max_gb": 384
 },
 "50110": {
 "bauform": "1U Rack",
@@ -1019,7 +1031,11 @@
 "Intel Celeron"
 ],
 "hersteller": "Dell",
-"kerne": [],
+"kerne": [
+4,
+6,
+8
+],
 "laufwerke": [
 {
 "alternativ": false,
@@ -2142,8 +2158,15 @@
 "zoll": 2.5
 },
 "sockel": 2,
-"speicher_gb": [],
-"speicher_max_gb": null
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024
+],
+"speicher_max_gb": 1024
 },
 "50125": {
 "bauform": "2U Rack",
@@ -2296,8 +2319,18 @@
 "zoll": 2.5
 },
 "sockel": 2,
-"speicher_gb": [],
-"speicher_max_gb": null
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
 },
 "50126": {
 "bauform": "2U Rack",
@@ -3010,7 +3043,9 @@
 "Intel Celeron"
 ],
 "hersteller": "Dell",
-"kerne": [],
+"kerne": [
+4
+],
 "laufwerke": [
 {
 "alternativ": false,
@@ -3061,7 +3096,9 @@
 "Intel Celeron"
 ],
 "hersteller": "Dell",
-"kerne": [],
+"kerne": [
+4
+],
 "laufwerke": [
 {
 "alternativ": false,
@@ -3310,7 +3347,10 @@
 "Intel Celeron"
 ],
 "hersteller": "Dell",
-"kerne": [],
+"kerne": [
+4,
+6
+],
 "laufwerke": [
 {
 "alternativ": false,
@@ -3359,7 +3399,11 @@
 "Intel Celeron"
 ],
 "hersteller": "Dell",
-"kerne": [],
+"kerne": [
+4,
+6,
+8
+],
 "laufwerke": [
 {
 "alternativ": false,
