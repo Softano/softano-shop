@@ -495,7 +495,10 @@
 "alternativ": true,
 "anzahl": 4,
 "pos": "front",
-"typen": [],
+"typen": [
+"SAS",
+"SATA"
+],
 "zoll": 3.5,
 "zusammen_mit": null
 },
@@ -915,8 +918,13 @@
 {
 "alternativ": false,
 "anzahl": 2,
-"pos": "front",
-"typen": [],
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NL-SAS",
+"SSD"
+],
 "zoll": 2.5,
 "zusammen_mit": 0
 },
@@ -949,7 +957,7 @@
 {
 "alternativ": false,
 "anzahl": 2,
-"pos": "front",
+"pos": "rear",
 "typen": [
 "HDD"
 ],
@@ -3311,7 +3319,10 @@
 "alternativ": true,
 "anzahl": 8,
 "pos": "",
-"typen": [],
+"typen": [
+"SAS",
+"SATA"
+],
 "zoll": 3.5,
 "zusammen_mit": null
 },
@@ -3319,7 +3330,11 @@
 "alternativ": true,
 "anzahl": 8,
 "pos": "",
-"typen": [],
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
 "zoll": 2.5,
 "zusammen_mit": null
 },
@@ -3390,7 +3405,11 @@
 "alternativ": true,
 "anzahl": 8,
 "pos": "",
-"typen": [],
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
 "zoll": 2.5,
 "zusammen_mit": null
 },
@@ -3398,7 +3417,10 @@
 "alternativ": true,
 "anzahl": 8,
 "pos": "",
-"typen": [],
+"typen": [
+"SAS",
+"SATA"
+],
 "zoll": 3.5,
 "zusammen_mit": null
 },
@@ -3881,7 +3903,10 @@
 "alternativ": false,
 "anzahl": 4,
 "pos": "",
-"typen": [],
+"typen": [
+"SAS",
+"SATA"
+],
 "zoll": 3.5,
 "zusammen_mit": null
 }
@@ -3935,7 +3960,10 @@
 "alternativ": false,
 "anzahl": 8,
 "pos": "",
-"typen": [],
+"typen": [
+"SAS",
+"SATA"
+],
 "zoll": 3.5,
 "zusammen_mit": null
 }
