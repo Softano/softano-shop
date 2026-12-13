@@ -9253,6 +9253,1011 @@
 768
 ],
 "speicher_max_gb": 768
+},
+"53101": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon E-2100",
+"Intel Xeon E-2200"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "RX1330 M4",
+"name": {
+"de": "Fujitsu PRIMERGY RX1330 M4 – 1U Rack-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY RX1330 M4 – Διακομιστής rack 1U (Refurbished)",
+"en": "Fujitsu PRIMERGY RX1330 M4 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"300 W Gold",
+"450 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
+},
+"53102": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon E-2300"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "RX1330 M5",
+"name": {
+"de": "Fujitsu PRIMERGY RX1330 M5 – 1U Rack-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY RX1330 M5 – Διακομιστής rack 1U (Refurbished)",
+"en": "Fujitsu PRIMERGY RX1330 M5 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"300 W Gold",
+"500 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
+},
+"53103": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 1. Gen"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "RX2530 M4",
+"name": {
+"de": "Fujitsu PRIMERGY RX2530 M4 – 1U Rack-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY RX2530 M4 – Διακομιστής rack 1U (Refurbished)",
+"en": "Fujitsu PRIMERGY RX2530 M4 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"450 W Platinum",
+"800 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+3072
+],
+"speicher_max_gb": 3072
+},
+"53104": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 1. Gen",
+"Intel Xeon Scalable 2. Gen"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+14,
+16,
+18,
+20,
+22,
+24,
+26,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "RX2530 M5",
+"name": {
+"de": "Fujitsu PRIMERGY RX2530 M5 – 1U Rack-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY RX2530 M5 – Διακομιστής rack 1U (Refurbished)",
+"en": "Fujitsu PRIMERGY RX2530 M5 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"450 W Platinum",
+"800 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+3072
+],
+"speicher_max_gb": 3072
+},
+"53105": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 1. Gen"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "RX2540 M4",
+"name": {
+"de": "Fujitsu PRIMERGY RX2540 M4 – 2U Rack-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY RX2540 M4 – Διακομιστής rack 2U (Refurbished)",
+"en": "Fujitsu PRIMERGY RX2540 M4 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"450 W Platinum",
+"800 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+3072
+],
+"speicher_max_gb": 3072
+},
+"53106": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 1. Gen",
+"Intel Xeon Scalable 2. Gen"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+14,
+16,
+18,
+20,
+22,
+24,
+26,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "RX2540 M5",
+"name": {
+"de": "Fujitsu PRIMERGY RX2540 M5 – 2U Rack-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY RX2540 M5 – Διακομιστής rack 2U (Refurbished)",
+"en": "Fujitsu PRIMERGY RX2540 M5 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"450 W Platinum",
+"800 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+3072
+],
+"speicher_max_gb": 3072
+},
+"53107": {
+"bauform": "4U Rack",
+"beschleuniger": [],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA"
+],
+"cpu_familien": [
+"Intel Xeon E5-2600 v4"
+],
+"hersteller": "Fujitsu",
+"hoeheneinheiten": 4,
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+14,
+16,
+18,
+20,
+22
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 32,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "RX2560 M2",
+"name": {
+"de": "Fujitsu PRIMERGY RX2560 M2 – 4U Rack-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY RX2560 M2 – Διακομιστής rack 4U (Refurbished)",
+"en": "Fujitsu PRIMERGY RX2560 M2 – 4U Rack Server (Refurbished)"
+},
+"netzteile": [
+"450 W Platinum",
+"800 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 32,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+1536
+],
+"speicher_max_gb": 1536
+},
+"53108": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 1. Gen"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "RX4770 M4",
+"name": {
+"de": "Fujitsu PRIMERGY RX4770 M4 – 2U Rack-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY RX4770 M4 – Διακομιστής rack 2U (Refurbished)",
+"en": "Fujitsu PRIMERGY RX4770 M4 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"1600 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 16,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 4,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+6144
+],
+"speicher_max_gb": 6144
+},
+"53109": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 2. Gen"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+14,
+16,
+18,
+20,
+22,
+24,
+26,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "RX4770 M5",
+"name": {
+"de": "Fujitsu PRIMERGY RX4770 M5 – 2U Rack-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY RX4770 M5 – Διακομιστής rack 2U (Refurbished)",
+"en": "Fujitsu PRIMERGY RX4770 M5 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"1600 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 16,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 4,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+6144
+],
+"speicher_max_gb": 6144
+},
+"53201": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon E-2100",
+"Intel Xeon E-2200"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "TX1330 M4",
+"name": {
+"de": "Fujitsu PRIMERGY TX1330 M4 – Tower-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY TX1330 M4 – Διακομιστής tower (Refurbished)",
+"en": "Fujitsu PRIMERGY TX1330 M4 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"300 W Gold",
+"450 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
+},
+"53202": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon E-2300"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "TX1330 M5",
+"name": {
+"de": "Fujitsu PRIMERGY TX1330 M5 – Tower-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY TX1330 M5 – Διακομιστής tower (Refurbished)",
+"en": "Fujitsu PRIMERGY TX1330 M5 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"300 W Gold",
+"450 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
+},
+"53203": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 1. Gen"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+26
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 32,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "TX2550 M4",
+"name": {
+"de": "Fujitsu PRIMERGY TX2550 M4 – Tower-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY TX2550 M4 – Διακομιστής tower (Refurbished)",
+"en": "Fujitsu PRIMERGY TX2550 M4 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"450 W Platinum",
+"800 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 32,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+768
+],
+"speicher_max_gb": 768
+},
+"53204": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 1. Gen",
+"Intel Xeon Scalable 2. Gen"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+14,
+16,
+18,
+20,
+22,
+24,
+26
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 32,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "TX2550 M5",
+"name": {
+"de": "Fujitsu PRIMERGY TX2550 M5 – Tower-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY TX2550 M5 – Διακομιστής tower (Refurbished)",
+"en": "Fujitsu PRIMERGY TX2550 M5 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"450 W Platinum",
+"800 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 32,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+1536
+],
+"speicher_max_gb": 1536
 }
 },
 "stand": "2026-12-13"
