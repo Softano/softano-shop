@@ -792,7 +792,12 @@
     leib.appendChild(zwei3);
 
     var r = K.softwarerechnung(preise, s, window.SofLizenz);
-    if (!r) return;
+    if (!r) {
+      /* Ohne Kernzahl (Weg "Schnell anfragen") rechnet die Lizenzrechnung
+         nicht. Der Lieferhinweis gilt trotzdem. */
+      leib.appendChild(B.el("div", "sof-kf__tipp", w.sofort));
+      return;
+    }
     var kasten = B.el("div", "sof-kf__preis");
     r.teile.forEach(function (teil) {
       var kopf = B.el("div", "sof-kf__zeile titel");
