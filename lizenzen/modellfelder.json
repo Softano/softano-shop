@@ -2746,6 +2746,174 @@
 ],
 "speicher_max_gb": 4096
 },
+"50129": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"HBA355i",
+"HBA355e",
+"PERC H355",
+"PERC H755",
+"PERC H755N",
+"PERC H965i",
+"PERC H965e",
+"S160"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen",
+"Intel Xeon Scalable 5. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32,
+40,
+48,
+56,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 4
+},
+{
+"alternativ": true,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R760",
+"name": {
+"de": "Dell PowerEdge R760 – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R760 – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R760 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"700 W Titanium",
+"800 W Platinum",
+"1100 W Titanium",
+"1400 W Platinum",
+"1400 W Titanium",
+"1800 W Titanium",
+"2400 W Platinum",
+"2800 W Titanium",
+"3200 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 4096
+},
 "50201": {
 "bauform": "Tower",
 "beschleuniger": [],
