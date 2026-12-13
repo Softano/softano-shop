@@ -3282,6 +3282,275 @@
 ],
 "speicher_max_gb": 128
 },
+"50134": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC H365i",
+"PERC H965i"
+],
+"cpu_familien": [
+"Intel Xeon 6"
+],
+"hersteller": "Dell",
+"kerne": [],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 1
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R770",
+"name": {
+"de": "Dell PowerEdge R770 – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R770 – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R770 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"800 W Platinum",
+"1100 W Platinum",
+"800 W Titanium",
+"1100 W Titanium",
+"1500 W Titanium",
+"3200 W Titanium",
+"1400 W -48 VDC"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"50135": {
+"bauform": "3U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC S140",
+"PERC H330",
+"PERC H740P",
+"PERC H840",
+"12 Gbps SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 2. Gen"
+],
+"hersteller": "Dell",
+"hoeheneinheiten": 3,
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R940",
+"name": {
+"de": "Dell PowerEdge R940 – 3U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R940 – Διακομιστής rack 3U (Refurbished)",
+"en": "Dell PowerEdge R940 – 3U Rack Server (Refurbished)"
+},
+"netzteile": [
+"1100 W Platinum",
+"1600 W Platinum",
+"2000 W Platinum",
+"2400 W Platinum",
+"1100 W Platinum 336-380 VDC",
+"1100 W Gold 48 VDC"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 4,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+6144
+],
+"speicher_max_gb": 6144
+},
+"50136": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"PERC S140",
+"PERC H330",
+"PERC H730P",
+"PERC H740P",
+"HBA330",
+"12 Gbps SAS HBA"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 2. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+16,
+20,
+24,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "R840",
+"name": {
+"de": "Dell PowerEdge R840 – 2U Rack-Server (Refurbished)",
+"el": "Dell PowerEdge R840 – Διακομιστής rack 2U (Refurbished)",
+"en": "Dell PowerEdge R840 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"750 W Titanium",
+"750 W Platinum",
+"1100 W Platinum",
+"1600 W Platinum",
+"2000 W Platinum",
+"2400 W Platinum",
+"1100 W Gold 48 VDC"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 4,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+6144
+],
+"speicher_max_gb": 6144
+},
 "50201": {
 "bauform": "Tower",
 "beschleuniger": [],
@@ -7965,5 +8234,5 @@
 "speicher_max_gb": null
 }
 },
-"stand": "2026-11-29"
+"stand": "2026-12-13"
 }
