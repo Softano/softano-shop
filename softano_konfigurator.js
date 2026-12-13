@@ -56,6 +56,7 @@
       service: "Gewünschtes Serviceniveau",
       servicewerte: ["Standard (Einsendung)", "Vor-Ort-Service am nächsten Werktag",
                      "Vor-Ort-Service binnen vier Stunden"],
+      sofort: "Lizenzen liefern wir digital, Hardware per Spedition. Sie können die Einrichtung vorbereiten, während der Server noch unterwegs ist.",
       gar_titel: "Lizenz-Passgarantie",
       gar_punkte: ["Einsatzzweck", "Nutzer oder virtuelle Maschinen", "Kernzahl des Servers"],
       gar_offen: "Sobald diese Angaben vorliegen, garantieren wir, dass die angebotene Lizenzierung zu den von Ihnen angegebenen Eckdaten passt \u2014 Kernzahl, Zugriffslizenzen und Mindestlizenzierung.",
@@ -121,6 +122,7 @@
       service: "Service level required",
       servicewerte: ["standard (return to base)", "on-site next business day",
                      "on-site within four hours"],
+      sofort: "Licences are delivered digitally, hardware by freight. You can prepare the setup while the server is still on its way.",
       gar_titel: "Licence fit guarantee",
       gar_punkte: ["Intended use", "Users or virtual machines", "Server core count"],
       gar_offen: "Once these details are in, we guarantee that the licensing we quote matches the details you provide \u2014 core count, client access licences and minimum licensing.",
@@ -186,6 +188,7 @@
       service: "Επιθυμητό επίπεδο υποστήριξης",
       servicewerte: ["βασικό (αποστολή για επισκευή)", "επιτόπια την επόμενη εργάσιμη",
                      "επιτόπια εντός τεσσάρων ωρών"],
+      sofort: "Οι άδειες παραδίδονται ψηφιακά, το υλικό με μεταφορική. Μπορείτε να προετοιμάσετε την εγκατάσταση όσο ο διακομιστής είναι ακόμη καθ' οδόν.",
       gar_titel: "Εγγύηση σωστής αδειοδότησης",
       gar_punkte: ["Σκοπός χρήσης", "Χρήστες ή εικονικές μηχανές", "Αριθμός πυρήνων του διακομιστή"],
       gar_offen: "Μόλις συμπληρωθούν αυτά τα στοιχεία, εγγυόμαστε ότι η αδειοδότηση που προσφέρουμε ταιριάζει στα στοιχεία που δηλώνετε \u2014 αριθμός πυρήνων, άδειες πρόσβασης και ελάχιστη αδειοδότηση.",
@@ -822,6 +825,10 @@
     kasten.appendChild(B.el("div", "sof-kf__note",
       w.rabattnote + " · " + w.stand + " " + K.datum(preise.stand) + " · " + w.bestaetigt));
     leib.appendChild(kasten);
+    /* Der Vorteil des Buendelns, der beim Direktversand uebrig bleibt: die
+       Lizenz ist digital und damit lange vor dem Geraet da. Steht hier, weil
+       der Kunde genau an dieser Stelle ueber Lizenzen entscheidet. */
+    leib.appendChild(B.el("div", "sof-kf__tipp", w.sofort));
   }
 
   /* ---------------------------------------------------------- Schritt 4 */
