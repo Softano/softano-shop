@@ -6148,6 +6148,114 @@
 ],
 "speicher_max_gb": 6144
 },
+"51116": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA A2 16GB"
+],
+"controller": [
+"Intel VROC",
+"HPE Smart Array E208e-p SR Gen10",
+"HPE MR216i-o Gen11",
+"HPE MR216i-p Gen11",
+"HPE MR408i-o Gen11",
+"HPE MR416i-o Gen11",
+"HPE MR416i-p Gen11",
+"HPE SR932i-p Gen11"
+],
+"cpu_familien": [
+"4th Generation Intel Xeon Scalable Processor Family",
+"5th Generation Intel Xeon Scalable Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+8,
+12,
+16,
+18,
+20,
+24,
+28,
+32,
+36,
+48,
+56,
+60,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD",
+"NVMe",
+"U.3"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "front",
+"typen": [
+"SAS",
+"NVMe",
+"U.3"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "DL360 Gen11",
+"name": {
+"de": "HPE ProLiant DL360 Gen11 – 1U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL360 Gen11 – Διακομιστής rack 1U (Refurbished)",
+"en": "HPE ProLiant DL360 Gen11 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum",
+"800 W Titanium",
+"1000 W Titanium",
+"1600 W Platinum",
+"1800 W – 2200 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 4096
+},
 "51201": {
 "bauform": "Tower",
 "beschleuniger": [
