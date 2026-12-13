@@ -1012,6 +1012,7 @@
 "12Gbps SAS HBA"
 ],
 "cpu_familien": [
+"Intel Xeon E-2100",
 "Intel Xeon E-2200",
 "Intel Pentium",
 "Intel Core i3",
@@ -1521,7 +1522,11 @@
 "alternativ": true,
 "anzahl": 4,
 "pos": "mid",
-"typen": [],
+"typen": [
+"SAS",
+"SATA",
+"HDD"
+],
 "zoll": 3.5,
 "zusammen_mit": null
 },
@@ -3861,6 +3866,7 @@
 ],
 "cpu_familien": [
 "Intel Xeon E-2100",
+"Intel Xeon E-2200",
 "Intel Pentium",
 "Intel Core i3",
 "Intel Celeron"
@@ -3913,6 +3919,7 @@
 ],
 "cpu_familien": [
 "Intel Xeon E-2100",
+"Intel Xeon E-2200",
 "Intel Pentium",
 "Intel Core i3",
 "Intel Celeron"
