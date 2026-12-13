@@ -50,12 +50,16 @@
                       "Anbindung an vorhandenes Speichersystem"],
       zustand: "Zustand",
       zustandwerte: ["Refurbished, Klasse A", "Refurbished, Klasse A+", "neu"],
-      os: "Betriebssystem vorinstalliert",
-      oswerte: ["ohne Betriebssystem", "Windows Server 2025", "Windows Server 2022",
+      os: "Betriebssystem-Lizenz gewünscht",
+      oswerte: ["keine Lizenz gewünscht", "Windows Server 2025", "Windows Server 2022",
                 "Windows Server 2019", "VMware vSphere", "Proxmox VE", "Linux"],
       service: "Gewünschtes Serviceniveau",
       servicewerte: ["Standard (Einsendung)", "Vor-Ort-Service am nächsten Werktag",
                      "Vor-Ort-Service binnen vier Stunden"],
+      gar_titel: "Lizenz-Passgarantie",
+      gar_punkte: ["Einsatzzweck", "Nutzer oder virtuelle Maschinen", "Kernzahl des Servers"],
+      gar_offen: "Sobald diese Angaben vorliegen, garantieren wir, dass die angebotene Lizenzierung zu genau diesem Server passt \u2014 Kernzahl, Zugriffslizenzen und Mindestlizenzierung.",
+      gar_erfuellt: "Wir garantieren, dass die angebotene Lizenzierung zu genau diesem Server passt \u2014 Kernzahl, Zugriffslizenzen und Mindestlizenzierung.",
       land: "Lieferland",
       landwerte: ["Deutschland", "Griechenland", "Österreich", "Schweiz",
                   "anderes EU-Land", "außerhalb der EU"],
@@ -111,12 +115,16 @@
                       "connection to existing storage"],
       zustand: "Condition",
       zustandwerte: ["Refurbished, class A", "Refurbished, class A+", "new"],
-      os: "Operating system preinstalled",
-      oswerte: ["without operating system", "Windows Server 2025", "Windows Server 2022",
+      os: "Operating system licence required",
+      oswerte: ["no licence required", "Windows Server 2025", "Windows Server 2022",
                 "Windows Server 2019", "VMware vSphere", "Proxmox VE", "Linux"],
       service: "Service level required",
       servicewerte: ["standard (return to base)", "on-site next business day",
                      "on-site within four hours"],
+      gar_titel: "Licence fit guarantee",
+      gar_punkte: ["Intended use", "Users or virtual machines", "Server core count"],
+      gar_offen: "Once these details are in, we guarantee that the licensing we quote fits this exact server \u2014 core count, client access licences and minimum licensing.",
+      gar_erfuellt: "We guarantee that the licensing we quote fits this exact server \u2014 core count, client access licences and minimum licensing.",
       land: "Delivery country",
       landwerte: ["Germany", "Greece", "Austria", "Switzerland",
                   "other EU country", "outside the EU"],
@@ -172,12 +180,16 @@
                       "σύνδεση σε υπάρχον σύστημα αποθήκευσης"],
       zustand: "Κατάσταση",
       zustandwerte: ["Refurbished, κατηγορία A", "Refurbished, κατηγορία A+", "καινούργιο"],
-      os: "Προεγκατεστημένο λειτουργικό σύστημα",
-      oswerte: ["χωρίς λειτουργικό σύστημα", "Windows Server 2025", "Windows Server 2022",
+      os: "Άδεια λειτουργικού συστήματος",
+      oswerte: ["δεν χρειάζεται άδεια", "Windows Server 2025", "Windows Server 2022",
                 "Windows Server 2019", "VMware vSphere", "Proxmox VE", "Linux"],
       service: "Επιθυμητό επίπεδο υποστήριξης",
       servicewerte: ["βασικό (αποστολή για επισκευή)", "επιτόπια την επόμενη εργάσιμη",
                      "επιτόπια εντός τεσσάρων ωρών"],
+      gar_titel: "Εγγύηση σωστής αδειοδότησης",
+      gar_punkte: ["Σκοπός χρήσης", "Χρήστες ή εικονικές μηχανές", "Αριθμός πυρήνων του διακομιστή"],
+      gar_offen: "Μόλις συμπληρωθούν αυτά τα στοιχεία, εγγυόμαστε ότι η αδειοδότηση που προσφέρουμε ταιριάζει ακριβώς σε αυτόν τον διακομιστή \u2014 αριθμός πυρήνων, άδειες πρόσβασης και ελάχιστη αδειοδότηση.",
+      gar_erfuellt: "Εγγυόμαστε ότι η αδειοδότηση που προσφέρουμε ταιριάζει ακριβώς σε αυτόν τον διακομιστή \u2014 αριθμός πυρήνων, άδειες πρόσβασης και ελάχιστη αδειοδότηση.",
       land: "Χώρα παράδοσης",
       landwerte: ["Γερμανία", "Ελλάδα", "Αυστρία", "Ελβετία",
                   "άλλη χώρα της ΕΕ", "εκτός ΕΕ"],
@@ -415,6 +427,15 @@
     ".sof-kf__wahl small{color:#5f6368;font-size:12px;}",
     ".sof-kf__tipp{margin:10px 0 0;padding:10px 13px;border-left:3px solid #23B8A6;",
     "  background:#f3fbfb;font-size:13px;line-height:1.45;color:#1f2937;border-radius:0 8px 8px 0;}",
+    ".sof-kf__gar{margin:14px 0 0;padding:13px 15px;border:1px solid #23B8A6;",
+    "  border-radius:10px;background:#e7f6f9;}",
+    ".sof-kf__gar b{display:block;font-size:13px;color:#0F2933;margin-bottom:7px;}",
+    ".sof-kf__gar ul{list-style:none;margin:0 0 7px;padding:0;}",
+    ".sof-kf__gar li{font-size:13px;line-height:1.7;color:#5f6368;}",
+    ".sof-kf__gar li b{display:inline;margin:0;font-weight:400;}",
+    ".sof-kf__gar li.an{color:#0F2933;font-weight:600;}",
+    ".sof-kf__gar i{font-style:normal;display:inline-block;width:17px;}",
+    ".sof-kf__gar p{margin:0;font-size:12px;line-height:1.5;color:#1f2937;}",
     ".sof-kf__preis{margin-top:14px;padding:14px 16px;border:1px solid #e2e8ee;",
     "  border-radius:10px;background:#fbfdfd;}",
     ".sof-kf__zeile{display:flex;justify-content:space-between;gap:12px;",
@@ -531,6 +552,30 @@
   function z() { return K.zustand(); }
   function t() { return K.w(); }
 
+  /* Die Passgarantie macht aus den Pflichtfragen einen Grund: Der Kunde
+     sieht, wofuer gefragt wird, und was ihm noch fehlt. Neue Abfragen
+     braucht es dafuer keine - alle drei Angaben stehen ohnehin im Formular. */
+  function garantiekasten(s, w) {
+    var erfuellt = [
+      !!(s.einsatz && s.einsatz.length),
+      !!(s.nutzer || s.vms),
+      K.gesamtkerne(s) > 0
+    ];
+    var k = B.el("div", "sof-kf__gar");
+    k.appendChild(B.el("b", null, w.gar_titel));
+    var ul = document.createElement("ul");
+    w.gar_punkte.forEach(function (punkt, i) {
+      var li = B.el("li", erfuellt[i] ? "an" : null);
+      li.appendChild(B.el("i", null, erfuellt[i] ? "\u2713" : "\u25cb"));
+      li.appendChild(document.createTextNode(punkt));
+      ul.appendChild(li);
+    });
+    k.appendChild(ul);
+    var alle = erfuellt[0] && erfuellt[1] && erfuellt[2];
+    k.appendChild(B.el("p", null, alle ? w.gar_erfuellt : w.gar_offen));
+    return k;
+  }
+
   /* ---------------------------------------------------------- Schritt 1 */
   function schritt1(leib) {
     var s = z().stand, w = t();
@@ -540,17 +585,27 @@
        guenstigere Loesung bleibt aus. */
     leib.appendChild(B.feld(w.einsatz, B.chips(w.einsaetze, s.einsatz,
       function () { zeichnen(); })));
+    /* Der Garantiekasten muss sich beim Tippen fuellen, nicht erst beim
+       Neuzeichnen - sonst bleibt der Haken aus, obwohl die Zahl schon steht. */
+    var garbereich = B.el("div");
+    function garfrisch() {
+      garbereich.textContent = "";
+      garbereich.appendChild(garantiekasten(s, w));
+    }
     var zwei = B.el("div", "sof-kf__zwei");
     var virt = s.einsatz.indexOf(w.einsaetze[0]) >= 0;
     zwei.appendChild(B.feld(virt ? w.vms : w.nutzer,
       B.zahl(virt ? s.vms : s.nutzer, function (v) {
         if (virt) s.vms = v; else s.nutzer = v;
+        garfrisch();
       }, 1)));
     zwei.appendChild(B.feld(w.anzahl, B.zahl(s.anzahl || 1, function (v) { s.anzahl = v; }, 1)));
     leib.appendChild(zwei);
     leib.appendChild(B.feld(w.wann, B.auswahl(w.wannwerte, s.wann,
       function (v) { s.wann = v; }, "—")));
 
+    leib.appendChild(garbereich);
+    garfrisch();
     var wahl = B.el("div", "sof-kf__wahl");
     [[w.schnell, w.schnellhin, false], [w.genau, w.genauhin, true]].forEach(function (a) {
       var b = B.el("button");
@@ -574,11 +629,16 @@
        Aenderung erneuert. Den ganzen Schritt neu zu zeichnen waere einfacher,
        wuerde aber den Schreibfluss im Freitextfeld unterbrechen. */
     var tippbereich = B.el("div");
+    var garbereich2 = B.el("div");
     function tippe() {
       tippbereich.textContent = "";
       K.hinweise(s).forEach(function (x) {
         tippbereich.appendChild(B.el("div", "sof-kf__tipp", x));
       });
+      /* Die Kernzahl entsteht erst hier - der Garantiekasten gehoert
+         deshalb in dieselbe Auffrischung wie die Hinweise. */
+      garbereich2.textContent = "";
+      garbereich2.appendChild(garantiekasten(s, w));
     }
     var zwei = B.el("div", "sof-kf__zwei");
     if (m.sockel > 1) {
@@ -658,6 +718,7 @@
     ta.addEventListener("input", function () { s.frei = ta.value; });
     leib.appendChild(B.feld(w.frei, ta));
     leib.appendChild(tippbereich);
+    leib.appendChild(garbereich2);
     tippe();
   }
 
@@ -923,8 +984,10 @@
   }
 
   var laeuft = false, bereit = false;
-  function starten(knopf) {
-    if (bereit) { auf(); return; }
+  /* scrollen=false beim selbsttaetigen Oeffnen beim Seitenaufbau: der
+     Konfigurator soll dastehen, die Seite aber nicht wegrutschen. */
+  function starten(knopf, scrollen) {
+    if (bereit) { auf(scrollen); return; }
     if (laeuft) return;
     laeuft = true;
     Promise.all([hole("modellfelder.json"), hole("lizenzpreise.json")])
@@ -934,7 +997,7 @@
         if (!m) throw new Error("Modell " + nr + " nicht in den Daten");
         K._setzen({ daten: { modelle: a[0], preise: a[1] }, modell: m, schritt: 1 });
         K.zustand().stand.artikel = nr;
-        bereit = true; laeuft = false; auf();
+        bereit = true; laeuft = false; auf(scrollen);
       })
       .catch(function () {
         /* Daten nicht erreichbar: der Knopf bleibt der alte Verweis, der
@@ -1010,7 +1073,7 @@
     abstand();
   }
 
-  function auf() {
+  function auf(scrollen) {
     B.stil();
     var wurzel = K._wurzel();
     if (!wurzel) {
@@ -1028,7 +1091,9 @@
         ordnen();
         abstand();
         zeichnen();
-        wurzel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (scrollen !== false) {
+          wurzel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
         return;
       }
       var breiter = platz(anker);
@@ -1051,7 +1116,9 @@
     ordnen();
     abstand();
     zeichnen();
-    wurzel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (scrollen !== false) {
+      wurzel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   }
 
   function uebernehmen() {
@@ -1068,12 +1135,24 @@
     knopf.setAttribute("data-sof-href", knopf.getAttribute("href") || "");
     knopf.addEventListener("click", function (e) {
       e.preventDefault();
-      starten(knopf);
+      starten(knopf, true);
     });
     return true;
   }
 
-  function anstossen() { uebernehmen(); ordnen(); }
+  /* Schritt 1 steht offen auf der Produktseite - der Besucher sieht sofort,
+     dass er konfigurieren kann, statt es hinter einem Knopf zu vermuten.
+     Nur einmal je Seitenaufbau, und ohne Sprung. Der Knopf bleibt: er
+     springt dann zu dem, was schon offen steht. */
+  var selbstGestartet = false;
+  function anstossen() {
+    var da = uebernehmen();
+    ordnen();
+    if (da && !selbstGestartet) {
+      selbstGestartet = true;
+      starten(document.querySelector(".sof-anf__knopf"), false);
+    }
+  }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", anstossen);
   } else { anstossen(); }
