@@ -2748,7 +2748,17 @@
 },
 "50129": {
 "bauform": "2U Rack",
-"beschleuniger": [],
+"beschleuniger": [
+"NVIDIA A2",
+"NVIDIA A16",
+"NVIDIA A30",
+"NVIDIA A40",
+"NVIDIA A100 80GB",
+"NVIDIA H100",
+"NVIDIA L4",
+"NVIDIA L40",
+"NVIDIA L40S"
+],
 "controller": [
 "HBA355i",
 "HBA355e",
