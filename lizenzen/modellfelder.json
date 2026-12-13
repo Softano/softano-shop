@@ -605,19 +605,6 @@
 ],
 "zoll": 3.5,
 "zusammen_mit": null
-},
-{
-"alternativ": true,
-"anzahl": 4,
-"pos": "front",
-"typen": [
-"SAS",
-"SATA",
-"NL-SAS",
-"SSD"
-],
-"zoll": 3.5,
-"zusammen_mit": null
 }
 ],
 "modell": "R430",
@@ -1619,6 +1606,7 @@
 "laufwerke": [
 {
 "alternativ": false,
+"anbindung": "hot-plug",
 "anzahl": 4,
 "pos": "front",
 "typen": [
@@ -1632,6 +1620,7 @@
 },
 {
 "alternativ": true,
+"anbindung": "verkabelt",
 "anzahl": 2,
 "pos": "front",
 "typen": [
@@ -1645,6 +1634,7 @@
 },
 {
 "alternativ": true,
+"anbindung": "verkabelt",
 "anzahl": 4,
 "pos": "front",
 "typen": [
@@ -4135,19 +4125,6 @@
 ],
 "zoll": 2.5,
 "zusammen_mit": null
-},
-{
-"alternativ": true,
-"anzahl": 16,
-"pos": "",
-"typen": [
-"SAS",
-"SATA",
-"HDD",
-"SSD"
-],
-"zoll": 2.5,
-"zusammen_mit": null
 }
 ],
 "modell": "T640",
@@ -4396,18 +4373,6 @@
 "zusammen_mit": null
 },
 {
-"alternativ": true,
-"anzahl": 8,
-"pos": "front",
-"typen": [
-"SAS",
-"SATA",
-"HDD"
-],
-"zoll": 3.5,
-"zusammen_mit": null
-},
-{
 "alternativ": false,
 "anzahl": 8,
 "pos": "front",
@@ -4416,7 +4381,7 @@
 "SSD"
 ],
 "zoll": 2.5,
-"zusammen_mit": 4
+"zusammen_mit": 3
 }
 ],
 "modell": "T550",
