@@ -6870,6 +6870,210 @@
 ],
 "speicher_max_gb": 4096
 },
+"51117": {
+"bauform": "4U Rack",
+"beschleuniger": [
+"NVIDIA Tesla P40 24GB",
+"NVIDIA Tesla V100 PCIe 16GB",
+"NVIDIA Tesla P100 PCIe 16GB",
+"NVIDIA Quadro P6000"
+],
+"controller": [
+"HPE Smart Array S100i SR Gen10",
+"HPE Smart Array E208i-p SR Gen10",
+"HPE Smart Array E208e-p SR Gen10",
+"HPE Smart Array P408i-p SR Gen10",
+"HPE Smart Array P408e-p SR Gen10",
+"HPE Smart Array P824i-p MR Gen10"
+],
+"cpu_familien": [
+"1st Generation Intel Xeon Scalable Processor Family",
+"2nd Generation Intel Xeon Scalable Processor Family"
+],
+"hersteller": "HPE",
+"hoeheneinheiten": 4,
+"kerne": [
+4,
+6,
+8,
+10,
+12,
+14,
+16,
+18,
+20,
+22,
+24,
+26,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 48,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 20,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "DL580 Gen10",
+"name": {
+"de": "HPE ProLiant DL580 Gen10 – 4U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL580 Gen10 – Διακομιστής rack 4U (Refurbished)",
+"en": "HPE ProLiant DL580 Gen10 – 4U Rack Server (Refurbished)"
+},
+"netzteile": [
+"800 W Flex Slot",
+"1600 W Flex Slot"
+],
+"schaechte_vorn": {
+"anzahl": 48,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 4,
+"speicher_gb": [
+64,
+128,
+256,
+512,
+1024,
+2048,
+3072,
+4096,
+6144
+],
+"speicher_max_gb": 6144
+},
+"51118": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA Quadro RTX 6000",
+"NVIDIA Quadro RTX 8000",
+"NVIDIA P40 24GB",
+"NVIDIA M10 Quad GPU",
+"NVIDIA T4 16GB"
+],
+"controller": [
+"HPE Smart Array S100i SR Gen10",
+"HPE Smart Array E208i-a",
+"HPE Smart Array E208i-p",
+"HPE Smart Array E208e-p",
+"HPE Smart Array P408i-a",
+"HPE Smart Array P408i-p",
+"HPE Smart Array P408e-p",
+"HPE Smart Array P816i-a",
+"HPE Smart Array P824i-p MR Gen10"
+],
+"cpu_familien": [
+"AMD EPYC 7001 Series",
+"AMD EPYC 7002 Series"
+],
+"hersteller": "HPE",
+"hoeheneinheiten": 2,
+"kerne": [
+8,
+12,
+16,
+24,
+32,
+48,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "DL385 Gen10",
+"name": {
+"de": "HPE ProLiant DL385 Gen10 – 2U Rack-Server (Refurbished)",
+"el": "HPE ProLiant DL385 Gen10 – Διακομιστής rack 2U (Refurbished)",
+"en": "HPE ProLiant DL385 Gen10 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum",
+"800 W Titanium",
+"1600 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 2048
+},
 "51201": {
 "bauform": "Tower",
 "beschleuniger": [
@@ -7284,6 +7488,111 @@
 32
 ],
 "speicher_max_gb": 32
+},
+"51206": {
+"bauform": "Tower",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA L40 48GB",
+"NVIDIA L40S 48GB",
+"NVIDIA A16 64GB",
+"NVIDIA RTX A1000 8GB"
+],
+"controller": [
+"Intel VROC",
+"HPE Smart Array E208e-p SR Gen10",
+"HPE MR216i-o Gen11",
+"HPE MR216i-p Gen11",
+"HPE MR408i-o Gen11",
+"HPE MR416i-o Gen11",
+"HPE MR416i-p Gen11",
+"HPE SR932i-p Gen11"
+],
+"cpu_familien": [
+"4th Generation Intel Xeon Scalable Processor Family",
+"5th Generation Intel Xeon Scalable Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+8,
+12,
+16,
+18,
+20,
+24,
+28,
+32,
+36,
+48,
+56,
+60,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "ML350 Gen11",
+"name": {
+"de": "HPE ProLiant ML350 Gen11 – Tower-Server (Refurbished)",
+"el": "HPE ProLiant ML350 Gen11 – Διακομιστής Tower (Refurbished)",
+"en": "HPE ProLiant ML350 Gen11 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum",
+"1000 W Titanium",
+"1600 W Platinum",
+"1800 W – 2200 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 4096
 },
 "51301": {
 "bauform": "2U Array",
