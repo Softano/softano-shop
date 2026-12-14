@@ -570,6 +570,8 @@
   K.zustand = function () { return { stand: stand, schritt: schritt, genau: genau,
                                      modell: modell, daten: daten }; };
   K.EMPFAENGER = EMPFAENGER;
+  K.ANNAHME = ANNAHME;
+  K.SCHLUESSEL = SCHLUESSEL;
   K._setzen = function (o) {
     if (o.modell !== undefined) modell = o.modell;
     if (o.schritt !== undefined) schritt = o.schritt;
@@ -985,7 +987,7 @@
         navigator.clipboard.writeText(koerper);
       }
     } catch (e) { /* ohne Zwischenablage geht es auch */ }
-    location.href = "mailto:" + EMPFAENGER +
+    location.href = "mailto:" + K.EMPFAENGER +
       "?subject=" + encodeURIComponent(betreff) +
       "&body=" + encodeURIComponent(koerper.slice(0, 1600));
   }
@@ -1007,7 +1009,19 @@
 
   var laeuft = false;
 
+  /* Huelle: ein Fehler beim Absenden darf nie still verschwinden. Was auch
+     schiefgeht -- der Kunde sieht den Hinweis und bekommt das Mailfenster. */
   function absenden() {
+    try { absendenRoh(); }
+    catch (e) {
+      laeuft = false;
+      var w2 = t(), f2 = document.getElementById("sof-kf-fehler");
+      if (f2) f2.textContent = w2.notfall;
+      try { notweg("Anfrage", anfragetext()); } catch (e2) { }
+    }
+  }
+
+  function absendenRoh() {
     if (laeuft) return;                      /* kein Doppelklick */
     var s = K.zustand().stand, w = t();
     var fehlt = [];
@@ -1024,7 +1038,7 @@
     var topf = document.getElementById("sof-kf-topf");
 
     var paket = {
-      schluessel: SCHLUESSEL,
+      schluessel: K.SCHLUESSEL,
       falle: topf ? topf.value : "",
       sprache: K.lang(),
       text: koerper,
@@ -1080,7 +1094,7 @@
     var uhr = setTimeout(daneben, 20000);   /* haengt die Annahme, nicht ewig warten */
 
     try {
-      fetch(ANNAHME, {
+      fetch(K.ANNAHME, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(paket)
