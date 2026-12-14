@@ -83,6 +83,11 @@
       mail: "E-Mail", telefon: "Telefon", adresse: "Liefer- und Rechnungsadresse",
       pflicht: "Bitte ausfüllen",
       absenden: "Anfrage absenden", zurueck: "Zurück", weiter: "Weiter",
+      sendet: "Anfrage wird gesendet …",
+      eingegangen: "Ihre Anfrage ist bei uns eingegangen.",
+      ihreNummer: "Anfragenummer {nr}",
+      bestaetigungAn: "Eine Bestätigung ist an {mail} unterwegs. Ihr Angebot erhalten Sie in der Regel innerhalb eines Werktages.",
+      notfall: "Die Übertragung hat nicht geklappt. Ihre Anfrage liegt in der Zwischenablage und ein E-Mail-Fenster geht auf — bitte senden Sie die Nachricht ab, dann geht nichts verloren.",
       hinweisRam: "Für {vm} virtuelle Maschinen genügen erfahrungsgemäß {gb} GB Arbeitsspeicher. Mehr schadet nicht — kostet aber bei Lizenz und Gerät.",
       hinweisKerne: "Microsoft lizenziert nach Kernen. Weniger Kerne senken die Lizenzkosten oft stärker als den Gerätepreis.",
       zusammenfassung: "Ihre Anfrage", hardware: "Hardware",
@@ -151,6 +156,11 @@
       mail: "Email", telefon: "Phone", adresse: "Delivery and invoice address",
       pflicht: "Please fill in",
       absenden: "Send enquiry", zurueck: "Back", weiter: "Next",
+      sendet: "Sending enquiry …",
+      eingegangen: "We have received your enquiry.",
+      ihreNummer: "Enquiry number {nr}",
+      bestaetigungAn: "A confirmation is on its way to {mail}. You will normally receive your quotation within one business day.",
+      notfall: "The transmission did not work. Your enquiry is in the clipboard and an email window will open — please send the message so that nothing is lost.",
       hinweisRam: "For {vm} virtual machines, {gb} GB of memory is usually enough. More does no harm — but it costs on both the license and the machine.",
       hinweisKerne: "Microsoft licenses per core. Fewer cores often cut the license cost more than the hardware price.",
       zusammenfassung: "Your enquiry", hardware: "Hardware",
@@ -219,6 +229,11 @@
       mail: "E-Mail", telefon: "Τηλέφωνο", adresse: "Διεύθυνση παράδοσης και τιμολόγησης",
       pflicht: "Παρακαλούμε συμπληρώστε",
       absenden: "Αποστολή αιτήματος", zurueck: "Πίσω", weiter: "Επόμενο",
+      sendet: "Αποστολή αιτήματος …",
+      eingegangen: "Λάβαμε το αίτημά σας.",
+      ihreNummer: "Αριθμός αιτήματος {nr}",
+      bestaetigungAn: "Μια επιβεβαίωση στέλνεται στο {mail}. Θα λάβετε την προσφορά σας κατά κανόνα εντός μίας εργάσιμης ημέρας.",
+      notfall: "Η αποστολή δεν λειτούργησε. Το αίτημά σας βρίσκεται στο πρόχειρο και θα ανοίξει ένα παράθυρο email — στείλτε το μήνυμα, ώστε να μη χαθεί τίποτα.",
       hinweisRam: "Για {vm} εικονικές μηχανές αρκούν συνήθως {gb} GB μνήμης. Περισσότερα δεν βλάπτουν — κοστίζουν όμως και στην άδεια χρήσης και στη συσκευή.",
       hinweisKerne: "Η Microsoft αδειοδοτεί ανά πυρήνα. Λιγότεροι πυρήνες μειώνουν συχνά το κόστος άδειας χρήσης περισσότερο από την τιμή της συσκευής.",
       zusammenfassung: "Το αίτημά σας", hardware: "Υλικό",
@@ -369,9 +384,13 @@
 (function () {
   "use strict";
   var K = window.SofKonfig;
-  /* Vorlaeufiger Empfaenger. support@softano.eu ist noch nicht
-     erreichbar; bis dahin laeuft die Anfrage auf die Kounasoft-Adresse,
-     damit nichts ins Leere geht. Vor dem Livegang umstellen. */
+  /* Die Anfrage geht an die Annahme (Apps Script, eigene Tabelle). Schlaegt
+     das fehl, springt der alte Weg per E-Mail ein -- sichtbar fuer den Kunden,
+     damit nichts still verlorengeht. Empfaenger des Notwegs: vor dem Livegang
+     auf die Softano-Adresse umstellen, sobald sie erreichbar ist. */
+  var ANNAHME = "https://script.google.com/macros/s/" +
+    "AKfycbz04XlGZKvAYIuHXOg59rfjREXLJt7zkDPJ4Ax36kAK0wH0nre4zgBRsBtwNggto-9T/exec";
+  var SCHLUESSEL = "SOFTANO-ANFRAGE-2026";
   var EMPFAENGER = "info@kounasoft.gr";
   var daten = { modelle: null, preise: null };
   var stand = { einsatz: [], lizenzen: false, cal_art: "cal_nutzer",
@@ -463,7 +482,14 @@
     ".sof-kf__knopf:hover{background:#1fa493;}",
     ".sof-kf__knopf.leise{background:#fff;color:#5f6368;border:1px solid #d5dde4;}",
     ".sof-kf__knopf.leise:hover{background:#f3f6f8;color:#0F2933;}",
-    ".sof-kf__fehler{color:#b3261e;font-size:12.5px;margin-top:4px;}"
+    ".sof-kf__fehler{color:#b3261e;font-size:12.5px;margin-top:4px;}",
+    ".sof-kf__danke{padding:30px 24px;text-align:center;}",
+    ".sof-kf__danke-titel{font-size:19px;font-weight:700;color:#1E3A8A;margin-bottom:10px;}",
+    ".sof-kf__danke-nr{display:inline-block;padding:7px 16px;border-radius:999px;",
+    "  background:#e8f7f5;color:#23B8A6;font-size:14px;font-weight:700;",
+    "  letter-spacing:.3px;margin-bottom:14px;}",
+    ".sof-kf__danke-text{font-size:14px;color:#5f6368;line-height:1.6;",
+    "  max-width:440px;margin:0 auto;}"
   ].join("");
 
   var ENG = ".sof-kf__leib,.sof-kf__kopf,.sof-kf__fuss{padding-left:14px;padding-right:14px}";
@@ -882,6 +908,16 @@
     var fehler = B.el("div", "sof-kf__fehler");
     fehler.id = "sof-kf-fehler";
     leib.appendChild(fehler);
+    /* Honigtopf: fuer Menschen unsichtbar, Maschinen fuellen ihn aus. Wer hier
+       etwas eintraegt, bekommt eine freundliche Antwort und keine Zeile. */
+    var topf = document.createElement("input");
+    topf.id = "sof-kf-topf";
+    topf.type = "text";
+    topf.tabIndex = -1;
+    topf.setAttribute("autocomplete", "off");
+    topf.setAttribute("aria-hidden", "true");
+    topf.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0;";
+    leib.appendChild(topf);
   }
 
   K.schritte = { s1: schritt1, s2: schritt2, s3: schritt3, s4: schritt4 };
@@ -940,7 +976,39 @@
     return z.join("\n");
   }
 
+  /* Notweg: der alte Stand. Nur noch, wenn die Annahme nicht erreichbar ist.
+     Er wird dem Kunden ANGEZEIGT, damit er weiss, dass er selbst senden muss --
+     frueher lief das still ins Leere, wenn kein Mailprogramm eingerichtet war. */
+  function notweg(betreff, koerper) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(koerper);
+      }
+    } catch (e) { /* ohne Zwischenablage geht es auch */ }
+    location.href = "mailto:" + EMPFAENGER +
+      "?subject=" + encodeURIComponent(betreff) +
+      "&body=" + encodeURIComponent(koerper.slice(0, 1600));
+  }
+
+  function danke(nummer) {
+    var w = t(), s = K.zustand().stand;
+    var wurzel = K._wurzel();
+    if (!wurzel) return;
+    wurzel.textContent = "";
+    var kasten = B.el("div", "sof-kf__danke");
+    kasten.appendChild(B.el("div", "sof-kf__danke-titel", w.eingegangen));
+    if (nummer) kasten.appendChild(B.el("div", "sof-kf__danke-nr",
+      w.ihreNummer.replace("{nr}", nummer)));
+    kasten.appendChild(B.el("div", "sof-kf__danke-text",
+      w.bestaetigungAn.replace("{mail}", s.mail || "")));
+    wurzel.appendChild(kasten);
+    try { wurzel.scrollIntoView({ block: "center" }); } catch (e) { }
+  }
+
+  var laeuft = false;
+
   function absenden() {
+    if (laeuft) return;                      /* kein Doppelklick */
     var s = K.zustand().stand, w = t();
     var fehlt = [];
     if (!s.firma) fehlt.push(w.firma);
@@ -953,16 +1021,78 @@
     var m = K.zustand().modell || {};
     var betreff = "Anfrage " + (s.artikel || "") + " " + (m.modell || "");
     var koerper = anfragetext();
-    /* Kopieren zuerst: eine lange mailto-Adresse wird von manchen Programmen
-       gekuerzt. Der Text liegt dann sicher in der Zwischenablage. */
+    var topf = document.getElementById("sof-kf-topf");
+
+    var paket = {
+      schluessel: SCHLUESSEL,
+      falle: topf ? topf.value : "",
+      sprache: K.lang(),
+      text: koerper,
+      artikel: s.artikel || "",
+      modell: m.modell || (m.name ? m.name[K.lang()] : ""),
+      einsatz: (s.einsatz || []).join(", "),
+      vms: s.vms, nutzer: s.nutzer, anzahl: s.anzahl, wann: s.wann,
+      prozessoren: s.prozessoren, kerne: s.kerne,
+      speicher: s.speicher_gb ? s.speicher_gb + " GB" : "",
+      laufwerke: s.laufwerke, controller: s.controller, netzteile: s.netzteile,
+      gpu: s.gpu, netzwerk: s.netzwerk, boot: s.boot, schienen: s.schienen,
+      gehaeuse: s.gehaeuse, zustand: s.zustand, os: s.os,
+      garantie: s.garantie, service: s.service, land: s.land, frei: s.frei,
+      lizenzen: s.lizenzen ? "ja" : "nein",
+      lizenzsumme: "", lizenzzeilen: "", passgarantie: "",
+      firma: s.firma, ustid: s.ustid, ansprech: s.ansprech,
+      mail: s.mail, telefon: s.telefon, adresse: s.adresse
+    };
+    if (s.lizenzen) {
+      try {
+        var r = K.softwarerechnung(K.zustand().daten.preise, s, window.SofLizenz);
+        if (r) {
+          paket.lizenzsumme = K.geld(r.summe);
+          var zl = [];
+          r.teile.forEach(function (teil) {
+            teil.stapel.zeilen.forEach(function (z) {
+              zl.push(z.anzahl + "x " + z.sku + " " + K.geld(z.preis));
+            });
+          });
+          paket.lizenzzeilen = zl.join(" | ");
+        }
+      } catch (e) { /* die Rechnung ist Beiwerk, die Anfrage geht trotzdem */ }
+    }
+    paket.passgarantie = (s.einsatz && s.einsatz.length && (s.nutzer || s.vms) && s.kerne)
+      ? "erfuellt" : "nicht erfuellt";
+
+    laeuft = true;
+    var knopf = document.querySelector(".sof-kf__fuss .sof-kf__knopf:not(.leise)");
+    var vorher = knopf ? knopf.textContent : "";
+    if (knopf) { knopf.textContent = w.sendet; knopf.disabled = true; }
+
+    /* text/plain vermeidet die Vorabfrage des Browsers; Apps Script antwortet
+       ueber eine Weiterleitung, die die Antwort lesbar macht. */
+    var fertig = false;
+    function daneben() {
+      if (fertig) return;
+      fertig = true;
+      laeuft = false;
+      if (knopf) { knopf.textContent = vorher; knopf.disabled = false; }
+      if (f) f.textContent = w.notfall;
+      notweg(betreff, koerper);
+    }
+    var uhr = setTimeout(daneben, 20000);   /* haengt die Annahme, nicht ewig warten */
+
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(koerper);
-      }
-    } catch (e) { /* ohne Zwischenablage geht es auch */ }
-    location.href = "mailto:" + K.EMPFAENGER +
-      "?subject=" + encodeURIComponent(betreff) +
-      "&body=" + encodeURIComponent(koerper.slice(0, 1600));
+      fetch(ANNAHME, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(paket)
+      }).then(function (a) { return a.json(); })
+        .then(function (a) {
+          if (fertig) return;
+          if (!a || !a.ok) { daneben(); return; }
+          fertig = true; clearTimeout(uhr); laeuft = false;
+          danke(a.nummer);
+        })
+        .catch(function () { clearTimeout(uhr); daneben(); });
+    } catch (e) { clearTimeout(uhr); daneben(); }
   }
 
   function zeichnen() {
