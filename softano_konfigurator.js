@@ -1103,8 +1103,14 @@
       artikel: s.artikel || "",
       modell: m.modell || (m.name ? m.name[K.lang()] : ""),
       /* Der Lieferant kennt unsere Artikelnummer nicht; eindeutig ist fuer
-         ihn nur Hersteller plus Modell. "R740xd" allein reicht nicht. */
+         ihn nur die volle Modellbezeichnung. "R740xd" allein reicht nicht,
+         "Dell R740xd" auch noch nicht - gebraucht wird die Produktlinie:
+         "Dell PowerEdge R740xd". Die steht im englischen Namen vor dem
+         Gedankenstrich; alle 119 Modelle sind so aufgebaut. Faellt der
+         Name aus, bleibt Hersteller plus Modell als Rueckfall. */
       hersteller: m.hersteller || "",
+      modellvoll: (m.name && m.name.en ? String(m.name.en).split("–")[0].trim() : "")
+                  || ((m.hersteller || "") + " " + (m.modell || "")).trim(),
       einsatz: (s.einsatz || []).join(", "),
       vms: s.vms, nutzer: s.nutzer, anzahl: s.anzahl, wann: s.wann,
       prozessoren: s.prozessoren, kerne: s.kerne,
