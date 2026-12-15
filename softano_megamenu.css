@@ -144,6 +144,32 @@
 
 /* (c) --------------------------------------------------------------- */
 .sof-mega{ overflow-y:auto; overscroll-behavior:contain; }
+
+/* (c2) Das Sicherheitsnetz zur Notbremse — 15.12.2026
+   ---------------------------------------------------------------------
+   Die Notbremse oben begrenzt die Panelhoehe. Sie allein genuegte nicht:
+   .sof-cols traegt flex:1, also flex-shrink:1 mit flex-basis:0. Wurde
+   der Platz knapp, schrumpfte der KASTEN unter seine Inhaltshoehe — der
+   TEXT darin aber nicht. Er lief still ueber den Kastenrand hinaus,
+   waehrend .sof-preihe mit margin-top:auto am Boden des geschrumpften
+   Kastens klebte. Ergebnis: Logos lagen mitten im Text.
+
+   Gemessen am 15.12. bei 1280 px Breite und 430 px Panelhoehe:
+   Text reichte bis 515 px, die Logoreihe begann bei 432 — 83 px
+   Ueberdeckung. Und scrollHeight war gleich clientHeight, der Ueberlauf
+   also fuer das Panel gar nicht vorhanden: KEIN Rollbalken, der gewarnt
+   haette. Der Fehler versteckte sich selbst.
+
+   flex:0 0 auto nimmt der Spaltenflaeche das Schrumpfen. Reicht der
+   Platz nicht, waechst das Panel ueber seine Hoehe hinaus, overflow-y
+   oben greift, und es gibt einen ehrlichen Rollbalken statt unlesbarem
+   Text. Nachgemessen: aus 83 px Ueberdeckung wurden 16 px Luft.
+
+   Das ist der NOTFALL, nicht der Normalzustand. Ein Mega-Menue soll
+   ohne Scrollen auskommen (Nielsen Norman Group). Passt ein Panel
+   nicht, gehoert Beiwerk heraus — nicht ein Rollbalken hinein. */
+.sof-links > .sof-cols,
+.sof-links > .sof-tiles{ flex:0 0 auto; }
 .sof-mega::-webkit-scrollbar{ width:8px; }
 .sof-mega::-webkit-scrollbar-thumb{ background:#cfdedc; border-radius:8px; }
 

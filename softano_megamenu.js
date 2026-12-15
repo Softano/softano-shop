@@ -262,9 +262,21 @@
     ["partner_ai_business", 130, "Microsoft Solutions Partner \u2014 AI Business Solutions"],
     ["partner_ms_cloud",    130, "Microsoft Solutions Partner \u2014 Microsoft Cloud"]
   ];
+  /* 15.12.2026 — Die drei Partner-Badges sind aus den beiden
+     Microsoft-Menues heraus. Sie waren 145 px hoch; die flachen
+     Herstellerlogos bei Virtualisierung brauchen einen Bruchteil davon.
+     Auf einem Bildschirm mit 1280 x 600 (Laptop mit 150 % Skalierung)
+     blieben fuer das Panel nur rund 400 px — Office brauchte 640. Der
+     Ueberschuss lief ueber die Spalten hinaus und die Badges lagen
+     mitten im Text. Gemessen: Office 640 -> 479 px ohne die Reihe.
+     MSPARTNER bleibt absichtlich stehen: die Badges sollen an eine
+     Stelle, wo sie wirken (Fuss oder Markenseite), und von dort koennte
+     diese Liste wieder gebraucht werden.
+     WER SIE ZURUECKHOLT: vorher die Panelhoehe bei 1280 px Breite
+     messen, sonst kommt der Ueberlauf zurueck. */
   var REIHE = [
-    MSPARTNER,
-    MSPARTNER,
+    null,
+    null,
     [["logo_vmware",26,"VMware"],["logo_proxmox",38,"Proxmox"],["logo_acronis",24,"Acronis"],
      ["logo_veeam",24,"Veeam"],["logo_hpe_aruba",26,"HPE Aruba"]],
     null
