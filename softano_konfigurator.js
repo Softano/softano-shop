@@ -55,9 +55,8 @@
       os: "Betriebssystem-Lizenz gewünscht",
       oswerte: ["keine Lizenz gewünscht", "Windows Server 2025", "Windows Server 2022",
                 "Windows Server 2019", "VMware vSphere", "Proxmox VE", "Linux"],
-      service: "Gewünschtes Serviceniveau",
-      servicewerte: ["Standard (Einsendung)", "Vor-Ort-Service am nächsten Werktag",
-                     "Vor-Ort-Service binnen vier Stunden"],
+      service: "Garantieabwicklung",
+      serviceFest: "Teiletausch — das Ersatzteil wird Ihnen zugesandt",
       sofort: "Lizenzen liefern wir digital, Hardware per Spedition. Sie können die Einrichtung vorbereiten, während der Server noch unterwegs ist.",
       gar_titel: "Lizenz-Passgarantie",
       gar_punkte: ["Einsatzzweck", "Nutzer oder virtuelle Maschinen", "Kernzahl des Servers"],
@@ -131,9 +130,8 @@
       os: "Operating system licence required",
       oswerte: ["no licence required", "Windows Server 2025", "Windows Server 2022",
                 "Windows Server 2019", "VMware vSphere", "Proxmox VE", "Linux"],
-      service: "Service level required",
-      servicewerte: ["standard (return to base)", "on-site next business day",
-                     "on-site within four hours"],
+      service: "Warranty handling",
+      serviceFest: "Parts replacement — the spare part is shipped to you",
       sofort: "Licences are delivered digitally, hardware by freight. You can prepare the setup while the server is still on its way.",
       gar_titel: "Licence fit guarantee",
       gar_punkte: ["Intended use", "Users or virtual machines", "Server core count"],
@@ -207,9 +205,8 @@
       os: "Άδεια λειτουργικού συστήματος",
       oswerte: ["δεν χρειάζεται άδεια", "Windows Server 2025", "Windows Server 2022",
                 "Windows Server 2019", "VMware vSphere", "Proxmox VE", "Linux"],
-      service: "Επιθυμητό επίπεδο υποστήριξης",
-      servicewerte: ["βασικό (αποστολή για επισκευή)", "επιτόπια την επόμενη εργάσιμη",
-                     "επιτόπια εντός τεσσάρων ωρών"],
+      service: "Διαχείριση εγγύησης",
+      serviceFest: "Αντικατάσταση εξαρτήματος — το ανταλλακτικό αποστέλλεται σε εσάς",
       sofort: "Οι άδειες παραδίδονται ψηφιακά, το υλικό με μεταφορική. Μπορείτε να προετοιμάσετε την εγκατάσταση όσο ο διακομιστής είναι ακόμη καθ' οδόν.",
       gar_titel: "Εγγύηση σωστής αδειοδότησης",
       gar_punkte: ["Σκοπός χρήσης", "Χρήστες ή εικονικές μηχανές", "Αριθμός πυρήνων του διακομιστή"],
@@ -264,6 +261,12 @@
      laesst sich ueber die Position uebersetzen. Findet sich ein Wert nicht,
      bleibt er unveraendert stehen: lieber der fremdsprachige Originalwert als
      ein falscher deutscher. */
+  /* Fuer Angaben, die nicht gewaehlt, sondern gesetzt werden - die haben
+     keine Werteliste, ueber die sich uebersetzen liesse. */
+  function festIn(name, ziel) {
+    return (W[ziel] || W.de)[name] || "";
+  }
+
   function inSprache(liste, wert, ziel) {
     if (!wert) return wert;
     var hier = (W[lang()] || {})[liste], dort = (W[ziel] || {})[liste];
@@ -305,7 +308,7 @@
   }
 
   window.SofKonfig = { lang: lang, w: w, geld: geld, datum: datum,
-    inSprache: inSprache, einsatzIn: einsatzIn,
+    inSprache: inSprache, einsatzIn: einsatzIn, festIn: festIn,
                        artikelnummer: artikelnummer,
                        BASIS: BASIS, SPRACHEN: SPRACHEN };
 })();
@@ -460,6 +463,10 @@
     ".sof-kf__weg i{color:#d5dde4;font-style:normal;}",
     ".sof-kf__leib{padding:14px 20px 18px;}",
     ".sof-kf__feld{margin:0 0 14px;}",
+    /* Feste Angabe statt Auswahlfeld: sieht aus wie ein Feld, ist aber
+       keines - damit niemand darauf klickt und eine Auswahl erwartet. */
+    ".sof-kf__fest{padding:9px 11px;border:1px dashed #d7dee4;border-radius:8px;",
+    "background:#F7FCFC;color:#243734;font-size:14px;}",
     ".sof-kf__feld>label{display:block;font-size:12.5px;font-weight:700;",
     "  color:#0F2933;margin-bottom:5px;}",
     ".sof-kf input[type=text],.sof-kf input[type=number],.sof-kf input[type=email],",
@@ -792,8 +799,15 @@
       function (v) { s.zustand = v; }, "—")));
     leib.appendChild(B.feld(w.os, B.auswahl(w.oswerte, s.os,
       function (v) { s.os = v; }, "—")));
-    leib.appendChild(B.feld(w.service, B.auswahl(w.servicewerte, s.service,
-      function (v) { s.service = v; }, "—")));
+    /* Keine Auswahl mehr: Es gibt genau eine Garantieabwicklung, den
+       Teiletausch ueber den Lieferanten. Bis 15.12. standen hier drei
+       Stufen zur Wahl, darunter zweimal Vor-Ort-Service - eine Leistung,
+       die Softano nicht anbietet und laut Vertrag (§6.4) selbst haetten
+       tragen muessen. Der Wert wird fest gesetzt, damit er unveraendert
+       in Bestaetigung und Angebot steht. */
+    s.service = w.serviceFest;
+    leib.appendChild(B.feld(w.service,
+      B.el("div", "sof-kf__fest", w.serviceFest)));
     leib.appendChild(B.feld(w.land, B.auswahl(w.landwerte, s.land,
       function (v) { s.land = v; }, "—")));
     leib.appendChild(B.feld(w.garantie, B.auswahl(w.garantiewerte, s.garantie,
@@ -1090,7 +1104,7 @@
         gehaeuse: K.inSprache("gehaeusewerte", s.gehaeuse, ziel),
         zustand: K.inSprache("zustandwerte", s.zustand, ziel),
         os: K.inSprache("oswerte", s.os, ziel),
-        service: K.inSprache("servicewerte", s.service, ziel),
+        service: K.festIn("serviceFest", ziel),
         land: K.inSprache("landwerte", s.land, ziel),
         garantie: K.inSprache("garantiewerte", s.garantie, ziel)
       };
