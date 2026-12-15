@@ -264,17 +264,17 @@
      laesst sich ueber die Position uebersetzen. Findet sich ein Wert nicht,
      bleibt er unveraendert stehen: lieber der fremdsprachige Originalwert als
      ein falscher deutscher. */
-  function aufDeutsch(liste, wert) {
+  function inSprache(liste, wert, ziel) {
     if (!wert) return wert;
-    var hier = (W[lang()] || {})[liste], dort = W.de[liste];
+    var hier = (W[lang()] || {})[liste], dort = (W[ziel] || {})[liste];
     if (!hier || !dort) return wert;
     var i = hier.indexOf(wert);
     return (i >= 0 && dort[i] !== undefined) ? dort[i] : wert;
   }
 
   /* Der Einsatzzweck ist eine Mehrfachauswahl und kommt als eine Zeile an. */
-  function einsatzDeutsch(werte) {
-    return (werte || []).map(function (v) { return aufDeutsch("einsaetze", v); });
+  function einsatzIn(werte, ziel) {
+    return (werte || []).map(function (v) { return inSprache("einsaetze", v, ziel); });
   }
 
   function artikelnummer() {
@@ -305,7 +305,7 @@
   }
 
   window.SofKonfig = { lang: lang, w: w, geld: geld, datum: datum,
-    aufDeutsch: aufDeutsch, einsatzDeutsch: einsatzDeutsch,
+    inSprache: inSprache, einsatzIn: einsatzIn,
                        artikelnummer: artikelnummer,
                        BASIS: BASIS, SPRACHEN: SPRACHEN };
 })();
@@ -1078,6 +1078,23 @@
     var koerper = anfragetext();
     var topf = document.getElementById("sof-kf-topf");
 
+    /* Einmal beschrieben, zweimal benutzt - sonst geraten die beiden
+       Fassungen beim naechsten Feld auseinander. */
+    var uebersetzt = function (ziel) {
+      return {
+        einsatz: K.einsatzIn(s.einsatz, ziel).join(", "),
+        wann: K.inSprache("wannwerte", s.wann, ziel),
+        netzwerk: K.inSprache("netzwerkwerte", s.netzwerk, ziel),
+        boot: K.inSprache("bootwerte", s.boot, ziel),
+        schienen: K.inSprache("schienenwerte", s.schienen, ziel),
+        gehaeuse: K.inSprache("gehaeusewerte", s.gehaeuse, ziel),
+        zustand: K.inSprache("zustandwerte", s.zustand, ziel),
+        os: K.inSprache("oswerte", s.os, ziel),
+        service: K.inSprache("servicewerte", s.service, ziel),
+        land: K.inSprache("landwerte", s.land, ziel),
+        garantie: K.inSprache("garantiewerte", s.garantie, ziel)
+      };
+    };
     var paket = {
       schluessel: K.SCHLUESSEL,
       falle: topf ? topf.value : "",
@@ -1096,22 +1113,12 @@
       lizenzen: s.lizenzen ? "ja" : "nein",
       lizenzsumme: "", lizenzzeilen: "", passgarantie: "",
       anrede: s.anrede || "",
-      /* Nur fuer die interne Mail: dieselben Angaben auf Deutsch. Der Kunde
-         bekommt weiterhin seine Sprache. Felder ohne Werteliste (Laufwerke,
-         Controller, Netzteile) sind technisch und brauchen keine. */
-      de: {
-        einsatz: K.einsatzDeutsch(s.einsatz).join(", "),
-        wann: K.aufDeutsch("wannwerte", s.wann),
-        netzwerk: K.aufDeutsch("netzwerkwerte", s.netzwerk),
-        boot: K.aufDeutsch("bootwerte", s.boot),
-        schienen: K.aufDeutsch("schienenwerte", s.schienen),
-        gehaeuse: K.aufDeutsch("gehaeusewerte", s.gehaeuse),
-        zustand: K.aufDeutsch("zustandwerte", s.zustand),
-        os: K.aufDeutsch("oswerte", s.os),
-        service: K.aufDeutsch("servicewerte", s.service),
-        land: K.aufDeutsch("landwerte", s.land),
-        garantie: K.aufDeutsch("garantiewerte", s.garantie)
-      },
+      /* Nicht fuer den Kunden: Deutsch fuer die interne Mail, Englisch fuer
+         den Lieferanten. Der Kunde bekommt weiterhin seine eigene Sprache.
+         Felder ohne Werteliste (Laufwerke, Controller, Netzteile) sind
+         technisch und brauchen keine Uebersetzung. */
+      de: uebersetzt("de"),
+      en: uebersetzt("en"),
       firma: s.firma, ustid: s.ustid, ansprech: s.ansprech,
       mail: s.mail, telefon: s.telefon, adresse: s.adresse
     };
@@ -1137,20 +1144,22 @@
           // Zweimal: in der Sprache des Kunden fuer seine Bestaetigung, und
           // auf Deutsch fuer die interne Mail - sonst stuende dort
           // "Πολύγλωσσο Μόνιμη Άδεια" statt "Mehrsprachig Dauerlizenz".
-          var titelDe = function (n) {
-            if (n && typeof n === "object") return n.de || n.en || "";
+          var titelIn = function (n, ziel) {
+            if (n && typeof n === "object") return n[ziel] || n.de || n.en || "";
             return n;
           };
-          var zl = [], zlDe = [];
+          var zl = [], zlDe = [], zlEn = [];
           r.teile.forEach(function (teil) {
             teil.stapel.zeilen.forEach(function (z) {
               var rest = " · " + z.anzahl + "× · " + K.geld(z.preis);
               zl.push(sauber(z.sku) + " · " + sauber(titel(z.name)) + rest);
-              zlDe.push(sauber(z.sku) + " · " + sauber(titelDe(z.name)) + rest);
+              zlDe.push(sauber(z.sku) + " · " + sauber(titelIn(z.name, "de")) + rest);
+              zlEn.push(sauber(z.sku) + " · " + sauber(titelIn(z.name, "en")) + rest);
             });
           });
           paket.lizenzzeilen = zl.join(" | ");
           paket.de.lizenzzeilen = zlDe.join(" | ");
+          paket.en.lizenzzeilen = zlEn.join(" | ");
         }
       } catch (e) { /* die Rechnung ist Beiwerk, die Anfrage geht trotzdem */ }
     }
