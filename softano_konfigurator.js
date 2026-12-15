@@ -1062,10 +1062,18 @@
         var r = K.softwarerechnung(K.zustand().daten.preise, s, window.SofLizenz);
         if (r) {
           paket.lizenzsumme = K.geld(r.summe);
+          // Artikelnummer, Titel, Anzahl, Preis - je Position eine Zeile.
+          // Ohne Titel muesste jede Position im Shop nachgeschlagen werden.
+          // Die Trennzeichen werden aus dem Titel entfernt, damit das
+          // Zerlegen auf der Gegenseite nicht an einem Produktnamen scheitert.
+          var sauber = function (t) {
+            return String(t == null ? "" : t).replace(/[|·]/g, "-").replace(/\s+/g, " ").trim();
+          };
           var zl = [];
           r.teile.forEach(function (teil) {
             teil.stapel.zeilen.forEach(function (z) {
-              zl.push(z.anzahl + "x " + z.sku + " " + K.geld(z.preis));
+              zl.push(sauber(z.sku) + " · " + sauber(z.name) + " · "
+                      + z.anzahl + "× · " + K.geld(z.preis));
             });
           });
           paket.lizenzzeilen = zl.join(" | ");
@@ -1073,7 +1081,7 @@
       } catch (e) { /* die Rechnung ist Beiwerk, die Anfrage geht trotzdem */ }
     }
     paket.passgarantie = (s.einsatz && s.einsatz.length && (s.nutzer || s.vms) && s.kerne)
-      ? "erfuellt" : "nicht erfuellt";
+      ? "erfüllt" : "nicht erfüllt";
 
     laeuft = true;
     var knopf = document.querySelector(".sof-kf__fuss .sof-kf__knopf:not(.leise)");
