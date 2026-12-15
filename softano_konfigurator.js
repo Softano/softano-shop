@@ -1102,6 +1102,9 @@
       text: koerper,
       artikel: s.artikel || "",
       modell: m.modell || (m.name ? m.name[K.lang()] : ""),
+      /* Der Lieferant kennt unsere Artikelnummer nicht; eindeutig ist fuer
+         ihn nur Hersteller plus Modell. "R740xd" allein reicht nicht. */
+      hersteller: m.hersteller || "",
       einsatz: (s.einsatz || []).join(", "),
       vms: s.vms, nutzer: s.nutzer, anzahl: s.anzahl, wann: s.wann,
       prozessoren: s.prozessoren, kerne: s.kerne,
