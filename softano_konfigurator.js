@@ -76,9 +76,12 @@
       proNutzer: "je Nutzer", proGeraet: "je Gerät",
       zwischensumme: "Software zusammen, inkl. MwSt.",
       vergleich: "dieselbe Lizenzierung neu als CSP", vorteil: "Ihr Vorteil",
+      ersparnis: "Ersparnis gegenüber denselben Lizenzen neu als CSP",
       rabattnote: "Preise wie im Shop, inkl. 24 % MwSt. — Abzug im Bestellvorgang mit gültiger USt-IdNr. (EU-Ausland)",
       stand: "Preise vom", bestaetigt: "im Angebot verbindlich bestätigt",
       gebraucht: "Pre-Owned, auditkonform", neu: "neu",
+      anrede: "Anrede", anrede_herr: "Herr", anrede_frau: "Frau",
+      anrede_ohne: "ohne Angabe",
       firma: "Firma", ustid: "USt-IdNr.", name: "Ansprechpartner",
       mail: "E-Mail", telefon: "Telefon", adresse: "Liefer- und Rechnungsadresse",
       pflicht: "Bitte ausfüllen",
@@ -149,9 +152,12 @@
       proNutzer: "per user", proGeraet: "per device",
       zwischensumme: "Software total, incl. VAT",
       vergleich: "same licensing new as CSP", vorteil: "Your advantage",
+      ersparnis: "Saving compared with the same licences bought new as CSP",
       rabattnote: "Same prices as in the shop, incl. 24 % VAT — deducted at checkout with a valid EU VAT ID",
       stand: "Prices as of", bestaetigt: "confirmed bindingly in the quotation",
       gebraucht: "pre-owned, audit-compliant", neu: "new",
+      anrede: "Title", anrede_herr: "Mr", anrede_frau: "Ms",
+      anrede_ohne: "not specified",
       firma: "Company", ustid: "VAT ID", name: "Contact person",
       mail: "Email", telefon: "Phone", adresse: "Delivery and invoice address",
       pflicht: "Please fill in",
@@ -222,9 +228,12 @@
       proNutzer: "ανά χρήστη", proGeraet: "ανά συσκευή",
       zwischensumme: "Λογισμικό συνολικά, με ΦΠΑ",
       vergleich: "η ίδια αδειοδότηση νέα ως CSP", vorteil: "Το όφελός σας",
+      ersparnis: "Εξοικονόμηση σε σχέση με τις ίδιες άδειες νέες ως CSP",
       rabattnote: "Ίδιες τιμές με το κατάστημα, με ΦΠΑ 24 % — αφαίρεση κατά την παραγγελία με έγκυρο VAT ID (κράτη ΕΕ)",
       stand: "Τιμές της", bestaetigt: "επιβεβαιώνεται δεσμευτικά στην προσφορά",
       gebraucht: "μεταχειρισμένη, συμβατή με έλεγχο", neu: "νέα",
+      anrede: "Προσφώνηση", anrede_herr: "Κύριος", anrede_frau: "Κυρία",
+      anrede_ohne: "χωρίς ένδειξη",
       firma: "Επωνυμία", ustid: "ΑΦΜ / VAT", name: "Υπεύθυνος επικοινωνίας",
       mail: "E-Mail", telefon: "Τηλέφωνο", adresse: "Διεύθυνση παράδοσης και τιμολόγησης",
       pflicht: "Παρακαλούμε συμπληρώστε",
@@ -897,10 +906,17 @@
     zwei.appendChild(B.feld(w.ustid, B.text(s.ustid, function (v) { s.ustid = v; })));
     leib.appendChild(zwei);
     var zwei2 = B.el("div", "sof-kf__zwei");
+    /* Freiwillig. Ohne Angabe erkennt das Apps Script das Geschlecht an der
+       Endung des griechischen Vornamens; gebraucht wird das Feld vor allem
+       fuer nicht-griechische Namen und fuer die deutsche Anrede. Die Werte
+       sind in jeder Sprache "herr"/"frau" - nur die Beschriftung wechselt. */
+    zwei2.appendChild(B.feld(w.anrede, B.auswahl(
+      [{ wert: "herr", text: w.anrede_herr }, { wert: "frau", text: w.anrede_frau }],
+      s.anrede, function (v) { s.anrede = v; }, w.anrede_ohne)));
     zwei2.appendChild(B.feld(w.name + " *", B.text(s.ansprech, function (v) { s.ansprech = v; })));
-    zwei2.appendChild(B.feld(w.mail + " *", B.text(s.mail, function (v) { s.mail = v; }, "email")));
     leib.appendChild(zwei2);
     var zwei3 = B.el("div", "sof-kf__zwei");
+    zwei3.appendChild(B.feld(w.mail + " *", B.text(s.mail, function (v) { s.mail = v; }, "email")));
     zwei3.appendChild(B.feld(w.telefon, B.text(s.telefon, function (v) { s.telefon = v; })));
     leib.appendChild(zwei3);
     var ta = document.createElement("textarea");
@@ -968,12 +984,17 @@
         });
       });
       z.push("   " + w.zwischensumme + ": " + K.geld(r.summe));
-      if (r.vorteil > 0) z.push("   " + w.vorteil + " " + w.vergleich + ": " + K.geld(r.vorteil));
+      // Frueher standen hier zwei Beschriftungen aneinander ("Ihr Vorteil
+      // dieselbe Lizenzierung neu als CSP") - das las sich, als waere CSP
+      // der Vorteil. Gemeint ist die Ersparnis durch Pre-Owned.
+      if (r.vorteil > 0) z.push("   " + w.ersparnis + ": " + K.geld(r.vorteil));
       z.push("   " + w.rabattnote);
     }
     z.push("");
     z.push(w.s4.toUpperCase());
-    p(w.firma, s.firma); p(w.ustid, s.ustid); p(w.name, s.ansprech);
+    p(w.firma, s.firma); p(w.ustid, s.ustid);
+    p(w.name, (s.anrede === "herr" ? w.anrede_herr + " " :
+               s.anrede === "frau" ? w.anrede_frau + " " : "") + (s.ansprech || ""));
     p(w.mail, s.mail); p(w.telefon, s.telefon); p(w.adresse, s.adresse);
     return z.join("\n");
   }
@@ -1054,6 +1075,7 @@
       garantie: s.garantie, service: s.service, land: s.land, frei: s.frei,
       lizenzen: s.lizenzen ? "ja" : "nein",
       lizenzsumme: "", lizenzzeilen: "", passgarantie: "",
+      anrede: s.anrede || "",
       firma: s.firma, ustid: s.ustid, ansprech: s.ansprech,
       mail: s.mail, telefon: s.telefon, adresse: s.adresse
     };
