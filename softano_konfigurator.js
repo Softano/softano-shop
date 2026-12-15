@@ -258,6 +258,25 @@
   }
   function w() { return W[lang()] || W.en; }
 
+  /* Die interne Mail ist immer deutsch, die Werte kommen aber in der Sprache,
+     die der Kunde im Shop gewaehlt hat ("3 έτη" statt "3 Jahre"). Die
+     Wertelisten stehen in allen drei Sprachen in derselben Reihenfolge - darum
+     laesst sich ueber die Position uebersetzen. Findet sich ein Wert nicht,
+     bleibt er unveraendert stehen: lieber der fremdsprachige Originalwert als
+     ein falscher deutscher. */
+  function aufDeutsch(liste, wert) {
+    if (!wert) return wert;
+    var hier = (W[lang()] || {})[liste], dort = W.de[liste];
+    if (!hier || !dort) return wert;
+    var i = hier.indexOf(wert);
+    return (i >= 0 && dort[i] !== undefined) ? dort[i] : wert;
+  }
+
+  /* Der Einsatzzweck ist eine Mehrfachauswahl und kommt als eine Zeile an. */
+  function einsatzDeutsch(werte) {
+    return (werte || []).map(function (v) { return aufDeutsch("einsaetze", v); });
+  }
+
   function artikelnummer() {
     var e = document.querySelector(".product-details__product-sku");
     if (!e) return null;
@@ -286,6 +305,7 @@
   }
 
   window.SofKonfig = { lang: lang, w: w, geld: geld, datum: datum,
+    aufDeutsch: aufDeutsch, einsatzDeutsch: einsatzDeutsch,
                        artikelnummer: artikelnummer,
                        BASIS: BASIS, SPRACHEN: SPRACHEN };
 })();
@@ -1076,6 +1096,22 @@
       lizenzen: s.lizenzen ? "ja" : "nein",
       lizenzsumme: "", lizenzzeilen: "", passgarantie: "",
       anrede: s.anrede || "",
+      /* Nur fuer die interne Mail: dieselben Angaben auf Deutsch. Der Kunde
+         bekommt weiterhin seine Sprache. Felder ohne Werteliste (Laufwerke,
+         Controller, Netzteile) sind technisch und brauchen keine. */
+      de: {
+        einsatz: K.einsatzDeutsch(s.einsatz).join(", "),
+        wann: K.aufDeutsch("wannwerte", s.wann),
+        netzwerk: K.aufDeutsch("netzwerkwerte", s.netzwerk),
+        boot: K.aufDeutsch("bootwerte", s.boot),
+        schienen: K.aufDeutsch("schienenwerte", s.schienen),
+        gehaeuse: K.aufDeutsch("gehaeusewerte", s.gehaeuse),
+        zustand: K.aufDeutsch("zustandwerte", s.zustand),
+        os: K.aufDeutsch("oswerte", s.os),
+        service: K.aufDeutsch("servicewerte", s.service),
+        land: K.aufDeutsch("landwerte", s.land),
+        garantie: K.aufDeutsch("garantiewerte", s.garantie)
+      },
       firma: s.firma, ustid: s.ustid, ansprech: s.ansprech,
       mail: s.mail, telefon: s.telefon, adresse: s.adresse
     };
@@ -1098,14 +1134,23 @@
             if (n && typeof n === "object") return n[K.lang()] || n.de || n.en || "";
             return n;
           };
-          var zl = [];
+          // Zweimal: in der Sprache des Kunden fuer seine Bestaetigung, und
+          // auf Deutsch fuer die interne Mail - sonst stuende dort
+          // "Πολύγλωσσο Μόνιμη Άδεια" statt "Mehrsprachig Dauerlizenz".
+          var titelDe = function (n) {
+            if (n && typeof n === "object") return n.de || n.en || "";
+            return n;
+          };
+          var zl = [], zlDe = [];
           r.teile.forEach(function (teil) {
             teil.stapel.zeilen.forEach(function (z) {
-              zl.push(sauber(z.sku) + " · " + sauber(titel(z.name)) + " · "
-                      + z.anzahl + "× · " + K.geld(z.preis));
+              var rest = " · " + z.anzahl + "× · " + K.geld(z.preis);
+              zl.push(sauber(z.sku) + " · " + sauber(titel(z.name)) + rest);
+              zlDe.push(sauber(z.sku) + " · " + sauber(titelDe(z.name)) + rest);
             });
           });
           paket.lizenzzeilen = zl.join(" | ");
+          paket.de.lizenzzeilen = zlDe.join(" | ");
         }
       } catch (e) { /* die Rechnung ist Beiwerk, die Anfrage geht trotzdem */ }
     }
