@@ -1069,10 +1069,17 @@
           var sauber = function (t) {
             return String(t == null ? "" : t).replace(/[|·]/g, "-").replace(/\s+/g, " ").trim();
           };
+          // Der Titel ist mehrsprachig: { de, en, el }. Ohne Sprachindex
+          // ergibt String(name) die Zeichenfolge "[object Object]" - an den
+          // drei anderen Stellen im Konfigurator steht darum name[K.lang()].
+          var titel = function (n) {
+            if (n && typeof n === "object") return n[K.lang()] || n.de || n.en || "";
+            return n;
+          };
           var zl = [];
           r.teile.forEach(function (teil) {
             teil.stapel.zeilen.forEach(function (z) {
-              zl.push(sauber(z.sku) + " · " + sauber(z.name) + " · "
+              zl.push(sauber(z.sku) + " · " + sauber(titel(z.name)) + " · "
                       + z.anzahl + "× · " + K.geld(z.preis));
             });
           });
