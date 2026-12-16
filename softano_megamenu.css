@@ -77,7 +77,11 @@
   background:radial-gradient(circle,rgba(67,232,201,.4),transparent 70%); }
 .sof-ftag{ font-size:10px; font-weight:600; letter-spacing:.14em; color:#bdfff1; position:relative; z-index:2; }
 .sof-ft{ font-size:19px; font-weight:600; line-height:1.18; margin-top:12px; position:relative; z-index:2; }
-.sof-fs{ font-size:13px; opacity:.9; margin-top:7px; line-height:1.4; position:relative; z-index:2; font-weight:400; }
+/* Blocksatz mit Silbentrennung: In der schmalen Textspalte reissen sonst
+   Luecken auf. Gilt in allen drei Sprachen -- lang="de|en|el" steht am
+   Dokument, die Trennmuster kommen vom Browser. */
+.sof-fs{ font-size:13px; opacity:.9; margin-top:7px; line-height:1.4; position:relative; z-index:2; font-weight:400;
+  text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
 .sof-fbtn{ margin-top:16px; align-self:flex-start; background:#fff; color:#0f3f4a; font-weight:600; font-size:13px;
   padding:9px 17px; border-radius:9px; position:relative; z-index:3; transition:.18s; }
 .sof-feat:hover .sof-fbtn{ background:var(--sof-mint); color:#0d2e2a; }
@@ -219,6 +223,11 @@
   display:flex; align-items:center; gap:26px; flex-wrap:nowrap;
   background:#f6fafb; border:1px solid var(--sof-line,#e8eef0); border-radius:11px;
   padding:11px 16px; margin:0 0 20px; }
+/* Abstand zwischen dem Kopfband und den Spalten darunter. Am Shop gemessen
+   waren es 22px; 8px zusaetzlich ergeben 30px. ⚠ Nicht verwechseln mit dem
+   Abstand der Menuezeile zur Trennlinie im Kopfbereich -- das ist ein
+   anderer, weiter oben. */
+.sof-mega--marken .sof-marken{ margin-bottom:8px; }
 .sof-mlogo{ flex:0 0 auto; display:block; text-decoration:none; border-radius:6px;
   transition:transform .14s ease, opacity .14s ease; }
 a.sof-mlogo:hover{ transform:translateY(-1px); opacity:.78; }
@@ -348,6 +357,11 @@ a.sof-mlogo:hover{ transform:translateY(-1px); opacity:.78; }
 .sof-feat.sof-hasimg .sof-ftext{ flex:1 1 0; max-width:none; min-width:0; }
 .sof-feat .sof-fimg[data-sof-bild]{
   width:190px; height:190px; max-width:190px; max-height:190px; }
+/* Ab hier ist die Textspalte 214px breit -- gemessen am 16.12. Die gekuerzten
+   Titel brauchen bei 19px hoechstens 204px, passen also in EINE Zeile.
+   ⚠ Unterhalb von 1800px ist die Spalte nur noch 164px: dort bleibt der
+   Umbruch erlaubt, sonst wuerde der Titel abgeschnitten. */
+.sof-feat.sof-hasimg .sof-ft{ white-space:nowrap; }
 
 /* Unterhalb von 1800px wird es eng: dort muessen SECHS Unterkategorien
    (Betriebssysteme, Infrastruktur) neben die Karte passen UND die
