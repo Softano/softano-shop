@@ -65,15 +65,24 @@
      entscheidet, es braucht keine Fallunterscheidung nach Sortiment.
      Die beiden sind dieselben zwei Angaben, die auch der Wettbewerb
      (Serverhero) auf seine Kacheln schreibt. */
+  /* Ab 16.12.2026 stehen hinter der Generation die Laufwerksschaechte.
+     Grund: Die 21 Storage-Geraete (Disk Arrays und Expansion Enclosures)
+     tragen keine Generation -- die gibt es bei ihnen nicht --, und ihre
+     Kachel zeigte darum nur einen Chip. Die Schaechte sind bei Storage
+     ohnehin die Angabe, nach der gekauft wird. Eine Fallunterscheidung
+     nach Sortiment braucht es nicht: Bei den 98 Servern greifen schon
+     Gehaeusetyp und Generation, sodass MAX_CHIPS die Schaechte dort von
+     selbst verdraengt. Faellt bei einem Server die Generation einmal
+     aus, ruecken sie nach -- besser als eine leere Stelle. */
   var KEYS = {
     de: [["Lizenzform", "Licence channel", "License channel"], ["Edition"], ["Lizenzumfang"],
-         ["Gehäusetyp"], ["Generation"]],
+         ["Gehäusetyp"], ["Generation"], ["Laufwerksschächte"]],
     en: [["Licence channel", "License channel"], ["Edition"],
          ["Licence quantity", "License quantity"],
-         ["Form factor"], ["Generation"]],
+         ["Form factor"], ["Generation"], ["Drive bays"]],
     el: [["Κανάλι αδειοδότησης", "Lizenzform"], ["Edition", "Έκδοση προϊόντος"],
          ["Εύρος αδειοδότησης", "Ποσότητα άδειας"],
-         ["Τύπος πλαισίου"], ["Γενιά"]]
+         ["Τύπος πλαισίου"], ["Γενιά"], ["Θέσεις δίσκων"]]
   };
   var MAX_CHIPS = 2;
   var LINE    = { de: "Produktlinie", en: "Product line", el: "Σειρά" };
