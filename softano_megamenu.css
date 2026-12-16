@@ -483,3 +483,23 @@ a.sof-mlogo:hover{ transform:translateY(-1px); opacity:.78; }
 .sof-feat:not(.sof-hasimg) .sof-fs{
   text-align:justify; hyphens:auto; -webkit-hyphens:auto;
   line-height:1.5; max-width:34em; }
+
+/* ---- Herstellermarke in der Angebotskachel — 16.12.2026 -------------
+   Bis dahin stand das Microsoft-Logo links im Band von Betriebssystemen
+   und Office. Dort sagte es nur, worum die Kategorie geht — das sagt
+   jetzt das Zeichen mit dem Thema. In der Kachel sagt die Marke etwas
+   Konkretes: von wem das gezeigte Geraet ist. Darum steht sie hier,
+   unter dem Produktbild.
+
+   Die Logos sind fuer helle Flaechen gezeichnet; auf dem dunklen
+   Verlauf der Kachel braucht es eine helle Fassung. brightness(0)
+   macht sie schwarz, invert(1) daraus weiss — das traegt jedes Logo,
+   auch mehrfarbige wie Microsoft und Acronis. */
+.sof-fmarke{ display:flex; flex-direction:column; align-items:center; gap:10px; flex:0 0 auto; }
+.sof-fmarke > img:last-child{
+  height:26px; width:auto; max-width:130px; object-fit:contain;
+  filter:brightness(0) invert(1); opacity:.92; }
+/* Ohne Produktbild (Hardware, solange die Server nicht freigestellt
+   sind) steht die Marke allein rechts und darf groesser auftreten. */
+.sof-feat:not(.sof-hasimg) .sof-fmarke{ align-self:flex-end; margin-top:14px; }
+.sof-feat:not(.sof-hasimg) .sof-fmarke > img:last-child{ height:30px; max-width:150px; }
