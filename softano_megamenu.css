@@ -238,7 +238,13 @@ a.sof-mlogo:hover{ transform:translateY(-1px); opacity:.78; }
 }
 
 /* Eng wird es zuerst beim Satz — der verschwindet als Erstes, nie ein Logo. */
-@media (max-width:1300px){ .sof-mtext{ display:none; } }
+/* Der Bandsatz verschwand bis 16.12. schon unter 1300px. Die Grenze
+   stammt aus der Zeit, als links im Band noch die Microsoft-Logos
+   standen -- da war der Platz eng. Jetzt steht dort nur das Zeichen.
+   Gemessen bei 1186px Panelbreite (Laptop mit 1280 CSS-Pixeln) bleiben
+   in allen vier Baendern 255-503px Luft, auf Deutsch wie auf Griechisch.
+   Darum erst bei 1000px ausblenden. */
+@media (max-width:1000px){ .sof-mtext{ display:none; } }
 @media (max-width:1100px){ .sof-marken{ gap:18px; padding:9px 12px; } }
 
 
