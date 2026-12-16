@@ -185,20 +185,29 @@
 /* Feste Kastenhoehe: alle vier Menues bleiben in jeder Sprache gleich hoch.
    282 px ist der griechische Windows-Server-Kasten, der laengste Fall. */
 .sof-feat{ min-height:282px; justify-content:center; }
+/* ⚠ Die Preiszeile ist am 17.12. verdichtet worden (gap 7→5, Streichpreis
+   13→12px, Pille 11→10px mit engerem Polster). Grund: Sie braucht beim
+   Windows Server 197px, beim Office nur 187px -- der Streichpreis
+   "1.499,95 €" ist breiter als "767,95 €". Die Textspalte misst bei einer
+   460px-Kachel 214px, bei 440px nur noch 194px: dort passte das Office
+   noch in eine Zeile, der Windows Server nicht mehr. Verdichtet braucht
+   er 184px und bleibt damit ebenfalls einzeilig.
+   WER HIER SCHRAUBT: Massstab ist der LAENGSTE Streichpreis im Sortiment,
+   nicht der erste, den man sieht. */
 .sof-fpreis{ position:relative; z-index:2; display:flex; align-items:baseline;
-  flex-wrap:wrap; gap:7px; margin:0; min-height:0; }
+  flex-wrap:wrap; gap:5px; margin:0; min-height:0; }
 .sof-fpreis--da{ margin-top:10px; }
 .sof-fp{ font-size:21px; font-weight:700; letter-spacing:-.01em; }
 /* ⚠ Streichpreis und Prozentpille bilden eine Gruppe, die als Ganzes
    umbricht. Ohne sie rutschte die Pille bei einem langen Streichpreis
    ("1.499,95 €") in die naechste Zeile, waehrend sie bei einem kurzen
    ("767,95 €") in derselben Kachelbreite noch daneben stand. */
-.sof-fgrp{ display:inline-flex; align-items:baseline; gap:7px;
+.sof-fgrp{ display:inline-flex; align-items:baseline; gap:5px;
   white-space:nowrap; }
 .sof-fgrp:empty{ display:none; }
-.sof-fuvp{ font-size:13px; opacity:.62; text-decoration:line-through; }
+.sof-fuvp{ font-size:12px; opacity:.62; text-decoration:line-through; }
 .sof-fuvp:empty{ display:none; }
-.sof-frab{ font-size:11px; font-weight:700; letter-spacing:.03em; padding:2px 7px;
+.sof-frab{ font-size:10px; font-weight:700; letter-spacing:.03em; padding:2px 6px;
   border-radius:999px; background:var(--sof-mint,#3ee0c5); color:#0d2e2a !important; }
 .sof-frab:empty{ display:none; }
 .sof-flief{ position:relative; z-index:2; font-size:12px; line-height:1.35; opacity:.88; }
