@@ -186,7 +186,9 @@
        jedes Mal eingesetzt werden. Geholt wird dagegen nur einmal. */
     if (PREISE){ preiseEinsetzen(PREISE); return; }
     if (preiseLaeuft) return;
-    var L=lang(), schl="sof-menupreise-"+L;
+    /* Nummer im Schluessel: wird die Abfrage erweitert (16.12. um die
+       Bild-SKU der Hardware), holen offene Sitzungen sonst nie neu. */
+    var L=lang(), schl="sof-menupreise2-"+L;
     try { var c=sessionStorage.getItem(schl);
           if(c){ PREISE=JSON.parse(c); preiseEinsetzen(PREISE); return; } } catch(e){}
     preiseLaeuft=true;

@@ -358,6 +358,12 @@ a.sof-mlogo:hover{ transform:translateY(-1px); opacity:.78; }
 @media (max-width:1800px){
   .sof-feat{ flex:0 0 380px; }
   .sof-feat .sof-fimg[data-sof-bild]{ width:130px; height:130px; max-width:130px; max-height:130px; }
+  /* Die Hardware-Kachel hat keinen Preis und keine Lieferzeile -- die beiden
+     Zeilen, wegen denen das Bild oben auf 130px begrenzt ist. Dort passen
+     160px. Gemessen bei 380px Kachelbreite: das Panel waechst dadurch von
+     396 auf 400px, die anderen Menues liegen bei 393-403. */
+  .sof-feat.sof-hasimg:not(:has(.sof-fpreis)) .sof-fimg[data-sof-bild]{
+    width:160px; height:160px; max-width:160px; max-height:160px; }
 }
 
 /* Die breitere Angebotskarte nimmt den Spalten 84px. Damit fuenf
