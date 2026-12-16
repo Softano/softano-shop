@@ -358,20 +358,34 @@
      diese Liste wieder gebraucht werden.
      WER SIE ZURUECKHOLT: vorher die Panelhoehe bei 1280 px Breite
      messen, sonst kommt der Ueberlauf zurueck. */
+  /* ⚠ Die Hoehen sind einzeln gerechnet, nicht einheitlich gesetzt: ein
+     Logo wirkt so gross, wie es FLAECHE einnimmt, nicht wie hoch es ist.
+     Gleiche Hoehe liesse die flache Dell-Wortmarke (Verhaeltnis 6,9)
+     doppelt so gross wirken wie das kompakte Supermicro (1,9). Gerechnet
+     wird auf rund 2.400 px², den Schnitt der Virtualisierungsreihe:
+     Hoehe = Wurzel(2400 / Breitenverhaeltnis). Am 17.12.2026 nachgezogen,
+     weil die Hardwarereihe im Schnitt nur 1.504 px² hatte und neben der
+     Virtualisierung sichtbar kleiner wirkte.
+     WER HIER SCHRAUBT: neue Hoehe nach derselben Formel rechnen, nicht
+     vom Nachbarlogo abschauen. */
   var REIHE = [
-    null,
-    null,
+    /* Betriebssysteme und Office fuehren nur Microsoft, darum steht dort
+       ein einzelnes Logo. Bewusst die schlichte Wortmarke und NICHT das
+       Abzeichen "Authorized Reseller": das Abzeichen behauptet eine
+       Autorisierung durch Microsoft, die auf die noch nicht gegruendete
+       Softano-Gesellschaft nicht laeuft und den Pre-Owned-Teil ohnehin
+       nicht deckt. Entscheidung von Stergios am 17.12.2026. */
+    [["logo_microsoft", 23, null]],
+    [["logo_microsoft", 23, null]],
     [["logo_vmware",26,"VMware"],["logo_proxmox",38,"Proxmox"],["logo_acronis",24,"Acronis"],
      ["logo_veeam",24,"Veeam"],["logo_hpe_aruba",26,"HPE Aruba"]],
-    /* Hoehen einzeln gewaehlt, nicht einheitlich: Dell und Lenovo sind
-       flache Wortmarken, HPE und Fujitsu kompakter. Gleiche Hoehe liesse
-       Dell doppelt so breit wirken wie die uebrigen. Der dritte Eintrag
-       ist der englische Name im Menuebaum und macht das Logo anklickbar. */
+    /* Der dritte Eintrag ist der englische Name im Menuebaum und macht das
+       Logo anklickbar. */
     [["logo_dell",       19, "Dell PowerEdge"],
-     ["logo_hpe",        26, "HPE ProLiant"],
-     ["logo_lenovo",     21, "Lenovo ThinkSystem"],
-     ["logo_fujitsu",    25, "Fujitsu PRIMERGY"],
-     ["logo_supermicro", 24, null]]
+     ["logo_hpe",        32, "HPE ProLiant"],
+     ["logo_lenovo",     30, "Lenovo ThinkSystem"],
+     ["logo_fujitsu",    35, "Fujitsu PRIMERGY"],
+     ["logo_supermicro", 36, null]]
   ];
   function reiheHTML(idx){
     var r=REIHE[idx]; if(!r||!r.length) return "";
