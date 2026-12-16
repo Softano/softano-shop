@@ -231,16 +231,16 @@
   var LOGOBASIS = "https://cdn.jsdelivr.net/gh/Softano/softano-shop@bdb27da/logos/";
   /* *Sternchen* hebt eine Stelle hervor — siehe markenHTML. */
   var MSTEXT = {
-    de:"*Neu und Pre-Owned* \u00b7 Microsoft-Lizenzen f\u00fcr Unternehmen & Privatkunden \u00b7 *Lieferung am selben Werktag*",
-    en:"*New and Pre-Owned* \u00b7 Microsoft licenses for business & private customers \u00b7 *delivered the same business day*",
-    el:"*\u039d\u03ad\u03b5\u03c2 \u03ba\u03b1\u03b9 Pre-Owned* \u00b7 \u03ac\u03b4\u03b5\u03b9\u03b5\u03c2 Microsoft \u03b3\u03b9\u03b1 \u03b5\u03c0\u03b9\u03c7\u03b5\u03b9\u03c1\u03ae\u03c3\u03b5\u03b9\u03c2 \u03ba\u03b1\u03b9 \u03b9\u03b4\u03b9\u03ce\u03c4\u03b5\u03c2 \u00b7 *\u03c0\u03b1\u03c1\u03ac\u03b4\u03bf\u03c3\u03b7 \u03c4\u03b7\u03bd \u03af\u03b4\u03b9\u03b1 \u03b5\u03c1\u03b3\u03ac\u03c3\u03b9\u03bc\u03b7*"
+    de:"*Neue und Pre-Owned Microsoft-Lizenzen* \u00b7 F\u00fcr Unternehmen und Privatkunden \u00b7 *Lieferung am selben Werktag*",
+    en:"*New and Pre-Owned Microsoft licenses* \u00b7 For businesses and individuals \u00b7 *Same-business-day delivery*",
+    el:"*\u039d\u03ad\u03b5\u03c2 \u03ba\u03b1\u03b9 Pre-Owned \u03ac\u03b4\u03b5\u03b9\u03b5\u03c2 Microsoft* \u00b7 \u0393\u03b9\u03b1 \u03b5\u03c0\u03b9\u03c7\u03b5\u03b9\u03c1\u03ae\u03c3\u03b5\u03b9\u03c2 \u03ba\u03b1\u03b9 \u03b9\u03b4\u03b9\u03ce\u03c4\u03b5\u03c2 \u00b7 *\u03a0\u03b1\u03c1\u03ac\u03b4\u03bf\u03c3\u03b7 \u03b1\u03c5\u03b8\u03b7\u03bc\u03b5\u03c1\u03cc\u03bd*"
   };
   /* Virtualisierung & Backup: ausschliesslich neu, keine Lieferzusage
      (die gilt dort nicht), dafuer der Partnerstatus. */
   var VTEXT = {
     de:"*Ausschlie\u00dflich neue Lizenzen* f\u00fcr Unternehmen \u00b7 *Autorisierter Partner*",
-    en:"*New licenses only* for business \u00b7 *Authorised partner*",
-    el:"*\u039c\u03cc\u03bd\u03bf \u03bd\u03ad\u03b5\u03c2 \u03ac\u03b4\u03b5\u03b9\u03b5\u03c2* \u03b3\u03b9\u03b1 \u03b5\u03c0\u03b9\u03c7\u03b5\u03b9\u03c1\u03ae\u03c3\u03b5\u03b9\u03c2 \u00b7 *\u0395\u03be\u03bf\u03c5\u03c3\u03b9\u03bf\u03b4\u03bf\u03c4\u03b7\u03bc\u03ad\u03bd\u03bf\u03c2 \u03c3\u03c5\u03bd\u03b5\u03c1\u03b3\u03ac\u03c4\u03b7\u03c2*"
+    en:"*New licenses* for businesses only \u00b7 *Authorized Partner*",
+    el:"*\u0391\u03c0\u03bf\u03ba\u03bb\u03b5\u03b9\u03c3\u03c4\u03b9\u03ba\u03ac \u03bd\u03ad\u03b5\u03c2 \u03ac\u03b4\u03b5\u03b9\u03b5\u03c2* \u03b3\u03b9\u03b1 \u03b5\u03c0\u03b9\u03c7\u03b5\u03b9\u03c1\u03ae\u03c3\u03b5\u03b9\u03c2 \u00b7 *\u0395\u03be\u03bf\u03c5\u03c3\u03b9\u03bf\u03b4\u03bf\u03c4\u03b7\u03bc\u03ad\u03bd\u03bf\u03c2 \u03c3\u03c5\u03bd\u03b5\u03c1\u03b3\u03ac\u03c4\u03b7\u03c2*"
   };
 
   /* [Dateiname, Anzeigehoehe in px, Name des Herstellers im Menuebaum] */
@@ -276,9 +276,9 @@
   };
   /* Hardware: refurbished und neu, Konfiguration statt Lieferzusage. */
   var HTEXT = {
-    de:"*Refurbished und neu* \u00b7 Server, Storage und Infrastruktur \u00b7 *Konfiguration nach Ihren Vorgaben*",
-    en:"*Refurbished and new* \u00b7 servers, storage and infrastructure \u00b7 *configured to your specification*",
-    el:"*Refurbished \u03ba\u03b1\u03b9 \u03ba\u03b1\u03b9\u03bd\u03bf\u03cd\u03c1\u03b9\u03b1* \u00b7 servers, storage \u03ba\u03b1\u03b9 \u03c5\u03c0\u03bf\u03b4\u03bf\u03bc\u03ae \u00b7 *\u03b4\u03b9\u03b1\u03bc\u03cc\u03c1\u03c6\u03c9\u03c3\u03b7 \u03c3\u03cd\u03bc\u03c6\u03c9\u03bd\u03b1 \u03bc\u03b5 \u03c4\u03b9\u03c2 \u03c0\u03c1\u03bf\u03b4\u03b9\u03b1\u03b3\u03c1\u03b1\u03c6\u03ad\u03c2 \u03c3\u03b1\u03c2*"
+    de:"*Refurbished und neue* Server, Storage & Infrastruktur \u00b7 *Individuelle Konfiguration (BTO) nach Ihren Vorgaben*",
+    en:"*Refurbished and new* servers, storage & infrastructure \u00b7 *Custom-built (BTO) to your specifications*",
+    el:"*Refurbished \u03ba\u03b1\u03b9 \u03ba\u03b1\u03b9\u03bd\u03bf\u03cd\u03c1\u03b9\u03bf\u03b9* servers, storage & \u03c5\u03c0\u03bf\u03b4\u03bf\u03bc\u03ad\u03c2 \u00b7 *\u0395\u03be\u03b1\u03c4\u03bf\u03bc\u03b9\u03ba\u03b5\u03c5\u03bc\u03ad\u03bd\u03b7 \u03b4\u03b9\u03b1\u03bc\u03cc\u03c1\u03c6\u03c9\u03c3\u03b7 (BTO) \u03c3\u03c4\u03b1 \u03bc\u03ad\u03c4\u03c1\u03b1 \u03c3\u03b1\u03c2*"
   };
 
   /* Alle vier Baender tragen dasselbe Muster: Zeichen plus Thema als
@@ -288,10 +288,10 @@
      des dort gezeigten Geraets. */
   var MARKEN = [
     { zeichen:{ikone:"bildschirm", wort:{de:"Betriebssysteme", en:"Operating Systems",
-        el:"\u039b\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03b9\u03ba\u03ac"}}, logos:[], text:MSTEXT },
-    { zeichen:{ikone:"blatt", wort:{de:"Office", en:"Office", el:"Office"}}, logos:[], text:MSTEXT },
+        el:"\u039b\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03b9\u03ba\u03ac \u03a3\u03c5\u03c3\u03c4\u03ae\u03bc\u03b1\u03c4\u03b1"}}, logos:[], text:MSTEXT },
+    { zeichen:{ikone:"blatt", wort:{de:"Microsoft Office", en:"Microsoft Office", el:"Microsoft Office"}}, logos:[], text:MSTEXT },
     { zeichen:{ikone:"schichten", wort:{de:"Virtualisierung", en:"Virtualization",
-        el:"\u0395\u03b9\u03ba\u03bf\u03bd\u03b9\u03ba\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7"}}, logos:[], text:VTEXT },
+        el:"\u0395\u03b9\u03ba\u03bf\u03bd\u03b9\u03ba\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 (Virtualization)"}}, logos:[], text:VTEXT },
     { zeichen:{ikone:"server", wort:{de:"Server-Hardware", en:"Server Hardware",
         el:"Server Hardware"}}, logos:[], text:HTEXT }
   ];
