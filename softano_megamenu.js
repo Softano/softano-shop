@@ -138,8 +138,12 @@
     /* bildfest: ein eigenes Bild aus dem Repo statt des Produktbilds aus dem
        Shop. Die Hardwarekachel steht auf dunkelgruenem Grund, dort braucht das
        Geraet einen weissen Schein statt des tuerkisen und kein Wasserzeichen. */
+    /* ⚠ data-sof-bild muss mitgehen, auch leer: daran haengt die Regel, die
+       das Bild aus der absoluten Lage in den Fluss holt. Ohne sie liegt es
+       ueber dem Herstellerlogo statt darueber. Leer bleibt es, damit die
+       Preisabfrage es nicht als SKU sucht. */
     var im = f.bildfest
-      ? '<img class="sof-fimg sof-fimg--da" alt="" src="'+LOGOBASIS+f.bildfest+'">'
+      ? '<img class="sof-fimg sof-fimg--da" data-sof-bild="" alt="" src="'+LOGOBASIS+f.bildfest+'">'
       : img ? '<img class="sof-fimg" data-sof-bild="'+esc(f.bildsku||f.sku)+'" alt="" src="data:image/svg+xml;charset=utf8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'104\' height=\'150\'%3E%3C/svg%3E">' : '';
     /* Die Herstellermarke steht seit 16.12. hier statt im Band oben:
        in der Kachel sagt sie, von wem das gezeigte Geraet ist. Auf dem
