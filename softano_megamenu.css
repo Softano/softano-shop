@@ -455,9 +455,21 @@ a.sof-mlogo:hover{ transform:translateY(-1px); opacity:.78; }
 .sof-cols[data-n="5"] .sof-col:has(> ul > li:nth-child(6)) > ul{
   columns:3; column-gap:18px; }
 
+/* Sieben oder acht Spalten (Hardware) als Viererreihen. Ohne Raster
+   richtet sich der Umbruch nach der Textbreite, und die faellt je
+   Sprache anders aus: auf Deutsch ergab das 4+4, auf Griechisch
+   2+2+3+1, weil "Rack Servers (διακομιστές)" laenger ist. */
+.sof-cols[data-n="7"], .sof-cols[data-n="8"]{
+  display:grid; align-items:start; grid-template-columns:repeat(4,minmax(0,1fr));
+  row-gap:32px; }
+.sof-cols[data-n="7"] .sof-col, .sof-cols[data-n="8"] .sof-col{ min-width:0; }
+.sof-cols[data-n="7"] .sof-col h4, .sof-cols[data-n="8"] .sof-col h4{
+  white-space:normal; hyphens:auto; -webkit-hyphens:auto; overflow-wrap:break-word; }
+
 /* Lieber eine zweite Zeile als ein Eintrag, der in die Nachbarspalte
    laeuft — bei "BACKUP FOR MICROSOFT 365" wird das sonst unlesbar. */
-.sof-cols[data-n="5"] .sof-lnk, .sof-cols[data-n="6"] .sof-lnk{ white-space:normal; }
+.sof-cols[data-n="5"] .sof-lnk, .sof-cols[data-n="6"] .sof-lnk,
+.sof-cols[data-n="7"] .sof-lnk, .sof-cols[data-n="8"] .sof-lnk{ white-space:normal; }
 
 /* ---- Zeichen im Band, wo es keine einzelne Herstellermarke gibt ---- */
 .sof-mzeichen{ display:inline-flex; align-items:center; gap:9px; margin-right:16px; flex:0 0 auto; }
