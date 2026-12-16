@@ -164,17 +164,6 @@
      oranger Lieferhinweis lasen sich wie ein Mangel -- dabei ist es der
      Vorteil: der Kunde konfiguriert nach seinen Vorgaben und bekommt drei
      Angebote. Darum sagt die Kachel das jetzt auch so. */
-  var PREIS_ALT  = /(Preis auf Anfrage|Price on request|Τιμή κατόπιν αιτήματος)/i;
-  var PREIS_NEU  = {
-    de: "Individueller Preis",
-    en: "Individual price",
-    el: "Εξατομικευμένη τιμή"
-  };
-  var KNOPF_NEU  = {
-    de: "Jetzt konfigurieren",
-    en: "Configure now",
-    el: "Διαμόρφωση τώρα"
-  };
   var DREI_TXT   = {
     de: "3 Angebote in 1 Werktag",
     en: "3 quotes in 1 business day",
@@ -413,16 +402,6 @@
        Kachel beim Filtern und Blaettern neu zeichnet. */
     var istAnfrage = !!wrap.querySelector(".sof-c-del--anfrage");
     if (istAnfrage) {
-      var pe = wrap.querySelector(".grid-product__price");
-      if (pe && PREIS_ALT.test(pe.textContent || "")) {
-        pe.textContent = PREIS_NEU[lang()] || PREIS_NEU.en;
-      }
-      var be = wrap.querySelector(".grid-product__button");
-      if (be) {
-        var ziel = be.querySelector("button, a") || be;
-        var ktxt = KNOPF_NEU[lang()] || KNOPF_NEU.en;
-        if ((ziel.textContent || "").trim() !== ktxt) ziel.textContent = ktxt;
-      }
       var inner3 = wrap.querySelector(".grid-product__wrap-inner");
       if (inner3 && !inner3.querySelector(".sof-c-drei")) {
         var dr = document.createElement("div");

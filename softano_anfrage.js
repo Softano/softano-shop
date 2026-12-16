@@ -23,19 +23,27 @@
 (function () {
   "use strict";
 
+  /* ⚠ kartenpreis und karte seit 16.12.2026: In der Kachel las sich
+     "Preis auf Anfrage" neben "Details ansehen" wie ein Mangel. Dabei ist
+     es der Vorteil -- der Kunde konfiguriert nach seinen Vorgaben und
+     bekommt drei Angebote. Auf der PRODUKTSEITE bleibt "Preis auf Anfrage"
+     stehen: dort steht der erklaerende Hinweis gleich darunter. */
   var T = {
     de: { preis: "Preis auf Anfrage",
+          kartenpreis: "Individueller Preis",
           hinweis: "Sie erhalten Ihr Angebot binnen eines Werktages.",
           knopf: "Anfrage senden",
-          karte: "Details ansehen" },
+          karte: "Jetzt konfigurieren" },
     en: { preis: "Price on request",
+          kartenpreis: "Individual price",
           hinweis: "You will receive your quotation within one business day.",
           knopf: "Send enquiry",
-          karte: "View details" },
+          karte: "Configure now" },
     el: { preis: "Τιμή κατόπιν αιτήματος",
+          kartenpreis: "Εξατομικευμένη τιμή",
           hinweis: "Λαμβάνετε την προσφορά σας εντός μίας εργάσιμης ημέρας.",
           knopf: "Αποστολή αιτήματος",
-          karte: "Δείτε λεπτομέρειες" }
+          karte: "Διαμόρφωση τώρα" }
   };
 
   /* Ziel des Anfrage-Knopfes je Sprache. Die Modellbezeichnung haengt
@@ -230,7 +238,7 @@
        damit das Raster der Karte nicht springt. */
     var preis = k.querySelector(".grid-product__price-value");
     if (preis) {
-      preis.textContent = w.preis;
+      preis.textContent = w.kartenpreis || w.preis;
       preis.className += " sof-karte__preis";
     }
 
