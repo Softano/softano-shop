@@ -29,19 +29,28 @@
      bekommt drei Angebote. Auf der PRODUKTSEITE bleibt "Preis auf Anfrage"
      stehen: dort steht der erklaerende Hinweis gleich darunter. */
   var T = {
-    de: { preis: "Preis auf Anfrage",
+    de: { preis: "Individueller Preis",
           kartenpreis: "Individueller Preis",
           hinweis: "Sie erhalten Ihr Angebot binnen eines Werktages.",
+          vorteile: ["Konfiguration nach Ihren Vorgaben",
+                     "Drei alternative Angebote zur Auswahl",
+                     "Angebot binnen eines Werktages"],
           knopf: "Anfrage senden",
           karte: "Jetzt konfigurieren" },
-    en: { preis: "Price on request",
+    en: { preis: "Individual price",
           kartenpreis: "Individual price",
           hinweis: "You will receive your quotation within one business day.",
+          vorteile: ["Configured to your specifications",
+                     "Three alternative quotes to choose from",
+                     "Quotation within one business day"],
           knopf: "Send enquiry",
           karte: "Configure now" },
-    el: { preis: "Τιμή κατόπιν αιτήματος",
+    el: { preis: "Εξατομικευμένη τιμή",
           kartenpreis: "Εξατομικευμένη τιμή",
           hinweis: "Λαμβάνετε την προσφορά σας εντός μίας εργάσιμης ημέρας.",
+          vorteile: ["Διαμόρφωση στα μέτρα σας",
+                     "Τρεις εναλλακτικές προσφορές για επιλογή",
+                     "Προσφορά εντός μίας εργάσιμης ημέρας"],
           knopf: "Αποστολή αιτήματος",
           karte: "Διαμόρφωση τώρα" }
   };
@@ -85,6 +94,22 @@
         "color:#0F2933!important;line-height:1.3!important;}" +
       ".sof-anf__hinweis{margin-top:4px;font-size:14px!important;" +
         "line-height:1.6!important;color:#5f6368!important;}" +
+      /* Vorteilsliste: Haekchen in der Hausfarbe, wie in den Kaesten der
+         Kategorieseiten. Die Aufzaehlungspunkte von Ecwid muessen weg,
+         sonst stehen zwei Zeichen vor jeder Zeile. */
+      ".sof-anf__vorteile{list-style:none!important;margin:10px 0 0!important;" +
+        "padding:0!important;}" +
+      ".sof-anf__vorteile li{position:relative!important;margin:0 0 7px!important;" +
+        "padding:0 0 0 25px!important;font-size:14px!important;" +
+        "line-height:1.5!important;color:#334155!important;}" +
+      ".sof-anf__vorteile li::before{content:\"\"!important;position:absolute!important;" +
+        "left:0!important;top:3px!important;width:16px!important;height:16px!important;" +
+        "border-radius:50%!important;background:#23B8A6!important;" +
+        "background-image:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' " +
+        "viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' " +
+        "stroke-linecap='round' stroke-linejoin='round'><path d='M5 13l4 4L19 7'/></svg>\")!important;" +
+        "background-size:10px 10px!important;background-position:center!important;" +
+        "background-repeat:no-repeat!important;}" +
       ".sof-anf__knopf{display:inline-block!important;margin-top:14px!important;" +
         "padding:13px 26px!important;background:#23B8A6!important;color:#fff!important;" +
         "font-size:15px!important;font-weight:700!important;border-radius:8px!important;" +
@@ -177,8 +202,15 @@
     kasten.className = "sof-anf";
     var p = document.createElement("div");
     p.className = "sof-anf__preis"; p.textContent = w.preis;
-    var h = document.createElement("div");
-    h.className = "sof-anf__hinweis"; h.textContent = w.hinweis;
+    /* Statt eines Satzes drei Vorteilszeilen: Der Kunde soll sehen, dass
+       "ohne Preis" hier ein Angebot ist und kein Mangel. */
+    var h = document.createElement("ul");
+    h.className = "sof-anf__vorteile";
+    (w.vorteile || [w.hinweis]).forEach(function (zeile) {
+      var li = document.createElement("li");
+      li.textContent = zeile;
+      h.appendChild(li);
+    });
     var a = document.createElement("a");
     a.className = "sof-anf__knopf";
     a.textContent = w.knopf;
