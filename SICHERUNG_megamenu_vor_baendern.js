@@ -1,0 +1,544 @@
+/* =====================================================================
+   SOFTANO.EU — MEGA-MENU v1 (Produktions-JS)
+   Einfügen in: Ecwid-Admin > Website > Overview > Advanced website
+   settings > Custom JavaScript code  (NEUER Block, vorhandene
+   Sprach-Detection NICHT überschreiben — einfach darunter einfügen).
+   Nur Desktop (>=921px). Mobil bleibt das native Ecwid-Menü aktiv.
+   Hängt sich an die ECHTEN Ecwid-Header-Elemente; ersetzt nichts.
+   ===================================================================== */
+(function(){
+  "use strict";
+  if (window.__SOF_MEGA__) return; window.__SOF_MEGA__ = true;
+
+  /* ---------- KONFIG ---------- */
+  var TREE = [{"en": "Operating Systems & Server Licenses", "de": "Betriebssysteme & Server-Lizenzen", "el": "Λειτουργικά Συστήματα & Άδειες Server", "st": "", "c": [{"en": "Windows", "de": "Windows", "el": "Windows", "st": "", "c": [{"en": "Windows 11", "de": "Windows 11", "el": "Windows 11", "st": ""}, {"en": "Windows 10", "de": "Windows 10", "el": "Windows 10", "st": ""}]}, {"en": "Windows Server", "de": "Windows Server", "el": "Windows Server", "st": "", "c": [{"en": "Windows Server 2025", "de": "Windows Server 2025", "el": "Windows Server 2025", "st": ""}, {"en": "Windows Server 2022", "de": "Windows Server 2022", "el": "Windows Server 2022", "st": ""}, {"en": "Windows Server 2019", "de": "Windows Server 2019", "el": "Windows Server 2019", "st": ""}]}, {"en": "SQL Server", "de": "SQL Server", "el": "SQL Server", "st": "", "c": [{"en": "SQL Server 2025", "de": "SQL Server 2025", "el": "SQL Server 2025", "st": ""}, {"en": "SQL Server 2022", "de": "SQL Server 2022", "el": "SQL Server 2022", "st": ""}, {"en": "SQL Server 2019", "de": "SQL Server 2019", "el": "SQL Server 2019", "st": ""}], "slug": "microsoft-sql-server"}, {"en": "Windows Server CALs", "de": "Windows Server CALs", "el": "Windows Server CALs", "st": "", "c": [{"en": "Windows Server 2025 CAL", "de": "Windows Server 2025 CAL", "el": "Windows Server 2025 CAL", "st": ""}, {"en": "Windows Server 2022 CAL", "de": "Windows Server 2022 CAL", "el": "Windows Server 2022 CAL", "st": ""}, {"en": "Windows Server 2019 CAL", "de": "Windows Server 2019 CAL", "el": "Windows Server 2019 CAL", "st": ""}], "slug": "access-licenses-cal"}, {"en": "RDS CALs", "de": "RDS CALs", "el": "RDS CALs", "st": "", "c": [{"en": "Remote Desktop 2025 CAL", "de": "Remote Desktop 2025 CAL", "el": "Remote Desktop 2025 CAL", "st": ""}, {"en": "Remote Desktop 2022 CAL", "de": "Remote Desktop 2022 CAL", "el": "Remote Desktop 2022 CAL", "st": ""}, {"en": "Remote Desktop 2019 CAL", "de": "Remote Desktop 2019 CAL", "el": "Remote Desktop 2019 CAL", "st": ""}], "slug": "access-licenses-cal"}, {"en": "SQL Server CALs", "de": "SQL Server CALs", "el": "SQL Server CALs", "st": "", "c": [{"en": "SQL Server 2025 CAL", "de": "SQL Server 2025 CAL", "el": "SQL Server 2025 CAL", "st": ""}, {"en": "SQL Server 2022 CAL", "de": "SQL Server 2022 CAL", "el": "SQL Server 2022 CAL", "st": ""}, {"en": "SQL Server 2019 CAL", "de": "SQL Server 2019 CAL", "el": "SQL Server 2019 CAL", "st": ""}], "slug": "access-licenses-cal"}]}, {"en": "Office & Productivity", "de": "Office & Produktivität", "el": "Office & Παραγωγικότητα", "st": "", "c": [{"en": "Office for Windows", "de": "Office für Windows", "el": "Office για Windows", "st": "", "c": [{"en": "Office 2024", "de": "Office 2024", "el": "Office 2024", "st": "", "slug": "microsoft-office-2024"}, {"en": "Office 2021", "de": "Office 2021", "el": "Office 2021", "st": "", "slug": "microsoft-office-2021"}, {"en": "Office 2019", "de": "Office 2019", "el": "Office 2019", "st": "", "slug": "microsoft-office-2019"}], "slug": "office-suites-for-windows"}, {"en": "Office for Mac", "de": "Office für Mac", "el": "Office για Mac", "st": "", "c": [{"en": "Office 2024 for Mac", "de": "Office 2024 für Mac", "el": "Office 2024 για Mac", "st": "", "slug": "microsoft-office-2024-for-mac"}, {"en": "Office 2021 for Mac", "de": "Office 2021 für Mac", "el": "Office 2021 για Mac", "st": "", "slug": "microsoft-office-2021-for-mac"}, {"en": "Office 2019 for Mac", "de": "Office 2019 für Mac", "el": "Office 2019 για Mac", "st": "", "slug": "microsoft-office-2019-for-mac"}], "slug": "office-suites-for-mac"}, {"en": "Office Standalone", "de": "Office Standalone", "el": "Office Standalone", "st": "", "c": [{"en": "Word", "de": "Word", "el": "Word", "st": "", "slug": "microsoft-word"}, {"en": "Excel", "de": "Excel", "el": "Excel", "st": "", "slug": "microsoft-excel"}, {"en": "Outlook", "de": "Outlook", "el": "Outlook", "st": "", "slug": "microsoft-outlook"}, {"en": "PowerPoint", "de": "PowerPoint", "el": "PowerPoint", "st": "", "slug": "microsoft-powerpoint"}, {"en": "Access", "de": "Access", "el": "Access", "st": "", "slug": "microsoft-access"}, {"en": "Publisher", "de": "Publisher", "el": "Publisher", "st": "", "slug": "microsoft-publisher"}], "slug": "office-applications"}, {"en": "Microsoft Visio", "de": "Microsoft Visio", "el": "Microsoft Visio", "st": "", "c": [{"en": "Visio 2024", "de": "Visio 2024", "el": "Visio 2024", "st": "", "slug": "microsoft-visio-2024"}, {"en": "Visio 2021", "de": "Visio 2021", "el": "Visio 2021", "st": "", "slug": "microsoft-visio-2021"}, {"en": "Visio 2019", "de": "Visio 2019", "el": "Visio 2019", "st": "", "slug": "microsoft-visio-2019"}]}, {"en": "Microsoft Project", "de": "Microsoft Project", "el": "Microsoft Project", "st": "", "c": [{"en": "Project 2024", "de": "Project 2024", "el": "Project 2024", "st": "", "slug": "microsoft-project-2024"}, {"en": "Project 2021", "de": "Project 2021", "el": "Project 2021", "st": "", "slug": "microsoft-project-2021"}, {"en": "Project 2019", "de": "Project 2019", "el": "Project 2019", "st": "", "slug": "microsoft-project-2019"}]}]}, {"en": "Virtualization & Backup", "de": "Virtualisierung & Backup", "el": "Εικονικοποίηση & Backup", "st": "", "c": [{"en": "VMware", "de": "VMware", "el": "VMware", "st": "", "c": [{"en": "vSphere", "de": "vSphere", "el": "vSphere", "st": ""}, {"en": "Cloud Foundation", "de": "Cloud Foundation", "el": "Cloud Foundation", "st": ""}, {"en": "vSAN", "de": "vSAN", "el": "vSAN", "st": ""}]}, {"en": "Proxmox", "de": "Proxmox", "el": "Proxmox", "st": "", "c": [{"en": "Virtual Environment", "de": "Virtual Environment", "el": "Virtual Environment", "st": ""}, {"en": "Backup Server", "de": "Backup Server", "el": "Backup Server", "st": ""}, {"en": "Mail Gateway", "de": "Mail Gateway", "el": "Mail Gateway", "st": ""}]}, {"en": "Acronis", "de": "Acronis", "el": "Acronis", "st": "", "c": [{"en": "Cyber Protect", "de": "Cyber Protect", "el": "Cyber Protect", "st": ""}, {"en": "Cyber Protect Backup", "de": "Cyber Protect Backup", "el": "Cyber Protect Backup", "st": ""}, {"en": "Cloud Storage", "de": "Cloud Storage", "el": "Cloud Storage", "st": ""}, {"en": "True Image", "de": "True Image", "el": "True Image", "st": ""}]}, {"en": "Veeam", "de": "Veeam", "el": "Veeam", "st": "", "c": [{"en": "Data Platform", "de": "Data Platform", "el": "Data Platform", "st": ""}, {"en": "Backup for Microsoft 365", "de": "Backup for Microsoft 365", "el": "Backup for Microsoft 365", "st": ""}]}, {"en": "HPE Aruba", "de": "HPE Aruba", "el": "HPE Aruba", "st": "", "c": [{"en": "Central", "de": "Central", "el": "Central", "st": ""}]}]}, {"en": "Server Hardware", "de": "Server-Hardware", "el": "Server Hardware", "st": "", "c": [{"en": "Dell PowerEdge", "de": "Dell PowerEdge", "el": "Dell PowerEdge", "st": "", "c": [{"en": "Rack Servers", "de": "Rack-Server", "el": "Rack Servers (διακομιστές)", "st": "", "slug": "dell-poweredge-rack-servers"}, {"en": "Tower Servers", "de": "Tower-Server", "el": "Tower Servers (διακομιστές)", "st": "", "slug": "dell-poweredge-tower-servers"}]}, {"en": "HPE ProLiant", "de": "HPE ProLiant", "el": "HPE ProLiant", "st": "", "c": [{"en": "Rack Servers", "de": "Rack-Server", "el": "Rack Servers (διακομιστές)", "st": "", "slug": "hpe-proliant-rack-servers"}, {"en": "Tower Servers", "de": "Tower-Server", "el": "Tower Servers (διακομιστές)", "st": "", "slug": "hpe-proliant-tower-servers"}]}, {"en": "Lenovo ThinkSystem", "de": "Lenovo ThinkSystem", "el": "Lenovo ThinkSystem", "st": "", "c": [{"en": "Rack Servers", "de": "Rack-Server", "el": "Rack Servers (διακομιστές)", "st": "", "slug": "lenovo-thinksystem-rack-servers"}, {"en": "Tower Servers", "de": "Tower-Server", "el": "Tower Servers (διακομιστές)", "st": "", "slug": "lenovo-thinksystem-tower-servers"}]}, {"en": "Lenovo System x", "de": "Lenovo System x", "el": "Lenovo System x", "st": "", "c": [{"en": "Rack Servers", "de": "Rack-Server", "el": "Rack Servers (διακομιστές)", "st": "", "slug": "lenovo-system-x-rack-servers"}]}, {"en": "Fujitsu PRIMERGY", "de": "Fujitsu PRIMERGY", "el": "Fujitsu PRIMERGY", "st": "", "c": [{"en": "Rack Servers", "de": "Rack-Server", "el": "Rack Servers (διακομιστές)", "st": "", "slug": "fujitsu-primergy-rack-servers"}, {"en": "Tower Servers", "de": "Tower-Server", "el": "Tower Servers (διακομιστές)", "st": "", "slug": "fujitsu-primergy-tower-servers"}]}, {"en": "Dell PowerVault", "de": "Dell PowerVault", "el": "Dell PowerVault", "st": "", "c": [{"en": "Disk Arrays", "de": "Disk-Arrays", "el": "Disk Arrays (συστοιχίες δίσκων)", "st": "", "slug": "dell-powervault-disk-arrays"}, {"en": "Expansion Enclosures", "de": "Erweiterungsgehäuse", "el": "Expansion Enclosures (μονάδες επέκτασης)", "st": "", "slug": "dell-powervault-expansion-enclosures"}]}, {"en": "HPE MSA", "de": "HPE MSA", "el": "HPE MSA", "st": ""}, {"en": "HPE Disk Enclosure", "de": "HPE Disk Enclosure", "el": "HPE Disk Enclosure", "st": ""}], "slug": "infrastructure-server-hardware"}];
+  var FEAT = [{"slug": "windows-server-2025-standard-16-core-volume", "en": ["Microsoft Windows Server 2025 Standard 16-Core Volume 64-bit Multilingual Perpetual License", ""], "de": ["Microsoft Windows Server 2025 Standard 16-Core Volume 64-Bit Mehrsprachige Dauerlizenz", ""], "el": ["Microsoft Windows Server 2025 Standard 16-Core Volume 64-bit Πολύγλωσση μόνιμη άδεια", ""], "sku": "33000", "lief": {"en": "Delivered same business day", "de": "Lieferung am selben Werktag", "el": "Παράδοση αυθημερόν"}, "bild": true}, {"slug": "office-2024-professional-plus", "en": ["Microsoft Office 2024 Professional Plus", ""], "de": ["Microsoft Office 2024 Professional Plus", ""], "el": ["Microsoft Office 2024 Professional Plus", ""], "sku": "20004", "lief": {"en": "Delivered in 5-15 minutes", "de": "Lieferung in 5-15 Minuten", "el": "Παράδοση σε 5-15 λεπτά"}, "bild": true}, {"sku": "63140", "slug": "acronis-cyber-protect-standard-workstation", "en": ["Acronis Cyber Protect Standard Workstation", ""], "de": ["Acronis Cyber Protect Standard Workstation", ""], "el": ["Acronis Cyber Protect Standard Workstation", ""], "lief": {"en": "Delivered in 1-3 business days", "de": "Lieferung in 1-3 Werktagen", "el": "Παράδοση σε 1-3 εργάσιμες"}, "bild": true}, {"anfrage": true, "tag": {"en": "ON REQUEST", "de": "AUF ANFRAGE", "el": "ΚΑΤΟΠΙΝ ΑΙΤΗΜΑΤΟΣ"}, "btn": {"en": "Send enquiry", "de": "Anfrage stellen", "el": "Υποβολή αιτήματος"}, "en": ["Server hardware built to your spec", "Rack, tower and blade servers, storage, networking and workstations — new or refurbished (A+). Tell us what you need and we will configure it."], "de": ["Server-Hardware nach Ihren Vorgaben", "Rack-, Tower- und Blade-Server, Storage, Netzwerk und Workstations — neu oder refurbished (A+). Sagen Sie uns, was Sie brauchen, wir konfigurieren es."], "el": ["Server hardware σύμφωνα με τις προδιαγραφές σας", "Rack, tower και blade servers, storage, δίκτυο και workstations — καινούρια ή refurbished (A+). Πείτε μας τι χρειάζεστε και το διαμορφώνουμε."]}];
+  var I18N = {"btn": {"en": "View offer", "de": "Zum Angebot", "el": "Δείτε προσφορά"}, "tag": {"en": "TOPSELLER", "de": "TOPSELLER", "el": "TOPSELLER"}};
+  // Optionale Slug-Korrekturen (falls ein bestehender Link nicht automatisch
+  // gefunden wird): { "Exakter EN-Name": "ecwid-slug" }
+  var SLUG_OVERRIDE = {"Windows Server Access Licenses CAL": "access-licenses-cal", "RDS Access Licenses CAL": "access-licenses-cal", "SQL Access Licenses CAL": "access-licenses-cal"};
+  var DESK_MIN = 921;         // ab dieser Breite Mega-Menu aktiv
+  var CLOSE_DELAY = 140;      // ms Puffer beim Wechsel Top-Punkt -> Panel
+  var OPEN_DELAY  = 120;      // ms, bis ein Panel beim Drueberwandern aufgeht
+  /* ---------------------------- */
+
+  function lang(){
+    var p = location.pathname;
+    if (/^\/de(\/|$)/.test(p)) return "de";
+    if (/^\/el(\/|$)/.test(p)) return "el";
+    var h = (document.documentElement.lang||"").toLowerCase();
+    if (h.indexOf("de")===0) return "de";
+    if (h.indexOf("el")===0) return "el";
+    return "en";
+  }
+  function tx(o){ var L=lang(); return o[L]||o.en; }
+  function nwLabel(){ var m={de:"BALD",en:"SOON",el:"\u03A3\u03A5\u039D\u03A4\u039F\u039C\u0391"}; return m[lang()]||m.en; }
+  function norm(s){ return (s||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim().toLowerCase(); }
+  function slugify(s){
+    return (s||"").toLowerCase().replace(/&/g," ").replace(/[^a-z0-9]+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");
+  }
+  function desk(){ return window.innerWidth >= DESK_MIN; }
+
+  /* ---------- Link-Index aus dem nativen Menü harvesten ---------- */
+  var byLabel={}, bySlug={};
+  function harvest(menu){
+    byLabel={}; bySlug={};
+    var as = menu.querySelectorAll("a[href]");
+    for (var i=0;i<as.length;i++){
+      var a=as[i], href=a.getAttribute("href"); if(!href) continue;
+      var lab=norm(a.textContent); if(lab && !(lab in byLabel)) byLabel[lab]=href;
+      var m=href.match(/\/products\/([^\/?#]+)/);
+      if(m){ var sg=m[1].toLowerCase(); if(!(sg in bySlug)) bySlug[sg]=href; }
+    }
+  }
+  // liefert href (string) für existierende Kategorie, sonst null (=geplant/NEU)
+  function hrefFor(node){
+    var sg = node.slug || SLUG_OVERRIDE[node.en] || slugify(node.en);
+    var lab = norm(tx(node));
+    // 0) Ausdruecklicher Slug am Knoten ist am genauesten. Noetig, seit es
+    //    "Rack Servers" zweimal gibt (Dell PowerEdge und HPE ProLiant) und
+    //    der englische Name die Adresse nicht mehr eindeutig bestimmt.
+    if (node.slug){
+      if (bySlug[sg]) return bySlug[sg];
+      var L0 = lang();
+      return location.origin + (L0==="en" ? "" : "/"+L0) + "/products/" + sg;
+    }
+    // 1) Harvest (am genauesten, falls vorhanden)
+    if (byLabel[lab]) return byLabel[lab];
+    if (bySlug[sg]) return bySlug[sg];
+    // 2) Bestehende Kategorie (nicht NEU): URL aus bestaetigtem Muster bauen
+    if (node.st !== "NEU"){
+      var L = lang();
+      return location.origin + (L==="en" ? "" : "/"+L) + "/products/" + sg;
+    }
+    // 3) NEU/geplant: noch keine Seite -> nicht klickbar
+    return null;
+  }
+
+  /* ---------- Panel-HTML ---------- */
+  function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function linkEl(node, cls){
+    var label=esc(tx(node)), href=hrefFor(node);
+    var nw = node.st==="NEU" ? ' <span class="sof-nw">'+nwLabel()+'</span>' : "";
+    if (href) return '<a class="'+cls+'" href="'+href+'">'+label+nw+'</a>';
+    return '<span class="'+cls+' sof-soon" title="bald verfügbar">'+label+nw+'</span>';
+  }
+  function colHTML(l2){
+    var kids = l2.c || [];
+    var hasV = kids.some(function(l3){ return l3.c && l3.c.length; });
+    var head = hrefFor(l2)? '<a class="sof-h" href="'+hrefFor(l2)+'">'+esc(tx(l2))+'</a>'
+                          : '<span class="sof-h sof-soon">'+esc(tx(l2))+'</span>';
+    var nw = l2.st==="NEU" ? ' <span class="sof-nw">'+nwLabel()+'</span>' : "";
+    var body;
+    if (hasV){
+      var groups="";
+      kids.forEach(function(l3){
+        if (l3.c && l3.c.length){
+          var items="";
+          l3.c.forEach(function(l4){ items+='<li class="sof-l4">'+linkEl(l4,"sof-lnk")+'</li>'; });
+          groups+='<div class="sof-vgrp"><div class="sof-sub">'+esc(tx(l3))+'</div><ul>'+items+'</ul></div>';
+        } else {
+          groups+='<div class="sof-vgrp"><ul><li>'+linkEl(l3,"sof-lnk")+'</li></ul></div>';
+        }
+      });
+      body='<div class="sof-vgrps">'+groups+'</div>';
+    } else {
+      var inner="";
+      kids.forEach(function(l3){ inner+='<li>'+linkEl(l3,"sof-lnk")+'</li>'; });
+      body='<ul>'+inner+'</ul>';
+    }
+    return '<div class="sof-col" style="min-width:0">'+'<h4>'+head+nw+'</h4>'+body+'</div>';
+  }
+  function tileHTML(l2){
+    var href=hrefFor(l2), nw=l2.st==="NEU"?' <span class="sof-nw">'+nwLabel()+'</span>':"";
+    var body='<span>'+esc(tx(l2))+nw+'</span><span class="sof-ar">&#8594;</span>';
+    if (href) return '<a class="sof-tile" href="'+href+'">'+body+'</a>';
+    return '<span class="sof-tile sof-soon">'+body+'</span>';
+  }
+  /* ---- Werbekasten -------------------------------------------------------
+     Produktkaesten tragen eine Artikelnummer. Preis, Streichpreis, Rabatt
+     und Lieferzeit stehen NICHT im Code — sie werden beim ersten Oeffnen
+     des Menues bei Ecwid geholt (siehe preiseHolen) und hier eingesetzt.
+     So bleiben sie richtig, auch wenn du Preise aenderst. */
+  function featHTML(i){
+    var f=FEAT[i]; if(!f) return "";
+    var txt=f[lang()]||f.en, img=!!f.bild, L=lang();
+    var tagT=f.tag?(f.tag[L]||f.tag.en):tx(I18N.tag), btnT=f.btn?(f.btn[L]||f.btn.en):tx(I18N.btn);
+    var href = f.anfrage ? (location.origin+(L==="en"?"":"/"+L)+"/b2b?thema=hardware")
+             : f.slug    ? (location.origin+(L==="en"?"":"/"+L)+"/products/"+f.slug) : "#";
+    /* Bildadresse steht NICHT im Code — sie kommt mit der Preisabfrage aus
+       dem Shop. Aenderst du das Produktbild in Ecwid, aendert es sich hier mit. */
+    var im = img ? '<img class="sof-fimg" data-sof-bild="'+esc(f.sku)+'" alt="" src="data:image/svg+xml;charset=utf8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'104\' height=\'150\'%3E%3C/svg%3E">' : '';
+    var mitte = f.sku
+      ? '<div class="sof-fpreis" data-sof-sku="'+esc(f.sku)+'">'
+        +'<span class="sof-fp"></span><s class="sof-fuvp"></s><span class="sof-frab"></span></div>'
+        +(f.lief?'<div class="sof-flief">'+esc(f.lief[L]||f.lief.en)+'</div>':'')
+      : (txt[1] ? '<div class="sof-fs">'+esc(txt[1])+'</div>' : '');
+    var textcol = '<div class="sof-ftext" style="max-width:none;flex:1 1 0%;min-width:0;display:flex;flex-direction:column;align-items:flex-start;">'
+      +'<div class="sof-ftag">'+esc(tagT)+'</div>'
+      +'<div class="sof-ft'+(txt[0].length>46?' sof-ft--lang':'')+'">'+esc(txt[0])+'</div>'
+      +mitte
+      +'<span class="sof-fbtn">'+esc(btnT)+'</span></div>';
+    /* Die Masse der Karte standen bis 25.11. als Inline-Stil hier im Code.
+       Ein Inline-Stil schlaegt jede Regel aus der Stildatei, deshalb liess
+       sich die Karte von dort aus nicht mehr anpassen. Jetzt steht alles
+       in softano_megamenu.css unter .sof-feat / .sof-feat.sof-hasimg.
+       NICHT wieder als Inline-Stil setzen. */
+    return '<a class="sof-feat'+(img?' sof-hasimg':'')+(f.anfrage?' sof-fanfrage':'')+'" href="'+href+'">'+textcol+im+'</a>';
+  }
+
+  /* ---- Preise holen ------------------------------------------------------
+     Laeuft einmal je Browsersitzung und erst, wenn das Menue zum ersten Mal
+     geoeffnet wird — wer nie ins Menue geht, loest keine Abfrage aus.
+     Das Ergebnis liegt in sessionStorage, damit der naechste Seitenaufruf
+     nichts mehr nachlaedt. Schlaegt die Abfrage fehl, bleiben die Zeilen
+     leer; der Kasten funktioniert weiter. */
+  var PREISE=null, preiseLaeuft=false;
+  function preiseEinsetzen(d){
+    for (var sku in d){
+      var p=d[sku];
+      var felder=document.querySelectorAll('.sof-fpreis[data-sof-sku="'+sku+'"]');
+      for (var i=0;i<felder.length;i++){
+        var e=felder[i];
+        e.querySelector(".sof-fp").textContent  = p.preis||"";
+        e.querySelector(".sof-fuvp").textContent= p.uvp||"";
+        e.querySelector(".sof-frab").textContent= p.rabatt||"";
+        if(p.preis) e.classList.add("sof-fpreis--da");
+      }
+      var bi=document.querySelectorAll('.sof-fimg[data-sof-bild="'+sku+'"]');
+      for (var k=0;k<bi.length;k++) if(p.bild){ bi[k].src=p.bild; bi[k].classList.add("sof-fimg--da"); }
+    }
+  }
+  function preiseHolen(){
+    /* Die Kaesten werden bei jedem Oeffnen neu aufgebaut, deshalb muss hier
+       jedes Mal eingesetzt werden. Geholt wird dagegen nur einmal. */
+    if (PREISE){ preiseEinsetzen(PREISE); return; }
+    if (preiseLaeuft) return;
+    var L=lang(), schl="sof-menupreise-"+L;
+    try { var c=sessionStorage.getItem(schl);
+          if(c){ PREISE=JSON.parse(c); preiseEinsetzen(PREISE); return; } } catch(e){}
+    preiseLaeuft=true;
+    var skus=[]; for (var i=0;i<FEAT.length;i++) if(FEAT[i].sku) skus.push(FEAT[i].sku);
+    if(!skus.length) return;
+    var tok=null;
+    try { tok=Ecwid.getAppPublicToken("custom-app-123703327-2"); } catch(e){}
+    if(!tok){ preiseLaeuft=false; return; }
+    var daten={}, offen=skus.length;
+    skus.forEach(function(sku){
+      fetch("https://app.ecwid.com/api/v3/123703327/products?keyword="+encodeURIComponent(sku)
+            +"&lang="+L+"&token="+tok)
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        var p=(j.items||[]).filter(function(x){ return x.sku===sku; })[0];
+        if(p){
+          var uvp = p.compareToPriceFormatted || "";
+          /* Ecwid liefert "57%" ohne Vorzeichen. Ohne Minus liest sich die Zahl
+             wie ein Anteil, nicht wie ein Nachlass — deshalb hier ergaenzt. */
+          var rabRoh = p.compareToPriceDiscountPercentFormatted
+                 || (p.compareToPriceDiscountPercent ? p.compareToPriceDiscountPercent+"%" : "");
+          var rab = (rabRoh && !/^[-\u2212]/.test(rabRoh)) ? "\u2212"+rabRoh : rabRoh;
+          daten[sku]={ preis: p.defaultDisplayedPriceFormatted || "",
+                       uvp: uvp, rabatt: uvp?rab:"",
+                       bild: p.hdThumbnailUrl || p.imageUrl || p.thumbnailUrl || "" };
+        }
+      })
+      .catch(function(){})
+      .then(function(){
+        if(--offen===0){
+          PREISE=daten; preiseLaeuft=false;
+          preiseEinsetzen(daten);
+          try { sessionStorage.setItem(schl, JSON.stringify(daten)); } catch(e){}
+        }
+      });
+    });
+  }
+  function hasKids(top){ return (top.c||[]).some(function(c){return c.c&&c.c.length;}); }
+
+  /* ---------- Markenleiste ---------------------------------------------
+     Je Hauptmenue eine Leiste mit den Herstellerlogos, optional einem Satz
+     und rechts dem Partnerabzeichen. Die Logos liegen im Repo unter /logos.
+     Reihenfolge entspricht TREE: 0 Betriebssysteme, 1 Office,
+     2 Virtualisierung, 3 Infrastruktur (dort bewusst keine Leiste). */
+  var LOGOBASIS = "https://cdn.jsdelivr.net/gh/Softano/softano-shop@83f8c76/logos/";
+  /* *Sternchen* hebt eine Stelle hervor — siehe markenHTML. */
+  var MSTEXT = {
+    de:"*Neu und Pre-Owned* \u00b7 Microsoft-Lizenzen f\u00fcr Unternehmen & Privatkunden \u00b7 *Lieferung am selben Werktag*",
+    en:"*New and Pre-Owned* \u00b7 Microsoft licenses for business & private customers \u00b7 *delivered the same business day*",
+    el:"*\u039d\u03ad\u03b5\u03c2 \u03ba\u03b1\u03b9 Pre-Owned* \u00b7 \u03ac\u03b4\u03b5\u03b9\u03b5\u03c2 Microsoft \u03b3\u03b9\u03b1 \u03b5\u03c0\u03b9\u03c7\u03b5\u03b9\u03c1\u03ae\u03c3\u03b5\u03b9\u03c2 \u03ba\u03b1\u03b9 \u03b9\u03b4\u03b9\u03ce\u03c4\u03b5\u03c2 \u00b7 *\u03c0\u03b1\u03c1\u03ac\u03b4\u03bf\u03c3\u03b7 \u03c4\u03b7\u03bd \u03af\u03b4\u03b9\u03b1 \u03b5\u03c1\u03b3\u03ac\u03c3\u03b9\u03bc\u03b7*"
+  };
+  /* Virtualisierung & Backup: ausschliesslich neu, keine Lieferzusage
+     (die gilt dort nicht), dafuer der Partnerstatus. */
+  var VTEXT = {
+    de:"*Ausschlie\u00dflich neue Lizenzen* f\u00fcr Unternehmen \u00b7 *Autorisierter Partner*",
+    en:"*New licenses only* for business \u00b7 *Authorised partner*",
+    el:"*\u039c\u03cc\u03bd\u03bf \u03bd\u03ad\u03b5\u03c2 \u03ac\u03b4\u03b5\u03b9\u03b5\u03c2* \u03b3\u03b9\u03b1 \u03b5\u03c0\u03b9\u03c7\u03b5\u03b9\u03c1\u03ae\u03c3\u03b5\u03b9\u03c2 \u00b7 *\u0395\u03be\u03bf\u03c5\u03c3\u03b9\u03bf\u03b4\u03bf\u03c4\u03b7\u03bc\u03ad\u03bd\u03bf\u03c2 \u03c3\u03c5\u03bd\u03b5\u03c1\u03b3\u03ac\u03c4\u03b7\u03c2*"
+  };
+
+  /* [Dateiname, Anzeigehoehe in px, Name des Herstellers im Menuebaum] */
+  var MARKEN = [
+    { logos:[["logo_microsoft",30,null]], text:MSTEXT },
+    { logos:[["logo_microsoft",30,null]], text:MSTEXT },
+    { logos:[["logo_microsoft",0,null]], text:VTEXT },
+    null
+  ];
+
+  /* ---- Logoreihe UNTER den Unterkategorien ----------------------------
+     Bis 25.11. sass ein einzelnes Partner-Badge oben rechts in der Leiste.
+     Es war klein, stand abseits und zeigte nur eine von mehreren
+     Auszeichnungen. Jetzt steht eine Reihe unter den Unterkategorien,
+     gleichmaessig ueber die Breite verteilt — dort hat sie Platz und der
+     Kunde sieht die Microsoft-Expertise auf einen Blick.
+     Bei Virtualisierung stehen aus demselben Grund die Herstellerlogos
+     hier statt zusammengedraengt in der Kopfleiste.
+     [Dateiname, Hoehe in px, Alternativtext] */
+  /* Alle drei Badges haben dasselbe Seitenverhaeltnis (rund 1,45) und
+     denselben Aufbau, deshalb reicht eine gemeinsame Hoehe. Das frueher
+     hier gefuehrte Azure-Badge war quadratisch und fiel aus der Reihe;
+     es wurde durch Business Applications ersetzt.
+     WER EIN BADGE TAUSCHT: auf dasselbe Verhaeltnis achten, sonst wirkt
+     die Reihe unruhig — und LOGOBASIS auf den neuen Commit setzen. */
+  var MSPARTNER = [
+    ["partner_busapps",     130, "Microsoft Solutions Partner \u2014 Business Applications & Certified Software"],
+    ["partner_ai_business", 130, "Microsoft Solutions Partner \u2014 AI Business Solutions"],
+    ["partner_ms_cloud",    130, "Microsoft Solutions Partner \u2014 Microsoft Cloud"]
+  ];
+  /* 15.12.2026 — Die drei Partner-Badges sind aus den beiden
+     Microsoft-Menues heraus. Sie waren 145 px hoch; die flachen
+     Herstellerlogos bei Virtualisierung brauchen einen Bruchteil davon.
+     Auf einem Bildschirm mit 1280 x 600 (Laptop mit 150 % Skalierung)
+     blieben fuer das Panel nur rund 400 px — Office brauchte 640. Der
+     Ueberschuss lief ueber die Spalten hinaus und die Badges lagen
+     mitten im Text. Gemessen: Office 640 -> 479 px ohne die Reihe.
+     MSPARTNER bleibt absichtlich stehen: die Badges sollen an eine
+     Stelle, wo sie wirken (Fuss oder Markenseite), und von dort koennte
+     diese Liste wieder gebraucht werden.
+     WER SIE ZURUECKHOLT: vorher die Panelhoehe bei 1280 px Breite
+     messen, sonst kommt der Ueberlauf zurueck. */
+  var REIHE = [
+    null,
+    null,
+    [["logo_vmware",26,"VMware"],["logo_proxmox",38,"Proxmox"],["logo_acronis",24,"Acronis"],
+     ["logo_veeam",24,"Veeam"],["logo_hpe_aruba",26,"HPE Aruba"]],
+    null
+  ];
+  function reiheHTML(idx){
+    var r=REIHE[idx]; if(!r||!r.length) return "";
+    var top=TREE[idx];
+    return '<div class="sof-preihe">'+r.map(function(e){
+      var bild='<img src="'+LOGOBASIS+e[0]+'.webp" alt="'+esc(e[2]||"")
+             +'" loading="lazy" style="height:'+e[1]+'px">';
+      /* Herstellerlogos fuehren in ihre Unterkategorie — der dritte Eintrag
+         ist der englische Name im Menuebaum. Die Partner-Badges tragen
+         keinen solchen Namen und bleiben deshalb ohne Verweis. */
+      var knoten=null;
+      if(top && top.c) for (var i=0;i<top.c.length;i++) if(top.c[i].en===e[2]) knoten=top.c[i];
+      var ziel=knoten?hrefFor(knoten):null;
+      return ziel ? '<a class="sof-plogo" href="'+ziel+'">'+bild+'</a>'
+                  : '<span class="sof-plogo">'+bild+'</span>';
+    }).join("")+'</div>';
+  }
+  function markenHTML(idx){
+    var m=MARKEN[idx]; if(!m) return "";
+    var top=TREE[idx], L=lang();
+    var teile = m.logos.filter(function(e){ return e[1] > 0; }).map(function(e){
+      var datei=e[0], hoehe=e[1], marke=e[2];
+      var bild='<img src="'+LOGOBASIS+datei+'.webp" alt="'+esc(marke||"")+'" loading="lazy" style="height:'+hoehe+'px">';
+      if(!marke) return '<span class="sof-mlogo">'+bild+'</span>';
+      var knoten=null;
+      for (var i=0;i<top.c.length;i++) if(top.c[i].en===marke) knoten=top.c[i];
+      var ziel=knoten?hrefFor(knoten):null;
+      return ziel ? '<a class="sof-mlogo" href="'+ziel+'">'+bild+'</a>'
+                  : '<span class="sof-mlogo">'+bild+'</span>';
+    }).join("");
+    if(m.text){
+      var roh=esc(m.text[L]||m.text.en);
+      roh=roh.replace(/\*([^*]+)\*/g,'<b class="sof-mstark">$1</b>');
+      teile += '<span class="sof-mtext">'+roh+'</span>';
+    }
+    return '<div class="sof-marken">'+teile+'</div>';
+  }
+
+  function panelHTML(idx){
+    var top=TREE[idx]; if(!top||!top.c) return "";
+    /* Frueher bekamen Panels mit bis zu fuenf Spalten die Klasse
+       sof-cols--spread, die sie ueber die volle Breite auseinanderzog.
+       Das sah bei Virtualisierung ausgefranst aus, waehrend die beiden
+       grossen Kategorien ruhig wirkten. Jetzt gilt ueberall derselbe
+       Spaltenabstand. */
+    /* data-n traegt die Spaltenzahl ins CSS. Ohne sie bricht Flex die
+       Spalten nach Textbreite um, und das ergab ungleiche Reihen: bei
+       sechs Spalten 4+2, bei fuenf 4+1 mit einer einzelnen Spalte ganz
+       unten. Mit der Zahl kann das CSS je Fall ein Raster setzen --
+       sechs Spalten als 3+3 (oben die Produkte, unten die Zugriffs-
+       lizenzen), fuenf nebeneinander in einer Reihe. */
+    var body = hasKids(top)
+      ? '<div class="sof-cols" data-n="'+top.c.length+'">'+top.c.map(colHTML).join("")+'</div>'
+      : '<div class="sof-tiles">'+top.c.map(tileHTML).join("")+'</div>';
+    body = '<div class="sof-links">'+body+reiheHTML(idx)+'</div>';
+    var leiste=markenHTML(idx);
+    /* lang gehoert ans Panel, weil die Ueberschriften per CSS in
+       Grossbuchstaben stehen. Ohne lang behaelt Griechisch dabei seine
+       Akzente ("ΜΕΜΟΝΩΜΈΝΑ" statt "ΜΕΜΟΝΩΜΕΝΑ"), und die Silbentrennung
+       langer deutscher Woerter greift nicht. */
+    var lg=' lang="'+lang()+'"';
+    return leiste
+      ? '<div class="sof-mega sof-mega--marken"'+lg+'>'+leiste
+        +'<div class="sof-mbody">'+body+featHTML(idx)+'</div></div>'
+      : '<div class="sof-mega"'+lg+'>'+body+featHTML(idx)+'</div>';
+  }
+
+  /* ---------- Aufbau & Verdrahtung ---------- */
+  function ready(cb){
+    var n=0;
+    (function poll(){
+      var menu=document.querySelector(".ins-header__menu-inner") || document.querySelector(".ins-header__menu");
+      var tops=menu && menu.querySelectorAll("a.ins-header__menu-link-title");
+      if (menu && tops && tops.length){ cb(menu, tops); }
+      else if (n++ < 80){ setTimeout(poll, 150); }
+    })();
+  }
+
+  function init(menu, topLinks){
+    var headerTile = document.querySelector(".ins-tile--header") || menu.closest(".ins-tile") || document.querySelector(".ins-header");
+    if (!headerTile) return;
+    headerTile.classList.add("sof-header");
+
+    // Host fürs Panel — an BODY (kein Clipping durch Header-overflow)
+    var host=document.createElement("div");
+    host.className="sof-host"; host.id="sof-host";
+    document.body.appendChild(host);
+    // Spalten an Inhaltsbreite ausrichten -> gleichmaessige Abstaende (fix: Windows-Spalte)
+    (function(){ var s=document.createElement("style"); s.textContent=".sof-mega .sof-col{min-width:0}"; (document.head||document.documentElement).appendChild(s); })();
+
+    harvest(menu);
+    hideNative(menu);
+    // Top-Labels der umbenannten Punkte DAUERHAFT anzeigen (gegen Ecwid-Re-Render)
+    (function(){
+      var RL={0:1,2:1};
+      function noTon(s){ return s.replace(/\u0386/g,"\u0391").replace(/\u0388/g,"\u0395").replace(/\u0389/g,"\u0397").replace(/\u038a/g,"\u0399").replace(/\u038c/g,"\u039f").replace(/\u038e/g,"\u03a5").replace(/\u038f/g,"\u03a9").replace(/\u03aa/g,"\u0399").replace(/\u03ab/g,"\u03a5"); }
+      function setLbl(el,want){
+        var i,n,tail;
+        for(i=0;i<el.childNodes.length;i++){ n=el.childNodes[i];
+          if(n.nodeType===3 && n.nodeValue.trim()){
+            tail=(n.nodeValue.match(/\s+$/)||[""])[0];
+            if(n.nodeValue!==want+tail) n.nodeValue=want+tail; return; } }
+        el.insertBefore(document.createTextNode(want), el.firstChild);
+      }
+      function applyLabels(){
+        var cur=(headerTile||document).querySelectorAll("a.ins-header__menu-link-title");
+        for(var k in RL){ var idx=parseInt(k,10), el=cur[idx]; if(!el) continue;
+          var want=noTon(tx(TREE[idx]).toUpperCase()); setLbl(el,want); }
+      }
+      applyLabels();
+      try{ var mo=new MutationObserver(applyLabels);
+           mo.observe(headerTile||document.body,{subtree:true,childList:true,characterData:true}); }catch(e){}
+      setTimeout(applyLabels,300); setTimeout(applyLabels,1200); setTimeout(applyLabels,3000);
+    })();
+
+    // Natives Flyout robust ausblenden (klassen-unabhängig):
+    // jedes Element in einem menu-link, das NICHT der Top-Link ist und
+    // weitere Links enthält, wird hart versteckt.
+    function hideNative(scope){
+      var links=scope.querySelectorAll(".ins-header__menu-link");
+      for(var i=0;i<links.length;i++){
+        var kids=links[i].children;
+        for(var j=0;j<kids.length;j++){
+          var k=kids[j];
+          if(k.matches && k.matches("a.ins-header__menu-link-title")) continue;
+          if(k.querySelector && k.querySelector("a[href]")){
+            k.style.setProperty("display","none","important");
+            k.style.setProperty("visibility","hidden","important");
+            k.style.setProperty("pointer-events","none","important");
+          }
+        }
+      }
+    }
+
+    var openIdx=-1, timer=null, oeffner=null;
+    var perTaste=false;          // wurde das Panel mit der Tastatur geoeffnet?
+    function open(idx){
+      if(!desk()) return;
+      if(idx===openIdx && host.firstChild) return;
+      openIdx=idx;
+      // Panel-Breite an Header-Container ausrichten + fix unter den Header setzen
+      var inner=document.querySelector(".ins-header__inner")||document.querySelector(".ins-header__wrap")||headerTile;
+      var ir=inner.getBoundingClientRect();
+      var hr=headerTile.getBoundingClientRect();
+      host.style.top=Math.round(hr.bottom)+"px";
+      host.innerHTML=panelHTML(idx);
+      preiseHolen();              // nach dem Aufbau, damit die Felder da sind
+      var mega=host.firstChild;
+      if(mega){ mega.style.maxWidth=Math.round(ir.width)+"px"; mega.style.marginLeft="auto"; mega.style.marginRight="auto";
+        // Notbremse: Panel nie hoeher als der Platz unter dem Header.
+        // Sonst wird auf flachen Bildschirmen der untere Teil abgeschnitten.
+        mega.style.maxHeight=Math.max(240, window.innerHeight - Math.round(hr.bottom) - 18)+"px"; }
+      host.classList.add("sof-show");
+      for(var i=0;i<items.length;i++){ items[i].classList.toggle("sof-active", i===idx); }
+      for(var k=0;k<taster.length;k++) taster[k].setAttribute("aria-expanded", k===idx?"true":"false");
+    }
+    function close(){
+      openIdx=-1; perTaste=false; cancelOpen();
+      host.classList.remove("sof-show"); host.innerHTML="";
+      for(var i=0;i<items.length;i++){ items[i].classList.remove("sof-active"); }
+      for(var k=0;k<taster.length;k++) taster[k].setAttribute("aria-expanded","false");
+    }
+    function schedClose(){ clearTimeout(timer); timer=setTimeout(close, CLOSE_DELAY); }
+    function cancelClose(){ clearTimeout(timer); }
+
+    /* Oeffnungsverzoegerung: wer nur quer ueber die Menueleiste faehrt,
+       soll nicht drei Panels aufblitzen sehen. Ist schon eines offen,
+       wird ohne Verzoegerung gewechselt — sonst wirkt es traege. */
+    function schedOpen(idx){
+      clearTimeout(oeffner);
+      if (openIdx>=0){ open(idx); return; }
+      oeffner=setTimeout(function(){ open(idx); }, OPEN_DELAY);
+    }
+    function cancelOpen(){ clearTimeout(oeffner); }
+
+    // Top-Punkte (Reihenfolge = TREE-Reihenfolge)
+    var items=[], taster=[];
+    for (var i=0;i<topLinks.length && i<TREE.length;i++){
+      var li = topLinks[i].closest(".ins-header__menu-link") || topLinks[i].parentNode;
+      items.push(li); taster.push(topLinks[i]);
+      topLinks[i].setAttribute("aria-haspopup","true");
+      topLinks[i].setAttribute("aria-expanded","false");
+      (function(idx, a){
+        li.addEventListener("mouseenter", function(){ cancelClose(); schedOpen(idx); });
+        li.addEventListener("mouseleave", function(){ cancelOpen(); schedClose(); });
+        a.addEventListener("keydown", function(e){ topTaste(e, idx, a); });
+      })(i, topLinks[i]);
+    }
+    host.addEventListener("mouseenter", cancelClose);
+    host.addEventListener("mouseleave", schedClose);
+
+    /* ---- Tastaturbedienung ------------------------------------------------
+       Enter oder Leertaste klappt das Panel auf und setzt den Schreibmarker
+       auf den ersten Link darin. Pfeil runter/hoch wandert durch die Liste,
+       Pfeil links/rechts durch die Menuepunkte, Esc schliesst und springt
+       zum Menuepunkt zurueck. Mit der Maus aendert sich nichts. */
+    function panelLinks(){
+      return host.firstChild ? [].slice.call(host.querySelectorAll('a[href]')) : [];
+    }
+    function zumPanel(){
+      var l=panelLinks(); if(l.length) l[0].focus();
+    }
+    function zumTaster(idx){
+      if(taster[idx]) taster[idx].focus();
+    }
+    function topTaste(e, idx, a){
+      if(!desk()) return;
+      var k=e.key;
+      if(k==="Enter" || k===" " || k==="Spacebar" || k==="ArrowDown" || k==="Down"){
+        e.preventDefault();
+        if(openIdx===idx && host.firstChild){ close(); return; }
+        cancelOpen(); cancelClose(); perTaste=true; open(idx);
+        setTimeout(zumPanel, 0);
+        return;
+      }
+      if(k==="ArrowRight" || k==="Right" || k==="ArrowLeft" || k==="Left"){
+        var vor=(k==="ArrowRight"||k==="Right") ? 1 : -1;
+        var ziel=(idx+vor+taster.length)%taster.length;
+        e.preventDefault();
+        if(openIdx>=0){ perTaste=true; open(ziel); }
+        zumTaster(ziel);
+        return;
+      }
+      if(k==="Escape" || k==="Esc"){ if(openIdx>=0){ e.preventDefault(); close(); } }
+    }
+    host.addEventListener("keydown", function(e){
+      var k=e.key;
+      if(k==="Escape" || k==="Esc"){
+        e.preventDefault(); var zurueck=openIdx; close();
+        if(zurueck>=0) zumTaster(zurueck);
+        return;
+      }
+      if(k==="ArrowDown" || k==="Down" || k==="ArrowUp" || k==="Up"){
+        var l=panelLinks(); if(!l.length) return;
+        var jetzt=l.indexOf(document.activeElement);
+        if(jetzt<0) return;
+        e.preventDefault();
+        var vor=(k==="ArrowDown"||k==="Down") ? 1 : -1;
+        l[(jetzt+vor+l.length)%l.length].focus();
+      }
+    });
+    /* Wandert der Schreibmarker aus Menuepunkten und Panel heraus
+       (etwa mit der Tabulatortaste), schliesst das Panel. */
+    document.addEventListener("focusin", function(e){
+      if(openIdx<0 || !perTaste) return;
+      var z=e.target;
+      if(host.contains(z)) return;
+      for(var i=0;i<items.length;i++) if(items[i].contains(z)) return;
+      close();
+    });
+    document.addEventListener("keydown", function(e){ if(e.key==="Escape") close(); });
+    window.addEventListener("resize", function(){ if(!desk()) close(); });
+
+    // Sticky-Schatten
+    var onScroll=function(){ headerTile.classList.toggle("sof-scrolled", window.scrollY>6); };
+    window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  }
+
+  function boot(){ try{ ready(init); }catch(e){ /* still: natives Menü bleibt */ } }
+  if (document.readyState==="loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();

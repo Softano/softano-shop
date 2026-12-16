@@ -421,3 +421,53 @@ a.sof-mlogo:hover{ transform:translateY(-1px); opacity:.78; }
   .sof-cols{ gap:8px 14px; }
   .sof-col{ min-width:120px; }
 }
+
+/* =====================================================================
+   (e) Ordnung in den Menuespalten — 16.12.2026
+   =====================================================================
+   Vier Wuensche von Stergios, die ineinandergreifen:
+   Eintraege in Grossbuchstaben wie die Ueberschriften, mehr Luft
+   zwischen den Reihen, und bei Office eine Aufteilung, die bei 1280 px
+   aufgeht.
+
+   Die Schriftgroesse bleibt, wie sie war — nur die Schreibweise aendert
+   sich. Grossbuchstaben sind rund 10 % breiter, deshalb steht die
+   Spaltenaufteilung unten darauf abgestimmt. */
+.sof-col .sof-lnk{ text-transform:uppercase; letter-spacing:.02em; }
+
+/* Mehr Abstand zwischen den Reihen, damit die zweite Reihe als eigene
+   Gruppe liest (bei Betriebssystemen: oben die Produkte, unten die
+   Zugriffslizenzen). Waagerecht bleibt es eng, da ist Platz knapp. */
+.sof-cols[data-n="5"], .sof-cols[data-n="6"]{ row-gap:32px; }
+
+/* Fuenf Spalten OHNE lange Liste — Virtualisierung: alle nebeneinander. */
+.sof-cols[data-n="5"]:not(:has(.sof-col > ul > li:nth-child(6))){
+  grid-template-columns:repeat(5,minmax(0,1fr)); }
+
+/* Fuenf Spalten MIT langer Liste — Office: vier oben mit je drei
+   Eintraegen, die lange Liste darunter ueber die ganze Breite und
+   dreispaltig. So ist das Panel fuenf Zeilen hoch statt neun, und
+   "Microsoft Project" steht nicht mehr allein unten links. */
+.sof-cols[data-n="5"]:has(.sof-col > ul > li:nth-child(6)){
+  grid-template-columns:repeat(4,minmax(0,1fr)); }
+.sof-cols[data-n="5"] .sof-col:has(> ul > li:nth-child(6)){
+  grid-row:2; grid-column:1 / -1; }
+.sof-cols[data-n="5"] .sof-col:has(> ul > li:nth-child(6)) > ul{
+  columns:3; column-gap:18px; }
+
+/* Lieber eine zweite Zeile als ein Eintrag, der in die Nachbarspalte
+   laeuft — bei "BACKUP FOR MICROSOFT 365" wird das sonst unlesbar. */
+.sof-cols[data-n="5"] .sof-lnk, .sof-cols[data-n="6"] .sof-lnk{ white-space:normal; }
+
+/* ---- Zeichen im Band, wo es keine einzelne Herstellermarke gibt ---- */
+.sof-mzeichen{ display:inline-flex; align-items:center; gap:9px; margin-right:16px; flex:0 0 auto; }
+.sof-mzeichen svg{ display:block; }
+.sof-mwort{ font-size:19px; font-weight:600; color:var(--sof-navy); letter-spacing:-.01em; white-space:nowrap; }
+
+/* ---- Angebotskachel ohne Produktbild ------------------------------
+   Die Hardware-Kachel traegt statt eines Preises zwei Saetze. Ohne
+   Bild steht die volle Kachelbreite zur Verfuegung; der Text bekommt
+   Blocksatz und etwas mehr Zeilenabstand, damit der Block ruhig wirkt. */
+.sof-feat:not(.sof-hasimg) .sof-fs{
+  text-align:justify; hyphens:auto; -webkit-hyphens:auto;
+  line-height:1.5; max-width:34em; }
