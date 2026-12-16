@@ -357,15 +357,57 @@ a.sof-mlogo:hover{ transform:translateY(-1px); opacity:.78; }
 /* Die breitere Angebotskarte nimmt den Spalten 84px. Damit fuenf
    Unterkategorien weiterhin in EINER Reihe stehen, ruecken sie enger
    zusammen — 38px Abstand waren fuer vier Spalten gedacht. */
-.sof-cols{ gap:8px 18px; }
+.sof-cols{ gap:14px 12px; }
 .sof-col{ min-width:125px; }
+
+/* (d) Raster statt Umbruch nach Textbreite — 16.12.2026
+   ---------------------------------------------------------------------
+   Flex brach die Spalten nach ihrer Textbreite um. Das ergab ungleiche
+   Reihen: bei sechs Spalten 4+2, bei fuenf 4+1 — und die einzelne Spalte
+   stand weit unten, weil die erste Reihe so hoch ist wie ihre laengste
+   Spalte (Office Standalone hat sechs Eintraege, die Nachbarn drei).
+
+   data-n aus dem Skript traegt die Spaltenzahl herein. Sechs Spalten
+   stehen jetzt als 3+3: oben Windows, Windows Server und SQL Server,
+   unten die drei CALs. Das ist nicht nur gleichmaessig, es trifft auch
+   die inhaltliche Trennung zwischen Produkten und Zugriffslizenzen.
+   Fuenf stehen nebeneinander in einer Reihe.
+
+   Gemessen bei 1280 px Breite (Laptop mit 150 % Skalierung):
+   Betriebssysteme 4+2 -> 3+3 bei 402 px, Office 4+1 bei 477 px -> eine
+   Reihe bei 398 px.
+
+   Die Ueberschriften duerfen umbrechen und werden getrennt. Das ist das
+   Sicherheitsnetz: Wird eine Spalte einmal zu schmal fuer ihren Text,
+   kostet das eine Zeile Hoehe statt eines Ueberlaufs. hyphens braucht
+   das lang-Attribut, das panelHTML() am Panel setzt. */
+.sof-cols[data-n="5"],
+.sof-cols[data-n="6"]{ display:grid; align-items:start; }
+.sof-cols[data-n="5"]{ grid-template-columns:repeat(5,minmax(0,1fr)); }
+.sof-cols[data-n="6"]{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+.sof-cols[data-n="5"] .sof-col,
+.sof-cols[data-n="6"] .sof-col{ min-width:0; }
+.sof-cols[data-n="5"] .sof-col h4,
+.sof-cols[data-n="6"] .sof-col h4{
+  white-space:normal; hyphens:auto; -webkit-hyphens:auto; overflow-wrap:break-word; }
+
+/* Spaltenueberschriften in Grossbuchstaben, wie die Hauptmenuezeile.
+   Ueber CSS, nicht im Text: so bleiben die Namen im Menuebaum lesbar,
+   und Griechisch verliert beim Grossschreiben korrekt seine Akzente —
+   dafuer sorgt das lang-Attribut am Panel. */
+.sof-col h4{ text-transform:uppercase; letter-spacing:.02em; }
 
 /* Office Einzelanwendungen standen zweispaltig und belegten rund 300px.
    Mit der breiteren Angebotskarte reichte der Platz dann nicht mehr fuer
    fuenf Unterkategorien in einer Reihe — Microsoft Project rutschte nach
    unten. Erst ab SIEBEN Eintraegen lohnt der Umbruch; bei sechs steht die
    Liste jetzt einspaltig und alle fuenf Spalten passen nebeneinander. */
-.sof-col:has(> ul > li:nth-child(6)):not(:has(> ul > li:nth-child(7))){
+/* ⚠ Die Mindestbreite gilt nur noch ausserhalb der Raster von Block (d).
+   Dort bestimmt das Raster die Spaltenbreite; ein min-width mit
+   !important sprengt es und holt den alten Umbruch zurueck. Die
+   Einspaltigkeit der Liste unten bleibt in beiden Faellen richtig. */
+.sof-cols:not([data-n="5"]):not([data-n="6"])
+  .sof-col:has(> ul > li:nth-child(6)):not(:has(> ul > li:nth-child(7))){
   min-width: 150px !important;
 }
 .sof-col:has(> ul > li:nth-child(6)):not(:has(> ul > li:nth-child(7))) > ul{
