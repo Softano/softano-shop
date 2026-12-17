@@ -258,7 +258,7 @@
      und rechts dem Partnerabzeichen. Die Logos liegen im Repo unter /logos.
      Reihenfolge entspricht TREE: 0 Betriebssysteme, 1 Office,
      2 Virtualisierung, 3 Infrastruktur (dort bewusst keine Leiste). */
-  var LOGOBASIS = "https://cdn.jsdelivr.net/gh/Softano/softano-shop@eea362d/logos/";
+  var LOGOBASIS = "https://cdn.jsdelivr.net/gh/Softano/softano-shop@ab7792e/logos/";
   /* *Sternchen* hebt eine Stelle hervor — siehe markenHTML. */
   var MSTEXT = {
     de:"*Neue und Pre-Owned Microsoft-Lizenzen* \u00b7 F\u00fcr Unternehmen und Privatkunden \u00b7 *Lieferung am selben Werktag*",
