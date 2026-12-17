@@ -388,10 +388,18 @@
      ["logo_veeam",20,"Veeam"],["logo_hpe_aruba",22,"HPE Aruba"]],
     /* Der dritte Eintrag ist der englische Name im Menuebaum und macht das
        Logo anklickbar. */
+    /* ⚠ Die Hoehen sind am 17.12.2026 neu gerechnet, diesmal ueber die
+       INHALTSFLAECHE statt ueber die Leinwand: die Logodateien tragen
+       unterschiedlich viel Rand (2 bis 15 px), und der zaehlte vorher mit.
+       Gemeinsame Zielflaeche 2.215 px², der Schnitt des bisherigen
+       Bestands -- die Reihe aendert sich dadurch kaum, sitzt aber genauer.
+       Lenovo und Fujitsu tragen seither bessere Logodateien von Stergios
+       (720x240 und 494x240 statt 326x120 und 236x120), exakt zugeschnitten;
+       ihre Hoehen sind darum angepasst. */
     [["logo_dell",       19, "Dell PowerEdge"],
      ["logo_hpe",        32, "HPE ProLiant"],
-     ["logo_lenovo",     30, "Lenovo ThinkSystem"],
-     ["logo_fujitsu",    35, "Fujitsu PRIMERGY"],
+     ["logo_lenovo",     27, "Lenovo ThinkSystem"],
+     ["logo_fujitsu",    33, "Fujitsu PRIMERGY"],
      ["logo_supermicro", 36, null]]
   ];
   function reiheHTML(idx){
