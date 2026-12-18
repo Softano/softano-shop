@@ -60,7 +60,11 @@
 
     gruppe.__sofOben = true;
     gruppe.classList.add("sof-kerndaten-oben");
-    galerie.parentNode.insertBefore(gruppe, galerie.nextSibling);
+    // ⚠ IN die Galerie, nicht dahinter: die Galerie ist float:left mit
+    // 747 px Breite. Dahinter gesetzt landete die Gruppe NEBEN dem Bild
+    // in den restlichen 373 px, wo die Sidebar steht. Innerhalb der
+    // Galerie steht sie unter dem Bild und nimmt dessen Breite.
+    galerie.appendChild(gruppe);
 
     var seite = galerie.closest(".product-details") || document.body;
     seite.classList.add("sof-hwseite");
