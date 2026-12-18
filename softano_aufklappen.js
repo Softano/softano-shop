@@ -9,69 +9,58 @@
  * Ein Kunde, der wissen will, welche Prozessoren passen oder wie viel
  * Speicher hineingeht, soll das sehen, ohne vorher klicken zu muessen --
  * bei einem Server, der nach Konfiguration verkauft wird, ist das die
- * Kaufentscheidung.
- *
- * Geoeffnet wird NUR der erste Abschnitt. Alle acht offen ergaeben eine
- * sehr lange Seite, auf der nichts mehr hervorsticht.
+ * Kaufentscheidung. Geoeffnet wird NUR der erste Abschnitt; alle acht
+ * offen ergaeben eine sehr lange Seite, auf der nichts hervorsticht.
  *
  * Eigene Datei und nicht in softano_datenblatt.js: jenes Skript kennt nur
- * 83 der 119 Hardware-Artikel (Lenovo und Fujitsu fehlen in seiner Liste),
- * das Aufklappen soll aber ueberall greifen.
+ * 83 der 119 Hardware-Artikel (Lenovo und Fujitsu fehlen in seiner Liste).
  *
- * ⚠ ZWEI ANLAEUFE WAREN NOETIG, beide am Zeitpunkt gescheitert:
- *   1. Eine Kennung aus Pfad und Kinderzahl -- sie blieb gleich, wenn
- *      Ecwid die Beschreibung neu rendert, und sperrte den zweiten
- *      Versuch aus.
- *   2. Ein MutationObserver allein -- er griff nicht; Ecwid baut die
- *      Produktseite in Schritten auf, und der Beobachter stand entweder
- *      zu frueh oder meldete nichts mehr.
- * Darum jetzt BEIDES: ein Taktgeber, der eine halbe Minute lang alle
- * 500 ms nachsieht, UND der Beobachter fuer spaetere Neuaufbauten. Der
- * Taktgeber hoert auf, sobald er einmal gegriffen hat.
+ * ⚠ DREI ANLAEUFE, und der Grund war jedes Mal derselbe: ECWID SCHLIESST
+ * DEN ABSCHNITT NACH DEM OEFFNEN WIEDER.
+ *   1. Kennung aus Pfad und Kinderzahl -- sperrte den zweiten Versuch aus.
+ *   2. MutationObserver allein -- Ecwid ersetzt das Element gar nicht,
+ *      es schliesst nur, also meldete der Beobachter nichts.
+ *   3. WeakSet der Elemente -- die Spur zeigte: ein Treffer, danach
+ *      "schon gesehen", und das Element trotzdem zu.
+ * Erst eine Messung mit eingebauter Spur hat das gezeigt. Von Hand
+ * geoeffnet blieb es offen -- aber nur, weil Ecwids Aufbau da laengst
+ * durch war. Wer zu spaet misst, misst das Falsche.
  *
- * ⚠ Gemerkt wird das ELEMENT (WeakSet), nicht die Adresse: ein neu
- * gerendertes Element kennt es nicht und oeffnet es, ein vom Kunden
- * zugeklapptes kennt es und laesst es zu.
+ * ⚠ Darum jetzt: eine halbe Minute lang ALLE 500 ms oeffnen, ohne
+ * aufzuhoeren. Aufgehoert wird nur, wenn der KUNDE selbst klickt -- dann
+ * ist sein Wille staerker als unsere Voreinstellung.
  */
 (function () {
   "use strict";
 
-  // Spur zum Nachsehen im Browser: window.__sofAuf
-  var spur = { geladen: Date.now(), start: 0, versuche: 0, treffer: 0, letzterGrund: "" };
-  try { window.__sofAuf = spur; } catch (e) {}
+  var DAUER = 30000;   // so lange halten wir dagegen
+  var TAKT = 500;
 
-  var gesehen = (typeof WeakSet === "function") ? new WeakSet() : null;
-
-  function auf() {
+  function versorgen() {
     var w = document.querySelector(".product-details__product-description");
-    if (!w) { spur.letzterGrund = "kein Wrapper"; return false; }
+    if (!w) return;
     var d = w.querySelector("details");
-    if (!d) { spur.letzterGrund = "kein details"; return false; }
-    if (gesehen) {
-      if (gesehen.has(d)) { spur.letzterGrund = "schon gesehen"; return false; }
-      gesehen.add(d);
+    if (!d) return;
+
+    // Hat der Kunde selbst geklickt? Dann nie wieder anfassen.
+    if (!d.__sofHorcht) {
+      d.__sofHorcht = true;
+      var s = d.querySelector("summary");
+      if (s) {
+        s.addEventListener("click", function () { d.__sofKunde = true; });
+      }
     }
+    if (d.__sofKunde) return;
     if (!d.open) d.open = true;
-    spur.treffer++;
-    spur.letzterGrund = "geoeffnet";
-    return true;
   }
 
   function start() {
-    spur.start = Date.now();
-    auf();
-
-    var versuche = 0;
+    versorgen();
+    var bis = Date.now() + DAUER;
     var takt = setInterval(function () {
-      versuche++;
-      spur.versuche = versuche;
-      if (auf() || versuche > 60) clearInterval(takt);   // 60 x 500 ms = 30 s
-    }, 500);
-
-    if (typeof MutationObserver === "function" && document.body) {
-      new MutationObserver(function () { auf(); })
-        .observe(document.body, { childList: true, subtree: true });
-    }
+      versorgen();
+      if (Date.now() > bis) clearInterval(takt);
+    }, TAKT);
   }
 
   if (document.readyState === "loading") {
