@@ -92,9 +92,103 @@
   function versorgen() {
     abschnittOffen();
     kerndatenHoch();
+    konfiguratorNachHinten();
+    sprungleiste();
   }
 
-  function start() {
+  /* -------------------------------------------------- Sprungleiste
+ * Die Seite ist auch nach dem Verschlanken ueber 6.000 px hoch. Mit der
+ * Beschreibung vor dem Konfigurator laege der bei rund 5.400 px -- zu weit
+ * zum Scrollen. Die Leiste klebt unter dem Kopf und bringt jeden Abschnitt
+ * und den Konfigurator in einen Klick.
+ *
+ * Die Eintraege kommen aus den Abschnitten selbst, nicht aus einer Liste im
+ * Skript: so stimmen sie in allen drei Sprachen, ohne dass hier etwas
+ * uebersetzt werden muss. Nur das Wort fuer den Konfigurator steht hier.
+ */
+var KONFIG_WORT = { de: "Konfigurieren", en: "Configure", el: "\u0394\u03b9\u03b1\u03bc\u03cc\u03c1\u03c6\u03c9\u03c3\u03b7" };
+
+function sprache() {
+  var hw = document.querySelector(".sof-hw");
+  var l = (hw && hw.getAttribute("lang")) || document.documentElement.lang || "de";
+  return KONFIG_WORT[l.slice(0, 2).toLowerCase()] ? l.slice(0, 2).toLowerCase() : "de";
+}
+
+function zuKlappen(ziel) {
+  // Abschnitt aufklappen, bevor dorthin gesprungen wird -- sonst landet man
+  // auf einer zugeklappten Zeile und sieht nicht, warum.
+  var d = ziel.tagName === "DETAILS" ? ziel : ziel.closest("details");
+  if (d && !d.open) d.open = true;
+}
+
+function hinspringen(ziel) {
+  zuKlappen(ziel);
+  var leiste = document.querySelector(".sof-sprung");
+  var hoch = (leiste ? leiste.getBoundingClientRect().height : 0) + 14;
+  var y = ziel.getBoundingClientRect().top + window.scrollY - hoch;
+  window.scrollTo({ top: y < 0 ? 0 : y, behavior: "smooth" });
+}
+
+function sprungleiste() {
+  var seite = document.querySelector(".sof-hwseite");
+  if (!seite || document.querySelector(".sof-sprung")) return;
+  var besch = document.querySelector(".product-details__description");
+  var w = document.querySelector(".product-details__product-description");
+  if (!besch || !w) return;
+  var abschnitte = [].slice.call(w.querySelectorAll("details"));
+  if (!abschnitte.length) return;
+
+  var leiste = document.createElement("nav");
+  leiste.className = "sof-sprung";
+  var innen = document.createElement("div");
+  innen.className = "sof-sprung-innen";
+  leiste.appendChild(innen);
+
+  abschnitte.forEach(function (d) {
+    var s = d.querySelector("summary");
+    if (!s) return;
+    var t = (s.textContent || "").replace(/\s+/g, " ").trim();
+    if (!t) return;
+    var a = document.createElement("button");
+    a.type = "button";
+    a.className = "sof-sprung-knopf";
+    a.textContent = t;
+    a.addEventListener("click", function () { hinspringen(d); });
+    innen.appendChild(a);
+  });
+
+  var kf = document.querySelector(".sof-kf");
+  if (kf) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "sof-sprung-knopf sof-sprung-tat";
+    b.textContent = KONFIG_WORT[sprache()];
+    b.addEventListener("click", function () { hinspringen(kf); });
+    innen.appendChild(b);
+  }
+  besch.parentElement.insertBefore(leiste, besch);
+}
+
+/* --------------------------------------- Konfigurator hinter die Beschreibung
+ * Der Konfigurator fragt nach CPU, Speicher und Platten -- was dabei moeglich
+ * ist, steht in der Beschreibung. Also erst lesen, dann konfigurieren.
+ * Erreichbar bleibt er ueber die Sprungleiste und den Knopf oben rechts.
+ */
+function konfiguratorNachHinten() {
+  var kf = document.querySelector(".sof-kf");
+  var besch = document.querySelector(".product-details__description");
+  if (!kf || !besch || kf.__sofHinten) return;
+  if (kf.parentElement !== besch.parentElement) return;
+  // schon hinten? dann nichts tun
+  if (kf.compareDocumentPosition(besch) & Node.DOCUMENT_POSITION_PRECEDING) {
+    kf.__sofHinten = true;
+    return;
+  }
+  kf.__sofHinten = true;
+  besch.parentElement.insertBefore(kf, besch.nextSibling);
+}
+
+function start() {
     versorgen();
     var bis = Date.now() + DAUER;
     var takt = setInterval(function () {
