@@ -110,6 +110,47 @@
  */
 var KONFIG_WORT = { de: "Konfigurieren", en: "Configure", el: "\u0394\u03b9\u03b1\u03bc\u03cc\u03c1\u03c6\u03c9\u03c3\u03b7" };
 
+/* Kurznamen fuer die Leiste.
+ * Die vollen Ueberschriften brauchen zusammen rund 1.380 px -- bei 1.120 px
+ * Inhaltsbreite laufen 265 px ueber den Rand, und ausgerechnet
+ * "Konfigurieren" stand ganz rechts ausserhalb. Allein
+ * "Was Sie bei der Auswahl beachten sollten" misst 200 px.
+ * Die Ueberschriften in der Beschreibung bleiben lang -- nur die Leiste
+ * kuerzt. Alle acht sind in allen 119 Artikeln wortgleich, deshalb genuegt
+ * eine feste Tabelle; eine unbekannte Ueberschrift behaelt ihren vollen Namen.
+ */
+var KURZ = {
+  de: { "Technische Daten": "Technische Daten",
+        "\u00dcberblick": "\u00dcberblick",
+        "Zustand und Herkunft": "Zustand",
+        "Was Sie bei der Auswahl beachten sollten": "Auswahl",
+        "Garantie nach Ihrer Wahl": "Garantie",
+        "Was erhalten Sie?": "Lieferumfang",
+        "Versand und Lieferzeit": "Versand",
+        "Ihre Softano-Vorteile": "Vorteile" },
+  en: { "Technical specifications": "Specifications",
+        "Overview": "Overview",
+        "Condition and origin": "Condition",
+        "What to consider when choosing": "Choosing",
+        "Warranty of your choice": "Warranty",
+        "What you receive": "What's included",
+        "Shipping and delivery": "Shipping",
+        "Your Softano advantages": "Advantages" },
+  el: { "\u03a4\u03b5\u03c7\u03bd\u03b9\u03ba\u03ac \u03c7\u03b1\u03c1\u03b1\u03ba\u03c4\u03b7\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03ac": "\u03a7\u03b1\u03c1\u03b1\u03ba\u03c4\u03b7\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03ac",
+        "\u0395\u03c0\u03b9\u03c3\u03ba\u03cc\u03c0\u03b7\u03c3\u03b7": "\u0395\u03c0\u03b9\u03c3\u03ba\u03cc\u03c0\u03b7\u03c3\u03b7",
+        "\u039a\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 \u03ba\u03b1\u03b9 \u03c0\u03c1\u03bf\u03ad\u03bb\u03b5\u03c5\u03c3\u03b7": "\u039a\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7",
+        "\u03a4\u03b9 \u03bd\u03b1 \u03c0\u03c1\u03bf\u03c3\u03ad\u03be\u03b5\u03c4\u03b5 \u03ba\u03b1\u03c4\u03ac \u03c4\u03b7\u03bd \u03b5\u03c0\u03b9\u03bb\u03bf\u03b3\u03ae": "\u0395\u03c0\u03b9\u03bb\u03bf\u03b3\u03ae",
+        "\u0395\u03b3\u03b3\u03cd\u03b7\u03c3\u03b7 \u03ba\u03b1\u03c4\u2019 \u03b5\u03c0\u03b9\u03bb\u03bf\u03b3\u03ae\u03bd \u03c3\u03b1\u03c2": "\u0395\u03b3\u03b3\u03cd\u03b7\u03c3\u03b7",
+        "\u03a4\u03b9 \u03bb\u03b1\u03bc\u03b2\u03ac\u03bd\u03b5\u03c4\u03b5": "\u03a0\u03b5\u03c1\u03b9\u03b5\u03c7\u03cc\u03bc\u03b5\u03bd\u03bf",
+        "\u0391\u03c0\u03bf\u03c3\u03c4\u03bf\u03bb\u03ae \u03ba\u03b1\u03b9 \u03c0\u03b1\u03c1\u03ac\u03b4\u03bf\u03c3\u03b7": "\u0391\u03c0\u03bf\u03c3\u03c4\u03bf\u03bb\u03ae",
+        "\u03a4\u03b1 \u03c0\u03bb\u03b5\u03bf\u03bd\u03b5\u03ba\u03c4\u03ae\u03bc\u03b1\u03c4\u03b1 \u03c4\u03b7\u03c2 Softano": "\u03a0\u03bb\u03b5\u03bf\u03bd\u03b5\u03ba\u03c4\u03ae\u03bc\u03b1\u03c4\u03b1" }
+};
+
+function kurzname(voll) {
+  var tab = KURZ[sprache()] || KURZ.de;
+  return tab[voll] || voll;
+}
+
 function sprache() {
   var hw = document.querySelector(".sof-hw");
   var l = (hw && hw.getAttribute("lang")) || document.documentElement.lang || "de";
@@ -191,7 +232,8 @@ function sprungleiste() {
     var a = document.createElement("button");
     a.type = "button";
     a.className = "sof-sprung-knopf";
-    a.textContent = t;
+    a.textContent = kurzname(t);
+    a.title = t;                       // voller Name beim Darueberfahren
     a.addEventListener("click", function () { hinspringen(d); });
     innen.appendChild(a);
   });
@@ -218,7 +260,7 @@ function konfigKnopf() {
   var b = document.createElement("button");
   b.type = "button";
   b.className = "sof-sprung-knopf sof-sprung-tat";
-  b.textContent = KONFIG_WORT[sprache()];
+  b.textContent = KONFIG_WORT[sprache()] + " \u2192";
   b.addEventListener("click", function () { hinspringen(document.querySelector(".sof-kf")); });
   leiste.appendChild(b);   // neben den scrollenden Teil, nicht hinein
 }
