@@ -19,24 +19,33 @@
  * 83 der 119 Hardware-Artikel (Lenovo und Fujitsu fehlen in seiner Liste),
  * das Aufklappen soll aber ueberall greifen.
  *
- * ⚠ Nur EINMAL je Seitenaufruf. Wer den Abschnitt von Hand zuklappt, soll
- * ihn zu behalten -- ein Beobachter, der immer wieder oeffnet, waere eine
- * Falle statt einer Hilfe.
+ * ⚠ Jedes Element nur EINMAL anfassen. Wer den Abschnitt von Hand
+ * zuklappt, soll ihn zu behalten -- ein Beobachter, der immer wieder
+ * oeffnet, waere eine Falle statt einer Hilfe.
+ *
+ * ⚠ Gemerkt wird das ELEMENT, nicht die Adresse. Erster Versuch war eine
+ * Kennung aus Pfad und Kinderzahl: die griff nicht, weil Ecwid die
+ * Beschreibung nach dem ersten Oeffnen noch einmal neu rendert. Die
+ * Kennung blieb dabei gleich, das <details> war aber ein neues, wieder
+ * geschlossenes Element -- und wurde darum uebersprungen. Ein WeakSet der
+ * Elemente trifft beide Faelle: ein neu gerendertes Element kennt es
+ * nicht und oeffnet es, ein vom Kunden zugeklapptes kennt es und laesst
+ * es zu.
  */
 (function () {
   "use strict";
 
-  var getan = {};
+  var gesehen = (typeof WeakSet === "function") ? new WeakSet() : null;
 
   function auf() {
     var w = document.querySelector(".product-details__product-description");
     if (!w) return;
     var d = w.querySelector("details");
     if (!d) return;
-    // je Produktseite nur ein Mal
-    var kennung = (location.pathname || "") + "#" + w.children.length;
-    if (getan[kennung]) return;
-    getan[kennung] = true;
+    if (gesehen) {
+      if (gesehen.has(d)) return;
+      gesehen.add(d);
+    }
     if (!d.open) d.open = true;
   }
 
