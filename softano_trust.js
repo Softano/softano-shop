@@ -93,6 +93,29 @@
   /* Ansprechpartner auf der Produktseite. Bewusst ohne Durchwahl und
      ohne Nachnamen — Gesicht und Vorname schaffen Vertrauen, den Rest
      klaert das Gespraech. */
+  /* ---- Unterlagen-Kasten neben dem Ansprechpartner (18.12.2026) -------
+     Der Knopf "Beratung anfragen" ist weg: Er fuehrte auf dieselbe
+     Anfragestrecke wie "Anfrage senden" oben rechts -- zwei Knoepfe, ein
+     Ziel, und keiner davon war der Konfigurator. Stattdessen steht rechts
+     ein Kasten mit dem, was der Kunde vor der Anfrage nachlesen will.
+     Nebenbei fuellt er die 560 px, die rechts leer standen.
+     Das Datenblatt traegt softano_datenblatt.js nach -- es weiss, ob es
+     fuer dieses Modell eines gibt (36 von 119 haben keines). */
+  var DOKU = {
+    de: { auge: "Unterlagen und Hilfe",
+          klassen: "Zustandsklassen erkl\u00e4rt",   klassen_zu: "/de/condition-grades",
+          garantie: "Garantiebedingungen",          garantie_zu: "/de/pages/terms",
+          mail: "support@softano.eu" },
+    en: { auge: "Documents and help",
+          klassen: "Condition grades explained",    klassen_zu: "/condition-grades",
+          garantie: "Warranty terms",               garantie_zu: "/pages/terms",
+          mail: "support@softano.eu" },
+    el: { auge: "\u0388\u03b3\u03b3\u03c1\u03b1\u03c6\u03b1 \u03ba\u03b1\u03b9 \u03b2\u03bf\u03ae\u03b8\u03b5\u03b9\u03b1",
+          klassen: "\u039f\u03b9 \u03ba\u03b1\u03c4\u03b7\u03b3\u03bf\u03c1\u03af\u03b5\u03c2 \u03ba\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7\u03c2", klassen_zu: "/el/condition-grades",
+          garantie: "\u038c\u03c1\u03bf\u03b9 \u03b5\u03b3\u03b3\u03cd\u03b7\u03c3\u03b7\u03c2",            garantie_zu: "/el/pages/terms",
+          mail: "support@softano.eu" }
+  };
+
   var BERATER = {
     de: { auge: "Ihr Ansprechpartner",
           zeile: "Persönliche Beratung auf Deutsch",
@@ -354,9 +377,28 @@
                   vergeblich an. */
                '<span class="sof-b-zeit">' + esc(tel.zeit) + "</span>" +
              "</div>" +
-             '<a class="sof-b-knopf" href="' + (B2B[lang()] || B2B.en) + '">' +
-               esc(x.knopf) + "</a>" +
-           "</div>";
+           "</div>";   /* kein Knopf mehr -- siehe Kommentar bei DOKU */
+  }
+
+  function dokuKarte() {
+    var x = DOKU[lang()] || DOKU.en;
+    function zeile(klasse, ziel, text, symbol) {
+      return '<a class="sof-d-z ' + klasse + '" href="' + ziel + '">' +
+             symbol + '<span>' + esc(text) + '</span></a>';
+    }
+    var blatt = '<svg viewBox="0 0 24 24" fill="none" stroke="#23B8A6" stroke-width="1.7" ' +
+      'aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>' +
+      '<path d="M14 2v6h6"/></svg>';
+    var brief = '<svg viewBox="0 0 24 24" fill="none" stroke="#23B8A6" stroke-width="1.7" ' +
+      'aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/>' +
+      '<path d="m3 7 9 6 9-6"/></svg>';
+    return '<div class="sof-d-auge">' + esc(x.auge) + "</div>" +
+           /* Platz fuer das Datenblatt -- softano_datenblatt.js fuellt ihn,
+              wenn es fuer dieses Modell eines gibt. Bleibt sonst leer. */
+           '<div class="sof-d-dbplatz"></div>' +
+           zeile("", x.klassen_zu, x.klassen, blatt) +
+           zeile("", x.garantie_zu, x.garantie, blatt) +
+           zeile("sof-d-mail", "mailto:" + x.mail, x.mail, brief);
   }
 
   function berater() {
@@ -367,13 +409,20 @@
     var beschr = document.querySelector(".product-details__description");
     var ziel = beschr && beschr.parentNode ? beschr.parentNode : null;
     if (!ziel) return;
-    if (ziel.querySelector(".sof-b-card")) return;
+    if (ziel.querySelector(".sof-b-reihe")) return;
 
     var leute = zustaendig();
+    var reihe = document.createElement("div");
+    reihe.className = "sof-b-reihe";
     var card = document.createElement("div");
     card.className = "sof-b-card";
     card.innerHTML = beraterKarte(leute[0]);
-    ziel.insertBefore(card, beschr);
+    var doku = document.createElement("div");
+    doku.className = "sof-d-card";
+    doku.innerHTML = dokuKarte();
+    reihe.appendChild(card);
+    reihe.appendChild(doku);
+    ziel.insertBefore(reihe, beschr);
 
     /* Wechsel nur, wenn es wirklich mehrere gibt. Ein einzelner
        Ansprechpartner, der sich selbst ersetzt, waere sinnlose Unruhe. */

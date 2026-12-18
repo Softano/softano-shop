@@ -138,7 +138,7 @@
     document.head.appendChild(s);
   }
 
-  function einbauen() {
+  function einbauen(geduld) {
     /* Solange der Commit der Datenblatt-Ablage nicht eingesetzt ist, zeigen
        alle Verweise ins Leere. Dann lieber gar keinen Verweis als einen
        kaputten: ein toter Knopf auf einer Produktseite kostet Vertrauen. */
@@ -150,8 +150,19 @@
     if (!modell) return false;                       // kein Blatt, kein Verweis
     if (document.querySelector(".sof-db")) return true;
 
-    var anker = document.querySelector(".sof-anf");
-    if (!anker) return false;                        // Anfrage-Kasten noch nicht da
+    /* Seit 18.12.: Der Verweis gehoert in den Unterlagen-Kasten neben dem
+       Ansprechpartner, nicht mehr unter den Anfrage-Knopf -- dort klebte er
+       ohne Abstand daran. Den Platz legt softano_trust.js an; der laeuft
+       nicht immer vorher, deshalb wartet anstossen() unten darauf.
+       Gibt es den Platz nicht (andere Seitenart), bleibt es beim alten Ort. */
+    var platz = document.querySelector(".sof-d-dbplatz");
+    /* ⚠ Ohne den Platz NICHT am alten Ort einhaengen und Erfolg melden --
+       dann versucht es der Taktgeber nie wieder, und der Verweis bleibt
+       unter dem Anfrage-Knopf kleben. Genau das ist am 18.12. im Test
+       passiert. Nur der letzte Versuch (geduld === false) darf ausweichen. */
+    if (!platz && geduld) return false;
+    var anker = platz || document.querySelector(".sof-anf");
+    if (!anker) return false;                        // noch nichts da
 
     stil();
     var kasten = document.createElement("div");
@@ -167,12 +178,27 @@
       '<path d="M9 1v4.5h4.5"/></svg>';
     a.appendChild(document.createTextNode(W[lang()] || W.en));
     kasten.appendChild(a);
-    anker.parentNode.insertBefore(kasten, anker.nextSibling);
+    if (platz) {
+      kasten.className = "sof-db sof-db--doku";
+      platz.appendChild(kasten);
+    } else {
+      anker.parentNode.insertBefore(kasten, anker.nextSibling);
+    }
     return true;
   }
 
   function anstossen() {
-    einbauen();
+    /* Der Unterlagen-Kasten entsteht erst, wenn Ecwid die Produktseite
+       aufgebaut hat. Ein einmaliger Versuch verpasst ihn -- am 29.11.
+       wurden bis zu 22 Sekunden gemessen. Solange wird geduldig auf den
+       Platz gewartet; erst danach weicht der Verweis auf seinen alten
+       Ort unter dem Anfrage-Knopf aus, damit er nicht ganz fehlt. */
+    if (einbauen(true)) return;
+    var bis = Date.now() + 30000;
+    var takt = setInterval(function () {
+      if (einbauen(true)) { clearInterval(takt); return; }
+      if (Date.now() > bis) { clearInterval(takt); einbauen(false); }
+    }, 500);
   }
 
   if (document.readyState === "loading") {
