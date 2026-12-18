@@ -238,7 +238,18 @@ function sprungleiste() {
     innen.appendChild(a);
   });
 
-  besch.parentElement.insertBefore(leiste, besch);
+  /* Hinter den Titelblock, nicht davor: Vor der Beschreibung klebte die
+   * Leiste unmittelbar ueber "DELL POWEREDGE / R320" -- 22 px Abstand.
+   * Jetzt steht erst der Titel mit Band, dann die Leiste. Beim Scrollen
+   * rastet sie trotzdem oben ein, der Titel wandert darunter weg.
+   */
+  var kopf = document.querySelector(".sof-hw");
+  var band = kopf ? kopf.firstElementChild : null;   // Titelblock mit Zustandsband
+  if (band && band.parentElement) {
+    band.parentElement.insertBefore(leiste, band.nextSibling);
+  } else {
+    besch.parentElement.insertBefore(leiste, besch);
+  }
   konfigKnopf();
 }
 
