@@ -119,15 +119,73 @@
           mail: "support@softano.eu" }
   };
 
+  /* ---- Unterlagen-Kasten bei Software (18.12.2026) --------------------
+     Zustandsklassen und Garantie gibt es bei Lizenzen nicht. Stattdessen:
+     die Lizenzbedingungen des Herstellers, unsere AGB und die Mail.
+     Der Hersteller wird an der Brotkrumenleiste erkannt; alles, was
+     keiner der anderen ist, ist Microsoft. Alle Adressen am 18.12.2026
+     abgerufen und geprueft. Eigene Sprachfassungen nur, wo der Hersteller
+     sie wirklich hat (Acronis deutsch); sonst die englische Seite.
+     HPE: die allgemeine HPE-Softwarelizenzseite -- Aruba Central wird
+     dort nicht eigens genannt, eine eigene Seite dafuer gibt es nicht. */
+  var DOKU_SW = {
+    de: { lizenz: "Lizenz- und Lieferbedingungen", lizenz_zu: "/de/products/pages/terms",
+          herst: "{h}-Lizenzbedingungen" },
+    en: { lizenz: "License and delivery terms",    lizenz_zu: "/products/pages/terms",
+          herst: "{h} license terms" },
+    el: { lizenz: "\u038c\u03c1\u03bf\u03b9 \u03b1\u03b4\u03b5\u03b9\u03ce\u03bd \u03ba\u03b1\u03b9 \u03c0\u03b1\u03c1\u03ac\u03b4\u03bf\u03c3\u03b7\u03c2", lizenz_zu: "/el/products/pages/terms",
+          herst: "\u038c\u03c1\u03bf\u03b9 \u03b1\u03b4\u03b5\u03b9\u03bf\u03b4\u03cc\u03c4\u03b7\u03c3\u03b7\u03c2 {h}" }
+  };
+  var HERSTELLER = [
+    { re: /proxmox[\s\S]*backup\s*server/i, name: "Proxmox",
+      zu: "https://www.proxmox.com/en/downloads/proxmox-backup-server/agreements" },
+    { re: /proxmox[\s\S]*mail\s*gateway/i,  name: "Proxmox",
+      zu: "https://www.proxmox.com/en/downloads/proxmox-mail-gateway/agreements" },
+    { re: /proxmox/i,                        name: "Proxmox",
+      zu: "https://www.proxmox.com/en/downloads/proxmox-virtual-environment/agreements" },
+    { re: /acronis/i, name: "Acronis",
+      zu: "https://www.acronis.com/en/support/eula/",
+      zu_de: "https://www.acronis.com/de/support/eula/" },
+    { re: /veeam/i,   name: "Veeam",
+      zu: "https://www.veeam.com/legal/eula.html" },
+    { re: /vmware|broadcom/i, name: "VMware",
+      zu: "https://www.broadcom.com/company/legal/licensing" },
+    { re: /aruba/i,   name: "HPE",
+      zu: "https://www.hpe.com/us/en/software/licensing.html" }
+  ];
+  var MICROSOFT = { name: "Microsoft",
+      zu: "https://www.microsoft.com/licensing/terms/" };
+
+  /* Hardware erkennt der Kasten am Hinweiskasten in der Beschreibung --
+     den haben alle 119 Hardware-Artikel und kein Softwareartikel. Die
+     Brotkrumenleiste allein reicht nicht: Steht sie beim ersten Aufbau
+     noch nicht, haette eine Hardwareseite den Software-Kasten bekommen. */
+  function istHardwareSeite() {
+    if (document.querySelector(".product-details__description .sof-hinweis")) return true;
+    var art = sortiment();
+    return art === "hardware" || art === "system";
+  }
+
+  function hersteller() {
+    var b = document.querySelector(".ec-breadcrumbs");
+    var txt = b ? b.textContent : "";
+    for (var i = 0; i < HERSTELLER.length; i++) {
+      if (HERSTELLER[i].re.test(txt)) return HERSTELLER[i];
+    }
+    return MICROSOFT;
+  }
+
+  /* Die Zeile nennt alle drei Sprachen, beginnend mit der gewaehlten --
+     Stergios' Vorgabe vom 18.12.2026. */
   var BERATER = {
     de: { auge: "Ihr Ansprechpartner",
-          zeile: "Persönliche Beratung auf Deutsch",
+          zeile: "Beratung auf Deutsch, Englisch und Griechisch",
           knopf: "Beratung anfragen" },
     en: { auge: "Your contact",
-          zeile: "Personal advice in English",
+          zeile: "Advice in English, German and Greek",
           knopf: "Request advice" },
     el: { auge: "Ο σύμβουλός σας",
-          zeile: "Προσωπική υποστήριξη στα ελληνικά",
+          zeile: "Συμβουλευτική στα ελληνικά, γερμανικά και αγγλικά",
           knopf: "Ζητήστε συμβουλή" }
   };
 
@@ -395,6 +453,16 @@
     var brief = '<svg viewBox="0 0 24 24" fill="none" stroke="#23B8A6" stroke-width="1.7" ' +
       'aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/>' +
       '<path d="m3 7 9 6 9-6"/></svg>';
+    if (!istHardwareSeite()) {
+      var s = DOKU_SW[lang()] || DOKU_SW.en;
+      var h = hersteller();
+      var hzu = (lang() === "de" && h.zu_de) ? h.zu_de : h.zu;
+      return '<div class="sof-d-auge">' + esc(x.auge) + "</div>" +
+             '<a class="sof-d-z" href="' + hzu + '" target="_blank" rel="noopener">' +
+               blatt + '<span>' + esc(s.herst.replace("{h}", h.name)) + '</span></a>' +
+             zeile("", s.lizenz_zu, s.lizenz, blatt) +
+             zeile("sof-d-mail", "mailto:" + x.mail, x.mail, brief);
+    }
     return '<div class="sof-d-auge">' + esc(x.auge) + "</div>" +
            /* Platz fuer das Datenblatt -- softano_datenblatt.js fuellt ihn,
               wenn es fuer dieses Modell eines gibt. Bleibt sonst leer. */
@@ -413,10 +481,20 @@
     var ziel = beschr && beschr.parentNode ? beschr.parentNode : null;
     if (!ziel) return;
     if (ziel.querySelector(".sof-b-reihe")) return;
+    /* Bei Software haengt der Herstellerlink an der Brotkrumenleiste:
+       erst bauen, wenn sie steht (scan() laeuft danach erneut). */
+    if (!istHardwareSeite() && !document.querySelector(".ec-breadcrumbs")) return;
 
     var leute = zustaendig();
     var reihe = document.createElement("div");
     reihe.className = "sof-b-reihe";
+    /* Abstand zum Titel darunter (18.12.2026): Die Beschreibung hat
+       margin-top:-60px aus dem Shop-CSS und rutschte dadurch unter den
+       Kasten -- der Titel klebte direkt an dessen Unterkante. Ecwids
+       Ueberschrift "Produktbeschreibung" lag bisher verdeckt hinter dem
+       Kasten; mit dem Abstand wuerde sie sichtbar. Sie bleibt aus --
+       siehe ueberschriftAus(). */
+    reihe.style.setProperty("margin-bottom", "92px", "important");
     var card = document.createElement("div");
     card.className = "sof-b-card";
     card.innerHTML = beraterKarte(leute[0]);
@@ -426,6 +504,7 @@
     reihe.appendChild(card);
     reihe.appendChild(doku);
     ziel.insertBefore(reihe, beschr);
+    ueberschriftAus();
 
     /* Wechsel nur, wenn es wirklich mehrere gibt. Ein einzelner
        Ansprechpartner, der sich selbst ersetzt, waere sinnlose Unruhe. */
@@ -446,8 +525,21 @@
     }
   }
 
+  /* Ecwid baut die Beschreibung bei Seitenwechseln neu auf, deshalb bei
+     jedem scan() erneut -- nur eine Stilangabe, kein Umbau. */
+  function ueberschriftAus() {
+    var h = document.querySelectorAll(
+      ".product-details__description > .product-details__general-info > .product-details-module__title");
+    for (var i = 0; i < h.length; i++) {
+      if (h[i].style.getPropertyValue("display") !== "none") {
+        h[i].style.setProperty("display", "none", "important");
+      }
+    }
+  }
+
   function scan() {
     if (isBlockedPage()) return;
+    if (document.querySelector(".sof-b-reihe")) ueberschriftAus();
     kasten();
     leiste();
     berater();
