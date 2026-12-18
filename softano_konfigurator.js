@@ -1357,6 +1357,12 @@
 
   /* Wohin gehoert der Konfigurator?
    *
+   * ⚠ Die Funktion heisst ankerWahl und NICHT anker: in auf() gibt es schon
+   * eine Variable "anker" (der Anfrage-Knopf). Eine gleichnamige Funktion
+   * wird dort von ihr ueberdeckt, der Aufruf wirft TypeError, das Skript
+   * bricht ab -- und die Produktseite leitet nach vier Sekunden zur
+   * Anfragestrecke weiter. Am 18.12. live passiert und zurueckgenommen.
+   *
    * Frueher: direkt hinter die Vertrauenskarte, also VOR die Beschreibung --
    * damit er beim Knopf steht, der ihn geoeffnet hat.
    *
@@ -1370,7 +1376,7 @@
    * softano_produktseite.js nur dort. Gibt es sie nicht (Softwareartikel,
    * Skript noch nicht geladen), bleibt es beim alten Anker.
    */
-  function anker() {
+  function ankerWahl() {
     var besch = document.querySelector(".product-details__description");
     if (besch && besch.parentElement && document.querySelector(".sof-sprung")) {
       return besch;
@@ -1382,7 +1388,7 @@
   function ordnen() {
     var wurzel = K._wurzel();
     if (!wurzel) return;
-    var a = anker();
+    var a = ankerWahl();
     if (!a) return;
     /* Schon an der richtigen Stelle? Dann nichts tun - ein unnoetiges
        Verschieben wuerde bei jedem Beobachtertakt das Formular neu
@@ -1401,7 +1407,7 @@
       if (!anker) return;
       /* Denselben Anker nehmen wie ordnen(), sonst springt der Konfigurator
          beim ersten Beobachtertakt von der einen Stelle zur anderen. */
-      var karte = anker();
+      var karte = ankerWahl();
       if (karte && karte.parentElement) {
         karte.parentElement.insertBefore(wurzel, karte.nextSibling);
         K._wurzel(wurzel);
