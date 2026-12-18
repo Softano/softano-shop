@@ -1,0 +1,228 @@
+# -*- coding: utf-8 -*-
+"""Hardware-Bilder: freistellen, Glow, Wasserzeichen -- dritte Fassung.
+
+Entstanden am 16.12.2026 abends, nachdem Stergios an der zweiten Fassung drei
+Fehler fand: der Glow lag nicht rundherum an, die Freistellung liess Fetzen
+stehen, und die Schaechte-Zeichnung behielt ihren alten runden Schein, waehrend
+der Glow sich um die Bildunterschrift legte.
+
+Die Fehler und ihre Ursachen:
+
+1. GLOW NICHT RUNDHERUM. Nicht der Glow war schuld, sondern die Maske: Beim
+   R740xd reichte sie bis zum linken Bildrand (x=0 statt x=63), weil die
+   konvexe Huelle Reste des alten Scheins wieder einfing. Wo die Maske am
+   Fetzen klebt, kann kein Glow entstehen.
+   -> Die Farbmaske darf nur noch Loecher DIREKT AM Geraet fuellen
+      (Dilatation 22), nicht irgendwo in der Huelle.
+
+2. FETZEN. Duenne Fortsaetze aus der Kantenerkennung.
+   -> ohne_fetzen(): Oeffnen findet den Kern, Dilatieren stellt die Form
+      wieder her, der Schnitt mit der Urmaske haelt die Kanten scharf.
+
+3. SCHEINRESTE. Blasse Reste des alten Scheins fielen durch alle Raster.
+   -> scheinrest_weg(): rechnet die Kurve 'Tuerkis #23B8A6 auf Weiss' zurueck
+      und trifft sie bei jeder Deckkraft.
+
+4. ZEICHNUNG. Alter Schein blieb, Glow lag auf der Unterschrift.
+   -> Bei Zeichnungen wird der Schein entfernt, und der Glow umfasst NUR das
+      Gehaeuse; die Unterschrift kommt unberuehrt wieder darueber.
+"""
+from PIL import Image, ImageDraw, ImageFont
+import numpy as np, cv2
+from scipy.ndimage import binary_fill_holes
+
+FONT = '/usr/share/fonts/truetype/google-fonts/ofl/roboto/Roboto[wdth,wght].ttf'
+TUERKIS = (35, 184, 166)
+GLOW = dict(dicke=26, staerke=0.55, blur=22)
+WZ_DECK, WZ_ANTEIL, WZ_HOEHE = 140, 0.80, 0.34
+
+
+def schrift(groesse, schnitt='Bold'):
+    f = ImageFont.truetype(FONT, groesse)
+    f.set_variation_by_name(schnitt)          # sonst nimmt PIL den duennsten
+    return f
+
+
+def groesste(maske):
+    u = maske.astype(np.uint8)
+    n, mark, stat, _ = cv2.connectedComponentsWithStats(u, 8)
+    if n <= 1:
+        return maske.astype(bool)
+    return mark == 1 + int(np.argmax(stat[1:, cv2.CC_STAT_AREA]))
+
+
+def freistellen(pfad, toleranz=22):
+    bgr = cv2.imread(pfad, cv2.IMREAD_COLOR)
+    if bgr is None:
+        raise IOError('nicht lesbar: ' + pfad)
+    h, w = bgr.shape[:2]
+    maske = np.zeros((h + 2, w + 2), np.uint8)
+    t = (toleranz,) * 3
+    for p in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+        if maske[p[1] + 1, p[0] + 1] == 0:
+            cv2.floodFill(bgr.copy(), maske, p, 0, t, t,
+                          4 | cv2.FLOODFILL_MASK_ONLY
+                          | cv2.FLOODFILL_FIXED_RANGE | (255 << 8))
+    hg = maske[1:-1, 1:-1] > 0
+    return cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB), ~hg
+
+
+def kanten_maske(pfad, c1=10, c2=35, dil=5):
+    """10/35: bei 20/60 fehlte dem HPE DL365 ein Stueck Deckel, bei 6/20
+    kommen Artefakte herein."""
+    bgr = cv2.imread(pfad, cv2.IMREAD_COLOR)
+    h, w = bgr.shape[:2]
+    grau = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+    k = cv2.dilate(cv2.Canny(cv2.GaussianBlur(grau, (3, 3), 0), c1, c2),
+                   np.ones((dil, dil), np.uint8), 1)
+    frei = ((k == 0).astype(np.uint8)) * 255
+    mm = np.zeros((h + 2, w + 2), np.uint8)
+    cv2.floodFill(frei, mm, (0, 0), 128)
+    voll = binary_fill_holes(((frei != 128) & (k == 0)) | (k > 0))
+    voll = groesste(voll)
+    return cv2.erode(voll.astype(np.uint8), np.ones((dil, dil), np.uint8), 1) > 0
+
+
+def scheinrest_weg(maske, rgb):
+    r = rgb[:, :, 0].astype(float); g = rgb[:, :, 1].astype(float); b = rgb[:, :, 2].astype(float)
+    f = (255.0 - r) / 220.0
+    fehler = np.maximum(np.abs(g - (255.0 - f * 71.0)), np.abs(b - (255.0 - f * 89.0)))
+    return maske & ~((f > 0.015) & (f < 0.85) & (fehler < 11))
+
+
+def ohne_fetzen(maske, kern=17):
+    u = maske.astype(np.uint8)
+    k = cv2.morphologyEx(u, cv2.MORPH_OPEN, np.ones((kern, kern), np.uint8))
+    k = groesste(k > 0).astype(np.uint8)
+    if not k.any():
+        return maske
+    zurueck = cv2.dilate(k, np.ones((kern + 6, kern + 6), np.uint8), 1) > 0
+    return groesste(maske & zurueck)
+
+
+def geraetemaske(pfad):
+    rgb, nichtweiss = freistellen(pfad)
+    fa = groesste(scheinrest_weg(nichtweiss, rgb))
+    ka = kanten_maske(pfad)
+    nah = cv2.dilate(ka.astype(np.uint8), np.ones((22, 22), np.uint8), 1) > 0
+    voll = groesste(ka | (fa & nah))
+    voll = scheinrest_weg(voll, rgb)
+    voll = binary_fill_holes(groesste(voll))
+    return rgb, ohne_fetzen(voll)
+
+
+def glow(im, dicke=GLOW['dicke'], staerke=GLOW['staerke'], blur=GLOW['blur'], maske=None):
+    A = np.array(im)
+    a = A[:, :, 3]
+    basis = (maske if maske is not None else (a > 128)).astype(np.uint8) * 255
+    gross = cv2.dilate(basis, np.ones((dicke, dicke), np.uint8), 1)
+    rand = cv2.GaussianBlur(gross, (0, 0), blur).astype(float)
+    rand = np.where(basis > 128, 0, rand)
+    H, W = a.shape
+    f = np.zeros((H, W, 4), np.uint8)
+    f[:, :, 0], f[:, :, 1], f[:, :, 2] = TUERKIS
+    f[:, :, 3] = (rand * staerke).astype(np.uint8)
+    g = Image.fromarray(f)
+    g.alpha_composite(im)
+    return g
+
+
+def _wz_lage(groesse_fest, winkel, deck, anteil, hoehenanteil):
+    fest = groesse_fest
+    ys, xs = np.where(fest)
+    ymin, ymax = ys.min(), ys.max(); gh = ymax - ymin
+    a, b = ymin + gh // 3, ymin + 2 * gh // 3
+    rr = [(np.where(fest[y])[0].min(), np.where(fest[y])[0].max())
+          for y in range(a, b + 1) if fest[y].any()] or [(xs.min(), xs.max())]
+    lx = int(np.median([p[0] for p in rr])); rx = int(np.median([p[1] for p in rr]))
+    bw = rx - lx
+    txt = 'softano.eu'; g = 20; f = schrift(g)
+    while g < 400:
+        nf = schrift(g + 2); bb = nf.getbbox(txt)
+        if ((bb[2] - bb[0]) * (0.87 if winkel else 1.0) > bw * anteil
+                or (bb[3] - bb[1]) * (1.6 if winkel else 1.0) > gh * hoehenanteil):
+            break
+        g += 2; f = nf
+    bb = f.getbbox(txt)
+    t = Image.new('RGBA', (bb[2] - bb[0] + 24, bb[3] - bb[1] + 24), (0, 0, 0, 0))
+    ImageDraw.Draw(t).text((12 - bb[0], 12 - bb[1]), txt, font=f, fill=(255, 255, 255, deck))
+    if winkel:
+        t = t.rotate(winkel, expand=True, resample=Image.BICUBIC)
+    px = lx + (bw - t.width) // 2
+    tm = np.array(t)[:, :, 3] > 0
+    H, W = fest.shape
+    hoch, tief = max(ymin, 0), min(ymax - t.height, H - t.height)
+    kand = ([max(min((a + b) // 2 - t.height // 2, H - t.height), 0)] if tief < hoch
+            else list(np.linspace(hoch, tief, 13).astype(int)))
+    bestes = None
+    for py in kand:
+        fs = fest[py:py + t.height, max(px, 0):max(px, 0) + t.width]
+        tmz = tm[:fs.shape[0], :fs.shape[1]] if fs.shape != tm.shape else tm
+        if tmz.size == 0:
+            continue
+        tr = int((tmz & fs).sum())
+        if bestes is None or tr > bestes[0]:
+            bestes = (tr, py)
+    py = bestes[1] if bestes else (a + b) // 2 - t.height // 2
+    lage = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    lage.alpha_composite(t, (px, py))          # paste rechnet das Alpha doppelt
+    la = np.array(lage)
+    return la, int(((la[:, :, 3] > 0) & fest).sum()), int((la[:, :, 3] > 0).sum()), g
+
+
+def wasserzeichen(im, fest):
+    erg = {}
+    for w in (30, 0):
+        la, sb, gz, g = _wz_lage(fest, w, WZ_DECK, WZ_ANTEIL, WZ_HOEHE)
+        erg[w] = (sb / max(gz, 1), la, g)
+    taugt = [w for w in (30, 0) if erg[w][0] >= 0.98]
+    if not taugt:
+        for ab in (0.70, 0.60, 0.50, 0.42, 0.34):
+            for hb in (0.30, 0.26, 0.22, 0.18):
+                for w in (0, 30):
+                    la, sb, gz, g = _wz_lage(fest, w, WZ_DECK, ab, hb)
+                    if sb / max(gz, 1) >= 0.98:
+                        erg[w] = (sb / max(gz, 1), la, g); taugt = [w]; break
+                if taugt: break
+            if taugt: break
+    if not taugt:
+        taugt = [max(erg, key=lambda w: erg[w][0])]
+    w = max(taugt, key=lambda x: (erg[x][2], 1 if x else 0))
+    anteil, la, g = erg[w]
+    la[:, :, 3] = np.where(fest, la[:, :, 3], 0)
+    im = im.copy(); im.alpha_composite(Image.fromarray(la))
+    return im, dict(winkel=w, schrift=g, anteil=round(100 * anteil))
+
+
+def bauen_foto(quelle, ziel):
+    rgb, fest = geraetemaske(quelle)
+    a = cv2.GaussianBlur((fest * 255).astype(np.uint8), (3, 3), 0)
+    im = Image.fromarray(np.dstack([rgb, a]))
+    im = glow(im, maske=fest)
+    im, info = wasserzeichen(im, fest)
+    im.save(ziel)
+    info['geraet_px'] = int(fest.sum())
+    return info
+
+
+def bauen_zeichnung(quelle, ziel):
+    """Die Zeichnung hat eine Bildunterschrift, die weder Glow noch
+    Wasserzeichen bekommen darf, und einen alten runden Schein, der weg muss."""
+    rgb, nichtweiss = freistellen(quelle)
+    ohne = scheinrest_weg(nichtweiss, rgb)
+    gehaeuse = groesste(ohne)
+    ys, _ = np.where(gehaeuse)
+    unterschrift = ohne.copy()
+    unterschrift[:ys.max() + 1, :] = False     # alles unter dem Gehaeuse
+    # Der alte tuerkise softano.eu-Schriftzug unten links faellt weg; das
+    # grosse Wasserzeichen reicht. Er sitzt bei y 935-953, die Unterschrift
+    # endet bei 912 -- Grenze deshalb 925.
+    unterschrift[925:, :] = False
+    sichtbar = gehaeuse | unterschrift
+    a = cv2.GaussianBlur((sichtbar * 255).astype(np.uint8), (3, 3), 0)
+    im = Image.fromarray(np.dstack([rgb, a]))
+    im = glow(im, maske=gehaeuse)               # NUR um das Gehaeuse
+    im, info = wasserzeichen(im, gehaeuse)
+    im.save(ziel)
+    info['geraet_px'] = int(gehaeuse.sum())
+    return info

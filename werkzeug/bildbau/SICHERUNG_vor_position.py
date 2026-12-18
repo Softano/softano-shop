@@ -1,0 +1,206 @@
+# -*- coding: utf-8 -*-
+"""Hardware-Produktfotos freistellen, Schatten und grosses Wasserzeichen.
+
+Stergios am 16.12.2026: "die Produktbilder freistellen und dann den tuerkisen
+softano Schatten platzieren. Dann sehen die Server immer aus als wuerden sie
+schweben ... Das Wasserzeichen setzt du dann einmal gross auf den server."
+
+Drei Schritte je Bild:
+  1. freistellen  -- weisser Grund wird durchsichtig. Das gekachelte
+     Wasserzeichen liegt NUR auf dem weissen Grund und faellt dabei von
+     selbst weg; es muss nicht weggerechnet werden.
+  2. Schatten     -- die alte aufgesetzte Ellipse wird entfernt und durch die
+     flachgedrueckte Silhouette des Geraets ersetzt (Stufe "mittel").
+  3. Wasserzeichen -- "softano.eu" einmal gross auf dem Geraet. Der Winkel
+     wird je Bild gemessen, nicht nach Bauform geraten: es gewinnt der Winkel,
+     der die groessere Schrift unterbringt, ohne ueber das Geraet zu ragen.
+     Hohe Tower bekommen so die Diagonale, flache Rack-Geraete die Waagerechte.
+"""
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import numpy as np, cv2
+
+FONT = '/usr/share/fonts/truetype/google-fonts/ofl/roboto/Roboto[wdth,wght].ttf'
+TUERKIS = (35, 184, 166)
+SCHATTEN = dict(stauch=0.22, breite=1.30, blur=50, staerke=0.40)   # Stufe "mittel"
+WZ_DECK, WZ_ANTEIL, WZ_HOEHE = 140, 0.80, 0.34
+
+
+def schrift(groesse, schnitt='Bold'):
+    """PIL nimmt bei einer variablen Schriftdatei sonst den duennsten Schnitt."""
+    f = ImageFont.truetype(FONT, groesse)
+    f.set_variation_by_name(schnitt)
+    return f
+
+
+def _scheinmaske(im):
+    A = np.array(im); a = A[:, :, 3]; rgb = A[:, :, :3].astype(int)
+    return (rgb[:, :, 1] > rgb[:, :, 0] + 8) & (a > 0) & (rgb.mean(2) > 150)
+
+
+def geraetemaske(im):
+    """Nur die groesste zusammenhaengende Flaeche. Ohne das zaehlt der
+    tuerkise softano.eu-Schriftzug unten links als Teil des Geraets und die
+    Hoehenmessung laeuft ins Leere."""
+    A = np.array(im); a = A[:, :, 3]
+    roh = ((a > 200) & (~_scheinmaske(im))).astype(np.uint8)
+    n, mark, stat, _ = cv2.connectedComponentsWithStats(roh, 8)
+    if n <= 1:
+        return roh.astype(bool)
+    return mark == 1 + int(np.argmax(stat[1:, cv2.CC_STAT_AREA]))
+
+
+def freistellen(quelle, toleranz=22):
+    bgr = cv2.imread(quelle, cv2.IMREAD_COLOR)
+    if bgr is None:
+        raise IOError('nicht lesbar: ' + quelle)
+    h, w = bgr.shape[:2]
+    maske = np.zeros((h + 2, w + 2), np.uint8)
+    t = (toleranz,) * 3
+    for p in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+        if maske[p[1] + 1, p[0] + 1] == 0:
+            cv2.floodFill(bgr.copy(), maske, p, 0, t, t,
+                          4 | cv2.FLOODFILL_MASK_ONLY
+                          | cv2.FLOODFILL_FIXED_RANGE | (255 << 8))
+    hg = maske[1:-1, 1:-1]
+    alpha = np.where(hg > 0, 0, 255).astype(np.uint8)
+    innen = cv2.erode(alpha, np.ones((3, 3), np.uint8), 1)
+    alpha = cv2.GaussianBlur(innen, (3, 3), 0)
+    alpha = np.where(hg > 0, np.minimum(alpha, 160), alpha).astype(np.uint8)
+    return Image.fromarray(cv2.cvtColor(np.dstack([bgr, alpha]), cv2.COLOR_BGRA2RGBA))
+
+
+def reste_weg(im):
+    """Spiegelungen und eingebackene Schatten unter dem Geraet entfernen.
+
+    Manche Herstellerfotos zeigen das Geraet auf einer Glasplatte: darunter
+    steht eine gespiegelte Kopie (Dell PowerVault MD3200) oder ein weicher
+    grauer Schatten. Beides ist nicht weiss und ueberlebt das Freistellen.
+    Der neue tuerkise Schatten laege sonst mitten darin.
+
+    Entfernt wird nur, was ALLE drei Bedingungen erfuellt:
+      - gehoert nicht zur groessten zusammenhaengenden Flaeche (dem Geraet),
+      - liegt unterhalb von deren Unterkante,
+      - ist neutral grau (kein Tuerkis -- der softano.eu-Schriftzug bleibt).
+    """
+    fest = geraetemaske(im)
+    ys, _ = np.where(fest)
+    if not len(ys):
+        return im, 0
+    unten = ys.max()
+    A = np.array(im).copy()
+    rgb = A[:, :, :3].astype(int)
+    neutral = (np.abs(rgb[:, :, 1] - rgb[:, :, 0]) < 12) & (np.abs(rgb[:, :, 2] - rgb[:, :, 1]) < 12)
+    unterhalb = np.zeros(fest.shape, bool)
+    unterhalb[unten + 1:, :] = True
+    weg = unterhalb & (~fest) & neutral & (A[:, :, 3] > 0)
+    n = int(weg.sum())
+    A[:, :, 3] = np.where(weg, 0, A[:, :, 3])
+    return Image.fromarray(A), n
+
+
+def schatten_setzen(im, stauch, breite, blur, staerke):
+    fest = geraetemaske(im)
+    # alte Ellipse weg
+    A = np.array(im).copy()
+    A[:, :, 3] = np.where(_scheinmaske(im) & (~fest), 0, A[:, :, 3])
+    im = Image.fromarray(A)
+    ys, xs = np.where(fest); unten = ys.max(); H, W = fest.shape
+    sil = (fest * 255).astype(np.uint8)
+    nh = max(int((ys.max() - ys.min()) * stauch), 16)
+    schmal = cv2.resize(sil[ys.min():ys.max() + 1, :], (W, nh), interpolation=cv2.INTER_AREA)
+    nw = int(W * breite)
+    schmal = cv2.resize(schmal, (nw, nh), interpolation=cv2.INTER_AREA)
+    off = (nw - W) // 2
+    schmal = schmal[:, off:off + W]
+    voll = np.zeros((H, W), np.uint8)
+    oben = min(max(unten - nh // 2, 0), H - nh)
+    voll[oben:oben + nh, :] = schmal
+    m = Image.fromarray(voll).filter(ImageFilter.GaussianBlur(blur))
+    m = (np.array(m).astype(float) * staerke).astype(np.uint8)
+    f4 = np.zeros((H, W, 4), np.uint8)
+    f4[:, :, 0], f4[:, :, 1], f4[:, :, 2] = TUERKIS
+    f4[:, :, 3] = np.where(fest, 0, m)
+    grund = Image.fromarray(f4)
+    grund.alpha_composite(im)
+    return grund
+
+
+def _wz_lage(im, fest, winkel, deck=WZ_DECK, anteil=WZ_ANTEIL, hoehenanteil=WZ_HOEHE):
+    ys, xs = np.where(fest); ymin, ymax = ys.min(), ys.max(); gh = ymax - ymin
+    a, b = ymin + gh // 3, ymin + 2 * gh // 3
+    rr = [(np.where(fest[y])[0].min(), np.where(fest[y])[0].max())
+          for y in range(a, b + 1) if fest[y].any()]
+    if not rr:
+        rr = [(xs.min(), xs.max())]
+    lx = int(np.median([p[0] for p in rr])); rx = int(np.median([p[1] for p in rr]))
+    bw = rx - lx
+    txt = 'softano.eu'; g = 20; f = schrift(g)
+    while g < 400:
+        nf = schrift(g + 2); bb = nf.getbbox(txt)
+        br = (bb[2] - bb[0]) * (0.87 if winkel else 1.0)
+        hh = (bb[3] - bb[1]) * (1.6 if winkel else 1.0)
+        if br > bw * anteil or hh > gh * hoehenanteil:
+            break
+        g += 2; f = nf
+    bb = f.getbbox(txt)
+    t = Image.new('RGBA', (bb[2] - bb[0] + 24, bb[3] - bb[1] + 24), (0, 0, 0, 0))
+    ImageDraw.Draw(t).text((12 - bb[0], 12 - bb[1]), txt, font=f, fill=(255, 255, 255, deck))
+    if winkel:
+        t = t.rotate(winkel, expand=True, resample=Image.BICUBIC)
+    lage = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    # alpha_composite statt paste: paste mit Maske rechnet das Alpha doppelt
+    lage.alpha_composite(t, (lx + (bw - t.width) // 2, (a + b) // 2 - t.height // 2))
+    la = np.array(lage)
+    gz = int((la[:, :, 3] > 0).sum()); sb = int(((la[:, :, 3] > 0) & fest).sum())
+    return la, sb, gz, g
+
+
+def wasserzeichen(im):
+    """Winkel nach Messung, nicht nach Bauform: es gewinnt der Winkel, der
+    die groessere Schrift unterbringt, ohne ueber das Geraet zu ragen.
+
+    Erreicht keiner der beiden 98 Prozent (schmale oder zerklueftete Geraete),
+    wird die Schrift schrittweise verkleinert, bis sie ganz auf dem Geraet
+    liegt. Ein halbes Wasserzeichen schuetzt nichts und sieht aus wie ein
+    Fehler."""
+    fest = geraetemaske(im); erg = {}
+    for w in (30, 0):
+        la, sb, gz, g = _wz_lage(im, fest, w)
+        erg[w] = (sb / max(gz, 1), la, g, sb, gz)
+    taugt = [w for w in (30, 0) if erg[w][0] >= 0.98]
+    if not taugt:
+        for anteil_b in (0.70, 0.60, 0.50, 0.42, 0.34):
+            for hoehe_b in (0.30, 0.26, 0.22, 0.18):
+                for w in (0, 30):
+                    la, sb, gz, g = _wz_lage(im, fest, w, anteil=anteil_b,
+                                             hoehenanteil=hoehe_b)
+                    if sb / max(gz, 1) >= 0.98:
+                        erg[w] = (sb / max(gz, 1), la, g, sb, gz)
+                        taugt = [w]
+                        break
+                if taugt: break
+            if taugt: break
+    if not taugt:
+        taugt = [max(erg, key=lambda w: erg[w][0])]
+    w = max(taugt, key=lambda x: (erg[x][2], 1 if x else 0))
+    anteil, la, g, sb, gz = erg[w]
+    la[:, :, 3] = np.where(fest, la[:, :, 3], 0)
+    im = im.copy(); im.alpha_composite(Image.fromarray(la))
+    return im, dict(winkel=w, schrift=g, anteil=round(100 * anteil), sichtbar=sb, gesamt=gz)
+
+
+def bauen(quelle, ziel):
+    im = freistellen(quelle)
+    im, reste = reste_weg(im)
+    vorher = geraetemaske(im)
+    im = schatten_setzen(im, **SCHATTEN)
+    im, info = wasserzeichen(im)
+    im.save(ziel)
+    info['geraet_px'] = int(vorher.sum())
+    info['reste_entfernt'] = reste
+    return info
+
+
+if __name__ == '__main__':
+    import sys, json
+    print(json.dumps(bauen(sys.argv[1], sys.argv[2]), ensure_ascii=False))
