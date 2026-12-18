@@ -99,20 +99,23 @@
      Ziel, und keiner davon war der Konfigurator. Stattdessen steht rechts
      ein Kasten mit dem, was der Kunde vor der Anfrage nachlesen will.
      Nebenbei fuellt er die 560 px, die rechts leer standen.
+     ⚠ Die AGB liegen unter /<lang>/products/pages/terms, NICHT unter
+     /<lang>/pages/terms -- Ecwid legt alle Shop-Seiten unter products/ ab.
+     Die kurze Form landet still auf der Startseite; am 18.12. passiert.
      Das Datenblatt traegt softano_datenblatt.js nach -- es weiss, ob es
      fuer dieses Modell eines gibt (36 von 119 haben keines). */
   var DOKU = {
     de: { auge: "Unterlagen und Hilfe",
           klassen: "Zustandsklassen erkl\u00e4rt",   klassen_zu: "/de/condition-grades",
-          garantie: "Garantiebedingungen",          garantie_zu: "/de/pages/terms",
+          garantie: "Garantiebedingungen",          garantie_zu: "/de/products/pages/terms",
           mail: "support@softano.eu" },
     en: { auge: "Documents and help",
           klassen: "Condition grades explained",    klassen_zu: "/condition-grades",
-          garantie: "Warranty terms",               garantie_zu: "/pages/terms",
+          garantie: "Warranty terms",               garantie_zu: "/products/pages/terms",
           mail: "support@softano.eu" },
     el: { auge: "\u0388\u03b3\u03b3\u03c1\u03b1\u03c6\u03b1 \u03ba\u03b1\u03b9 \u03b2\u03bf\u03ae\u03b8\u03b5\u03b9\u03b1",
           klassen: "\u039f\u03b9 \u03ba\u03b1\u03c4\u03b7\u03b3\u03bf\u03c1\u03af\u03b5\u03c2 \u03ba\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7\u03c2", klassen_zu: "/el/condition-grades",
-          garantie: "\u038c\u03c1\u03bf\u03b9 \u03b5\u03b3\u03b3\u03cd\u03b7\u03c3\u03b7\u03c2",            garantie_zu: "/el/pages/terms",
+          garantie: "\u038c\u03c1\u03bf\u03b9 \u03b5\u03b3\u03b3\u03cd\u03b7\u03c3\u03b7\u03c2",            garantie_zu: "/el/products/pages/terms",
           mail: "support@softano.eu" }
   };
 
