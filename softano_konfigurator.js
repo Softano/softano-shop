@@ -1355,16 +1355,40 @@
     wurzel.style.setProperty("margin-bottom", (zug < 0 ? (12 - zug) : 12) + "px", "important");
   }
 
+  /* Wohin gehoert der Konfigurator?
+   *
+   * Frueher: direkt hinter die Vertrauenskarte, also VOR die Beschreibung --
+   * damit er beim Knopf steht, der ihn geoeffnet hat.
+   *
+   * Seit dem 18.12. auf Hardwareseiten dahinter: Der Konfigurator fragt nach
+   * CPU, Speicher und Platten, und was dabei moeglich ist, steht in der
+   * Beschreibung. Erst lesen, dann konfigurieren. Weit weg vom Knopf ist er
+   * trotzdem nicht -- beim Oeffnen scrollt auf() mit, und die Sprungleiste
+   * oben fuehrt in einem Klick hin.
+   *
+   * Erkannt wird die Hardwareseite an der Sprungleiste: die setzt
+   * softano_produktseite.js nur dort. Gibt es sie nicht (Softwareartikel,
+   * Skript noch nicht geladen), bleibt es beim alten Anker.
+   */
+  function anker() {
+    var besch = document.querySelector(".product-details__description");
+    if (besch && besch.parentElement && document.querySelector(".sof-sprung")) {
+      return besch;
+    }
+    var karte = document.querySelector(".sof-b-card");
+    return (karte && karte.parentElement) ? karte : null;
+  }
+
   function ordnen() {
     var wurzel = K._wurzel();
     if (!wurzel) return;
-    var karte = document.querySelector(".sof-b-card");
-    if (!karte || !karte.parentElement) return;
+    var a = anker();
+    if (!a) return;
     /* Schon an der richtigen Stelle? Dann nichts tun - ein unnoetiges
        Verschieben wuerde bei jedem Beobachtertakt das Formular neu
        aufbauen lassen und den Schreibfluss stoeren. */
-    if (wurzel.previousElementSibling === karte) { abstand(); return; }
-    karte.parentElement.insertBefore(wurzel, karte.nextSibling);
+    if (wurzel.previousElementSibling === a) { abstand(); return; }
+    a.parentElement.insertBefore(wurzel, a.nextSibling);
     abstand();
   }
 
@@ -1375,11 +1399,9 @@
       wurzel = B.el("div", "sof-kf");
       var anker = document.querySelector(".sof-anf");
       if (!anker) return;
-      /* Gibt es die Vertrauenskarte, ist sie der verlaesslichste Anker:
-         sie sitzt bereits unter dem Produktblock und ueber der
-         Beschreibung - genau dort, wo auch der Konfigurator hingehoert.
-         Nur wenn es sie nicht gibt, wird nach Breite gesucht. */
-      var karte = document.querySelector(".sof-b-card");
+      /* Denselben Anker nehmen wie ordnen(), sonst springt der Konfigurator
+         beim ersten Beobachtertakt von der einen Stelle zur anderen. */
+      var karte = anker();
       if (karte && karte.parentElement) {
         karte.parentElement.insertBefore(wurzel, karte.nextSibling);
         K._wurzel(wurzel);
