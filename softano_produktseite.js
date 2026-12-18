@@ -94,6 +94,7 @@
     kerndatenHoch();
     konfiguratorNachHinten();
     sprungleiste();
+    konfigKnopf();
   }
 
   /* -------------------------------------------------- Sprungleiste
@@ -157,34 +158,46 @@ function sprungleiste() {
     innen.appendChild(a);
   });
 
-  var kf = document.querySelector(".sof-kf");
-  if (kf) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "sof-sprung-knopf sof-sprung-tat";
-    b.textContent = KONFIG_WORT[sprache()];
-    b.addEventListener("click", function () { hinspringen(kf); });
-    innen.appendChild(b);
-  }
   besch.parentElement.insertBefore(leiste, besch);
+  konfigKnopf();
+}
+
+/* Der Konfigurator wird spaeter aufgebaut als die Beschreibung. Beim ersten
+ * Takt fehlt er oft noch, und weil die Leiste nur einmal gebaut wird, fehlte
+ * sein Eintrag dann fuer immer. Also wird er nachgetragen, sobald er da ist.
+ */
+function konfigKnopf() {
+  var innen = document.querySelector(".sof-sprung-innen");
+  var kf = document.querySelector(".sof-kf");
+  if (!innen || !kf || innen.querySelector(".sof-sprung-tat")) return;
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "sof-sprung-knopf sof-sprung-tat";
+  b.textContent = KONFIG_WORT[sprache()];
+  b.addEventListener("click", function () { hinspringen(document.querySelector(".sof-kf")); });
+  innen.appendChild(b);
 }
 
 /* --------------------------------------- Konfigurator hinter die Beschreibung
  * Der Konfigurator fragt nach CPU, Speicher und Platten -- was dabei moeglich
  * ist, steht in der Beschreibung. Also erst lesen, dann konfigurieren.
  * Erreichbar bleibt er ueber die Sprungleiste und den Knopf oben rechts.
+ *
+ * ⚠ KEINE Merkung "schon verschoben": Ecwid stellt die urspruengliche
+ * Reihenfolge nach dem ersten Rendern wieder her -- derselbe Fall wie beim
+ * Aufklappen der technischen Daten. Eine Merkung sperrt den zweiten Versuch
+ * aus, und dann steht der Konfigurator wieder vorn. Der Taktgeber prueft
+ * deshalb jedes Mal neu; das kostet nichts.
  */
 function konfiguratorNachHinten() {
   var kf = document.querySelector(".sof-kf");
   var besch = document.querySelector(".product-details__description");
-  if (!kf || !besch || kf.__sofHinten) return;
-  if (kf.parentElement !== besch.parentElement) return;
-  // schon hinten? dann nichts tun
-  if (kf.compareDocumentPosition(besch) & Node.DOCUMENT_POSITION_PRECEDING) {
-    kf.__sofHinten = true;
-    return;
-  }
-  kf.__sofHinten = true;
+  if (!kf || !besch || kf.parentElement !== besch.parentElement) return;
+  // schon hinten? DOCUMENT_POSITION_PRECEDING heisst: besch steht vor kf
+  if (kf.compareDocumentPosition(besch) & Node.DOCUMENT_POSITION_PRECEDING) return;
+  // Nicht verschieben, waehrend jemand im Konfigurator tippt -- das Feld
+  // verloere sonst den Fokus mitten im Wort.
+  if (kf.contains(document.activeElement)) return;
   besch.parentElement.insertBefore(kf, besch.nextSibling);
 }
 
