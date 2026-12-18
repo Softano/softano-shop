@@ -123,16 +123,23 @@ function sprache() {
  * schmalen Fenstern ist der Kopf niedriger. Also jedes Mal messen.
  */
 function kopfhoehe() {
+  /* ⚠ Nicht messen, WO der Kopf gerade steht, sondern wo er einrasten WIRD.
+   * Am Seitenanfang sitzt ueber dem Kopf noch das dunkle Band, sein top ist
+   * dann 40 und nicht 0 -- eine Pruefung auf "steht schon oben" wirft ihn
+   * genau dann weg, wenn gemessen wird. Richtig ist: eingerastete Unterkante
+   * = sein CSS-top + seine Hoehe.
+   */
   var hoch = 0;
   var alle = document.querySelectorAll("header, .ins-header, [class*='header'], .section__wrapper");
   for (var i = 0; i < alle.length; i++) {
     var e = alle[i];
     var st = window.getComputedStyle(e);
     if (st.position !== "sticky" && st.position !== "fixed") continue;
-    var r = e.getBoundingClientRect();
-    if (r.height < 10 || r.height > 260) continue;   // Riesenblöcke sind nicht der Kopf
-    if (r.top > 4) continue;                          // haengt nicht oben
-    if (r.bottom > hoch) hoch = r.bottom;
+    var h = e.getBoundingClientRect().height;
+    if (h < 10 || h > 260) continue;          // Riesenbloecke sind nicht der Kopf
+    var t = parseFloat(st.top);
+    if (!isFinite(t) || t > 60) continue;     // rastet nicht oben ein
+    if (t + h > hoch) hoch = t + h;
   }
   return Math.round(hoch);
 }
@@ -241,6 +248,14 @@ function konfiguratorNachHinten() {
 
 function start() {
   window.addEventListener("resize", leisteEinpassen, { passive: true });
+  // Manche Themes verkleinern den Kopf beim Scrollen -- einmal nachziehen,
+  // gedrosselt, damit das Scrollen nicht ruckelt.
+  var wartet = false;
+  window.addEventListener("scroll", function () {
+    if (wartet) return;
+    wartet = true;
+    window.requestAnimationFrame(function () { wartet = false; leisteEinpassen(); });
+  }, { passive: true });
     versorgen();
     var bis = Date.now() + DAUER;
     var takt = setInterval(function () {
