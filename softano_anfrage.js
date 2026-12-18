@@ -28,6 +28,13 @@
      es der Vorteil -- der Kunde konfiguriert nach seinen Vorgaben und
      bekommt drei Angebote. Auf der PRODUKTSEITE bleibt "Preis auf Anfrage"
      stehen: dort steht der erklaerende Hinweis gleich darunter. */
+  /* ⚠ Der Knopf heisst "Jetzt konfigurieren", nicht "Anfrage senden".
+     Er SENDET nichts: Das Konfigurator-Skript uebernimmt ihn
+     (data-sof-kf) und springt zum Konfigurator weiter unten -- am 18.12.
+     gemessen: Scroll von 811 auf 3.940 px, keine Navigation. Wer "Anfrage
+     senden" liest, erwartet das Absenden und landet im Formular; genau das
+     hatte Stergios bemaengelt. Das href auf /de/b2b bleibt als Rueckfall,
+     falls das Skript nicht laedt. */
   var T = {
     de: { preis: "Individueller Preis",
           kartenpreis: "Individueller Preis",
@@ -35,7 +42,7 @@
           vorteile: ["Konfiguration nach Ihren Vorgaben",
                      "Drei alternative Angebote zur Auswahl",
                      "Angebot binnen eines Werktages"],
-          knopf: "Anfrage senden",
+          knopf: "Jetzt konfigurieren",
           karte: "Jetzt konfigurieren" },
     en: { preis: "Individual price",
           kartenpreis: "Individual price",
@@ -43,7 +50,7 @@
           vorteile: ["Configured to your specifications",
                      "Three alternative quotes to choose from",
                      "Quotation within one business day"],
-          knopf: "Send enquiry",
+          knopf: "Configure now",
           karte: "Configure now" },
     el: { preis: "Εξατομικευμένη τιμή",
           kartenpreis: "Εξατομικευμένη τιμή",
@@ -51,7 +58,7 @@
           vorteile: ["Διαμόρφωση στα μέτρα σας",
                      "Τρεις εναλλακτικές προσφορές για επιλογή",
                      "Προσφορά εντός μίας εργάσιμης ημέρας"],
-          knopf: "Αποστολή αιτήματος",
+          knopf: "Διαμόρφωση τώρα",
           karte: "Διαμόρφωση τώρα" }
   };
 
