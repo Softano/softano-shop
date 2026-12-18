@@ -95,6 +95,7 @@
     konfiguratorNachHinten();
     sprungleiste();
     konfigKnopf();
+    leisteEinpassen();
   }
 
   /* -------------------------------------------------- Sprungleiste
@@ -115,6 +116,36 @@ function sprache() {
   return KONFIG_WORT[l.slice(0, 2).toLowerCase()] ? l.slice(0, 2).toLowerCase() : "de";
 }
 
+/* Wie hoch ist der klebende Shop-Kopf?
+ * Die Leiste muss darunter einrasten, sonst verschwindet sie beim Scrollen
+ * dahinter -- am 18.12. gemessen: Kopf 120 px, z-index 9991, Leiste bei
+ * top:0 komplett verdeckt. Fest eintragen will ich die 120 px nicht: auf
+ * schmalen Fenstern ist der Kopf niedriger. Also jedes Mal messen.
+ */
+function kopfhoehe() {
+  var hoch = 0;
+  var alle = document.querySelectorAll("header, .ins-header, [class*='header'], .section__wrapper");
+  for (var i = 0; i < alle.length; i++) {
+    var e = alle[i];
+    var st = window.getComputedStyle(e);
+    if (st.position !== "sticky" && st.position !== "fixed") continue;
+    var r = e.getBoundingClientRect();
+    if (r.height < 10 || r.height > 260) continue;   // Riesenblöcke sind nicht der Kopf
+    if (r.top > 4) continue;                          // haengt nicht oben
+    if (r.bottom > hoch) hoch = r.bottom;
+  }
+  return Math.round(hoch);
+}
+
+function leisteEinpassen() {
+  var l = document.querySelector(".sof-sprung");
+  if (!l) return;
+  var h = kopfhoehe();
+  if (l.__sofTop === h) return;
+  l.__sofTop = h;
+  l.style.setProperty("top", h + "px", "important");
+}
+
 function zuKlappen(ziel) {
   // Abschnitt aufklappen, bevor dorthin gesprungen wird -- sonst landet man
   // auf einer zugeklappten Zeile und sieht nicht, warum.
@@ -125,7 +156,7 @@ function zuKlappen(ziel) {
 function hinspringen(ziel) {
   zuKlappen(ziel);
   var leiste = document.querySelector(".sof-sprung");
-  var hoch = (leiste ? leiste.getBoundingClientRect().height : 0) + 14;
+  var hoch = kopfhoehe() + (leiste ? leiste.getBoundingClientRect().height : 0) + 14;
   var y = ziel.getBoundingClientRect().top + window.scrollY - hoch;
   window.scrollTo({ top: y < 0 ? 0 : y, behavior: "smooth" });
 }
@@ -209,6 +240,7 @@ function konfiguratorNachHinten() {
 }
 
 function start() {
+  window.addEventListener("resize", leisteEinpassen, { passive: true });
     versorgen();
     var bis = Date.now() + DAUER;
     var takt = setInterval(function () {
