@@ -96,6 +96,7 @@
     sprungleiste();
     konfigKnopf();
     leisteEinpassen();
+    empfTitel();
   }
 
   /* -------------------------------------------------- Sprungleiste
@@ -145,6 +146,29 @@ var KURZ = {
         "\u0391\u03c0\u03bf\u03c3\u03c4\u03bf\u03bb\u03ae \u03ba\u03b1\u03b9 \u03c0\u03b1\u03c1\u03ac\u03b4\u03bf\u03c3\u03b7": "\u0391\u03c0\u03bf\u03c3\u03c4\u03bf\u03bb\u03ae",
         "\u03a4\u03b1 \u03c0\u03bb\u03b5\u03bf\u03bd\u03b5\u03ba\u03c4\u03ae\u03bc\u03b1\u03c4\u03b1 \u03c4\u03b7\u03c2 Softano": "\u03a0\u03bb\u03b5\u03bf\u03bd\u03b5\u03ba\u03c4\u03ae\u03bc\u03b1\u03c4\u03b1" }
 };
+
+/* Ueberschrift ueber den Produktempfehlungen.
+ * Ecwid setzt dort "Das koennte Ihnen auch gefallen" -- eine Zeile aus den
+ * Shop-Labels, die fuer ALLE Seiten gilt. Bei Lizenzen passt sie, bei
+ * Servern klingt sie nach Geschmacksfrage statt nach technischer
+ * Nachbarschaft. Die Labels zu aendern wuerde auch die Softwareseiten
+ * treffen, deshalb wird der Text hier nur auf Hardwareseiten ersetzt.
+ */
+var EMPF_TITEL = {
+  de: "\u00c4hnliche Modelle",
+  en: "Similar models",
+  el: "\u03a0\u03b1\u03c1\u03cc\u03bc\u03bf\u03b9\u03b1 \u03bc\u03bf\u03bd\u03c4\u03ad\u03bb\u03b1"
+};
+
+function empfTitel() {
+  if (!document.querySelector(".sof-hwseite")) return;   // nur Hardware
+  var t = document.querySelector(".ec-related-products__title");
+  if (!t || t.__sofTitel) return;
+  var neu = EMPF_TITEL[sprache()];
+  if (!neu || (t.textContent || "").trim() === neu) return;
+  t.__sofTitel = true;
+  t.textContent = neu;
+}
 
 function kurzname(voll) {
   var tab = KURZ[sprache()] || KURZ.de;
