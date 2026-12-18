@@ -4,13 +4,12 @@
  * Abschnitte. Der erste, "Technische Daten", traegt in der Quelle ein
  * open-Attribut -- nur kommt es nie beim Kunden an: Ecwid raeumt die
  * Beschreibung beim Rendern auf und laesst an <details> einzig style
- * stehen. Gemessen am 18.12.2026 am R760: von allen Attributen blieb nur
- * style uebrig, bei open UND bei open="open".
+ * stehen. Am 18.12.2026 am R760 gemessen, bei open UND bei open="open".
  *
- * Darum wird hier nachgeholfen. Ein Kunde, der wissen will, welche
- * Prozessoren passen oder wie viel Speicher hineingeht, soll das sehen,
- * ohne vorher klicken zu muessen -- bei einem Server, der nach
- * Konfiguration verkauft wird, ist das die Kaufentscheidung.
+ * Ein Kunde, der wissen will, welche Prozessoren passen oder wie viel
+ * Speicher hineingeht, soll das sehen, ohne vorher klicken zu muessen --
+ * bei einem Server, der nach Konfiguration verkauft wird, ist das die
+ * Kaufentscheidung.
  *
  * Geoeffnet wird NUR der erste Abschnitt. Alle acht offen ergaeben eine
  * sehr lange Seite, auf der nichts mehr hervorsticht.
@@ -19,18 +18,20 @@
  * 83 der 119 Hardware-Artikel (Lenovo und Fujitsu fehlen in seiner Liste),
  * das Aufklappen soll aber ueberall greifen.
  *
- * ⚠ Jedes Element nur EINMAL anfassen. Wer den Abschnitt von Hand
- * zuklappt, soll ihn zu behalten -- ein Beobachter, der immer wieder
- * oeffnet, waere eine Falle statt einer Hilfe.
+ * ⚠ ZWEI ANLAEUFE WAREN NOETIG, beide am Zeitpunkt gescheitert:
+ *   1. Eine Kennung aus Pfad und Kinderzahl -- sie blieb gleich, wenn
+ *      Ecwid die Beschreibung neu rendert, und sperrte den zweiten
+ *      Versuch aus.
+ *   2. Ein MutationObserver allein -- er griff nicht; Ecwid baut die
+ *      Produktseite in Schritten auf, und der Beobachter stand entweder
+ *      zu frueh oder meldete nichts mehr.
+ * Darum jetzt BEIDES: ein Taktgeber, der eine halbe Minute lang alle
+ * 500 ms nachsieht, UND der Beobachter fuer spaetere Neuaufbauten. Der
+ * Taktgeber hoert auf, sobald er einmal gegriffen hat.
  *
- * ⚠ Gemerkt wird das ELEMENT, nicht die Adresse. Erster Versuch war eine
- * Kennung aus Pfad und Kinderzahl: die griff nicht, weil Ecwid die
- * Beschreibung nach dem ersten Oeffnen noch einmal neu rendert. Die
- * Kennung blieb dabei gleich, das <details> war aber ein neues, wieder
- * geschlossenes Element -- und wurde darum uebersprungen. Ein WeakSet der
- * Elemente trifft beide Faelle: ein neu gerendertes Element kennt es
- * nicht und oeffnet es, ein vom Kunden zugeklapptes kennt es und laesst
- * es zu.
+ * ⚠ Gemerkt wird das ELEMENT (WeakSet), nicht die Adresse: ein neu
+ * gerendertes Element kennt es nicht und oeffnet es, ein vom Kunden
+ * zugeklapptes kennt es und laesst es zu.
  */
 (function () {
   "use strict";
@@ -39,20 +40,30 @@
 
   function auf() {
     var w = document.querySelector(".product-details__product-description");
-    if (!w) return;
+    if (!w) return false;
     var d = w.querySelector("details");
-    if (!d) return;
+    if (!d) return false;
     if (gesehen) {
-      if (gesehen.has(d)) return;
+      if (gesehen.has(d)) return false;
       gesehen.add(d);
     }
     if (!d.open) d.open = true;
+    return true;
   }
 
   function start() {
     auf();
-    var b = new MutationObserver(function () { auf(); });
-    b.observe(document.body, { childList: true, subtree: true });
+
+    var versuche = 0;
+    var takt = setInterval(function () {
+      versuche++;
+      if (auf() || versuche > 60) clearInterval(takt);   // 60 x 500 ms = 30 s
+    }, 500);
+
+    if (typeof MutationObserver === "function" && document.body) {
+      new MutationObserver(function () { auf(); })
+        .observe(document.body, { childList: true, subtree: true });
+    }
   }
 
   if (document.readyState === "loading") {
