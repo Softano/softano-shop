@@ -137,6 +137,9 @@
   var STIL = [
     "#" + ZIEL + "{max-width:1100px;margin:0 auto;padding:22px 16px 40px;}",
     "#" + ZIEL + " .zk-paar{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;}",
+    /* .sx-karte+.sx-karte (Basis) gab der rechten Karte 14 px Abstand nach
+       oben - sie sass tiefer als die linke. Behoben 18.12.2026. */
+    "#" + ZIEL + " .zk-paar>.sx-karte{margin-top:0;}",
     "#" + ZIEL + " .zk-liste{list-style:none;margin:10px 0 0;padding:0;}",
     "#" + ZIEL + " .zk-liste li{position:relative;padding-left:20px;margin:4px 0;font-size:14px;}",
     "#" + ZIEL + " .zk-liste li::before{position:absolute;left:0;top:0;font-weight:700;}",
