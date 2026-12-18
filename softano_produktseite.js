@@ -162,20 +162,27 @@ function sprungleiste() {
   konfigKnopf();
 }
 
+/* Der Konfigurator-Eintrag steht NICHT im scrollenden Teil: Bei neun
+ * Abschnitten laufen rund 260 px ueber den Rand, und er stuende als letzter
+ * ganz rechts -- also unsichtbar. Dabei ist er der einzige Eintrag, der zu
+ * einer Handlung fuehrt. Darum sitzt er fest am rechten Rand, waehrend die
+ * Abschnitte links davon scrollen.
+ */
+
 /* Der Konfigurator wird spaeter aufgebaut als die Beschreibung. Beim ersten
  * Takt fehlt er oft noch, und weil die Leiste nur einmal gebaut wird, fehlte
  * sein Eintrag dann fuer immer. Also wird er nachgetragen, sobald er da ist.
  */
 function konfigKnopf() {
-  var innen = document.querySelector(".sof-sprung-innen");
+  var leiste = document.querySelector(".sof-sprung");
   var kf = document.querySelector(".sof-kf");
-  if (!innen || !kf || innen.querySelector(".sof-sprung-tat")) return;
+  if (!leiste || !kf || leiste.querySelector(".sof-sprung-tat")) return;
   var b = document.createElement("button");
   b.type = "button";
   b.className = "sof-sprung-knopf sof-sprung-tat";
   b.textContent = KONFIG_WORT[sprache()];
   b.addEventListener("click", function () { hinspringen(document.querySelector(".sof-kf")); });
-  innen.appendChild(b);
+  leiste.appendChild(b);   // neben den scrollenden Teil, nicht hinein
 }
 
 /* --------------------------------------- Konfigurator hinter die Beschreibung
