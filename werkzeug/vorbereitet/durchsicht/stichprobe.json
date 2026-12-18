@@ -1,0 +1,18 @@
+{
+ "Gehaeusetyp 1U Rack": "50101",
+ "mit Hervorhebung (NVMe)": "50101",
+ "Gehaeusetyp 2U Rack": "50103",
+ "nur eine Variante": "50103",
+ "viele Varianten (9)": "50125",
+ "hoechste Zeichnung": "50125",
+ "Gehaeusetyp 3U Rack": "50135",
+ "Gehaeusetyp Tower": "50201",
+ "Gehaeusetyp 2U Shelf": "50301",
+ "ohne Generation": "50301",
+ "Gehaeusetyp 2U Array": "50305",
+ "Gehaeusetyp 5U Array": "50309",
+ "ohne Zeichnung": "50309",
+ "Gehaeusetyp 4U Rack": "51115",
+ "Gehaeusetyp Ultra Micro Tower": "51205",
+ "Gehaeusetyp 5U Shelf": "51309"
+}
