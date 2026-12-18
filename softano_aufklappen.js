@@ -36,27 +36,35 @@
 (function () {
   "use strict";
 
+  // Spur zum Nachsehen im Browser: window.__sofAuf
+  var spur = { geladen: Date.now(), start: 0, versuche: 0, treffer: 0, letzterGrund: "" };
+  try { window.__sofAuf = spur; } catch (e) {}
+
   var gesehen = (typeof WeakSet === "function") ? new WeakSet() : null;
 
   function auf() {
     var w = document.querySelector(".product-details__product-description");
-    if (!w) return false;
+    if (!w) { spur.letzterGrund = "kein Wrapper"; return false; }
     var d = w.querySelector("details");
-    if (!d) return false;
+    if (!d) { spur.letzterGrund = "kein details"; return false; }
     if (gesehen) {
-      if (gesehen.has(d)) return false;
+      if (gesehen.has(d)) { spur.letzterGrund = "schon gesehen"; return false; }
       gesehen.add(d);
     }
     if (!d.open) d.open = true;
+    spur.treffer++;
+    spur.letzterGrund = "geoeffnet";
     return true;
   }
 
   function start() {
+    spur.start = Date.now();
     auf();
 
     var versuche = 0;
     var takt = setInterval(function () {
       versuche++;
+      spur.versuche = versuche;
       if (auf() || versuche > 60) clearInterval(takt);   // 60 x 500 ms = 30 s
     }, 500);
 
