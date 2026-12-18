@@ -31,10 +31,12 @@
  * abgeschnitten. Bei einem Rack-Server ist das nur leerer Raum, bei
  * einem TOWER waere es das halbe Geraet -- am T330 (50205) live gesehen:
  * Kopf und Fuss fehlten.
- * Entschieden wird an der Bauform-Kachel. Im Sortiment stehen 93 flache
- * Geraete (1U/2U/3U/4U Rack, 2U/5U Array, 2U/5U Shelf) und 26 hohe
- * (Tower, Ultra Micro Tower). "Tower" ist in allen drei Sprachen gleich
- * geschrieben, der Vergleich traegt also auch auf EN und EL.
+ * Entschieden wird am PRODUKTTITEL, nicht an der Bauform-Kachel: die
+ * 21 Storage-Geraete fuehren gar keine Bauform-Kachel (am D6020 / 51309
+ * live gesehen -- es blieb ohne flaches Feld, obwohl es ein 5U Shelf ist).
+ * Der Titel dagegen nennt die Bauform bei jedem Artikel. Gegengeprueft
+ * ueber alle 119 Artikel in allen drei Sprachen: 93 flach und 26 Tower,
+ * je 0 Fehler.
  */
 (function () {
   "use strict";
@@ -78,13 +80,13 @@
     var seite = galerie.closest(".product-details") || document.body;
     seite.classList.add("sof-hwseite");
 
-    // flach oder hoch? Die Bauform-Kachel entscheidet.
-    var bauform = "";
-    [].slice.call(gruppe.querySelectorAll(".sof-kachel")).forEach(function (k) {
-      var t = (k.textContent || "");
-      if (/Bauform|Form factor|Τύπος/i.test(t)) bauform = t;
-    });
-    if (bauform && !/Tower/i.test(bauform)) seite.classList.add("sof-hwflach");
+    // flach oder hoch? Der Produkttitel entscheidet.
+    var h1 = document.querySelector(".product-details__product-title");
+    var titel = (h1 ? h1.textContent : "") + " " + (document.title || "");
+    var FLACH = /\d+\s*U\b|Rack|Array|Shelf|Enclosure|Geh\u00e4use|\u03a0\u03b5\u03c1\u03af\u03b2\u03bb\u03b7\u03bc\u03b1|\u03a3\u03c5\u03c3\u03c4\u03bf\u03b9\u03c7/i;
+    // Im Zweifel NICHT flach: ein zu hohes Feld ist haesslich, ein
+    // abgeschnittenes Geraet ist falsch.
+    if (!/Tower/i.test(titel) && FLACH.test(titel)) seite.classList.add("sof-hwflach");
   }
 
   function versorgen() {
