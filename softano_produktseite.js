@@ -22,10 +22,19 @@
  *    gepflegt -- in der Produktbeschreibung. Eine zweite Quelle im Skript
  *    waere beim naechsten Modellwechsel sofort veraltet.
  *
- * Ausserdem bekommt der Seitenrahmen die Klasse sof-hwseite. Daran haengt
- * das CSS, das das Bildfeld flach macht -- so greift es NUR auf
- * Hardwareseiten und nicht bei den Softwareartikeln, deren Bilder
- * hochformatig sind.
+ * Ausserdem bekommt der Seitenrahmen Klassen, an denen das CSS haengt:
+ *   sof-hwseite  auf jeder Hardwareseite
+ *   sof-hwflach  nur dort, wo das Geraet FLACH ist
+ *
+ * ⚠ Die zweite Klasse ist noetig, weil das flache Bildfeld mit
+ * object-fit:cover arbeitet: Was ueber 258 px hinausragt, wird
+ * abgeschnitten. Bei einem Rack-Server ist das nur leerer Raum, bei
+ * einem TOWER waere es das halbe Geraet -- am T330 (50205) live gesehen:
+ * Kopf und Fuss fehlten.
+ * Entschieden wird an der Bauform-Kachel. Im Sortiment stehen 93 flache
+ * Geraete (1U/2U/3U/4U Rack, 2U/5U Array, 2U/5U Shelf) und 26 hohe
+ * (Tower, Ultra Micro Tower). "Tower" ist in allen drei Sprachen gleich
+ * geschrieben, der Vergleich traegt also auch auf EN und EL.
  */
 (function () {
   "use strict";
@@ -68,6 +77,14 @@
 
     var seite = galerie.closest(".product-details") || document.body;
     seite.classList.add("sof-hwseite");
+
+    // flach oder hoch? Die Bauform-Kachel entscheidet.
+    var bauform = "";
+    [].slice.call(gruppe.querySelectorAll(".sof-kachel")).forEach(function (k) {
+      var t = (k.textContent || "");
+      if (/Bauform|Form factor|Τύπος/i.test(t)) bauform = t;
+    });
+    if (bauform && !/Tower/i.test(bauform)) seite.classList.add("sof-hwflach");
   }
 
   function versorgen() {
