@@ -16,7 +16,7 @@
 (function () {
   "use strict";
 
-  var BASIS = "https://cdn.jsdelivr.net/gh/Softano/softano-shop@e75c905/lizenzen/";
+  var BASIS = "https://cdn.jsdelivr.net/gh/Softano/softano-shop@a98d251/lizenzen/";
   var SPRACHEN = ["de", "en", "el"];
 
   var W = {
@@ -34,7 +34,7 @@
       genau: "Genau konfigurieren", genauhin: "etwa fünf Minuten",
       prozessoren: "Prozessoren", kerne: "Kerne je Prozessor",
       speicher: "Arbeitsspeicher", laufwerke: "Laufwerke",
-      lage: { rear: "hinten" }, zusatz: "zusätzlich zu",
+      lage: { rear: "hinten", mid: "Mitte" }, zusatz: "zusätzlich zu",
       anbindung: { "hot-plug": "hot-plug", verkabelt: "verkabelt" },
       controller: "RAID oder HBA", netzteile: "Netzteile", gpu: "Grafikbeschleuniger",
       netzwerk: "Netzwerkkarten",
@@ -111,7 +111,7 @@
       genau: "Configure in detail", genauhin: "about five minutes",
       prozessoren: "Processors", kerne: "Cores per processor",
       speicher: "Memory", laufwerke: "Drives",
-      lage: { rear: "rear" }, zusatz: "in addition to",
+      lage: { rear: "rear", mid: "mid-chassis" }, zusatz: "in addition to",
       anbindung: { "hot-plug": "hot-plug", verkabelt: "cabled" },
       controller: "RAID or HBA", netzteile: "Power supplies", gpu: "Accelerators",
       netzwerk: "Network adapters",
@@ -188,7 +188,7 @@
       genau: "Αναλυτική διαμόρφωση", genauhin: "περίπου πέντε λεπτά",
       prozessoren: "Επεξεργαστές", kerne: "Πυρήνες ανά επεξεργαστή",
       speicher: "Μνήμη", laufwerke: "Δίσκοι",
-      lage: { rear: "πίσω" }, zusatz: "επιπλέον σε",
+      lage: { rear: "πίσω", mid: "μέσο" }, zusatz: "επιπλέον σε",
       anbindung: { "hot-plug": "hot-plug", verkabelt: "καλωδιωμένο" },
       controller: "RAID ή HBA", netzteile: "Τροφοδοτικά", gpu: "Επιταχυντές",
       netzwerk: "Κάρτες δικτύου",
