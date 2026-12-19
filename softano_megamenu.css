@@ -559,3 +559,12 @@ a.sof-mlogo:hover{ transform:translateY(-1px); opacity:.78; }
 .sof-cols[data-n="9"] .sof-col, .sof-cols[data-n="10"] .sof-col{ min-width:0; }
 .sof-cols[data-n="9"] .sof-col h4, .sof-cols[data-n="10"] .sof-col h4{
   white-space:normal; hyphens:auto; -webkit-hyphens:auto; overflow-wrap:break-word; }
+
+/* Elf oder zwoelf Spalten (Hardware ab 19.12.2026 mit Switches) als zwei
+   Sechserreihen -- in Fuenferreihen stuende die elfte allein in Zeile drei. */
+.sof-cols[data-n="11"], .sof-cols[data-n="12"]{
+  display:grid; align-items:start; grid-template-columns:repeat(6,minmax(0,1fr));
+  row-gap:32px; }
+.sof-cols[data-n="11"] .sof-col, .sof-cols[data-n="12"] .sof-col{ min-width:0; }
+.sof-cols[data-n="11"] .sof-col h4, .sof-cols[data-n="12"] .sof-col h4{
+  white-space:normal; hyphens:auto; -webkit-hyphens:auto; overflow-wrap:break-word; }
