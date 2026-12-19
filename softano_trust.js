@@ -455,7 +455,30 @@
      spaeter nicht neu platziert werden. */
   var wechsel = null;
 
+  /* ---- Ansprechpartner auf der Produktseite (19.12.2026, von Stergios
+     freigegeben): je Sprache einer fuer Software und einer fuer Hardware
+     (Server, Komponenten, Switches). Name und Funktion stehen schon; die
+     Fotos folgen. Dann je Person die Datei unter team/ ins Repo legen und
+     hier bei "datei" eintragen (z. B. "thomas-franke.jpg") -- bis dahin
+     bleibt "datei" leer und die Silhouette steht. Bewusst nicht schon jetzt
+     eingetragen: Jeder Seitenaufruf luede sonst eine Datei, die es noch
+     nicht gibt. */
+  var ANSPRECH = {
+    de: { sw: { name: "Steffen Maier",    rolle: "Licensing Professional & Compliance Executive", datei: "" },
+          hw: { name: "Thomas Franke",    rolle: "Server & Components Executive",                 datei: "" } },
+    en: { sw: { name: "George Stefanou",  rolle: "Licensing Professional & Compliance Executive", datei: "" },
+          hw: { name: "Andreas Moraitis", rolle: "Server & Components Executive",                 datei: "" } },
+    el: { sw: { name: "\u0393\u03b5\u03ce\u03c1\u03b3\u03b9\u03bf\u03c2 \u03a3\u03c4\u03b5\u03c6\u03ac\u03bd\u03bf\u03c5",
+                rolle: "\u03a3\u03cd\u03bc\u03b2\u03bf\u03c5\u03bb\u03bf\u03c2 \u0391\u03b4\u03b5\u03b9\u03bf\u03b4\u03bf\u03c4\u03ae\u03c3\u03b5\u03c9\u03bd & \u03a3\u03c5\u03bc\u03bc\u03cc\u03c1\u03c6\u03c9\u03c3\u03b7\u03c2", datei: "" },
+          hw: { name: "\u0391\u03bd\u03b4\u03c1\u03ad\u03b1\u03c2 \u039c\u03c9\u03c1\u03b1\u0390\u03c4\u03b7\u03c2",
+                rolle: "\u0395\u03b9\u03b4\u03b9\u03ba\u03cc\u03c2 Servers & \u0395\u03be\u03b1\u03c1\u03c4\u03b7\u03bc\u03ac\u03c4\u03c9\u03bd", datei: "" } }
+  };
+
   function zustaendig() {
+    if (!TEAM.length) {
+      var a = ANSPRECH[lang()] || ANSPRECH.en;
+      return [istHardwareSeite() ? a.hw : a.sw];
+    }
     var b = document.querySelector(".ec-breadcrumbs");
     var txt = b ? b.textContent : "";
     var pass = TEAM.filter(function (m) {
@@ -479,6 +502,8 @@
              '<div class="sof-b-auge">' + esc(x.auge) + "</div>" +
              (m && m.name
                 ? '<div class="sof-b-name">' + esc(m.name) + "</div>" : "") +
+             (m && m.rolle
+                ? '<div class="sof-b-rolle">' + esc(m.rolle) + "</div>" : "") +
              '<div class="sof-b-zeile">' + esc(x.zeile) + "</div>" +
              '<div class="sof-b-telbox">' +
                '<a class="sof-b-tel" href="' + tel.link + '">' +
@@ -545,6 +570,14 @@
     if (!istHardwareSeite() && !document.querySelector(".ec-breadcrumbs")) return;
 
     var leute = zustaendig();
+    /* Funktion unter dem Namen -- das Shop-CSS kennt die Zeile noch nicht. */
+    if (!document.getElementById("sof-b-rolle-stil")) {
+      var st = document.createElement("style");
+      st.id = "sof-b-rolle-stil";
+      st.textContent = ".ec-store .sof-b-card .sof-b-rolle{grid-column:1 !important;justify-self:start !important;" +
+        "margin:-2px 0 0 !important;font-size:12px !important;font-weight:500 !important;line-height:1.3 !important;color:#0f7d70 !important;}";
+      (document.head || document.documentElement).appendChild(st);
+    }
     var reihe = document.createElement("div");
     reihe.className = "sof-b-reihe";
     /* Abstand zum Titel darunter (18.12.2026): Die Beschreibung hat
