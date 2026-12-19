@@ -73,19 +73,19 @@
     de: {
       auge: "Beratung",
       titel: "Unsere Expertise – Ihr Vorteil",
-      text: "Sprechen Sie direkt mit einem Lizenzexperten – kostenlos und unverbindlich.",
+      text: "Sprechen Sie direkt mit unserem Software- und Hardware-Team – kostenlos und unverbindlich.",
       knopf: "Beratung anfragen"
     },
     en: {
       auge: "Consulting",
       titel: "Our expertise – your advantage",
-      text: "Talk directly to a licensing expert – free of charge and without obligation.",
+      text: "Talk directly to our software and hardware team – free of charge and without obligation.",
       knopf: "Request advice"
     },
     el: {
       auge: "Συμβουλευτική",
       titel: "Η τεχνογνωσία μας – το πλεονέκτημά σας",
-      text: "Μιλήστε απευθείας με έναν ειδικό αδειοδότησης – δωρεάν και χωρίς δέσμευση.",
+      text: "Μιλήστε απευθείας με την ομάδα μας για software και hardware – δωρεάν και χωρίς δέσμευση.",
       knopf: "Ζητήστε συμβουλή"
     }
   };
@@ -194,17 +194,18 @@
     return MICROSOFT;
   }
 
-  /* Die Zeile nennt alle drei Sprachen, beginnend mit der gewaehlten --
-     Stergios' Vorgabe vom 18.12.2026. */
+  /* Sprachen des Ansprechpartners (Stergios 19.12.2026): deutsche
+     Mitarbeiter Deutsch und Englisch, griechische Griechisch und Englisch.
+     Auf DE stehen die deutschen, auf EN und EL die griechischen Kollegen. */
   var BERATER = {
     de: { auge: "Ihr Ansprechpartner",
-          zeile: "Beratung auf Deutsch, Englisch und Griechisch",
+          zeile: "Beratung auf Deutsch und Englisch",
           knopf: "Beratung anfragen" },
     en: { auge: "Your contact",
-          zeile: "Advice in English, German and Greek",
+          zeile: "Advice in English and Greek",
           knopf: "Request advice" },
     el: { auge: "Ο σύμβουλός σας",
-          zeile: "Συμβουλευτική στα ελληνικά, γερμανικά και αγγλικά",
+          zeile: "Συμβουλευτική στα ελληνικά και αγγλικά",
           knopf: "Ζητήστε συμβουλή" }
   };
 
@@ -326,13 +327,13 @@
   }
   var T_BT = {
     de: { auge: "Beratung", titel: "Unsere Expertise – Ihr Vorteil",
-          text: "Sprechen Sie direkt mit unserem Hardware-Team – kostenlos und unverbindlich.",
+          text: "Sprechen Sie direkt mit unserem Software- und Hardware-Team – kostenlos und unverbindlich.",
           knopf: "Beratung anfragen" },
     en: { auge: "Consulting", titel: "Our expertise – your advantage",
-          text: "Talk directly to our hardware team – free of charge and without obligation.",
+          text: "Talk directly to our software and hardware team – free of charge and without obligation.",
           knopf: "Request advice" },
     el: { auge: "Συμβουλευτική", titel: "Η τεχνογνωσία μας – το πλεονέκτημά σας",
-          text: "Μιλήστε απευθείας με τους ειδικούς μας σε hardware – δωρεάν και χωρίς δέσμευση.",
+          text: "Μιλήστε απευθείας με την ομάδα μας για software και hardware – δωρεάν και χωρίς δέσμευση.",
           knopf: "Ζητήστε συμβουλή" }
   };
 
