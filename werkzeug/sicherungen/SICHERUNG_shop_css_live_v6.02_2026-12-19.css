@@ -1,0 +1,4689 @@
+/* ==========================================================
+   SOFTANO Custom CSS · v5.93
+   Stand: 30. November 2026
+   --------------------------------------------------------
+   Aufbau: v5.2 BASIS · v5.3 bis v5.23 Nachtraege ·
+   v5.32 (Panel & Datenblatt) · v5.42 (Kategoriekacheln) ·
+   v5.59 (Preiszeile, Beratung, Ansprechpartner) ·
+   v5.71 (Lieferzeit, Angebotsart, Produktbeschreibung) ·
+   v5.73 bis v5.77 (Pre-Owned-Verweis, griechischer Blocksatz) ·
+   v5.78 (Kategoriekacheln einzeilig) ·
+   v5.79 (Obergrenze fuer die Kachelbreite) ·
+   v5.80 (Empfehlungs-Abzeichen auf einzelnen Kacheln) ·
+   v5.81 (Upgrade-Pille auf der Volume-Kachel) ·
+   v5.82 (Auszeichnung "Beste Wahl" im CI-Panel) ·
+   v5.83 (Haekchen statt Stern) ·
+   v5.84 (Bewegung am Empfehlungskasten) ·
+   v5.85 (Bewegung an das Scrollen gekoppelt) ·
+   v5.86 (Lichtschein statt Gleiten) ·
+   v5.89 (Datenblatt: veraltete Positionsregel entfernt) ·
+   v5.90 (Empfehlungsband auch bei vier Office-Produkten) ·
+   v5.91 (Produktraster: nur gerade Spaltenzahlen, damit die
+   Pre-Owned/Neu-Paare nicht ueber die Zeilenkante zerreissen) ·
+   v5.92 (Empfehlungsband zusaetzlich auf den sechs
+   gebrauchten SQL-Server-Zugriffslizenzen) ·
+   v5.93 (Empfehlungsband auf den 16 gebrauchten RDS-Zugriffs-
+   lizenzen 2025/2022; SQL 2019 wieder herausgenommen) ·
+   v5.94 (Empfehlungsband auf den 18 gebrauchten Windows-Server-
+   Zugriffslizenzen 2025/2022/2019 - damit 44 Produkte) ·
+   v5.95 (Empfehlungsband zusaetzlich auf 32200, 33200 und 33230
+   - damit 47 Produkte) ·
+   v5.96 (Empfehlungsband auf 26 gebrauchten Serverlizenzen
+   - damit 73 Produkte; 33220 bewusst ausgenommen)
+   ========================================================== */
+
+
+/* ==========================================================
+   ███████████████████  v5.2 BASIS  ███████████████████
+   ========================================================== */
+
+
+/* System page background color */
+.ins-tiles--system {
+  background-color: #f0f0f0 !important;
+}
+
+/* Announcement-Bar Hover-Underline */
+.ins-tile--announcement-bar .ins-tile__text p a:after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: currentcolor;
+    transform: scaleX(0) scaleY(1.2);
+    transform-origin: right center;
+    transition: transform .4s cubic-bezier(.785, .135, .15, .86);
+}
+.ins-tile--announcement-bar .ins-tile__text p a:hover:after {
+    transform: scaleX(1) scaleY(1.2);
+    transform-origin: left center;
+}
+.ins-tile--announcement-bar .ins-tile__text p a {
+    display: inline-block;
+    max-width: 100%;
+    margin: 0 1px 5px;
+    word-wrap: break-word;
+    position: relative;
+    cursor: pointer;
+}
+.ins-tile--announcement-bar .ins-tile__text a,
+.ins-tile--announcement-bar .ins-tile__text a:visited {
+    color: #E8F5F9;
+    opacity: 1;
+    border-bottom: none;
+}
+
+.ins-tiles { background-color: white; }
+
+#tile-contact-info-x2BY9c .set-bg-color-\[backing\] {
+    background-color: #E8F5F9;
+}
+
+/* Payment icons in footer */
+.ins-tile--footer .ins-tile__copyright:after {
+    content: "";
+    display: block;
+    background: url("https://i.imgur.com/VNiYhY6.png") no-repeat center;
+    height: 300px;
+    background-size: auto 32px;
+    margin-bottom: -120px;
+    margin-top: -110px;
+}
+
+@media (max-width: 599px) {
+    .ins-tile--footer .ins-tile__copyright:after {
+        content: "";
+        display: block;
+        background: url("https://i.imgur.com/VNiYhY6.png") no-repeat center;
+        height: 64px;
+        display: block;
+        transform: scale(1.1);
+        background-size: 100%;
+        margin-bottom: -10px;
+        margin-top: -1px;
+    }
+}
+
+/* Category-Collection Grid */
+@media (min-width: 768px) {
+    #tile-category-collection-NWbdRJ .ins-tile__category-collection {
+        grid-template-columns: repeat(auto-fit, 15%) !important;
+    }
+}
+@media (max-width: 768px) {
+    #tile-category-collection-NWbdRJ .ins-tile__category-collection {
+        grid-template-columns: repeat(auto-fit, 30%) !important;
+    }
+}
+
+/* 24-hour Service Center und IT Resellers Sektion-Höhen */
+#tile-call-to-action-tpkXoo { max-height: 550px !important; }
+.ins-tile--cta.ins-tile--story-left .ins-tile__wrap,
+.ins-tile--cta.ins-tile--story-left .section__content,
+.ins-tile--cta.ins-tile--story-left .grid-layout-with-bleed { margin-top: -30px !important; }
+#tile-call-to-action-ieY5uE { max-height: 400px !important; }
+.ins-tiles--900 .ins-tile--cta.ins-tile--story-right .ins-tile__wrap,
+.ins-tiles--900 .ins-tile--cta.ins-tile--story-right .section__content,
+.ins-tiles--900 .ins-tile--cta.ins-tile--story-right .grid-layout-with-bleed { margin-top: -110px !important; }
+
+@media (max-width: 900px) {
+    #tile-call-to-action-tpkXoo { max-height: none !important; }
+    .ins-tile--cta.ins-tile--story-left .ins-tile__wrap,
+.ins-tile--cta.ins-tile--story-left .section__content,
+.ins-tile--cta.ins-tile--story-left .grid-layout-with-bleed { margin-top: -50px !important; }
+    #tile-call-to-action-ieY5uE { max-height: none !important; }
+    #tile-call-to-action-ieY5uE .ins-tile__wrap,
+#tile-call-to-action-ieY5uE .section__content,
+#tile-call-to-action-ieY5uE .grid-layout-with-bleed { margin-top: -20vw !important; }
+    #tile-call-to-action-ieY5uE .ins-tile__body { margin-top: -20vw; }
+}
+
+@media (max-width: 580px) {
+    #w11-grid { grid-template-columns: 1fr !important; }
+}
+
+
+/* ==========================================================
+   PRODUKT-DETAIL-SEITE
+   ========================================================== */
+
+.product-details__product-description {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.product-details .product-details__description {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+}
+
+.product-details__description {
+    margin-top: -60px !important;
+}
+
+.details-gallery__main-image-wrapper {
+    max-height: 485px !important;
+}
+.details-gallery__picture {
+    max-height: 485px !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+}
+
+.product-details__product-title {
+    font-size: 22px !important;
+}
+
+.product-details-module__btn-more {
+    display: none !important;
+}
+.product-details__general-info .product-details-module__content {
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+.grid-product__price-label {
+    display: none !important;
+}
+
+/* VAT-Label pro Sprache */
+.details-product-price-tax__name {
+    font-size: 0 !important;
+}
+.details-product-price-tax__name::before {
+    font-size: 15px !important;
+}
+[lang="en"] .details-product-price-tax__name::before {
+    content: "VAT " !important;
+}
+[lang="de"] .details-product-price-tax__name::before {
+    content: "MwSt. " !important;
+}
+[lang="el"] .details-product-price-tax__name::before {
+    content: "ΦΠΑ " !important;
+}
+
+
+/* ==========================================================
+   HEADER & TRUST-ELEMENTE
+   ========================================================== */
+
+/* Suchfeld im Header — Hellblau angleichen */
+.ins-header__search-input,
+.ins-header__search input,
+.ec-header__search input,
+.ec-header__search-input,
+input[type="search"] {
+    background-color: #E8F5F9 !important;
+}
+
+/* "1. 2. 3."-Trust-Bullets — Hellblau angleichen */
+#tile-custom-KYmUWc .feature-card {
+    background-color: #E8F5F9 !important;
+}
+
+
+/* ==========================================================
+   SOFTANO Trust & Payment Block
+   ========================================================== */
+
+.softano-trust-block {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 20px;
+    font-family: 'Roboto', system-ui, sans-serif;
+    background: #FFFFFF;
+}
+
+.softano-row {
+    margin-bottom: 36px;
+}
+
+.softano-row:last-child {
+    margin-bottom: 0;
+}
+
+.softano-row-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: #94A3B8;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-align: center;
+    margin: 0 0 18px;
+}
+
+.softano-slots {
+    display: grid;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.softano-row:nth-child(1) .softano-slots { grid-template-columns: repeat(6, 1fr); }
+.softano-row:nth-child(2) .softano-slots { grid-template-columns: repeat(6, 1fr); }
+.softano-row:nth-child(3) .softano-slots { grid-template-columns: repeat(8, 1fr); }
+
+.softano-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed #C5D9DF;
+    border-radius: 6px;
+    background: #FAFCFD;
+    color: #94A3B8;
+    text-align: center;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.softano-slot:hover {
+    border-color: #40ADCC;
+    background: #FFFFFF;
+}
+
+.softano-slot-brand   { height: 60px; font-size: 11px; }
+.softano-slot-trust   { height: 60px; font-size: 11px; }
+.softano-slot-payment { height: 45px; font-size: 10px; }
+
+.softano-slot img {
+    max-width: 80%;
+    max-height: 70%;
+    object-fit: contain;
+}
+
+/* Sprach-Switch */
+.softano-trust-block .lang-en,
+.softano-trust-block .lang-de,
+.softano-trust-block .lang-el { display: none; }
+
+[lang="en"] .softano-trust-block .lang-en,
+[lang="de"] .softano-trust-block .lang-de,
+[lang="el"] .softano-trust-block .lang-el { display: inline; }
+
+html:not([lang]) .softano-trust-block .lang-en { display: inline; }
+
+@media (max-width: 768px) {
+    .softano-trust-block { padding: 32px 16px; }
+    .softano-row { margin-bottom: 28px; }
+    .softano-row:nth-child(1) .softano-slots,
+    .softano-row:nth-child(2) .softano-slots { grid-template-columns: repeat(3, 1fr); }
+    .softano-row:nth-child(3) .softano-slots { grid-template-columns: repeat(4, 1fr); }
+    .softano-slot-brand   { height: 50px; }
+    .softano-slot-trust   { height: 50px; }
+    .softano-slot-payment { height: 40px; }
+}
+
+@media (max-width: 480px) {
+    .softano-row:nth-child(1) .softano-slots,
+    .softano-row:nth-child(2) .softano-slots { grid-template-columns: repeat(2, 1fr); }
+    .softano-row:nth-child(3) .softano-slots { grid-template-columns: repeat(4, 1fr); }
+}
+
+
+/* ==========================================================
+   SOFTANO FOOTER — Präzise Overrides für Lightspeed-Tailwind
+   ========================================================== */
+
+/* === Outer Grid (Layer 3 im DOM): eigenes 4-Col-Grid statt Subgrid === */
+.ins-tile--footer .ins-tile__main-part .col-span-full.grid.grid-cols-subgrid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 40px !important;
+    width: 100% !important;
+}
+
+/* === Jede Spalte (Layer 4): nimmt 1 Slot ein, eigenes Single-Col-Grid === */
+.ins-tile--footer .ins-tile__main-part .col-span-full.grid.grid-cols-subgrid > div {
+    grid-column: span 1 !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto 1fr !important;
+    gap: 18px 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* === Spalten-Titles (uppercase) sitzen in Row 1 === */
+.ins-tile--footer .ins-tile__main-part .col-span-full.grid.grid-cols-subgrid > div > .uppercase {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    color: #94A3B8 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+}
+
+/* === Inner Links Container (Layer 5): platt machen zu Single-Col === */
+.ins-tile--footer .ins-tile__main-part .col-span-full.grid.grid-cols-subgrid > div > div {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    gap: 10px !important;
+    width: 100% !important;
+}
+
+/* === Mx-auto Outer Container: volle Breite statt w-fit === */
+.ins-tile--footer .ins-tile__main-part > .mx-auto,
+.ins-tile--footer .ins-tile__main-part > .grid.w-fit {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+/* === Padding Main-Part === */
+.ins-tile--footer .ins-tile__main-part {
+    padding-top: 56px !important;
+    padding-bottom: 56px !important;
+}
+
+/* === FOOTER LINKS: Color + Hover + Animated Underline === */
+.ins-tile--footer a.ins-tile__link,
+.ins-tile--footer .ins-tile__footer-menu a,
+.ins-tile--footer .ins-tile__contact-info a {
+    position: relative !important;
+    display: inline-block !important;
+    text-decoration: none !important;
+    color: #E8F5F9 !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    padding-bottom: 2px !important;
+    transition: color 0.2s ease !important;
+    border-bottom: none !important;
+    max-width: 100% !important;
+}
+
+/* Hover Color */
+.ins-tile--footer a.ins-tile__link:hover,
+.ins-tile--footer .ins-tile__footer-menu a:hover,
+.ins-tile--footer .ins-tile__contact-info a:hover {
+    color: #0FB4A5 !important;
+}
+
+/* Animated Underline ::after */
+.ins-tile--footer a.ins-tile__link::after,
+.ins-tile--footer .ins-tile__footer-menu a::after,
+.ins-tile--footer .ins-tile__contact-info a::after {
+    content: "" !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 1px !important;
+    background-color: currentcolor !important;
+    transform: scaleX(0) scaleY(1.2) !important;
+    transform-origin: right center !important;
+    transition: transform .4s cubic-bezier(.785, .135, .15, .86) !important;
+}
+
+.ins-tile--footer a.ins-tile__link:hover::after,
+.ins-tile--footer .ins-tile__footer-menu a:hover::after,
+.ins-tile--footer .ins-tile__contact-info a:hover::after {
+    transform: scaleX(1) scaleY(1.2) !important;
+    transform-origin: left center !important;
+}
+
+/* Contact-Info: Adress- und Telefon-Zeilen Styling */
+.ins-tile--footer .ins-tile__contact-info p,
+.ins-tile--footer .ins-tile__contact-info span,
+.ins-tile--footer .ins-tile__contact-info div:not(.uppercase) {
+    color: #E8F5F9 !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+}
+
+/* === Bottom-Bar: dunklerer Hintergrund === */
+.ins-tile--footer .ins-tile__copyright-wrap,
+.ins-tile--footer .ins-tile__bottom-bar,
+.ins-tile--footer .ins-tile__footer-menu {
+    background-color: #25292D !important;
+}
+
+/* === Bottom-Bar Legal-Links: HORIZONTAL === */
+.ins-tile--footer .ins-tile__footer-menu,
+.ins-tile--footer .ins-tile__footer-menu > div,
+.ins-tile--footer .ins-tile__footer-menu > nav {
+    display: block !important;
+    width: 100% !important;
+}
+
+.ins-tile--footer .ins-tile__footer-menu ul {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 8px 24px !important;
+    grid-template-columns: none !important;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    align-items: center !important;
+}
+
+.ins-tile--footer .ins-tile__footer-menu li {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    display: inline-block !important;
+}
+
+.ins-tile--footer .ins-tile__footer-menu a {
+    font-size: 13px !important;
+    color: #94A3B8 !important;
+}
+
+.ins-tile--footer .ins-tile__footer-menu a:hover {
+    color: #0FB4A5 !important;
+}
+
+/* === Bottom-Bar Copyright + Sprachschalter === */
+.ins-tile--footer .ins-tile__copyright {
+    color: #94A3B8 !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+}
+
+.ins-tile--footer .ins-tile__bottom-bar {
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+}
+
+/* === Lightspeed-Default-Logo unten ausblenden === */
+.ins-tile--footer .ins-tile__copyright-wrap img,
+.ins-tile--footer .ins-tile__copyright img,
+.ins-tile--footer .ins-tile__footer-logo,
+.ins-tile--footer [class*="footer-logo"],
+.ins-tile--footer .ins-tile__bottom-bar img {
+    display: none !important;
+}
+
+
+/* === Footer Mobile-Responsive === */
+@media (max-width: 900px) {
+    .ins-tile--footer .ins-tile__main-part .col-span-full.grid.grid-cols-subgrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 36px 28px !important;
+    }
+    .ins-tile--footer .ins-tile__main-part {
+        padding-top: 40px !important;
+        padding-bottom: 40px !important;
+    }
+}
+
+@media (max-width: 540px) {
+    .ins-tile--footer .ins-tile__main-part .col-span-full.grid.grid-cols-subgrid {
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+    }
+
+    .ins-tile--footer .ins-tile__footer-menu ul {
+        gap: 8px 16px !important;
+    }
+}
+
+/* === END · v4 BASIS === */
+
+
+/* ==========================================================
+   ███████████████  v5 ERGÄNZUNGEN (12. Mai 2026)  ███████████████
+   ========================================================== */
+
+
+/* ==========================================================
+   FEATURED SOFTWARE SOLUTIONS — Hover-Effekt
+   Teal-Border + Sanfter Zoom + Navy-Caption auf Hover
+   ========================================================== */
+
+body div.section__grid-item [class*="aspect-"] {
+    transition: box-shadow 300ms ease !important;
+    box-shadow: inset 0 0 0 0 transparent;
+}
+
+body div.section__grid-item .section__image {
+    transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+    will-change: transform;
+}
+
+body div.section__grid-item .section__caption {
+    transition: color 250ms ease !important;
+}
+
+@media (hover: hover) {
+    body div.section__grid-item:hover [class*="aspect-"] {
+        box-shadow: inset 0 0 0 2px #0FB4A5 !important;
+    }
+    body div.section__grid-item:hover .section__image {
+        transform: scale(1.04) !important;
+    }
+    body div.section__grid-item:hover .section__caption {
+        color: #0F2D87 !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body div.section__grid-item .section__image { transition: none !important; }
+    body div.section__grid-item:hover .section__image { transform: none !important; }
+}
+
+
+/* ==========================================================
+   FOOTER SYMMETRIE — CATEGORIES auf eine Spalte
+   Theme rendert CATEGORIES standardmäßig 2-3 Sub-Cols breit.
+   Wir zwingen es auf 1 Spalte für Symmetrie mit den anderen 3.
+   ========================================================== */
+
+body footer [class*="xl:col-span-2"][class*="2xl:col-span-3"] {
+    grid-column: span 1 / span 1 !important;
+}
+
+body footer .grid-cols-subgrid[class*="xl:col-span-2"][class*="2xl:col-span-3"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+
+/* ==========================================================
+   FOOTER BOTTOM-BAR — Legal-Links horizontal in 8-Spalten-Grid
+   7 Legal-Links Zeile 1, Copyright + Sprachen + Lightspeed Zeile 2,
+   Disclaimer Zeile 3 (volle Breite)
+   ========================================================== */
+
+body footer div.grid.grid-cols-subgrid:has(> button.ins-tile__link[aria-label*="Cookie"]),
+body footer div.grid.grid-cols-subgrid:has(> a.ins-tile__link[href*="/pages/terms"]) {
+    display: grid !important;
+    grid-template-columns: repeat(7, max-content) 1fr !important;
+    grid-auto-rows: auto !important;
+    column-gap: 18px !important;
+    row-gap: 14px !important;
+    align-items: center !important;
+}
+
+body footer div.grid.grid-cols-subgrid:has(> button.ins-tile__link[aria-label*="Cookie"]) > a.ins-tile__link,
+body footer div.grid.grid-cols-subgrid:has(> button.ins-tile__link[aria-label*="Cookie"]) > button.ins-tile__link,
+body footer div.grid.grid-cols-subgrid:has(> a.ins-tile__link[href*="/pages/terms"]) > a.ins-tile__link,
+body footer div.grid.grid-cols-subgrid:has(> a.ins-tile__link[href*="/pages/terms"]) > button.ins-tile__link {
+    white-space: nowrap !important;
+}
+
+/* Copyright: Zeile 2 links */
+body footer div.grid.grid-cols-subgrid > div.break-words {
+    grid-row: 2 !important;
+    grid-column: 1 / 5 !important;
+    justify-self: start !important;
+    margin-top: 6px !important;
+    padding-top: 14px !important;
+    border-top: 1px solid rgba(255,255,255,0.08) !important;
+}
+
+/* Sprachen + Lightspeed: Zeile 2 rechts */
+body footer div.grid.grid-cols-subgrid > div.flex.flex-wrap-reverse {
+    grid-row: 2 !important;
+    grid-column: 5 / -1 !important;
+    justify-self: end !important;
+    margin-top: 6px !important;
+    padding-top: 14px !important;
+    border-top: 1px solid rgba(255,255,255,0.08) !important;
+}
+
+/* Divider + Disclaimer: Zeile 3, volle Breite */
+body footer div.grid.grid-cols-subgrid > div.ins-tile__divider {
+    grid-row: 3 !important;
+    grid-column: 1 / -1 !important;
+    margin-top: 6px !important;
+}
+
+
+/* ==========================================================
+   FOOTER FINAL POLISH
+   ========================================================== */
+
+/* 1. Sprachen ↔ Lightspeed Abstand */
+body footer div.flex.flex-wrap-reverse.justify-between {
+    gap: 28px !important;
+}
+
+/* 2. Trennlinien aus Bottom-Bar entfernen (überschreibt obige border-top) */
+body footer div.grid.grid-cols-subgrid > div.break-words,
+body footer div.grid.grid-cols-subgrid > div.flex.flex-wrap-reverse {
+    border-top: none !important;
+    padding-top: 0 !important;
+}
+
+/* 3. Legal Disclaimer zentriert */
+body footer div.col-span-full.ins-tile__divider {
+    text-align: center !important;
+}
+
+/* 4. Schriftgrößen homogen */
+body footer .uppercase {
+    font-size: 14px !important;
+    letter-spacing: 0.08em !important;
+    line-height: 1.5 !important;
+    margin-bottom: 6px !important;
+}
+
+body footer a.ins-tile__link[aria-label],
+body footer div.col-span-1 p,
+body footer div.col-span-1 > div:not([class*="grid"]) {
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+}
+
+/* v5.2 FIX (15. Mai 2026): Selektor durch .ins-tile__copyright-wrap eingeschränkt
+   — diese 13px-Regel matched jetzt NUR Bottom-Bar Legal-Links, nicht mehr die
+   ONLINESHOP-Spalte im Haupt-Footer. */
+body footer .ins-tile__copyright-wrap div.grid.grid-cols-subgrid > a.ins-tile__link,
+body footer .ins-tile__copyright-wrap div.grid.grid-cols-subgrid > button.ins-tile__link,
+body footer .ins-tile__copyright-wrap div.grid.grid-cols-subgrid > div.break-words,
+body footer .ins-tile__copyright-wrap div.grid.grid-cols-subgrid > div.flex.flex-wrap-reverse {
+    font-size: 13px !important;
+}
+
+body footer div.col-span-full.ins-tile__divider p {
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+}
+
+/* === END · v5 ERGÄNZUNGEN === */
+
+
+/* ==========================================================
+   v5.1 PATCH — 12. Mai 2026
+   Punkt 4: Lightspeed-Baseline mit EN·DE·EL (vertikal zentriert)
+   Punkt 5: Contact-Us-Block per transform nach oben justiert
+   ========================================================== */
+
+/* Punkt 4: Sprachen + Lightspeed vertikal zentriert */
+body footer div.flex.flex-wrap-reverse.justify-between {
+    align-items: center !important;
+}
+
+/* Punkt 5: Kontakt-Block nach oben justieren — Justierwert: translateY(-10px)
+   Falls noch zu tief → Wert erhöhen (-15px, -20px)
+   Falls jetzt zu hoch → Wert verringern (-5px, -7px) */
+.ins-tile__contacts {
+    transform: translateY(-4px) !important;
+}
+
+/* === END · v5.1 PATCH === */
+
+
+/* ==========================================================
+   SOFTANO Trust-Block — absolut positioniert rechts vom Footer-Grid
+   Stand: 12. Mai 2026
+   ========================================================== */
+
+/* Anker-Element bekommt position: relative */
+.ins-tile--footer .ins-tile__contacts {
+    position: relative !important;
+}
+
+/* Trust-Block ::after wird absolut nach RECHTS aus der Spalte heraus positioniert */
+.ins-tile--footer .ins-tile__contacts::after {
+    display: block !important;
+    position: absolute !important;
+    top: -45px !important;
+    left: calc(100% + 60px) !important;
+    width: 417px !important;
+    padding-top: 60px !important;
+    background-image: url("https://d2gt4h1eeousrn.cloudfront.net/123703327/header-fcHJMd/GsGf8Ax-200x200.png") !important;
+    background-repeat: no-repeat !important;
+    background-position: 0 0 !important;
+    background-size: 160px auto !important;
+    font-family: 'Roboto', system-ui, -apple-system, sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+    color: rgba(158, 158, 158, 100) !important;
+    text-align: justify !important;
+    hyphens: auto !important;
+    white-space: pre-line !important;
+    content: "Modern software expertise for businesses:\A\A Softano is one of the modern providers of professional software solutions and digital licensing in Europe. Our focus lies on original software from leading manufacturers — quickly available, reliably licensed, and backed by personal support. A clear online shop, attractive prices, and professional consulting help businesses, IT partners, and private customers find the right software solution easily and securely." !important;
+}
+
+/* Deutsch */
+html:lang(de) .ins-tile--footer .ins-tile__contacts::after {
+    content: "Modernes Software-Know-how für Unternehmen\A\A Softano zählt zu den modernen Anbietern für professionelle Softwarelösungen und digitale Lizenzierung in Europa. Unser Fokus liegt auf originaler Software führender Hersteller – schnell verfügbar, zuverlässig lizenziert und mit persönlichem Support. Ein übersichtlicher Onlineshop, attraktive Preise und professionelle Beratung helfen Unternehmen, IT-Partnern und Privatkunden dabei, die passende Softwarelösung einfach und sicher zu finden." !important;
+}
+
+/* Griechisch */
+html:lang(el) .ins-tile--footer .ins-tile__contacts::after {
+    content: "Σύγχρονη τεχνογνωσία λογισμικού για επιχειρήσεις\A\A Η Softano συγκαταλέγεται στους σύγχρονους παρόχους επαγγελματικών λύσεων λογισμικού και ψηφιακής αδειοδότησης στην Ευρώπη. Προσφέρουμε γνήσιο λογισμικό από κορυφαίους κατασκευαστές – άμεσα διαθέσιμο, αξιόπιστα αδειοδοτημένο και με προσωπική υποστήριξη, ώστε επιχειρήσεις, συνεργάτες IT και ιδιώτες να βρίσκουν εύκολα και με ασφάλεια τη σωστή λύση λογισμικού." !important;
+}
+
+/* Nur auf breiten Viewports sichtbar */
+@media (max-width: 1535px) {
+    .ins-tile--footer .ins-tile__contacts::after {
+        display: none !important;
+    }
+}
+
+
+/* ==========================================================
+   v5.2 FIX TEIL 2 — Kontaktinfos auf 14px
+   Ecwid setzt md:text-[12px] auf den Kontakt-Inhalt, das
+   überschreiben wir hier explizit.
+   ========================================================== */
+
+body footer.ins-tile--footer .md\:text-\[12px\] {
+    font-size: 14px !important;
+}
+
+
+/* ============================================================
+   Softano Server License Configurator — Hero Banner
+   ============================================================ */
+.softano-banner {
+  display: block;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none;
+  position: relative;
+  cursor: pointer;
+  box-shadow:
+    0 0 20px rgba(15, 23, 42, 0.05),
+    0 12px 40px -4px rgba(15, 23, 42, 0.1);
+  transition:
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.softano-banner:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 24px rgba(20, 184, 166, 0.1),
+    0 20px 56px -4px rgba(20, 184, 166, 0.22);
+}
+
+.softano-banner:focus-visible {
+  outline: 3px solid #14B8A6;
+  outline-offset: 4px;
+}
+
+.softano-banner svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* CTA button micro-interaction */
+.softano-banner__cta-rect,
+.softano-banner__cta-arrow {
+  transition: fill 200ms ease, transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.softano-banner:hover .softano-banner__cta-rect { fill: #0F766E; }
+.softano-banner:hover .softano-banner__cta-arrow { transform: translateX(6px); }
+
+/* Quote card subtle lift on hover */
+.softano-banner__quote-card {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.softano-banner:hover .softano-banner__quote-card {
+  transform: translate(0, -3px);
+}
+
+/* === END · v5.2 BASIS === */
+
+
+/* ==========================================================
+   ███████████████  v5.4.1 PATCH (17. Mai 2026)  ███████████████
+   CONTACT US-Spalte visuell als erste Spalte links
+   + Trust-Block (Logo+Titel+Text) bleibt rechts.
+   --------------------------------------------------------
+   Reorder per JS-Snippet (siehe Custom-JS-Feld).
+   CSS-only Reorder ging nicht (Lightspeed-Subgrid neutralisiert
+   `order` an dieser Stelle).
+
+   Trust-Block-Strategie:
+   Anker bleibt .ins-tile__contacts (wie ursprünglich v5.1).
+   Da Contacts jetzt in Spalte 1 (ganz links) sitzt, muss das
+   ::after-Pseudo weit nach rechts geschoben werden — über die
+   drei anderen Spalten + den ursprünglichen 60px Logo-Offset
+   hinweg.
+
+   Berechnung:
+   - 4-Spalten-Grid, gap=40px
+   - 1 Grid-Spaltenbreite = 100% von .ins-tile__contacts (= ein
+     Spaltenwrapper, der die ganze Spalte einnimmt)
+   - 3 weitere Spaltenbreiten + 3 Gaps rechts vom Contacts-
+     linken Rand: 100% + 3*100% + 3*40px = 400% + 120px
+   - Plus 60px Logo-Offset: 400% + 180px
+   ========================================================== */
+
+/* Stelle v5.1-Anker-Verhältnis wieder her (Override des v5.4-Reset) */
+.ins-tile--footer .ins-tile__contacts {
+    position: relative !important;
+}
+
+/* Trust-Block ::after: weit nach rechts über alle anderen Spalten */
+.ins-tile--footer .ins-tile__contacts::after {
+    /* 11.12.2026: war calc(400% + 180px). Die Prozentangabe bezog sich auf
+       .ins-tile__contacts, und dessen Breite haengt vom Text ab — also von der
+       Sprache (el 153px, de 164px). Der Block landete dadurch je Sprache
+       woanders und ragte in die 4. Spalte (el 81px, de 38px).
+       Jetzt fest am Raster: 4 Spalten x (200px + 24px Abstand) = 896px.
+       Der Block beginnt damit bei Rasterspalte 5 und endet vor dem Container. */
+    left: 896px !important;
+    right: auto !important;
+}
+
+/* === END · v5.4.1 PATCH === */
+
+/* === Softano · Instant-Site-Kopfmenü kompakter (17" und kleiner) === */
+/* 1) Schriftgröße der Menü-Titel – sicherer Direkt-Override */
+.ins-header__menu-link-title {
+  font-size: 16px !important;     /* Standard ist größer */
+  letter-spacing: 0 !important;
+}
+/* 2) Abstand zwischen den Menüpunkten enger */
+.ins-header__menu-inner { gap: 14px !important; }
+/* 3) Stufenweise enger ab Laptop-Breiten */
+@media (max-width: 1440px) {
+  .ins-header__menu-link-title { font-size: 15px !important; }
+  .ins-header__menu-inner { gap: 10px !important; }
+}
+@media (max-width: 1280px) {
+  .ins-header__menu-link-title { font-size: 14px !important; }
+  .ins-header__menu-inner { gap: 7px !important; }
+}
+
+
+/* === Softano v5.5 — CTA-Buttons global auf CI-Teal (ersetzt Schwarz/Outline) === */
+.ec-store .form-control--main .form-control__button {
+  background-color: #23B8A6 !important;
+  border-color:     #23B8A6 !important;
+  color: #fff !important;
+  transition: background-color .2s ease, border-color .2s ease !important;
+}
+.ec-store .form-control--main .form-control__button:hover {
+  background-color: #0f7d70 !important;   /* --teal-d */
+  border-color:     #0f7d70 !important;
+}
+/* Kategorie-Karten: "Jetzt kaufen" ist dort Outline → auf gefüllt Teal angleichen */
+.ec-store .grid-product__button .form-control__button {
+  background-color: #23B8A6 !important;
+  border-color:     #23B8A6 !important;
+  color: #fff !important;
+}
+.ec-store .grid-product__button .form-control__button:hover {
+  background-color: #0f7d70 !important;
+  border-color:     #0f7d70 !important;
+}
+
+
+
+
+/* === Softano v5.5b — Produktseite "In den Warenkorb" (echtes Ecwid-Storefront) === */
+.ec-store .details-product-purchase__add-to-bag .form-control__button {
+  background-color: #23B8A6 !important;
+  border-color:     #23B8A6 !important;
+  color: #fff !important;
+  transition: background-color .2s ease, border-color .2s ease !important;
+}
+.ec-store .details-product-purchase__add-to-bag .form-control__button:hover {
+  background-color: #0f7d70 !important;
+  border-color:     #0f7d70 !important;
+}
+
+/* === Softano v5.5c — Homepage-Karussell "Jetzt kaufen" (Instant-Site-Kachel) === */
+/* Farbe läuft über color→currentColor, deshalb color statt background setzen */
+.ins-tile__product-card .ins-control--solid .ins-control__button {
+  color: #23B8A6 !important;
+  transition: color .2s ease !important;
+}
+.ins-tile__product-card .ins-control--solid .ins-control__button:hover {
+  color: #0f7d70 !important;
+}
+.ins-tile__product-card .ins-control--solid .ins-control__button .ins-control__text {
+  color: #fff !important;   /* Text weiß, damit lesbar auf Teal */
+}
+
+
+
+/* === Softano v5.5d — Warenkorb "Weiter" (Checkout-Button) === */
+.ec-store .ec-cart__button--checkout .form-control__button {
+  background-color: #23B8A6 !important;
+  border-color:     #23B8A6 !important;
+  color: #fff !important;
+  transition: background-color .2s ease, border-color .2s ease !important;
+}
+.ec-store .ec-cart__button--checkout .form-control__button:hover {
+  background-color: #0f7d70 !important;
+  border-color:     #0f7d70 !important;
+}
+.ec-store .ec-cart__button--checkout .form-control__button-text {
+  color: #fff !important;
+}
+
+
+/* ---------------------------------------------------------------
+   HINWEIS (11.07.2026): v5.7 (Live-Delivery-Ribbon → Teal) + v5.7-fix
+   + v5.7-fix2 wurden ENTFERNT. Grund: Ribbon-Farben werden jetzt NATIV
+   pro Produkt gesteuert (Import): Pre-Owned = Navy #1E3A8A, Neu = Teal
+   #0f7d70. Die alte v5.7-Regel überfärbte ALLE Ribbons teal per
+   !important und hätte die native Navy/Teal-Trennung blockiert.
+   --------------------------------------------------------------- */
+
+
+/* === Softano v5.5e — ALLE Ecwid-Primary-Buttons (Checkout-Schritte: Continue, Place Order, …)
+   an der Wurzel auf CI-Teal. Ersetzt Ecwids #191919-Default. === */
+.ec-store .form-control--primary .form-control__button {
+  background-color: #23B8A6 !important;
+  border-color:     #23B8A6 !important;
+  color: #fff !important;
+  transition: background-color .2s ease, border-color .2s ease !important;
+}
+.ec-store .form-control--primary .form-control__button:hover {
+  background-color: #0f7d70 !important;
+  border-color:     #0f7d70 !important;
+}
+.ec-store .form-control--primary .form-control__button-text {
+  color: #fff !important;
+}
+
+
+
+/* === Softano v5.8 — Native Instant-Site-Solid-Buttons (Shop Now, u.ä.) → CI-Teal.
+   Gleicher currentColor-Mechanismus wie die Karussell-Buttons, aber außerhalb
+   der Produktkarten. Kein Filter → direkter color-Weg. === */
+.ins-control--solid.ins-control--button .ins-control__button {
+  color: #23B8A6 !important;
+  transition: color .2s ease !important;
+}
+.ins-control--solid.ins-control--button .ins-control__button:hover {
+  color: #0f7d70 !important;
+}
+.ins-control--solid.ins-control--button .ins-control__button .ins-control__text {
+  color: #fff !important;
+}
+
+
+/* === Softano v5.8-fix — Text in nativen Solid-Buttons sitzt in .ins-control__wrap
+   (nicht .ins-control__text) → dort weiß erzwingen === */
+.ins-control--solid.ins-control--button .ins-control__button .ins-control__wrap {
+  color: #fff !important;
+  --fg-accented-color: #fff !important;
+  --button-color: #fff !important;
+}
+
+
+/* === Softano v5.8-fix2 — Text in Video-Tile-Buttons (Shop Now): System-Selektor
+   mit voller Spezifität überschreiben. Farbe kommt aus --button-color / --fg-accented-color. === */
+.ins-tile--video.ins-tile--with-system-settings .ins-tile__button .ins-control__button,
+.ins-tile--video.ins-tile--with-system-settings .ins-tile__button .ins-control__button .ins-control__wrap,
+.ins-tile--video.ins-tile--with-system-settings .ins-tile__button .ins-control__button .ins-control__text {
+  --button-color: #fff !important;
+  --fg-accented-color: #fff !important;
+}
+
+
+/* === Softano v5.8-fix3 — Text in Instant-Site-Solid-Buttons (CTA- UND Video-Tiles):
+   Farbe kommt aus --button-color / --fg-accented-color. Beide Tile-Typen + Variablen. === */
+.ins-tile--with-system-settings .ins-tile__button .ins-control__button,
+.ins-tile--with-system-settings .ins-tile__button .ins-control__button .ins-control__text,
+.ins-tile--with-system-settings .ins-tile__button .ins-control__button .ins-control__wrap {
+  --button-color: #fff !important;
+  --fg-accented-color: #fff !important;
+}
+
+
+
+.ins-tile--cta.ins-tile--with-system-settings .ins-tile__button>.ins-control--solid .ins-control__text, 
+.ins-tile--cta.ins-tile--with-system-settings .ins-tile__button>.ins-control--outline:hover .ins-control__text,
+.ins-tile--video.ins-tile--with-system-settings .ins-tile__button>.ins-control--solid .ins-control__text, 
+.ins-tile--video.ins-tile--with-system-settings .ins-tile__button>.ins-control--outline:hover .ins-control__text,
+.ins-tile--slider.ins-tile--with-system-settings .ins-tile__button>.ins-control--solid .ins-control__text, 
+.ins-tile--slider.ins-tile--with-system-settings .ins-tile__button>.ins-control--outline:hover .ins-control__text,
+.ins-tile--with-system-settings .ins-tile__product-card .product-card-buy-button>.ins-control--solid .ins-control__text, 
+.ins-tile--with-system-settings .ins-tile__product-card .product-card-buy-button>.ins-control--outline:hover .ins-control__text {
+    filter: none
+}
+
+
+
+.ins-tile--cover.ins-tile--with-system-settings .ins-tile__button--primary>.ins-control--solid .ins-control__text, 
+.ins-tile--cover.ins-tile--with-system-settings .ins-tile__button--primary>.ins-control--outline:hover .ins-control__text {
+    filter: none
+}
+
+
+.ins-control__text {
+    font-weight: 900
+}
+
+
+
+
+/* === Softano v5.9 — Storefront-Textlinks Warenkorb/Checkout → CI-Teal
+   (Terms/Refund/Delivery/Privacy · „Change email" · „Redeem" · „Continue shopping").
+   Basis-Hook .ec-link + die realen Cart-Container aus dem DOM. === */
+.ec-store .ec-link,
+.ec-store .ec-link--muted,
+.ec-store .ec-cart__agreement a,
+.ec-store .ec-cart__credits-and-coupons a,
+.ec-store .ec-cart__email a,
+.ec-store .ec-cart__next a {
+  color: #0f7d70 !important;              /* --teal-d, kontraststark auf Weiß */
+  transition: color .2s ease !important;
+}
+.ec-store .ec-link:hover,
+.ec-store .ec-link--muted:hover,
+.ec-store .ec-cart__agreement a:hover,
+.ec-store .ec-cart__credits-and-coupons a:hover,
+.ec-store .ec-cart__email a:hover,
+.ec-store .ec-cart__next a:hover {
+  color: #0F5C50 !important;             /* --teal-dd, dunkler beim Hover */
+}
+
+
+
+/* === Softano v5.10 — Nativen „Produkt weiterempfehlen"-Block ausblenden
+   (B2B-Distributor-Ton; Social-Sharing auf Produktebene entfällt).
+   Container real aus DOM (Bild 10). === */
+.ec-store .product-details__product-share,
+.ec-store .details-product-share {
+  display: none !important;
+}
+
+
+
+/* === Softano v5.11 — Breadcrumb-Links + „Ordnen nach" → CI-Teal.
+   Nur klickbare Breadcrumb-Segmente; aktuelle Seite + Trenner bleiben neutral.
+   Klassen sind Ecwid-Standard, am Kategorie-DOM noch nicht verifiziert. === */
+
+/* Breadcrumb-Links (nicht das letzte/aktive Segment) */
+.ec-store .ec-breadcrumbs .ec-breadcrumbs__link,
+.ec-store .ec-breadcrumbs a {
+  color: #0f7d70 !important;
+  transition: color .2s ease !important;
+}
+.ec-store .ec-breadcrumbs .ec-breadcrumbs__link:hover,
+.ec-store .ec-breadcrumbs a:hover {
+  color: #0F5C50 !important;
+}
+/* Aktuelle Seite + Trennzeichen neutral halten */
+.ec-store .ec-breadcrumbs__url--current,
+.ec-store .ec-breadcrumbs__separator {
+  color: #62756f !important;
+}
+
+/* „Ordnen nach"-Dropdown-Trigger */
+.ec-store .grid__sort .grid-sort__button,
+.ec-store .grid-sort__button,
+.ec-store .grid__sort a {
+  color: #0f7d70 !important;
+  transition: color .2s ease !important;
+}
+.ec-store .grid__sort .grid-sort__button:hover,
+.ec-store .grid-sort__button:hover,
+.ec-store .grid__sort a:hover {
+  color: #0F5C50 !important;
+}
+
+
+
+/* === Softano v5.12b — (VERALTET) Zustand-Badge des ALTEN JS-Badge (.sof-cond).
+   Der JS-Badge wurde entfernt (Router-Bug); .sof-cond wird nicht mehr gerendert.
+   Regel bleibt vorerst wirkungslos stehen (schadet nicht). Ribbon-Farbe kommt
+   jetzt nativ per Import (Pre-Owned = Navy). === */
+.ec-store .grid-product__label.sof-cond-box {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.ec-store .grid-product__label .ec-label.label--custom.sof-cond {
+  background-color: #1E3A8A !important;
+  color: #1E3A8A !important;
+}
+.ec-store .grid-product__label .ec-label.label--custom.sof-cond .label_text {
+  color: #fff !important;
+}
+
+
+/* === Softano v5.13 — Attributzeile "Lizenzform" auf der Produktseite ausblenden.
+   Das Attribut ist bewusst sichtbar (DESCR), damit es im DOM landet und
+   Phase 2 (CI-Panel) es lesen kann. Die Klasse .sof-attr setzt das JS,
+   weil Ecwid keine pro-Attribut-Klasse rendert (Brand bleibt sichtbar). === */
+.ec-store .details-product-attribute.sof-attr {
+  display: none !important;
+}
+
+
+/* === Softano v5.14b — CI-Panel Etappe 1 (Kopf), randlos auf der Sidebar-Fläche.
+   Kein Rahmen/Schatten (Richtung B). Trennlinie trägt jetzt die Facts-Box. === */
+.ec-store .product-details__sidebar.sof-panel-on .product-details__product-title {
+  position: absolute !important;
+  width: 1px !important; height: 1px !important;
+  overflow: hidden !important; clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+}
+.ec-store .sof-panel-head {
+  font-family: Roboto, system-ui, sans-serif !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 2px 0 16px !important;
+  box-shadow: none !important;
+}
+.ec-store .sof-panel-head .sof-eyebrow {
+  font-size: 15px !important; font-weight: 500 !important;
+  letter-spacing: .04em !important; text-transform: uppercase !important;
+  color: #23B8A6 !important; margin: 0 0 3px !important;
+}
+.ec-store .sof-panel-head .sof-title {
+  font-size: 27px !important; font-weight: 700 !important;
+  line-height: 1.15 !important; color: #1E3A8A !important; margin: 0 !important;
+}
+.ec-store .sof-panel-head .sof-tchips {
+  display: flex !important; flex-wrap: wrap !important;
+  gap: 7px !important; margin: 13px 0 14px !important;
+}
+.ec-store .sof-panel-head .sof-tchips span {
+  font-size: 11.5px !important; color: #374151 !important;
+  background: #e8f6f9 !important; border: .5px solid #cfe9f0 !important;
+  border-radius: 6px !important; padding: 4px 10px !important;
+}
+.ec-store .sof-panel-head .sof-badges {
+  display: flex !important; flex-wrap: wrap !important; gap: 8px !important;
+}
+.ec-store .sof-panel-head .sof-bdg {
+  display: inline-flex !important; align-items: center !important; gap: 5px !important;
+  font-size: 12px !important; font-weight: 500 !important;
+  padding: 5px 12px !important; border-radius: 7px !important;
+}
+.ec-store .sof-panel-head .sof-bdg.pre { background: #1E3A8A !important; color: #fff !important; }
+.ec-store .sof-panel-head .sof-bdg.new { background: #23B8A6 !important; color: #fff !important; }
+.ec-store .sof-panel-head .sof-bdg.ch  {
+  background: #fff !important; color: #1E3A8A !important; border: 1px solid #1E3A8A !important;
+}
+
+
+/* === Softano v5.15 — CI-Panel Etappe 2: Facts-Grid, direkt unter dem Kopf.
+   Chip-Blau als Hintergrund, rechts bündig zur grauen Fläche. 2-Spalten. === */
+.ec-store .sof-panel-head .sof-facts {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 13px 22px !important;
+  margin: 14px 12px 2px 0 !important;   /* rechts 12px Luft zur grauen Kante */
+  padding: 15px 16px 5px !important;
+  background: #e8f6f9 !important;
+  border: .5px solid #cfe9f0 !important;
+  border-radius: 10px !important;
+  font-family: Roboto, system-ui, sans-serif !important;
+}
+.ec-store .sof-panel-head .sof-facts .sof-f { min-width: 0 !important; }
+.ec-store .sof-panel-head .sof-facts .sof-fk {
+  font-size: 11.5px !important; color: #5b6b7a !important;
+  margin: 0 0 1px !important; line-height: 1.3 !important;
+}
+.ec-store .sof-panel-head .sof-facts .sof-fv {
+  font-size: 13px !important; color: #1f2937 !important;
+  font-weight: 500 !important; line-height: 1.35 !important;
+}
+.ec-store .sof-panel-head .sof-facts .sof-f:last-child:nth-child(odd) {
+  grid-column: 1 / -1 !important;
+}
+
+
+
+/* === Softano v5.16 — Alle grauen Flächen → CI-Hauch (#f4fafb).
+   Ersetzt die ProductPage-only-Fassung. Zwei Grau-Quellen:
+   (1) Ecwid-Storefront-Root .ecwid-productBrowser (#f9f9f9-Default) — greift
+       auf ALLEN Storefront-Seiten (Produkt/Kategorie/Warenkorb/Suche/Konto),
+       da die Basisklasse auf jedem Page-Typ sitzt.
+   (2) Instant-Site-System-Fläche .ins-tiles--system (#f0f0f0, aus v5.2) —
+       diese Regel überschreibt den Wert oben (später + !important gewinnt). === */
+.ecwid-productBrowser {
+  background-color: #f4fafb !important;
+}
+.ins-tiles--system {
+  background-color: #f4fafb !important;
+}
+
+
+/* === Softano v5.17 — Footer-Reorder CSS-only (ersetzt den entfernten JS-Reorder).
+   KONTAKT-Spalte (4. Grid-Kind, nacktes DIV mit .ins-tile__contacts) per order
+   nach vorn (links). Aeusserer Container ist echtes Grid (display:grid), daher
+   wirkt order auf die direkten Grid-Items. Kein DOM-Eingriff -> kein Router-Risiko
+   (anders als der alte body-Observer + prepend).
+   TEST: nur breiter Desktop (>1535px) — pruefen ob KONTAKT links UND Trust-Block
+   rechts korrekt erscheinen (::after haengt an .ins-tile__contacts). === */
+.ins-tile--footer .col-span-full.grid.grid-cols-subgrid {
+  display: grid !important;
+}
+.ins-tile--footer .col-span-full.grid.grid-cols-subgrid > * {
+  order: 1 !important;
+}
+.ins-tile--footer .col-span-full.grid.grid-cols-subgrid > div:has(.ins-tile__contacts),
+.ins-tile--footer .col-span-full.grid.grid-cols-subgrid > .ins-tile__contacts {
+  order: -1 !important;
+}
+
+
+
+/* === Softano v5.18 — Footer-Spaltenueberschriften nicht mehr abschneiden.
+   Ursache: Tailwind-Klasse "truncate" (overflow:hidden + nowrap + ellipsis) +
+   feste Box-Breite ~91px schnitt "CONTACT US" / "KONTAKT" / "ΕΠΙΚΟΙΝΩΝΙΑ" ab
+   (scrollW > clientW). Hier truncate-Verhalten aufheben: voll sichtbar, darf
+   bei Bedarf umbrechen. Gilt fuer alle 4 Spaltenueberschriften. === */
+.ins-tile--footer .uppercase.truncate,
+.ins-tile--footer .col-span-full.grid.grid-cols-subgrid > * .uppercase {
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+  width: auto !important;
+  max-width: none !important;
+}
+
+
+/* === Softano v5.19 — Footer-Feinschliff (ergaenzt v5.18).
+   (a) Spaltenueberschriften: einzeilig, aber NICHT abschneiden (nowrap + sichtbar).
+       Behebt EN "CONTACT US"-Zweizeiler. Box darf so breit wie noetig werden.
+   (b) Footer-LINKS mit truncate-Klasse (z.B. langer EL-Text "Πακέτα Επιχειρηματικών
+       Λύσεων"): duerfen umbrechen statt abschneiden. === */
+
+/* (a) Ueberschriften: einzeilig, voll sichtbar */
+.ins-tile--footer .uppercase.truncate,
+.ins-tile--footer .col-span-full.grid.grid-cols-subgrid > * .uppercase {
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  width: auto !important;
+  max-width: none !important;
+}
+
+/* (b) Links: umbrechen statt abschneiden */
+.ins-tile--footer .ins-tile__link.truncate,
+.ins-tile--footer a.truncate {
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+  max-width: none !important;
+}
+
+
+/* === Softano v5.21 — Bottom-Bar responsive fix (Handy/schmale Screens ≤900px).
+   Container "col-span-full grid grid-cols-subgrid items-start" (3 Kinder:
+   Legal-Links / Copyright / Sprachen+Lightspeed) ist ein Subgrid, das auf
+   schmalen Screens ueberlappt. Fix: bei ≤900px zu Flex-Spalte stapeln.
+   Ueber 900px (Laptop/Desktop) bleibt die einzeilige Bottom-Bar unveraendert. === */
+@media (max-width: 900px) {
+  .ins-tile--footer .col-span-full.grid.grid-cols-subgrid.items-start {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+    grid-template-columns: none !important;
+  }
+  .ins-tile--footer .col-span-full.grid.grid-cols-subgrid.items-start > * {
+    grid-column: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-self: start !important;
+    flex-wrap: wrap !important;
+  }
+  .ins-tile--footer .ins-tile__footer-menu ul {
+    flex-wrap: wrap !important;
+    gap: 8px 16px !important;
+  }
+}
+
+
+
+/* === Softano v5.23 — Homepage-Karussell-Ribbon: Schrift wieder fett.
+   Ersetzt nur den font-weight-Teil des entfernten v5.7-fix2. KEINE Farb-
+   Ueberschreibung (Farbe bleibt nativ/Instant-Site-teal). Betrifft nur das
+   Homepage-Karussell-Ribbon, nicht die Storefront-Karten. === */
+.ins-tile__product-label--ribbon,
+.ins-tile__product-label--ribbon .ins-tile__product-label-text,
+[class*="product-label"][class*="ribbon"] {
+  font-weight: 800 !important;
+}
+
+
+/* ======================================================================
+   Softano v5.32 — CI-PANEL & DATENBLATT (konsolidiert, 08.09.2026)
+   ----------------------------------------------------------------------
+   ERSETZT die Abschnitte v5.24, v5.25, v5.26, v5.27, v5.28, v5.29,
+   v5.30 und v5.31 vollstaendig. Kein neues Verhalten: hier steht genau
+   das, was nach dem Zusammenspiel dieser acht Nachtraege wirksam war.
+   Was in den Nachtraegen spaeter wieder ueberschrieben wurde (Rahmen an
+   den Zellen, Punktlinie, rechtsbuendige Werte, Versalien in den
+   Beschriftungen, Akzentmarker, Hintergrund-als-Trennlinie), ist
+   entfallen.
+
+   NICHT ANFASSEN: v5.13 (blendet .sof-attr aus), v5.14b (Panelkopf),
+   v5.15 (Facts-Grid). Die bleiben unveraendert weiter oben stehen.
+
+   Inhalt:
+   (a) Zertifikat-Hinweis .sof-cert — nur bei Pre-Owned, einzeilig
+   (b) Schatten auf der Facts-Box des Panelkopfs
+   (c) Merkmalskarte "Technische Daten" unter der Produktbeschreibung
+   ====================================================================== */
+
+
+/* ======================================================================
+   (a) ZERTIFIKAT-HINWEIS (Pre-Owned)
+   Erzeugt vom Skript ab v15, direkt unter den Badges. Der Text ist dort
+   bewusst kurz gehalten, damit er in der ~340px breiten Seitenspalte in
+   allen drei Sprachen auf EINE Zeile passt.
+   ====================================================================== */
+
+.ec-store .sof-panel-head .sof-cert {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 12px 12px 0 0 !important;
+  padding: 8px 12px 8px 11px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f4fbfc 100%) !important;
+  border: 1px solid #d3e9ef !important;
+  border-left: 3px solid #23B8A6 !important;
+  border-radius: 9px !important;
+  box-shadow: 0 2px 9px rgba(30, 58, 138, .07),
+              0 1px 2px rgba(30, 58, 138, .04) !important;
+  font-family: Roboto, system-ui, sans-serif !important;
+}
+
+/* Haken im Teal-Kreis — feste Breite, faellt nie in die naechste Zeile */
+.ec-store .sof-panel-head .sof-cert .sof-cert-ic {
+  flex: 0 0 19px !important;
+  width: 19px !important;
+  height: 19px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  background: #23B8A6 !important;
+  color: #fff !important;
+}
+.ec-store .sof-panel-head .sof-cert .sof-cert-ic svg {
+  display: block !important;
+  width: 12px !important;
+  height: 12px !important;
+}
+
+.ec-store .sof-panel-head .sof-cert .sof-cert-tx {
+  min-width: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  letter-spacing: .005em !important;
+  color: #1E3A8A !important;
+}
+
+
+/* ======================================================================
+   (b) SCHATTEN AUF DER FACTS-BOX (ergaenzt v5.15)
+   ====================================================================== */
+
+.ec-store .sof-panel-head .sof-facts {
+  box-shadow: 0 2px 10px rgba(30, 58, 138, .07),
+              0 1px 2px rgba(30, 58, 138, .04) !important;
+}
+
+
+/* ======================================================================
+   (c) MERKMALSKARTE "TECHNISCHE DATEN"
+   Der Container hat in Ecwid keine eigene Klasse und wird deshalb ueber
+   sein direktes Kind angesprochen. Die per .sof-attr ausgeblendeten
+   Merkmale sind display:none und belegen im Raster keinen Platz.
+   ====================================================================== */
+
+.ec-store div:has(> .details-product-attribute) {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 0 !important;
+  margin: 12px 0 20px !important;
+  padding: 0 !important;
+  background: #ffffff !important;
+  border: 1px solid #e0ecf1 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;            /* beschneidet die Zeilenstriche */
+  box-shadow: 0 1px 8px rgba(30, 58, 138, .05) !important;
+  font-family: Roboto, system-ui, sans-serif !important;
+}
+
+
+/* ---- Ueberschrift: erstes Rasterfeld ueber die volle Breite ---------- */
+/* Die tuerkise Linie ist ein 34px breites Hintergrundbild und betont nur
+   das Wort, statt die Karte zu teilen. */
+
+.ec-store div:has(> .details-product-attribute)::before {
+  content: "Technical data";
+  grid-column: 1 / -1 !important;
+  padding: 15px 18px 14px !important;
+  background-color: #ffffff !important;
+  background-image: linear-gradient(#23B8A6, #23B8A6) !important;
+  background-repeat: no-repeat !important;
+  background-position: 18px calc(100% - 8px) !important;
+  background-size: 34px 2px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  color: #1E3A8A !important;
+}
+html:lang(de) .ec-store div:has(> .details-product-attribute)::before {
+  content: "Technische Daten";
+}
+html:lang(el) .ec-store div:has(> .details-product-attribute)::before {
+  content: "Τεχνικά χαρακτηριστικά";
+}
+
+
+/* ---- Zeile: Beschriftung ueber dem Wert, beides linksbuendig --------- */
+
+.ec-store .details-product-attribute:not(.sof-attr) {
+  display: block !important;
+  position: relative !important;          /* Bezug fuer den Strich */
+  min-width: 0 !important;
+  padding: 10px 18px 11px !important;
+  background: #ffffff !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transition: background .18s ease !important;
+}
+
+@media (hover: hover) {
+  .ec-store .details-product-attribute:not(.sof-attr):hover {
+    background: #fbfdfe !important;
+  }
+}
+
+/* Trennstrich: gehoert der ZEILE, nicht der Zelle. Er laeuft ueber die
+   volle Kartenbreite, damit er auch dort durchgeht, wo in einer Reihe
+   nur ein Merkmal steht und die zweite Haelfte leer bleibt. Der
+   Ueberstand wird vom overflow:hidden der Karte abgeschnitten. */
+.ec-store .details-product-attribute:not(.sof-attr)::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 300% !important;
+  height: 1px !important;
+  background: #edf3f6 !important;
+  pointer-events: none !important;
+}
+
+/* Beschriftung */
+.ec-store .details-product-attribute:not(.sof-attr)
+  .details-product-attribute__title {
+  display: block !important;
+  margin: 0 0 2px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  text-align: left !important;
+  white-space: normal !important;
+  color: #8494A6 !important;
+}
+
+/* Wert — getrennt wird nur zwischen Woertern, nie innerhalb */
+.ec-store .details-product-attribute:not(.sof-attr)
+  .details-product-attribute__value {
+  display: block !important;
+  margin-left: 0 !important;
+  max-width: none !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+  text-align: left !important;
+  color: #1E2B3D !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  hyphens: none !important;
+}
+
+
+/* ---- Zeilen ueber die volle Kartenbreite ----------------------------- */
+/* ENTFALLEN in v5.89 (24.11.2026).
+   Hier stand bis v5.88 eine Regel, die die letzten DREI Merkmale auf die
+   volle Kartenbreite zog. Sie war fuer eine aeltere Reihenfolge gedacht,
+   bei der am Ende Lieferart, Lieferumfang und Support & Updates standen —
+   lange Werte, die eine halbe Spalte gesprengt haetten. Die Regel sprach
+   die POSITION an, nicht den Merkmalsnamen; der eigene Pflegehinweis wies
+   darauf hin. Inzwischen stehen am Ende Lizenztyp, Herstellernummer und
+   Lieferzeit — durchweg kurze Werte. Die Regel riss dort drei Zeilen auf,
+   in denen die rechte Haelfte leer blieb.
+   Ohne sie fliessen die sichtbaren Merkmale sauber zu zwei Spalten:
+   bei 267 der 275 Produkte geht die Rechnung glatt auf, bei acht bleibt
+   ein Einzeleintrag in der letzten Zeile (vier Windows ohne
+   Herstellernummer, vier Aruba-Abonnements mit nur drei Merkmalen).
+   Lange Werte faengt weiterhin die Regel darunter ab.
+   WENN SPAETER EIN LANGER WERT STOERT: nicht wieder ueber die Position
+   gehen, sondern dem betreffenden Merkmal im Skript eine Klasse geben
+   und sie hier ansprechen — dann haengt es am Namen und wandert nicht
+   mit der Reihenfolge mit. */
+
+/* Ecwid-eigene Kennzeichnung fuer lange Werte, falls sie auftritt */
+.ec-store .details-product-attribute--long:not(.sof-attr) {
+  grid-column: 1 / -1 !important;
+}
+
+
+/* ---- Schmale Viewports: einspaltig ----------------------------------- */
+@media (max-width: 600px) {
+  .ec-store div:has(> .details-product-attribute) {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* === END · Softano v5.32 ============================================== */
+/* ======================================================================
+   Softano v5.42 — KATEGORIE-KACHELN (konsolidiert, 08.09.2026)
+   ----------------------------------------------------------------------
+   ERSETZT v5.33 bis v5.41 vollstaendig. Kein neues Verhalten: hier steht
+   genau das, was nach dem Zusammenspiel dieser neun Nachtraege wirksam
+   war. Entfallen ist, was spaeter wieder aufgehoben wurde — die feste
+   Preishoehe aus v5.35, die Rasterspalten aus v5.33 (der Container ist
+   Flexbox), das Ribbon-Rechteck und die zwischenzeitlichen
+   Reihenfolgen.
+
+   Gehoert zum Skript softano_cat_cards.js (ab v7), eingebunden im Feld
+   Website -> Design -> JavaScript-Code.
+
+   AUFBAU EINER KARTE, von oben nach unten:
+     Bild · Produktlinie · Variante · Chips · Preis (mit Ersparnis) ·
+     Artikelnummer · Digitale Lieferung · Loeschzertifikat · Knopf
+
+   Die unteren vier Zeilen sind am Kartenboden verankert (margin-top:auto
+   an der Artikelnummer). Der freie Platz sammelt sich dadurch in der
+   Kartenmitte, wo er nicht auffaellt, statt sich zwischen die Elemente
+   zu verteilen. Nur so stehen die Knoepfe aller Karten auf einer Linie,
+   obwohl der Preisblock je nach Produkt zwei bis fuenf Zeilen hoch ist.
+   ====================================================================== */
+
+
+/* ======================================================================
+   RASTER — vier Karten pro Reihe
+   Der Container ist Flexbox, kein Raster. grid-template-columns wirkt
+   dort nicht; die Kachelbreite entscheidet, wie viele in eine Reihe
+   passen. Der Abstand wird INNEN genommen (padding), sonst passen bei
+   25% Breite plus Aussenabstand nur noch drei nebeneinander.
+   ====================================================================== */
+
+.ec-store .grid__products {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: stretch !important;
+}
+
+.ec-store .grid__products > .grid-product {
+  flex: 0 0 25% !important;
+  max-width: 25% !important;
+  box-sizing: border-box !important;
+  padding: 8px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Nur GERADE Spaltenzahlen: vier oder zwei, nie drei.          [v5.91]
+
+   Die Artikel stehen seit dem 30.11.2026 paarweise: links die
+   Pre-Owned-Fassung, rechts daneben dieselbe Lizenz als CSP oder OEM.
+   Bei DREI Kacheln je Reihe zerreisst jedes zweite Paar ueber die
+   Zeilenkante - Reihe 1 zeigt [gebraucht, neu, gebraucht], Reihe 2
+   [neu, gebraucht, neu]. Genau die Uebersicht ginge verloren, fuer die
+   die Reihenfolge gemacht ist.
+
+   Darum springt das Raster von vier direkt auf zwei. Die fruehere
+   800px-Regel ist damit ueberfluessig: unterhalb von 1100 px gelten
+   ohnehin zwei Spalten. */
+@media (max-width: 1100px) {
+  .ec-store .grid__products > .grid-product {
+    flex-basis: 50% !important;
+    max-width: 50% !important;
+  }
+}
+
+
+/* ======================================================================
+   KARTENKOERPER
+   ====================================================================== */
+
+.ec-store .grid-product__wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+}
+
+.ec-store .grid-product__wrap-inner {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  height: 100% !important;
+  padding: 14px 14px 16px !important;
+  background: #ffffff !important;
+  border: 1px solid #e0ecf1 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 8px rgba(30, 58, 138, .05) !important;
+  transition: box-shadow .2s ease, border-color .2s ease,
+              transform .2s ease !important;
+}
+
+@media (hover: hover) {
+  .ec-store .grid-product:hover .grid-product__wrap-inner {
+    border-color: #b9e3e8 !important;
+    box-shadow: 0 6px 20px rgba(30, 58, 138, .10) !important;
+    transform: translateY(-2px) !important;
+  }
+}
+
+
+/* ======================================================================
+   REIHENFOLGE innerhalb der Karte
+   ====================================================================== */
+
+.ec-store .grid-product__wrap.sof-card-on .grid-product__image  { order: 1 !important; }
+.ec-store .grid-product__wrap.sof-card-on .grid-product__title  { order: 2 !important; }
+.ec-store .grid-product__wrap.sof-card-on .grid-product__price  { order: 3 !important; }
+.ec-store .grid-product__wrap.sof-card-on .grid-product__sku    { order: 4 !important; }
+.ec-store .grid-product__wrap.sof-card-on .sof-c-del            { order: 5 !important; }
+.ec-store .grid-product__wrap.sof-card-on .sof-c-cert           { order: 5 !important; }
+.ec-store .grid-product__wrap.sof-card-on .grid-product__button { order: 6 !important; }
+
+
+/* ======================================================================
+   RIBBON — reine Schrift statt Rechteck
+   Die FARBE bleibt unangetastet: Ecwid setzt sie pro Produkt aus dem
+   Import (Neu = Teal, Pre-Owned = Navy). Wir erben sie, statt sie neu zu
+   definieren — damit bleibt der Katalog die einzige Quelle.
+   Gilt nur fuer Kategoriekacheln; das Startseiten-Karussell bleibt wie
+   es ist.
+   ====================================================================== */
+
+.ec-store .grid-product__wrap.sof-card-on .grid-product__label {
+  top: 2px !important;
+  left: 2px !important;
+  right: auto !important;
+  z-index: 3 !important;
+}
+
+.ec-store .grid-product__wrap.sof-card-on .grid-product__label .ec-label {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  /* color kommt inline von Ecwid, pro Produkt — nicht ueberschreiben */
+}
+
+.ec-store .grid-product__wrap.sof-card-on .grid-product__label .label__text {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  font-family: Roboto, system-ui, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  line-height: 1.3 !important;
+}
+
+/* Ecwid zeichnet bei manchen Ribbon-Formen eine Ecke per Pseudo-Element */
+.ec-store .grid-product__wrap.sof-card-on .grid-product__label .ec-label::before,
+.ec-store .grid-product__wrap.sof-card-on .grid-product__label .ec-label::after {
+  display: none !important;
+}
+
+
+/* ======================================================================
+   PRODUKTBILD
+   ====================================================================== */
+
+.ec-store .grid-product__wrap.sof-card-on .grid-product__picture,
+.ec-store .grid-product__wrap.sof-card-on .grid-product__picture-additional {
+  transform: scale(1.22) !important;
+  transform-origin: center center !important;
+}
+/* v6.01 — Anfrage-Kacheln (Hardware) zeigen das Bild ungeschnitten.
+   Der tuerkise Schein liegt am Bildrand; scale(1.22) schnitt ihn weg,
+   weil der Rahmen overflow:hidden hat. Softwarekacheln behalten den Zoom. */
+.ec-store .grid-product__wrap.sof-card-on:has(.sof-c-del--anfrage) .grid-product__picture,
+.ec-store .grid-product__wrap.sof-card-on:has(.sof-c-del--anfrage) .grid-product__picture-additional {
+  transform: none !important;
+}
+
+.ec-store .grid-product__wrap.sof-card-on .grid-product__image-wrap {
+  overflow: hidden !important;
+}
+
+
+/* ======================================================================
+   KOPF — Produktlinie, Variante, Chips
+   Der vollstaendige Produktname bleibt im DOM erhalten (Browsersuche,
+   Vorlesegeraete, Aufklapptext) und wird nur optisch ausgeblendet. Im
+   Katalog ist er unveraendert — er traegt dort Suchmaschinen, Rechnungen
+   und Lizenzzertifikate.
+   ====================================================================== */
+
+.ec-store .grid-product__title-inner .sof-c-full {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+}
+
+.ec-store .grid-product__title-inner .sof-c-head {
+  display: block !important;
+  text-align: left !important;
+  font-family: Roboto, system-ui, sans-serif !important;
+  padding: 0 2px !important;
+}
+
+.ec-store .sof-c-head .sof-c-line {
+  display: block !important;
+  margin: 0 0 2px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  line-height: 1.3 !important;
+  color: #23B8A6 !important;
+}
+
+/* Mindesthoehe: ein Umbruch ("Standard 2-Core Add-On") darf die Karte
+   nicht gegen ihre Nachbarn verschieben. */
+.ec-store .sof-c-head .sof-c-var {
+  display: block !important;
+  margin: 0 0 8px !important;
+  min-height: 2.5em !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: #1E3A8A !important;
+}
+
+.ec-store .sof-c-head .sof-c-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+}
+
+.ec-store .sof-c-head .sof-c-chips span {
+  padding: 3px 7px !important;
+  border-radius: 5px !important;
+  font-size: 10px !important;
+  line-height: 1.35 !important;
+  color: #374151 !important;
+  background: #e8f6f9 !important;
+  border: .5px solid #cfe9f0 !important;
+  white-space: nowrap !important;
+}
+
+/* Lizenzform hervorgehoben — sie ist das Merkmal, das sonst gleiche
+   Produkte im Preis trennt. ALLE Auspraegungen gleich: eine einzelne
+   staerker einzufaerben waere Lenkung statt Information. Die guenstigste
+   Variante hebt sich ohnehin ueber den Prozentwert hervor. */
+.ec-store .sof-c-head .sof-c-chips span.sof-c-ch {
+  background: #ffffff !important;
+  color: #1E3A8A !important;
+  border: 1px solid #1E3A8A !important;
+  font-weight: 600 !important;
+}
+
+
+/* ======================================================================
+   PREIS, ERSPARNIS, ARTIKELNUMMER
+   ====================================================================== */
+
+.ec-store .grid-product__wrap.sof-card-on .grid-product__title,
+.ec-store .grid-product__wrap.sof-card-on .grid-product__sku,
+.ec-store .grid-product__wrap.sof-card-on .grid-product__price {
+  text-align: left !important;
+}
+
+.ec-store .grid-product__wrap.sof-card-on .grid-product__title {
+  margin-top: 12px !important;
+}
+
+.ec-store .grid-product__wrap.sof-card-on .grid-product__price {
+  margin-top: 10px !important;
+  min-height: 0 !important;
+}
+
+/* Ersparnis in Prozent. Die Zahl kommt aus dem Katalog (Streichpreis
+   gegen Verkaufspreis) und wird vom Skript berechnet. */
+.ec-store .sof-c-save {
+  display: inline-block !important;
+  float: right !important;
+  margin: 2px 0 0 8px !important;
+  padding: 3px 8px !important;
+  border-radius: 5px !important;
+  background: #1E3A8A !important;
+  color: #ffffff !important;
+  font-family: Roboto, system-ui, sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: .01em !important;
+  white-space: nowrap !important;
+}
+
+/* Die Artikelnummer traegt den unteren Block: margin-top:auto schiebt
+   sie und alles danach an den Kartenboden. */
+.ec-store .grid-product__wrap.sof-card-on .grid-product__sku {
+  margin-top: auto !important;
+  margin-bottom: 8px !important;
+  padding-top: 12px !important;
+  font-size: 11px !important;
+  opacity: .75 !important;
+}
+
+
+/* ======================================================================
+   HINWEISZEILEN — Lieferung und Loeschzertifikat
+   ====================================================================== */
+
+.ec-store .grid-product__wrap.sof-card-on .sof-c-del {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  margin: 0 0 6px !important;
+  padding-top: 0 !important;
+  font-family: Roboto, system-ui, sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+  color: #0f7d70 !important;
+}
+
+.ec-store .grid-product__wrap.sof-card-on .sof-c-del .sof-c-dot {
+  flex: 0 0 7px !important;
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: #23B8A6 !important;
+  box-shadow: 0 0 0 3px rgba(35, 184, 166, .18) !important;
+}
+
+.ec-store .grid-product__wrap.sof-card-on .sof-c-cert {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 0 10px !important;
+  font-family: Roboto, system-ui, sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  white-space: nowrap !important;
+  color: #1E3A8A !important;
+}
+
+.ec-store .grid-product__wrap.sof-card-on .sof-c-cert .sof-c-cdot {
+  flex: 0 0 7px !important;
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: #1E3A8A !important;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, .15) !important;
+}
+
+/* Das Skript legt die Zertifikatszeile in JEDER Karte an. Bei Neuware
+   wird sie hier unsichtbar geschaltet, behaelt aber ihre Hoehe — sonst
+   waere die Pre-Owned-Karte eine Zeile hoeher, und weil der untere Block
+   am Kartenboden haengt, saessen Artikelnummer und Lieferzeile dort auf
+   anderer Hoehe als in den Nachbarkarten. */
+.ec-store .grid-product__wrap.sof-card-on .sof-c-cert--leer {
+  visibility: hidden !important;
+}
+
+
+/* ======================================================================
+   KAUFEN-KNOPF
+   ====================================================================== */
+
+.ec-store .grid-product__wrap.sof-card-on .grid-product__button {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.ec-store .grid-product__wrap.sof-card-on .grid-product__button
+  .form-control__button {
+  width: 100% !important;
+}
+
+/* === END · Softano v5.42 ============================================== */
+/* ======================================================================
+   Softano v5.59 — PREISZEILE, BERATUNG & ANSPRECHPARTNER
+   (konsolidiert, 10.09.2026)
+   ----------------------------------------------------------------------
+   ERSETZT v5.43 bis v5.58 vollstaendig. Kein neues Verhalten: hier steht
+   genau das, was nach dem Zusammenspiel dieser sechzehn Nachtraege
+   wirksam war.
+
+   Entfallen ist, was spaeter wieder aufgehoben wurde: die Karte in der
+   Seitenspalte (v5.51), die volle Breite (v5.53), der Prozentwert fuer
+   die Kartenbreite (v5.55) und die vier Zwischenpositionen, ueber die
+   die Karte gewandert ist.
+
+   Gehoert zu softano_trust.js (ab v8), eingebunden im Feld
+   Website -> Design -> JavaScript-Code.
+
+   Inhalt:
+   (a) Preiszeile der Produktseite: Ersparnis als Plakette, Zustands-
+       Ribbon dort ausgeblendet
+   (b) Beratungskasten neben der Kategoriebeschreibung
+   (c) Fakten-Leiste unter dem Beschreibungstext
+   (d) Ansprechpartner-Karte unter dem Produktbild
+   ====================================================================== */
+
+
+/* ======================================================================
+   (a) PREISZEILE DER PRODUKTSEITE
+
+   Ecwid gibt die Ersparnis bereits aus — wir gestalten nur, was da ist.
+   Damit kann die Zahl nie von der Kategoriekachel abweichen, es ist
+   dieselbe Quelle. Der Streichpreis bleibt zurueckhaltend: Er ist die
+   Bezugsgroesse, nicht die Botschaft.
+
+   Das Zustands-Ribbon wird in dieser Zeile ausgeblendet. Es steht
+   bereits als Badge im Panelkopf und zerschnitt hier die Zeile zwischen
+   Preis und Streichpreis. NUR auf der Produktseite — in der
+   Kategoriekachel ist dasselbe Element die einzige Quelle fuer den
+   Zustand.
+   ====================================================================== */
+
+.ec-store .details-product-price-compare__container {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-top: 4px !important;
+}
+
+.ec-store .product-details__product-price-discount {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  background: #1E3A8A !important;
+  color: #ffffff !important;
+  font-family: Roboto, system-ui, sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: .01em !important;
+  white-space: nowrap !important;
+}
+
+.ec-store .product-details__product-price-discount
+  .details-product-price-discount__text,
+.ec-store .product-details__product-price-discount
+  .details-product-price-discount__value {
+  color: #ffffff !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+}
+
+.ec-store .details-product-price-compare__container .grid-product__price-label,
+.ec-store .details-product-price-compare__container
+  [class*="details-product-price-compare"] {
+  font-size: 13px !important;
+  color: #8494A6 !important;
+}
+
+.ec-store .product-details .product-details__product-price-row
+  .grid-product__label,
+.ec-store .product-details .product-details__product-price-row
+  .ec-label {
+  display: none !important;
+}
+
+
+/* ======================================================================
+   (b) BERATUNGSKASTEN
+
+   Die Kategoriebeschreibung wird zur zweispaltigen Flaeche: Text links,
+   Kasten rechts. Beide Spalten sind gleich hoch, und in jeder wandert
+   der untere Teil an den Kartenboden — dadurch enden Fakten-Leiste und
+   Kasten IMMER auf derselben Linie, unabhaengig davon, wie lang der
+   Text einer Kategorie ist.
+   ====================================================================== */
+
+.ec-store .grid__description.sof-t-on {
+  display: flex !important;
+  align-items: stretch !important;
+  gap: 28px !important;
+}
+
+.ec-store .grid__description.sof-t-on .grid__description-inner {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+.ec-store .sof-t-box {
+  display: flex !important;
+  flex-direction: column !important;
+  align-self: stretch !important;
+  flex: 0 0 280px !important;
+  box-sizing: border-box !important;
+  margin-top: -22px !important;
+  padding: 16px 18px 15px !important;
+  background: #ffffff !important;
+  border: 1px solid #e0ecf1 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 14px rgba(30, 58, 138, .06) !important;
+  font-family: Roboto, system-ui, sans-serif !important;
+}
+
+.ec-store .sof-t-box .sof-t-auge {
+  margin: 0 0 8px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  color: #23B8A6 !important;
+}
+
+.ec-store .sof-t-box .sof-t-titel {
+  margin: 0 0 6px !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: #1E3A8A !important;
+}
+
+.ec-store .sof-t-box .sof-t-text {
+  margin: 0 0 12px !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  color: #64748B !important;
+}
+
+
+/* ---- Mitarbeiterkreise ------------------------------------------------ */
+/* Ueberlappend wie bei einer Gruppenaufnahme — das wirkt als Team, nicht
+   als Liste. margin-top:auto schiebt diesen Block und alles darunter an
+   den Kartenboden. Solange keine Portraits im Repo liegen, zeichnet das
+   Skript Silhouetten; sie werden ohne CSS-Aenderung durch die Fotos
+   ersetzt. */
+
+.ec-store .sof-t-box .sof-t-avs {
+  display: flex !important;
+  align-items: center !important;
+  margin: auto 0 12px !important;
+  padding: 11px 0 12px !important;
+  border-top: 1px solid #eef4f7 !important;
+  border-bottom: 1px solid #eef4f7 !important;
+}
+
+.ec-store .sof-t-box .sof-t-av {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  margin-right: -9px !important;       /* Ueberlappung */
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  background: #e8f6f9 !important;
+  box-shadow: 0 0 0 3px #ffffff !important;
+}
+
+.ec-store .sof-t-box .sof-t-av img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.ec-store .sof-t-box .sof-t-av svg {
+  width: 23px !important;
+  height: 23px !important;
+  fill: #9fc6d4 !important;
+}
+
+
+/* ---- Knopf und Telefon ----------------------------------------------- */
+
+.ec-store .sof-t-box .sof-t-knopf {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 10px 14px !important;
+  border-radius: 8px !important;
+  background: #23B8A6 !important;
+  color: #ffffff !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  transition: background .2s ease !important;
+}
+.ec-store .sof-t-box .sof-t-knopf:hover {
+  background: #0f7d70 !important;
+  color: #ffffff !important;
+}
+.ec-store .sof-t-box .sof-t-knopf .sof-t-pfeil {
+  transition: transform .2s ease !important;
+}
+.ec-store .sof-t-box .sof-t-knopf:hover .sof-t-pfeil {
+  transform: translateX(4px) !important;
+}
+
+.ec-store .sof-t-box .sof-t-tel {
+  margin-top: 10px !important;
+  text-align: center !important;
+}
+.ec-store .sof-t-box .sof-t-tel a {
+  display: block !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #1E3A8A !important;
+  text-decoration: none !important;
+}
+.ec-store .sof-t-box .sof-t-tel span {
+  display: block !important;
+  margin-top: 2px !important;
+  font-size: 11px !important;
+  color: #8494A6 !important;
+}
+
+
+/* ---- Schmale Fenster: Kasten unter den Text -------------------------- */
+@media (max-width: 1000px) {
+  .ec-store .grid__description.sof-t-on,
+  .ec-store .grid__description.sof-t-on .grid__description-inner {
+    display: block !important;
+  }
+  .ec-store .sof-t-box {
+    margin-top: 20px !important;
+    max-width: 420px !important;
+  }
+  .ec-store .sof-t-box .sof-t-avs {
+    margin-top: 0 !important;
+  }
+}
+
+
+/* ======================================================================
+   (c) FAKTEN-LEISTE
+
+   Sitzt IN der Beschreibungsspalte, unter dem Text — nicht ueber den
+   Produkten. Zwei Gruende: Auf den vier Ueberkategorieseiten gibt es
+   gar keine Produktliste, dort fehlte sie sonst ganz. Und sie fuellt
+   die Flaeche, die entsteht, weil der Kasten rechts hoeher ist als der
+   Text links.
+
+   Die Trennlinien zwischen den Bloecken sind kein Schmuck: Bei
+   unterschiedlich langen Texten wirkte der Abstand nach einem kurzen
+   Eintrag wie eine Luecke. Mit Linie sieht derselbe Abstand gewollt aus.
+   ====================================================================== */
+
+.ec-store .sof-f-bar {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  margin: 8px 0 18px !important;
+  padding: 18px !important;
+  background: #ffffff !important;
+  border: 1px solid #e0ecf1 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 8px rgba(30, 58, 138, .05) !important;
+  font-family: Roboto, system-ui, sans-serif !important;
+}
+
+/* In der Beschreibungsspalte an den unteren Rand — das richtet die
+   Unterkante an der des Beratungskastens aus. */
+.ec-store .grid__description-inner .sof-f-bar {
+  margin: auto 0 0 !important;
+}
+
+.ec-store .sof-f-bar .sof-f-item {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 1 auto !important;
+  gap: 11px !important;
+  padding: 2px 16px !important;
+  min-width: 0 !important;
+}
+
+.ec-store .sof-f-bar .sof-f-item + .sof-f-item {
+  border-left: 1px solid #eef4f7 !important;
+}
+.ec-store .sof-f-bar .sof-f-item:first-child {
+  padding-left: 2px !important;
+}
+.ec-store .sof-f-bar .sof-f-item:last-child {
+  padding-right: 2px !important;
+}
+
+.ec-store .sof-f-bar .sof-f-ic {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 9px !important;
+  background: #e8f6f9 !important;
+  color: #1E3A8A !important;
+}
+.ec-store .sof-f-bar .sof-f-ic svg {
+  width: 19px !important;
+  height: 19px !important;
+  fill: currentColor !important;
+}
+
+.ec-store .sof-f-bar .sof-f-tx {
+  display: block !important;
+  min-width: 0 !important;
+}
+.ec-store .sof-f-bar .sof-f-tx b {
+  display: block !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: #1E2B3D !important;
+}
+.ec-store .sof-f-bar .sof-f-tx i {
+  display: block !important;
+  margin-top: 2px !important;
+  font-size: 11.5px !important;
+  font-style: normal !important;
+  line-height: 1.35 !important;
+  color: #8494A6 !important;
+}
+
+/* Schmale Fenster: gestapelt, dort stoeren senkrechte Linien */
+@media (max-width: 1000px) {
+  .ec-store .grid__description-inner .sof-f-bar {
+    margin: 24px 0 0 !important;
+  }
+}
+@media (max-width: 900px) {
+  .ec-store .sof-f-bar {
+    flex-wrap: wrap !important;
+    gap: 12px 20px !important;
+  }
+  .ec-store .sof-f-bar .sof-f-item {
+    flex: 1 1 220px !important;
+    padding: 2px !important;
+  }
+  .ec-store .sof-f-bar .sof-f-item + .sof-f-item {
+    border-left: 0 !important;
+  }
+}
+
+
+/* ======================================================================
+   (d) ANSPRECHPARTNER-KARTE
+
+   Unter dem Produktbild, ueber der Beschreibung — nicht in der
+   Seitenspalte: Dort konkurrierte sie mit dem Kaufknopf, den sie nur
+   ergaenzen soll.
+
+   Der Aufbau ist fest vorgegeben (Raster statt freiem Fluss). Sonst
+   sehen die drei Sprachen unterschiedlich aus: Bei kurzen englischen
+   Texten passte frueher alles in eine Zeile, bei deutschen und
+   griechischen nicht.
+
+   Der untere Abstand von 96px gleicht den 60px-Versatz aus, mit dem
+   .product-details__description weiter oben nach oben gezogen wird —
+   sonst schoebe sich die Ueberschrift "Produktbeschreibung" unter die
+   Karte.
+   ====================================================================== */
+
+.ec-store .sof-b-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  padding: 14px 18px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f7fcfd 100%) !important;
+  border: 1px solid #e0ecf1 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 8px rgba(30, 58, 138, .05) !important;
+  font-family: Roboto, system-ui, sans-serif !important;
+  opacity: 1 !important;
+  transition: opacity .26s ease !important;
+}
+
+/* Uebergang beim Wechsel zwischen mehreren Mitarbeitern */
+.ec-store .sof-b-card.sof-b-weg {
+  opacity: 0 !important;
+}
+
+.ec-store .product-details .sof-b-card {
+  grid-column: auto !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 560px !important;
+  margin: -88px 0 96px !important;
+}
+
+
+/* ---- Foto ------------------------------------------------------------- */
+
+.ec-store .sof-b-card .sof-b-foto {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 66px !important;
+  width: 66px !important;
+  height: 66px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  background: #e8f6f9 !important;
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 4px #e0ecf1 !important;
+}
+.ec-store .sof-b-card .sof-b-foto img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+.ec-store .sof-b-card .sof-b-foto svg {
+  width: 40px !important;
+  height: 40px !important;
+  fill: #9fc6d4 !important;
+}
+
+
+/* ---- Fester Aufbau: links Text und Knopf, rechts der Kontakt --------- */
+
+.ec-store .sof-b-card .sof-b-tx {
+  display: grid !important;
+  grid-template-columns: 1fr auto !important;
+  column-gap: 26px !important;
+  row-gap: 6px !important;
+  align-items: center !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+.ec-store .sof-b-card .sof-b-auge,
+.ec-store .sof-b-card .sof-b-name,
+.ec-store .sof-b-card .sof-b-zeile,
+.ec-store .sof-b-card .sof-b-knopf {
+  grid-column: 1 !important;
+  justify-self: start !important;
+}
+
+.ec-store .sof-b-card .sof-b-auge {
+  margin: 0 !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  color: #23B8A6 !important;
+}
+
+.ec-store .sof-b-card .sof-b-name {
+  margin: 0 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  color: #1E3A8A !important;
+}
+
+.ec-store .sof-b-card .sof-b-zeile {
+  margin: 0 0 4px !important;
+  font-size: 12.5px !important;
+  line-height: 1.35 !important;
+  color: #64748B !important;
+}
+
+.ec-store .sof-b-card .sof-b-knopf {
+  display: inline-block !important;
+  margin: 0 !important;
+  padding: 9px 18px !important;
+  border-radius: 7px !important;
+  background: #ffffff !important;
+  border: 1px solid #23B8A6 !important;
+  color: #0f7d70 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  transition: background .2s ease, color .2s ease !important;
+}
+.ec-store .sof-b-card .sof-b-knopf:hover {
+  background: #23B8A6 !important;
+  color: #ffffff !important;
+}
+
+
+/* ---- Kontaktblock rechts, ueber die volle Hoehe ---------------------- */
+
+.ec-store .sof-b-card .sof-b-telbox {
+  grid-column: 2 !important;
+  grid-row: 1 / -1 !important;
+  align-self: center !important;
+  margin: 0 !important;
+  text-align: right !important;
+}
+
+.ec-store .sof-b-card .sof-b-tel {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #1E3A8A !important;
+  text-decoration: none !important;
+}
+.ec-store .sof-b-card .sof-b-telic {
+  flex: 0 0 15px !important;
+  width: 15px !important;
+  height: 15px !important;
+  fill: #23B8A6 !important;
+}
+
+.ec-store .sof-b-card .sof-b-telhint {
+  display: block !important;
+  margin-top: 2px !important;
+  font-size: 10.5px !important;
+  line-height: 1.3 !important;
+  color: #8494A6 !important;
+}
+
+/* Erreichbarkeit: Die Zeiten stehen sonst nur in der Ankuendigungsleiste
+   ganz oben und sind beim Scrollen weg. */
+.ec-store .sof-b-card .sof-b-zeit {
+  display: block !important;
+  margin-top: 2px !important;
+  font-size: 11.5px !important;
+  line-height: 1.3 !important;
+  color: #64748B !important;
+}
+
+
+/* ---- Schmale Fenster: gestapelt --------------------------------------- */
+@media (max-width: 780px) {
+  .ec-store .sof-b-card {
+    align-items: flex-start !important;
+    gap: 14px !important;
+  }
+  .ec-store .sof-b-card .sof-b-tx {
+    display: block !important;
+  }
+  .ec-store .sof-b-card .sof-b-telbox {
+    margin: 8px 0 !important;
+    text-align: left !important;
+  }
+  .ec-store .product-details .sof-b-card {
+    max-width: none !important;
+    margin: 8px 0 78px !important;
+  }
+}
+
+/* === END · Softano v5.59 ============================================== */
+
+
+/* ======================================================================
+   Softano v5.71 — LIEFERZEIT, PREISZUSATZ, ANGEBOTSART UND
+   PRODUKTBESCHREIBUNG (konsolidiert, 14.09.2026)
+   ----------------------------------------------------------------------
+   Folgt im Feld direkt auf v5.59.
+
+   ERSETZT v5.60 bis v5.70 vollstaendig. Kein neues Verhalten: hier steht
+   genau das, was nach dem Zusammenspiel dieser elf Nachtraege wirksam
+   war.
+
+   Entfallen ist, was spaeter wieder aufgehoben wurde:
+   - die Lieferzeit NEBEN der Verfuegbarkeit (v5.61) — sie steht darunter
+   - die beiden Zwischengroessen der Lieferzeit-Schrift (12,5 px aus
+     v5.61/v5.62) — gueltig ist 11,5 px aus v5.63
+   - der Flex-Aufbau der Verfuegbarkeitszeile (v5.61) — sie ist wieder
+     ein normaler Block (v5.62)
+   - der alte Verlaengerungsabsatz .sof-verl (v5.65) — ersetzt durch den
+     Wechselblock .sof-switch (v5.70)
+
+   Voraussetzungen (unveraendert):
+   softano_cat_cards.js ab v10 · softano_ci_panel.js ab v19 ·
+   softano_trust.js ab v9
+
+   NICHT ANFASSEN: v5.42 (Kategoriekacheln) und v5.59 (Preiszeile,
+   Beratungskasten, Ansprechpartner). Die bleiben weiter oben stehen —
+   dieser Block baut auf ihnen auf.
+
+   Inhalt:
+   (a) Lieferzeit in der Kategoriekachel
+   (b) "ab" vor dem Preis
+   (c) Angebotsart als Chip in der Kachel
+   (d) Lieferzeit auf der Produktseite
+   (e) Angebotsart als Badge im Panelkopf
+   (f) Produktbeschreibung — Grundform
+   (g) Produktbeschreibung — Bausteine
+   (h) Wechselblock Neuanschaffung / Verlaengerung
+   (i) Hinweisfeld und Herstellerangaben
+   ====================================================================== */
+
+
+/* ======================================================================
+   (a) LIEFERZEIT IN DER KATEGORIEKACHEL
+
+   Die Kachel zeigt den echten Wert des Merkmals "Lieferzeit". Punkt und
+   Schrift bleiben gruen, solange eine feste Lieferzeit zugesagt ist.
+   Steht sie erst auf Anfrage fest — bei konfigurierbaren Servern —,
+   wird beides orange. Das ist keine Warnung, sondern ein ehrlicher
+   Unterschied: Der Kunde sieht sofort, dass er hier nicht sofort
+   bestellen und liefern lassen kann.
+
+   Laengere Werte duerfen umbrechen ("Versand aus EU-Lagern, 1-4
+   Werktage" passt in der schmalen Kachel sonst nicht). Der Punkt sitzt
+   deshalb auf Hoehe der ERSTEN Zeile, nicht mittig zum Block.
+   ====================================================================== */
+
+.ec-store .grid-product__wrap.sof-card-on .sof-c-del {
+  white-space: normal !important;
+  align-items: flex-start !important;
+}
+
+.ec-store .grid-product__wrap.sof-card-on .sof-c-del .sof-c-dot {
+  margin-top: 4px !important;
+}
+
+/* v6.02 — Anfrage heisst bei uns Konfigurator plus drei Angebote, nicht
+   Mangel. Orange las sich im ganzen Shop als Warnung; die Zeile traegt
+   darum jetzt die Hausfarbe wie jede andere Lieferangabe. */
+.ec-store .grid-product__wrap.sof-card-on .sof-c-del--anfrage {
+  color: #0f7d70 !important;
+}
+
+.ec-store .grid-product__wrap.sof-card-on .sof-c-del--anfrage .sof-c-dot {
+  background: #23B8A6 !important;
+  box-shadow: 0 0 0 3px rgba(35, 184, 166, .18) !important;
+}
+
+/* v6.02 — die Angebotszeile unter der Lieferzeit. order 5 setzt sie neben
+   Lieferzeile und Zertifikat; im Quelltext steht sie dahinter, also
+   erscheint sie als letzte der drei. */
+.ec-store .grid-product__wrap.sof-card-on .sof-c-drei {
+  order: 5 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 0 10px !important;
+  font-family: Roboto, system-ui, sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  color: #1E3A8A !important;
+}
+
+.ec-store .grid-product__wrap.sof-card-on .sof-c-drei .sof-c-ddot {
+  flex: 0 0 7px !important;
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: #1E3A8A !important;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, .15) !important;
+}
+
+
+/* ======================================================================
+   (b) "AB" VOR DEM PREIS
+
+   Produkte mit Varianten tragen als Grundpreis den guenstigsten
+   Einstieg. Ohne Zusatz liest der Kunde ihn als Festpreis und erlebt
+   beim Umschalten der Laufzeit eine Ueberraschung. Bewusst kleiner und
+   leiser als der Preis selbst: Es ordnet ihn ein, ohne ihn zu
+   entwerten.
+   ====================================================================== */
+
+.ec-store .grid-product__wrap.sof-card-on .sof-c-ab {
+  font-size: .72em !important;
+  font-weight: 500 !important;
+  color: #8494A6 !important;
+  margin-right: 1px !important;
+}
+
+
+/* ======================================================================
+   (c) ANGEBOTSART ALS CHIP IN DER KACHEL
+
+   In der Kategorie unterscheiden sich Neuanschaffung und Verlaengerung
+   sonst nur im Produktnamen — der steht in der Kachel aber gekuerzt.
+   Der Chip steht vorn, vor den Merkmals-Chips, und traegt dieselben
+   Farben wie das Badge auf der Produktseite.
+   ====================================================================== */
+
+.ec-store .sof-c-head .sof-c-chips .sof-c-ang {
+  padding: 3px 8px !important;
+  border-radius: 5px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  white-space: nowrap !important;
+  background: #ffffff !important;
+}
+
+.ec-store .sof-c-head .sof-c-chips .sof-c-ang.neu {
+  color: #0f7d70 !important;
+  border: 1px solid #23B8A6 !important;
+}
+
+.ec-store .sof-c-head .sof-c-chips .sof-c-ang.verl {
+  color: #B45309 !important;
+  border: 1px solid #F59E0B !important;
+}
+
+
+/* ======================================================================
+   (d) LIEFERZEIT AUF DER PRODUKTSEITE
+
+   Die Lieferzeit steht in einer eigenen Zeile UNTER "Auf Lager", ueber
+   die volle Breite der Spalte. Nebeneinander blieb nur eine schmale
+   Restbreite — unsere Werte sind ganze Saetze, keine kurzen Angaben wie
+   "1-2 Werktage".
+
+   Die Verfuegbarkeitszeile bleibt deshalb ein normaler Block.
+
+   Schriftgroesse 11,5 px: bei 12,5 px rutschte nur das Wort "Uhr" aus
+   "… bei Bestellung bis 15:00 Uhr" in die zweite Zeile. Die Alternative
+   waere gewesen, die Angabe in allen 208 Produkten zu kuerzen — eine
+   Datenaenderung fuer ein Darstellungsproblem.
+
+   Gruen bei fester Zusage, orange wenn sie erst auf Anfrage feststeht.
+   ====================================================================== */
+
+.ec-store .details-product-purchase__place {
+  display: block !important;
+}
+
+.ec-store .sof-lz {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  margin-top: 7px !important;
+  width: 100% !important;
+  font-family: Roboto, system-ui, sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #0f7d70 !important;
+}
+
+/* Der Punkt sitzt auf der Grundlinie der ersten Zeile, nicht mittig zum
+   gesamten Block — sonst rutscht er bei zweizeiligen Werten nach
+   unten (OEM-Serverlizenzen mit Datentraeger-Hinweis). */
+.ec-store .sof-lz .sof-lz-dot {
+  flex: 0 0 7px !important;
+  width: 7px !important;
+  height: 7px !important;
+  margin-top: 4px !important;
+  border-radius: 50% !important;
+  background: #23B8A6 !important;
+  box-shadow: 0 0 0 3px rgba(35, 184, 166, .18) !important;
+}
+
+.ec-store .sof-lz .sof-lz-tx {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  font-size: 11.5px !important;
+  line-height: 1.4 !important;
+}
+
+/* Auf Anfrage — orange statt gruen */
+.ec-store .sof-lz--anfrage {
+  color: #B45309 !important;
+}
+
+.ec-store .sof-lz--anfrage .sof-lz-dot {
+  background: #F59E0B !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, .18) !important;
+}
+
+
+/* ======================================================================
+   (e) ANGEBOTSART ALS BADGE IM PANELKOPF
+
+   Neuanschaffung in gedecktem Tuerkis, Verlaengerung in Bernstein. Die
+   Verlaengerung ist nicht "schlechter" — sie braucht nur eine
+   Bedingung, und genau darauf weist die abweichende Farbe hin. Wer
+   versehentlich eine Verlaengerung ohne bestehenden Schluessel kauft,
+   kann sie nicht nutzen.
+   ====================================================================== */
+
+.ec-store .sof-panel-head .sof-bdg.neu {
+  background: #ffffff !important;
+  color: #0f7d70 !important;
+  border: 1px solid #23B8A6 !important;
+}
+
+.ec-store .sof-panel-head .sof-bdg.verl {
+  background: #ffffff !important;
+  color: #B45309 !important;
+  border: 1px solid #F59E0B !important;
+}
+
+
+/* ======================================================================
+   (f) PRODUKTBESCHREIBUNG — GRUNDFORM
+
+   Gilt fuer die Beschreibungen der Virtualisierungs- und
+   Backup-Produkte. Deren HTML bringt eigene Klassen mit. Die
+   Microsoft-Beschreibungen sind NICHT betroffen — sie bringen ihr
+   eigenes HTML mit eigenen Stilangaben mit und kennen diese Klassen
+   nicht.
+   ====================================================================== */
+
+.ec-store .sof-pd {
+  font-family: Roboto, system-ui, sans-serif !important;
+  color: #1E2B3D !important;
+  max-width: 900px !important;
+}
+
+
+/* ---- Absaetze --------------------------------------------------------- */
+/* Blocksatz mit Silbentrennung: ohne Trennung reisst der Blocksatz
+   Luecken zwischen die Woerter. Hervorhebungen halbfett statt fett und
+   in Navy — sie heben heraus, ohne den Absatz zu zerreissen. */
+
+.ec-store .sof-pd .sof-p {
+  margin: 0 0 14px !important;
+  font-size: 14.5px !important;
+  line-height: 1.65 !important;
+  text-align: justify !important;
+  hyphens: auto !important;
+  color: #334155 !important;
+}
+
+.ec-store .sof-pd .sof-p strong {
+  font-weight: 600 !important;
+  color: #1E3A8A !important;
+}
+
+
+/* ---- Zwischenueberschriften ------------------------------------------- */
+/* Dieselbe Form wie "Technische Daten": Versalien, Navy, tuerkise
+   Kurzlinie darunter. */
+
+.ec-store .sof-pd .sof-h {
+  margin: 32px 0 14px !important;
+  padding-bottom: 9px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  color: #1E3A8A !important;
+  background-image: linear-gradient(#23B8A6, #23B8A6) !important;
+  background-repeat: no-repeat !important;
+  background-position: 0 100% !important;
+  background-size: 34px 2px !important;
+}
+
+
+/* ---- Merkmalsliste ---------------------------------------------------- */
+/* Zweispaltig mit tuerkisem Haken statt Aufzaehlungspunkt. */
+
+.ec-store .sof-pd .sof-merk {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px 26px !important;
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.ec-store .sof-pd .sof-merk li {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 0 0 0 26px !important;
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+  color: #1E2B3D !important;
+}
+
+.ec-store .sof-pd .sof-merk li::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 4px !important;
+  width: 15px !important;
+  height: 15px !important;
+  border-radius: 50% !important;
+  background: #23B8A6 !important;
+  /* Haken als Hintergrundbild, damit keine Schriftart noetig ist */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><path d='M5 13l4 4L19 7'/></svg>") !important;
+  background-size: 10px 10px !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+@media (max-width: 700px) {
+  .ec-store .sof-pd .sof-merk { grid-template-columns: 1fr !important; }
+}
+
+
+/* ---- Aufklappbare Fragen ---------------------------------------------- */
+
+.ec-store .sof-pd .sof-faq {
+  border: 1px solid #e0ecf1 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 8px rgba(30, 58, 138, .05) !important;
+}
+
+.ec-store .sof-pd .sof-faq details {
+  border-top: 1px solid #eef4f7 !important;
+}
+.ec-store .sof-pd .sof-faq details:first-child {
+  border-top: 0 !important;
+}
+
+.ec-store .sof-pd .sof-faq summary {
+  position: relative !important;
+  list-style: none !important;
+  cursor: pointer !important;
+  padding: 14px 44px 14px 18px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+  color: #1E3A8A !important;
+  transition: background .18s ease !important;
+}
+.ec-store .sof-pd .sof-faq summary::-webkit-details-marker { display: none !important; }
+
+@media (hover: hover) {
+  .ec-store .sof-pd .sof-faq summary:hover { background: #fbfdfe !important; }
+}
+
+/* Pfeil rechts, dreht sich beim Aufklappen */
+.ec-store .sof-pd .sof-faq summary::after {
+  content: "" !important;
+  position: absolute !important;
+  right: 18px !important;
+  top: 50% !important;
+  width: 9px !important;
+  height: 9px !important;
+  margin-top: -6px !important;
+  border-right: 2px solid #23B8A6 !important;
+  border-bottom: 2px solid #23B8A6 !important;
+  transform: rotate(45deg) !important;
+  transition: transform .2s ease !important;
+}
+.ec-store .sof-pd .sof-faq details[open] summary::after {
+  transform: rotate(-135deg) !important;
+  margin-top: -2px !important;
+}
+
+.ec-store .sof-pd .sof-faq details > div {
+  padding: 0 18px 16px !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+  color: #475569 !important;
+  text-align: justify !important;
+  hyphens: auto !important;
+}
+
+
+/* ======================================================================
+   (g) PRODUKTBESCHREIBUNG — BAUSTEINE
+
+   Diese drei tragen den Inhalt, den ein Einkaeufer sucht, ohne dass er
+   Fliesstext lesen muss: Der Vergleich beantwortet die
+   Kaufentscheidung — wofuer zahle ich mehr —, die Lizenzbox die
+   haeufigste Rueckfrage, die Kacheln zeigen den Funktionsumfang auf
+   einen Blick.
+   ====================================================================== */
+
+
+/* ---- Funktionskacheln ------------------------------------------------- */
+
+.ec-store .sof-pd .sof-kacheln {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 14px !important;
+  margin: 0 0 10px !important;
+}
+
+.ec-store .sof-pd .sof-k {
+  padding: 16px 16px 15px !important;
+  background: #ffffff !important;
+  border: 1px solid #e0ecf1 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 8px rgba(30, 58, 138, .05) !important;
+  transition: border-color .2s ease, box-shadow .2s ease,
+              transform .2s ease !important;
+}
+
+@media (hover: hover) {
+  .ec-store .sof-pd .sof-k:hover {
+    border-color: #b9e3e8 !important;
+    box-shadow: 0 6px 18px rgba(30, 58, 138, .09) !important;
+    transform: translateY(-2px) !important;
+  }
+}
+
+.ec-store .sof-pd .sof-k-ic {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  margin-bottom: 11px !important;
+  border-radius: 10px !important;
+  background: #e8f6f9 !important;
+  color: #1E3A8A !important;
+}
+.ec-store .sof-pd .sof-k-ic svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+.ec-store .sof-pd .sof-k b {
+  display: block !important;
+  margin-bottom: 4px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: #1E3A8A !important;
+}
+.ec-store .sof-pd .sof-k i {
+  display: block !important;
+  font-size: 12.5px !important;
+  font-style: normal !important;
+  line-height: 1.5 !important;
+  color: #64748B !important;
+}
+
+@media (max-width: 860px) {
+  .ec-store .sof-pd .sof-kacheln { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 560px) {
+  .ec-store .sof-pd .sof-kacheln { grid-template-columns: 1fr !important; }
+}
+
+
+/* ---- Lizenzierungsbox ------------------------------------------------- */
+/* Beantwortet die haeufigste Rueckfrage: wie viele Subscriptions
+   brauche ich. Deshalb abgesetzt und nicht im Fliesstext. */
+
+.ec-store .sof-pd .sof-liz {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 14px !important;
+  margin: 26px 0 !important;
+  padding: 16px 18px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f4fbfc 100%) !important;
+  border: 1px solid #d3e9ef !important;
+  border-left: 3px solid #23B8A6 !important;
+  border-radius: 0 12px 12px 0 !important;
+  box-shadow: 0 1px 8px rgba(30, 58, 138, .05) !important;
+}
+
+.ec-store .sof-pd .sof-liz-ic {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  background: #23B8A6 !important;
+  color: #ffffff !important;
+}
+.ec-store .sof-pd .sof-liz-ic svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.ec-store .sof-pd .sof-liz b {
+  display: block !important;
+  margin-bottom: 3px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  color: #23B8A6 !important;
+}
+.ec-store .sof-pd .sof-liz span {
+  display: block !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+  color: #1E3A8A !important;
+}
+
+
+/* ---- Editionsvergleich ------------------------------------------------ */
+/* Die Spalte der aktuell geoeffneten Edition ist hervorgehoben — der
+   Kunde sieht sofort, wo er steht und was die Nachbarn mehr koennen. */
+
+.ec-store .sof-pd .sof-vgl-wrap {
+  overflow-x: auto !important;
+  margin-bottom: 20px !important;   /* Abstand zum folgenden Absatz */
+  border: 1px solid #e0ecf1 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 8px rgba(30, 58, 138, .05) !important;
+  background: #ffffff !important;
+}
+
+.ec-store .sof-pd .sof-vgl {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 13px !important;
+  min-width: 560px !important;
+}
+
+.ec-store .sof-pd .sof-vgl thead th {
+  padding: 13px 12px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: #1E3A8A !important;
+  text-align: center !important;
+  border-bottom: 1px solid #e0ecf1 !important;
+  white-space: nowrap !important;
+}
+
+.ec-store .sof-pd .sof-vgl tbody th {
+  padding: 11px 14px !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+  color: #64748B !important;
+  border-top: 1px solid #eef4f7 !important;
+  white-space: nowrap !important;
+}
+
+.ec-store .sof-pd .sof-vgl td {
+  padding: 11px 12px !important;
+  text-align: center !important;
+  color: #1E2B3D !important;
+  border-top: 1px solid #eef4f7 !important;
+  white-space: nowrap !important;
+}
+
+/* Hervorgehobene Spalte */
+.ec-store .sof-pd .sof-vgl .sof-akt {
+  background: #f4fbfc !important;
+  color: #1E3A8A !important;
+  font-weight: 600 !important;
+}
+.ec-store .sof-pd .sof-vgl thead th.sof-akt {
+  box-shadow: inset 0 -2px 0 #23B8A6 !important;
+}
+
+.ec-store .sof-pd .sof-vgl .sof-ja {
+  color: #23B8A6 !important;
+  font-weight: 700 !important;
+}
+.ec-store .sof-pd .sof-vgl .sof-nein {
+  color: #b6c2ce !important;
+}
+
+/* HINWEIS (14.09.2026): Die Betonung der letzten Tabellenzeile wurde
+   ENTFERNT. Sie war fuer die Preiszeile gedacht; die steht nicht mehr im
+   Vergleich, weil die Preise vor dem Livegang neu kalkuliert werden und
+   dann im Text etwas anderes stuende als in der Kachel daneben. Ohne
+   Preiszeile haette die Regel das jeweils letzte Merkmal betont — eine
+   Gewichtung, die so nicht gemeint ist. */
+
+
+/* ======================================================================
+   (h) WECHSELBLOCK NEUANSCHAFFUNG / VERLAENGERUNG
+
+   Verweist auf die jeweils andere Variante DERSELBEN Edition. Wer auf
+   der falschen Variante gelandet ist, braucht einen Klick — auf der
+   Uebersicht muesste er unter acht aehnlich benannten Produkten erneut
+   suchen, und genau dort springen Kunden ab.
+
+   Der Verweis ist deutlich, aber kein Knopf: Er ist ein Ausweg fuer den
+   Fall der Faelle, kein zweiter Kaufaufruf neben "In den Warenkorb".
+   ====================================================================== */
+
+.ec-store .sof-pd .sof-switch {
+  display: block !important;
+  margin: 24px 0 !important;
+  padding: 14px 18px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f4fbfc 100%) !important;
+  border: 1px solid #d3e9ef !important;
+  border-left: 3px solid #23B8A6 !important;
+  border-radius: 0 10px 10px 0 !important;
+}
+
+.ec-store .sof-pd .sof-switch b {
+  display: block !important;
+  margin-bottom: 4px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  color: #1E3A8A !important;
+}
+
+.ec-store .sof-pd .sof-switch span {
+  display: block !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  color: #475569 !important;
+}
+
+.ec-store .sof-pd .sof-switch a {
+  font-weight: 700 !important;
+  color: #0f7d70 !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid rgba(35, 184, 166, .4) !important;
+  transition: color .2s ease, border-color .2s ease !important;
+}
+.ec-store .sof-pd .sof-switch a:hover {
+  color: #0F5C50 !important;
+  border-bottom-color: #0F5C50 !important;
+}
+
+
+/* ======================================================================
+   (i) HINWEISFELD UND HERSTELLERANGABEN
+
+   Hinweisfeld: rechtlich wichtig, deshalb sichtbar abgesetzt — aber in
+   gedeckten Toenen, damit es nicht wie eine Warnung wirkt.
+
+   Herstellerangaben: Nach der EU-Produktsicherheitsverordnung muessen
+   Name und Anschrift des Herstellers fuer den Kunden erreichbar sein.
+   Sichtbar, aber zurueckhaltend — eine Pflichtangabe, kein
+   Verkaufsargument. Sitzt ein Hersteller ausserhalb der EU, gehoert
+   zusaetzlich ein in der EU niedergelassener Bevollmaechtigter hierher.
+   ====================================================================== */
+
+.ec-store .sof-pd .sof-note {
+  margin: 26px 0 4px !important;
+  padding: 14px 18px !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+}
+.ec-store .sof-pd .sof-note b {
+  display: block !important;
+  margin-bottom: 5px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+  color: #64748B !important;
+}
+.ec-store .sof-pd .sof-note span {
+  display: block !important;
+  font-size: 12.5px !important;
+  line-height: 1.6 !important;
+  color: #64748B !important;
+  text-align: justify !important;
+  hyphens: auto !important;
+}
+
+.ec-store .sof-pd .sof-herst {
+  margin: 26px 0 4px !important;
+  padding: 14px 18px !important;
+  background: #ffffff !important;
+  border: 1px solid #e0ecf1 !important;
+  border-radius: 10px !important;
+}
+
+.ec-store .sof-pd .sof-herst b {
+  display: block !important;
+  margin-bottom: 7px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+  color: #1E3A8A !important;
+}
+
+.ec-store .sof-pd .sof-herst span {
+  display: block !important;
+  font-size: 12.5px !important;
+  line-height: 1.6 !important;
+  color: #64748B !important;
+}
+
+.ec-store .sof-pd .sof-herst .sof-herst-n {
+  font-weight: 600 !important;
+  color: #1E2B3D !important;
+}
+
+.ec-store .sof-pd .sof-herst a {
+  color: #0f7d70 !important;
+  text-decoration: none !important;
+  transition: color .2s ease !important;
+}
+.ec-store .sof-pd .sof-herst a:hover {
+  color: #0F5C50 !important;
+  text-decoration: underline !important;
+}
+
+/* ======================================================================
+   (j) ANFRAGE-BLOCK — ab Veeam (21.09.2026)
+
+   Fuer Angebote, die sich nicht in den Warenkorb legen lassen: Dauerlizenz
+   und Verlaengerung bei Veeam. Statt eigener Produkte mit Preis 0 (der in
+   Suchmaschinen und Feeds sichtbar waere) steht der Hinweis direkt beim
+   Abonnement. Die Adresse des Knopfes setzt softano_ci_panel.js (ab v21)
+   zur Laufzeit.
+   ====================================================================== */
+
+.ec-store .sof-pd .sof-anfrage {
+  display: flex !important;
+  align-items: center !important;
+  gap: 18px !important;
+  margin: 24px 0 !important;
+  padding: 16px 18px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f4fbfc 100%) !important;
+  border: 1px solid #d3e9ef !important;
+  border-left: 3px solid #1E3A8A !important;
+  border-radius: 0 12px 12px 0 !important;
+  box-shadow: 0 1px 8px rgba(30, 58, 138, .05) !important;
+}
+.ec-store .sof-pd .sof-anfrage-tx { flex: 1 1 auto !important; min-width: 0 !important; }
+.ec-store .sof-pd .sof-anfrage b {
+  display: block !important;
+  margin-bottom: 4px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  color: #1E3A8A !important;
+}
+.ec-store .sof-pd .sof-anfrage span {
+  display: block !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  color: #475569 !important;
+}
+.ec-store .sof-pd .sof-anfrage a {
+  flex: 0 0 auto !important;
+  display: inline-block !important;
+  padding: 10px 18px !important;
+  border-radius: 8px !important;
+  background: #1E3A8A !important;
+  color: #ffffff !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  transition: background .2s ease !important;
+}
+.ec-store .sof-pd .sof-anfrage a:hover { background: #23B8A6 !important; color: #ffffff !important; }
+@media (max-width: 640px) {
+  .ec-store .sof-pd .sof-anfrage { display: block !important; }
+  .ec-store .sof-pd .sof-anfrage a { margin-top: 12px !important; }
+}
+
+/* ======================================================================
+   (k) AUSRICHTUNG — Panelkopf und Kategoriekachel (22.09.2026)
+
+   Panel: Die Badges bekommen ihren Abstand sonst von der Chip-Zeile
+   darueber (Plattform, Sprachversion). Fehlen diese Merkmale — bei Veeam,
+   teils bei Acronis —, rueckt das Badge direkt an den Titel. Der Abstand
+   gilt deshalb auch fuer den Fall ohne Chips.
+
+   Kachel: Eine lange Produktlinie ("VEEAM BACKUP FOR MICROSOFT 365")
+   bricht auf zwei Zeilen um und schiebt Chips und Preis nach unten. Die
+   Zeile bekommt deshalb immer Platz fuer zwei Zeilen — so stehen die
+   Chips in allen Karten einer Reihe auf derselben Hoehe.
+   ====================================================================== */
+
+.ec-store .sof-panel-head .sof-title + .sof-badges {
+  margin-top: 14px !important;
+}
+
+.ec-store .sof-c-head .sof-c-line {
+  min-height: 2.6em !important;
+}
+
+/* ======================================================================
+   (l) PRE-OWNED-VERWEIS — Platzhalter-Fassung (24.09.2026)
+
+   Loest die 49 Kaesten je Sprache ab, in denen Preis, Streichpreis,
+   Rabatt und Ersparnis fest im Text standen. Sie waren nach der ersten
+   Preisaenderung falsch: Auf 30210 stand 1.099,95/779,95, das Zielprodukt
+   kostete 1.399,95. Jetzt steht im Text nur die Artikelnummer des
+   gebrauchten Produkts; Preis, Streichpreis, Rabatt, Ersparnis und die
+   Adresse setzt softano_ci_panel.js (ab v23) zur Laufzeit aus derselben
+   Quelle, aus der die Kachel ihre Zahlen nimmt.
+   Der Block bleibt verborgen (hidden), bis das Skript ihn gefuellt hat —
+   ein halb gefuellter Kasten ist schlimmer als keiner.
+   Die Auswahl kommt OHNE .sof-pd aus: Die Microsoft-Beschreibungen
+   stammen aus dem alten Generator und haben diesen Rahmen nicht, sie
+   arbeiten durchgehend mit Inline-Styles.
+   ====================================================================== */
+
+.ec-store .sof-po {
+  display: flex !important;
+  gap: 15px !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  margin: 0 0 22px !important;
+  padding: 16px 18px !important;
+  border: 1.5px solid #23B8A6 !important;
+  border-radius: 14px !important;
+  background: #e7f6f9 !important;
+  box-shadow: 0 2px 10px rgba(35,184,166,.16), 0 8px 24px rgba(35,184,166,.10) !important;
+}
+.ec-store .sof-po[hidden] { display: none !important; }
+.ec-store .sof-po-badge {
+  flex-shrink: 0 !important;
+  width: 74px !important; height: 74px !important;
+  background: #1E3A8A !important;
+  border-radius: 12px !important;
+  display: flex !important; flex-direction: column !important;
+  align-items: center !important; justify-content: center !important;
+  color: #fff !important; text-align: center !important;
+}
+.ec-store .sof-po-badge b { font-size: 22px !important; font-weight: 700 !important; line-height: 1 !important; }
+.ec-store .sof-po-badge i { font-size: 11px !important; font-weight: 600 !important; font-style: normal !important; opacity: .85 !important; margin-top: 3px !important; }
+.ec-store .sof-po-tx { flex: 1 1 230px !important; min-width: 230px !important; }
+/* 03.10.: nur noch DIREKTE Kinder. Vorher traf die Regel auch das
+   <span style="white-space:nowrap;"> mit der Rechtsquelle im Fliesstext —
+   die stand dadurch auf einer eigenen Zeile. Ausserdem brauchen die
+   Paket-Kaesten <b> und <span> im Satz fuer die Preis-Platzhalter. */
+.ec-store .sof-po-tx > b { display: block !important; font-size: 15px !important; font-weight: 700 !important; color: #0F2933 !important; margin-bottom: 4px !important; }
+.ec-store .sof-po-tx > span { display: block !important; font-size: 13px !important; line-height: 1.5 !important; color: #0F2933 !important; margin-bottom: 7px !important; }
+/* Zahlen, die das Skript in den Satz setzt */
+.ec-store .sof-po-tx span b,
+.ec-store .sof-po-tx span strong { font-weight: 700 !important; color: #0F2933 !important; }
+/* Paket-Kasten: zwei Knoepfe nebeneinander statt einem */
+.ec-store .sof-po-knoepfe { flex-shrink: 0 !important; display: flex !important; gap: 8px !important; flex-wrap: wrap !important; }
+.ec-store .sof-po-knoepfe a {
+  display: inline-flex !important; align-items: center !important; gap: 6px !important;
+  background: #23B8A6 !important; color: #fff !important;
+  font-size: 13px !important; font-weight: 600 !important;
+  padding: 9px 14px !important; border-radius: 9px !important;
+  text-decoration: none !important; white-space: nowrap !important;
+}
+.ec-store .sof-po-knoepfe a:hover { background: #1E3A8A !important; color: #fff !important; }
+.ec-store .sof-po-preis { display: flex !important; align-items: baseline !important; gap: 9px !important; }
+.ec-store .sof-po-preis s { font-size: 14px !important; color: #64748b !important; }
+.ec-store .sof-po-preis em { font-size: 20px !important; font-weight: 700 !important; font-style: normal !important; color: #0f7d70 !important; }
+.ec-store .sof-po > a {
+  flex-shrink: 0 !important;
+  display: inline-flex !important; align-items: center !important; gap: 7px !important;
+  background: #23B8A6 !important; color: #fff !important;
+  font-size: 14px !important; font-weight: 600 !important;
+  padding: 11px 18px !important; border-radius: 10px !important;
+  text-decoration: none !important; white-space: nowrap !important;
+}
+.ec-store .sof-po > a:hover { background: #1E3A8A !important; color: #fff !important; }
+
+/* ======================================================================
+   (m) PREISSTAFFEL — Platzhalter-Fassung (24.09.2026)
+
+   Loest die fest eingetragenen Paketpreise in den Zugriffslizenzen ab.
+   28 der 42 Staffeln nannten fremde Preise: In den Beschreibungen der
+   2019er und 2022er RDS-CALs stand die Staffel der 2025er (329,95 /
+   639,95 / 3.049,95). Das war von Anfang an falsch, nicht erst
+   veraltet. Der Text traegt jetzt nur noch die Artikelnummern der
+   Pakete mit ihrer Stueckzahl; Preis, Stueckpreis und Ersparnis rechnet
+   softano_ci_panel.js (ab v26) zur Laufzeit.
+   ====================================================================== */
+
+.ec-store .sof-staffel { display: flex !important; gap: 12px !important; flex-wrap: wrap !important; }
+.ec-store .sof-staffel[hidden] { display: none !important; }
+.ec-store .sof-staffel .sof-st-karte {
+  flex: 1 1 180px !important; min-width: 180px !important;
+  background: #fff !important; border: 1px solid #e2e8ee !important;
+  border-radius: 12px !important; padding: 14px 16px !important;
+  display: flex !important; flex-direction: column !important; gap: 6px !important;
+}
+.ec-store .sof-staffel .sof-st-karte.sof-st-aktiv { border-color: #23B8A6 !important; box-shadow: 0 0 0 1px #23B8A6 inset !important; }
+.ec-store .sof-staffel .sof-st-name { font-size: 14px !important; font-weight: 700 !important; color: #1E3A8A !important; }
+.ec-store .sof-staffel .sof-st-menge { font-size: 12px !important; color: #5f6368 !important; }
+.ec-store .sof-staffel .sof-st-preis { display: flex !important; align-items: baseline !important; gap: 7px !important; margin-top: 2px !important; }
+.ec-store .sof-staffel .sof-st-preis b { font-size: 18px !important; font-weight: 700 !important; color: #0F2933 !important; }
+.ec-store .sof-staffel .sof-st-preis i { font-size: 12px !important; font-style: normal !important; color: #5f6368 !important; }
+.ec-store .sof-staffel .sof-st-sparen { font-size: 12px !important; font-weight: 700 !important; color: #0f7d70 !important; }
+.ec-store .sof-staffel .sof-st-karte > a {
+  margin-top: auto !important; display: inline-flex !important;
+  align-items: center !important; justify-content: center !important; gap: 6px !important;
+  background: #23B8A6 !important; color: #fff !important;
+  font-size: 13px !important; font-weight: 600 !important;
+  padding: 8px 12px !important; border-radius: 8px !important; text-decoration: none !important;
+}
+.ec-store .sof-staffel .sof-st-karte > a:hover { background: #1E3A8A !important; color: #fff !important; }
+
+/* === END · Softano v5.71 =============================================== */
+
+
+/* ======================================================================
+   (n) GRIECHISCH — KEIN BLOCKSATZ IM FLIESSTEXT
+
+   Blocksatz braucht Silbentrennung, sonst reisst er Loecher zwischen die
+   Woerter. Die Browser bringen Trennmuster fuer Deutsch und Englisch mit,
+   fuer Griechisch in aller Regel nicht. Auf griechischen Seiten steht der
+   Fliesstext deshalb linksbuendig — ruhiger Wortabstand schlaegt eine
+   buendige rechte Kante mit Luecken.
+
+   Die Regel greift auch auf den Microsoft-Beschreibungen, die ihren
+   Blocksatz als Inline-Stil tragen; !important schlaegt den Inline-Wert.
+
+   Gewaehlt ist :lang(el) und nicht html:lang(el). Damit zaehlt die
+   Sprache des Elements selbst — also sowohl die Seitensprache als auch
+   das lang-Attribut am Beschreibungsrahmen.
+   ====================================================================== */
+
+.ec-store .sof-p:lang(el),
+.ec-store .sof-faq details > div:lang(el),
+.ec-store .sof-k i:lang(el),
+.ec-store [style*="text-align:justify"]:lang(el) {
+  text-align: left !important;
+}
+
+
+/* ======================================================================
+   (o) FAQ — NUMMERN UND AUFKLAPP-ZUSTAND
+
+   Die Fragen bekommen eine laufende Nummer aus einem CSS-Zaehler. Der
+   Text der Beschreibungen bleibt dadurch unberuehrt: keine Importdatei,
+   die Nummern erscheinen auf allen Produkten gleichzeitig. Sie zeigen
+   ausserdem auf einen Blick, wie viele Antworten hier stehen — bei acht
+   Fragen ist das ein Argument, kein Zierrat.
+
+   Der offene Zustand war bisher nur am gedrehten Pfeil zu erkennen.
+   Jetzt tragen die offene Frage und ihre Antwort denselben hellen Grund
+   und eine teale Kante links.
+   ====================================================================== */
+
+.ec-store .sof-pd .sof-faq {
+  counter-reset: sof-faq !important;
+}
+
+.ec-store .sof-pd .sof-faq details {
+  position: relative !important;
+  counter-increment: sof-faq !important;
+  transition: background .18s ease !important;
+}
+
+/* teale Kante links, nur im offenen Zustand */
+.ec-store .sof-pd .sof-faq details::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important; top: 0 !important; bottom: 0 !important;
+  width: 3px !important;
+  background: #23B8A6 !important;
+  opacity: 0 !important;
+  transition: opacity .18s ease !important;
+}
+
+.ec-store .sof-pd .sof-faq details[open]::before { opacity: 1 !important; }
+.ec-store .sof-pd .sof-faq details[open] { background: #f7fcfd !important; }
+
+/* Platz fuer die Nummer */
+.ec-store .sof-pd .sof-faq summary {
+  padding-left: 56px !important;
+}
+
+.ec-store .sof-pd .sof-faq summary::before {
+  content: counter(sof-faq) !important;
+  position: absolute !important;
+  left: 18px !important;
+  top: 12px !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  background: #eef2fb !important;
+  color: #1E3A8A !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 24px !important;
+  text-align: center !important;
+  transition: background .18s ease, color .18s ease !important;
+}
+
+.ec-store .sof-pd .sof-faq details[open] summary::before {
+  background: #23B8A6 !important;
+  color: #ffffff !important;
+}
+
+@media (hover: hover) {
+  .ec-store .sof-pd .sof-faq summary:hover::before { background: #e2e8f5 !important; }
+  .ec-store .sof-pd .sof-faq details[open] summary:hover::before { background: #23B8A6 !important; }
+}
+
+.ec-store .sof-pd .sof-faq details > div {
+  padding-left: 56px !important;
+}
+
+@media (max-width: 560px) {
+  .ec-store .sof-pd .sof-faq summary { padding-left: 48px !important; }
+  .ec-store .sof-pd .sof-faq summary::before { left: 14px !important; }
+  .ec-store .sof-pd .sof-faq details > div { padding-left: 48px !important; }
+}
+
+
+/* === END · Softano v5.73 ============================================== */
+
+/* ==========================================================
+   ███████████████  v5.74  ███████████████
+   (p) Klassentabelle — zweispaltig mit Fliesstext.
+   Die normale Vergleichstabelle zentriert ihre Zellen und
+   verbietet den Umbruch, weil dort nur Haken stehen. Eine
+   Tabelle mit Modelllisten braucht das Gegenteil.
+   Hoehere Spezifitaet als .sof-vgl td, gewinnt also
+   unabhaengig von der Position in der Datei.
+   ========================================================== */
+
+.ec-store .sof-pd .sof-vgl.sof-vgl-text {
+  min-width: 0 !important;
+}
+.ec-store .sof-pd .sof-vgl.sof-vgl-text thead th {
+  text-align: left !important;
+}
+.ec-store .sof-pd .sof-vgl.sof-vgl-text tbody th {
+  white-space: nowrap !important;
+  color: #1E3A8A !important;
+  font-weight: 600 !important;
+  vertical-align: top !important;
+}
+.ec-store .sof-pd .sof-vgl.sof-vgl-text td {
+  text-align: left !important;
+  white-space: normal !important;
+  line-height: 1.55 !important;
+  vertical-align: top !important;
+}
+
+@media (max-width: 560px) {
+  .ec-store .sof-pd .sof-vgl.sof-vgl-text { font-size: 12.5px !important; }
+  .ec-store .sof-pd .sof-vgl.sof-vgl-text tbody th,
+  .ec-store .sof-pd .sof-vgl.sof-vgl-text td { padding: 9px 10px !important; }
+}
+
+/* ==========================================================
+   END · Softano v5.74
+   ========================================================== */
+
+/* ==========================================================
+   ███████████████  v5.75  ███████████████
+   (q) Blocksatz auch fuer die Textbloecke, die ihn bisher
+       nicht hatten: Kacheltexte, Lizenzierungskasten und
+       Hinweiskasten. Bisher galt er nur fuer .sof-p und die
+       FAQ-Antworten, deshalb endeten die Kacheln ausgefranst.
+       Griechisch bleibt wie beschlossen linksbuendig — die
+       Regel dafuer steht weiter unten.
+   ========================================================== */
+
+.ec-store .sof-pd .sof-k i,
+.ec-store .sof-pd .sof-liz > div > span,
+.ec-store .sof-pd .sof-note > span,
+.ec-store .sof-pd .sof-anfrage-tx > span {
+  text-align: justify !important;
+  hyphens: auto !important;
+  -webkit-hyphens: auto !important;
+  /* Trennung erst ab sechs Buchstaben, mindestens drei vor und
+     drei nach dem Strich — verhindert Trennungen wie "ein-e". */
+  hyphenate-limit-chars: 6 3 3 !important;
+  -webkit-hyphenate-limit-before: 3 !important;
+  -webkit-hyphenate-limit-after: 3 !important;
+}
+
+/* Griechisch: linksbuendig, wie in v5.73 fuer die uebrigen
+   Textbloecke festgelegt. Gilt auch fuer die neuen Selektoren. */
+.ec-store .sof-pd .sof-k i:lang(el),
+.ec-store .sof-pd .sof-liz > div > span:lang(el),
+.ec-store .sof-pd .sof-note > span:lang(el),
+.ec-store .sof-pd .sof-anfrage-tx > span:lang(el) {
+  text-align: left !important;
+}
+
+/* ==========================================================
+   END · Softano v5.75
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   (r) Griechisch im Blocksatz – nur bei Texten mit weichen
+       Trennstrichen (Markierung .sof-tr am Wurzelelement).
+       Ohne diese Markierung bleibt Griechisch linksbündig.
+   ---------------------------------------------------------- */
+.ec-store .sof-pd.sof-tr .sof-k i:lang(el),
+.ec-store .sof-pd.sof-tr .sof-liz > div > span:lang(el),
+.ec-store .sof-pd.sof-tr .sof-note > span:lang(el),
+.ec-store .sof-pd.sof-tr .sof-anfrage-tx > span:lang(el) {
+  text-align: justify !important;
+}
+
+/* ----------------------------------------------------------
+   (s) Nachtrag zu (r): In (r) fehlten der Einleitungsabsatz
+       .sof-p und die FAQ-Antworten .sof-faq details > div.
+       Dort wurde getrennt, aber nicht im Blocksatz gesetzt.
+   ---------------------------------------------------------- */
+.ec-store .sof-pd.sof-tr .sof-p:lang(el),
+.ec-store .sof-pd.sof-tr .sof-faq details > div:lang(el),
+.ec-store .sof-pd.sof-tr [style*="text-align:justify"]:lang(el) {
+  text-align: justify !important;
+}
+
+/* ----------------------------------------------------------
+   (s2) Nachtrag zu (s): Hardware-Datenblatt.
+   Der Beschreibungsrahmen der Hardware heisst .sof-hw, nicht
+   .sof-pd — die Freigabe aus (s) greift dort nicht, nur die
+   Sperre aus (n). Dadurch stand das Griechische auf den
+   Hardwareseiten linksbuendig, waehrend Deutsch im Blocksatz
+   steht. Am 640-px-Fliesstext reisst der Blocksatz keine
+   Loecher; geprueft am Vergleichsbild vom 12.12.2026.
+   ---------------------------------------------------------- */
+.ec-store .sof-hw .sof-p:lang(el),
+.ec-store .sof-hw .sof-faq details > div:lang(el),
+.ec-store .sof-hw [style*="text-align:justify"]:lang(el) {
+  text-align: justify !important;
+}
+
+/* ----------------------------------------------------------
+   (s3) Steuerbezeichnung in der Warenkorbuebersicht.
+   Seit der Umstellung auf einen manuellen Steuersatz am
+   12.12.2026 kennt Ecwid nur EINEN Steuernamen ohne
+   Sprachvarianten; er lautet "VAT". Auf der Produktseite wird
+   er bereits je Sprache ersetzt (Block weiter oben), hier
+   dasselbe fuer Warenkorb und Kasse. Ohne Prozentsatz, damit
+   nichts falsch wird, wenn sich der Satz aendert.
+   Der Betrag der Notizzeile kommt aus data-tax-value, bleibt
+   also dynamisch.
+   ---------------------------------------------------------- */
+html:lang(de) .ec-cart-summary__row--taxes .ec-cart-summary__title,
+html:lang(el) .ec-cart-summary__row--taxes .ec-cart-summary__title {
+  font-size: 0;
+}
+html:lang(de) .ec-cart-summary__row--taxes .ec-cart-summary__title::before {
+  content: "MwSt."; font-size: 16px;
+}
+html:lang(el) .ec-cart-summary__row--taxes .ec-cart-summary__title::before {
+  content: "ΦΠΑ"; font-size: 16px;
+}
+
+html:lang(de) .ec-cart-summary__note span[data-tax-value],
+html:lang(el) .ec-cart-summary__note span[data-tax-value] {
+  font-size: 0;
+}
+html:lang(de) .ec-cart-summary__note span[data-tax-value]::before {
+  content: "Inkl. MwSt. " attr(data-tax-value); font-size: 14px;
+}
+html:lang(el) .ec-cart-summary__note span[data-tax-value]::before {
+  content: "Συμπ. ΦΠΑ " attr(data-tax-value); font-size: 14px;
+}
+
+/* ==========================================================
+   (t) KATEGORIEKACHELN – EINE ZEILE, EINZEILIGER TITEL   [v5.78,
+       Obergrenze fuer die Kachelbreite v5.79]
+
+   Ecwid bricht die Unterkategorie-Kacheln auf mehrere Zeilen um,
+   sobald sie nebeneinander nicht mehr passen, und laesst den Titel
+   darunter zweizeilig werden. Dadurch stehen die Kacheln einer
+   Kategorie unterschiedlich hoch und die Reihe wirkt unruhig.
+   Hier teilen sich alle Kacheln die Breite gleichmaessig und bleiben
+   in EINER Zeile; der Titel bleibt einzeilig.
+
+   Betrifft nur grid-category (die Unterkategorie-Kacheln). Die
+   Produktkacheln grid-product aus (c) und v5.42 bleiben unberuehrt.
+   ========================================================== */
+
+/* (t1) eine Zeile, die Kacheln teilen sich die Breite - aber hoechstens
+        bis --kachel-max. Ohne diese Obergrenze teilen sich zwei Kacheln
+        die ganze Reihe und werden riesig (Windows, Veeam), eine einzelne
+        sogar seitenbreit (HPE Aruba). 170 px ist die groesste Breite, bei
+        der der Titel auf 24 von 25 Kategorieseiten einzeilig bleibt.
+        Groesser oder kleiner? Nur diese eine Zahl aendern. */
+.ec-store .grid__categories {
+  --kachel-max: 170px;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+}
+.ec-store .grid__categories > .grid-category {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: var(--kachel-max) !important;
+}
+
+/* (t2) Titel einzeilig, dadurch alle Kacheln gleich hoch.
+        13 px, damit auch lange Namen wie "Microsoft PowerPoint" bei
+        sieben Kacheln nebeneinander noch in eine Zeile passen. */
+.ec-store .grid__categories .grid-category__title {
+  height: auto !important;
+  padding-bottom: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.ec-store .grid__categories .grid-category__title-inner {
+  display: block !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+
+/* (t3) schmale Bildschirme: die eine Zeile bleibt, wird aber seitlich
+        wischbar – sonst wuerden die Kacheln winzig. */
+@media (max-width: 900px) {
+  .ec-store .grid__categories {
+    overflow-x: auto !important;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 14px !important;
+  }
+  .ec-store .grid__categories > .grid-category {
+    flex: 0 0 150px !important;
+    /* Obergrenze aus (t1) hier aufheben - auf dem Handy gibt die feste
+       Breite von 150 px den Takt vor, nicht die Obergrenze. */
+    max-width: none !important;
+    scroll-snap-align: start;
+  }
+  .ec-store .grid__categories::-webkit-scrollbar { height: 6px; }
+  .ec-store .grid__categories::-webkit-scrollbar-thumb {
+    background: rgba(35,184,166,.45); border-radius: 3px;
+  }
+}
+
+
+/* ======================================================================
+   (u) EMPFEHLUNGS-ABZEICHEN AUF EINZELNEN PRODUKTKACHELN
+
+   Ecwid erlaubt je Produkt nur EIN Etikett; dort steht bereits der
+   Zustand ("Neu" / "Pre-Owned"). Dieses zweite Abzeichen kommt deshalb
+   per CSS dazu und laesst das Etikett unberuehrt.
+
+   Angesprochen werden einzelne Produkte ueber die Kennung, die Ecwid
+   an jede Kachel schreibt: .grid-product--id-<Produktnummer>.
+   Aktuell ausgezeichnet:
+       879231902 = Windows 11 Pro Volume      (gebraucht)
+       879231901 = Windows 11 Pro System Builder
+       826628185 = Office 2024 Professional Plus     (20004)
+       826630617 = Office 2024 Standard for Mac      (20101)
+       826628203 = Visio 2024 Professional           (20501)
+       826628202 = Project 2024 Professional         (20601)
+       841678430 = SQL Server 2025 User-CAL   Volume   (33410)
+       841678434 = SQL Server 2025 Device-CAL Volume   (33420)
+       841678688 = SQL Server 2022 User-CAL   Volume   (33430)
+       841678182 = SQL Server 2022 Device-CAL Volume   (33440)
+       880281375 = WS 2025 RDS User-CAL   Volume  (33350)
+       880281376 = WS 2025 RDS User-CAL   5-Pack  (33351)
+       880269497 = WS 2025 RDS User-CAL   10-Pack (33352)
+       880270983 = WS 2025 RDS User-CAL   50-Pack (33353)
+       880270984 = WS 2025 RDS Device-CAL Volume  (33360)
+       880270985 = WS 2025 RDS Device-CAL 5-Pack  (33361)
+       880281377 = WS 2025 RDS Device-CAL 10-Pack (33362)
+       880270986 = WS 2025 RDS Device-CAL 50-Pack (33363)
+       880281378 = WS 2022 RDS User-CAL   Volume  (33370)
+       880281379 = WS 2022 RDS User-CAL   5-Pack  (33371)
+       880281380 = WS 2022 RDS User-CAL   10-Pack (33372)
+       880281381 = WS 2022 RDS User-CAL   50-Pack (33373)
+       880269498 = WS 2022 RDS Device-CAL Volume  (33380)
+       880270987 = WS 2022 RDS Device-CAL 5-Pack  (33381)
+       880269499 = WS 2022 RDS Device-CAL 10-Pack (33382)
+       880281382 = WS 2022 RDS Device-CAL 50-Pack (33383)
+       880281288 = WS 2025 User-CAL   Volume  (33290)
+       880269479 = WS 2025 User-CAL   5-Pack  (33291)
+       880269480 = WS 2025 User-CAL   10-Pack (33292)
+       880269481 = WS 2025 Device-CAL Volume  (33300)
+       880269482 = WS 2025 Device-CAL 5-Pack  (33301)
+       880270971 = WS 2025 Device-CAL 10-Pack (33302)
+       880281366 = WS 2022 User-CAL   Volume  (33310)
+       880270972 = WS 2022 User-CAL   5-Pack  (33311)
+       880281367 = WS 2022 User-CAL   10-Pack (33312)
+       880269487 = WS 2022 Device-CAL Volume  (33320)
+       880270978 = WS 2022 Device-CAL 5-Pack  (33321)
+       880270981 = WS 2022 Device-CAL 10-Pack (33322)
+       880269494 = WS 2019 User-CAL   Volume  (33330)
+       880281373 = WS 2019 User-CAL   5-Pack  (33331)
+       880270982 = WS 2019 User-CAL   10-Pack (33332)
+       880269495 = WS 2019 Device-CAL Volume  (33340)
+       880281374 = WS 2019 Device-CAL 5-Pack  (33341)
+       880269496 = WS 2019 Device-CAL 10-Pack (33342)
+       848628563 = SQL 2025 Standard Edition Retail + 10 CALs (32200)
+       841678676 = SQL 2025 Standard Edition Volume            (33200)
+       841678427 = SQL 2022 Standard Edition Volume            (33230)
+       841678436 = WS 2025 Standard 16-Core Licence             (33000)
+       841678179 = WS 2025 Standard 2-Core Add-On Additional Li (33010)
+       880325810 = WS 2025 Standard 4-Core Add-On Additional Li (33012)
+       841678680 = WS 2025 Standard 16-Core Add-On Additional L (33014)
+       841678687 = WS 2025 Datacenter 16-Core Licence           (33030)
+       841678175 = WS 2025 Datacenter 2-Core Add-On Additional  (33040)
+       880325811 = WS 2025 Datacenter 4-Core Add-On Additional  (33042)
+       841678686 = WS 2025 Datacenter 16-Core Add-On Additional (33044)
+       841678435 = WS 2022 Standard 16-Core Licence             (33100)
+       841678425 = WS 2022 Standard 2-Core Add-On Additional Li (33110)
+       880281462 = WS 2022 Standard 4-Core Add-On Additional Li (33112)
+       841678428 = WS 2022 Standard 16-Core Add-On Additional L (33114)
+       841678432 = WS 2022 Datacenter 16-Core Licence           (33130)
+       841678431 = WS 2022 Datacenter 2-Core Add-On Additional  (33140)
+       880325812 = WS 2022 Datacenter 4-Core Add-On Additional  (33142)
+       841678683 = WS 2022 Datacenter 16-Core Add-On Additional (33144)
+       841678183 = WS 2019 Standard 16-Core Licence             (33150)
+       841678177 = WS 2019 Standard 2-Core Add-On Additional Li (33160)
+       880281463 = WS 2019 Standard 4-Core Add-On Additional Li (33162)
+       841678433 = WS 2019 Standard 16-Core Add-On Additional L (33164)
+       841678690 = WS 2019 Datacenter 16-Core Licence           (33180)
+       841678689 = WS 2019 Datacenter 2-Core Add-On Additional  (33190)
+       880317065 = WS 2019 Datacenter 4-Core Add-On Additional  (33192)
+       841678423 = WS 2019 Datacenter 16-Core Add-On Additional (33194)
+       841678684 = SQL 2025 Standard 2-Core Licence             (33210)
+       841678678 = SQL 2022 Standard 2-Core Licence             (33240)
+   PFLEGEHINWEIS: Das Band haengt an der PRODUKTNUMMER, nicht an der
+   Kategorie — ein ausgezeichnetes Produkt traegt es in JEDER Kategorie,
+   in der es auftaucht. Deshalb bewusst sparsam: vier Office-Produkte
+   decken sieben Kategorien ab. Wer hier ergaenzt, sollte gegenpruefen,
+   wie viele Baender dann in "Office & Produktivitaet" (48 Produkte) und
+   "Office Einzelanwendungen" stehen.
+   Stand 02.12.2026: In "RDS Zugriffslizenzen CAL" tragen 16 von 40
+   Kacheln das Band, in "Remote Desktop 2025 CAL" und "Remote Desktop
+   2022 CAL" je 8 von 16 - also genau die gebrauchte Haelfte jedes
+   Paares. "Remote Desktop 2019 CAL" bekommt BEWUSST keins: dort sind
+   die CSP-Artikel deaktiviert, es stuenden sonst 8 von 8 Baendern und
+   das Band unterschiede nichts mehr. Aus demselben Grund wurden die
+   beiden SQL-2019-CALs (33450, 33460) wieder herausgenommen.
+   Stand 05.12.2026: dazu die 18 gebrauchten Windows-Server-CALs
+   2025/2022/2019. Vor dem Eintragen nachgezaehlt - in jeder der vier
+   betroffenen Kategorien traegt danach genau die HAELFTE der Kacheln
+   das Band: "Windows Server 2025/2022/2019 CAL" je 6 von 12,
+   "Windows Server Zugriffslizenzen CAL" 18 von 36. Anders als bei RDS
+   2019 ist hier auch der Jahrgang 2019 dabei: seine Gegenstuecke
+   31330-31342 sind aktiv (OEM), das Band unterscheidet also.
+   Stand 05.12.2026, zweiter Teil: dazu 32200, 33200 und 33230 - von
+   Stergios einzeln benannt. 32200 ist das Retail-Buendel mit 10 CALs,
+   die beiden anderen sind gebrauchte Serverlizenzen. Anteile danach:
+   "SQL Server 2025" 2 von 7, "SQL Server 2022" 1 von 5, "Microsoft SQL
+   Server" 3 von 15 - alle weit unter der Haelfte.
+   Stand 06.12.2026: dazu 26 gebrauchte SERVERlizenzen - Windows Server
+   2025/2022/2019 Standard und Datacenter sowie zwei SQL-Server-Kern-
+   lizenzen. Aufgenommen wurde nur, wo die gebrauchte Fassung wirklich
+   guenstiger ist als ihr aktives Gegenstueck; nachgerechnet sind das
+   10 bis 77 Prozent. BEWUSST NICHT dabei: 33220 (SQL Server 2025
+   Enterprise 2-Core Volume) kostet 6.999,95 Euro - auf den Cent so
+   viel wie das CSP-Gegenstueck 30220. Eine Empfehlung, die nichts
+   spart, unterscheidet nichts. Anteile danach: "Windows Server
+   2025/2022" je 8 von 25, "Windows Server 2019" 8 von 19,
+   "SQL Server 2025" 3 von 7 - keine Kategorie ueber der Haelfte.
+   Zum Band gehoert immer auch das Merkmal "Empfehlung" am Produkt —
+   daraus baut das CI-Panel die Pille auf der Produktseite.
+
+   Bewusst "Unsere Empfehlung" und nicht "Bestseller": Bestseller waere
+   eine Tatsachenbehauptung ueber Verkaufszahlen und ohne Beleg im
+   deutschen Markt abmahnfaehig. Eine Empfehlung ist eine Meinung.
+
+   Anker ist .grid-product__image - das steht ohnehin auf position:
+   relative. Die Positionierung anderer Elemente wird NICHT veraendert;
+   das hatte im Versuch das Bildlayout zerstoert.
+   ====================================================================== */
+
+.ec-store .grid-product--id-879231902 .grid-product__image::after,
+.ec-store .grid-product--id-879231901 .grid-product__image::after,
+.ec-store .grid-product--id-826628185 .grid-product__image::after,
+.ec-store .grid-product--id-826630617 .grid-product__image::after,
+.ec-store .grid-product--id-826628203 .grid-product__image::after,
+.ec-store .grid-product--id-826628202 .grid-product__image::after,
+.ec-store .grid-product--id-841678430 .grid-product__image::after,
+.ec-store .grid-product--id-841678434 .grid-product__image::after,
+.ec-store .grid-product--id-841678688 .grid-product__image::after,
+.ec-store .grid-product--id-841678182 .grid-product__image::after,
+.ec-store .grid-product--id-880281375 .grid-product__image::after,
+.ec-store .grid-product--id-880281376 .grid-product__image::after,
+.ec-store .grid-product--id-880269497 .grid-product__image::after,
+.ec-store .grid-product--id-880270983 .grid-product__image::after,
+.ec-store .grid-product--id-880270984 .grid-product__image::after,
+.ec-store .grid-product--id-880270985 .grid-product__image::after,
+.ec-store .grid-product--id-880281377 .grid-product__image::after,
+.ec-store .grid-product--id-880270986 .grid-product__image::after,
+.ec-store .grid-product--id-880281378 .grid-product__image::after,
+.ec-store .grid-product--id-880281379 .grid-product__image::after,
+.ec-store .grid-product--id-880281380 .grid-product__image::after,
+.ec-store .grid-product--id-880281381 .grid-product__image::after,
+.ec-store .grid-product--id-880269498 .grid-product__image::after,
+.ec-store .grid-product--id-880270987 .grid-product__image::after,
+.ec-store .grid-product--id-880269499 .grid-product__image::after,
+.ec-store .grid-product--id-880281288 .grid-product__image::after,
+.ec-store .grid-product--id-880269479 .grid-product__image::after,
+.ec-store .grid-product--id-880269480 .grid-product__image::after,
+.ec-store .grid-product--id-880269481 .grid-product__image::after,
+.ec-store .grid-product--id-880269482 .grid-product__image::after,
+.ec-store .grid-product--id-880270971 .grid-product__image::after,
+.ec-store .grid-product--id-880281366 .grid-product__image::after,
+.ec-store .grid-product--id-880270972 .grid-product__image::after,
+.ec-store .grid-product--id-880281367 .grid-product__image::after,
+.ec-store .grid-product--id-880269487 .grid-product__image::after,
+.ec-store .grid-product--id-880270978 .grid-product__image::after,
+.ec-store .grid-product--id-880270981 .grid-product__image::after,
+.ec-store .grid-product--id-880269494 .grid-product__image::after,
+.ec-store .grid-product--id-880281373 .grid-product__image::after,
+.ec-store .grid-product--id-880270982 .grid-product__image::after,
+.ec-store .grid-product--id-880269495 .grid-product__image::after,
+.ec-store .grid-product--id-880281374 .grid-product__image::after,
+.ec-store .grid-product--id-880269496 .grid-product__image::after,
+.ec-store .grid-product--id-848628563 .grid-product__image::after,
+.ec-store .grid-product--id-841678676 .grid-product__image::after,
+.ec-store .grid-product--id-841678427 .grid-product__image::after,
+.ec-store .grid-product--id-841678436 .grid-product__image::after,
+.ec-store .grid-product--id-841678179 .grid-product__image::after,
+.ec-store .grid-product--id-880325810 .grid-product__image::after,
+.ec-store .grid-product--id-841678680 .grid-product__image::after,
+.ec-store .grid-product--id-841678687 .grid-product__image::after,
+.ec-store .grid-product--id-841678175 .grid-product__image::after,
+.ec-store .grid-product--id-880325811 .grid-product__image::after,
+.ec-store .grid-product--id-841678686 .grid-product__image::after,
+.ec-store .grid-product--id-841678435 .grid-product__image::after,
+.ec-store .grid-product--id-841678425 .grid-product__image::after,
+.ec-store .grid-product--id-880281462 .grid-product__image::after,
+.ec-store .grid-product--id-841678428 .grid-product__image::after,
+.ec-store .grid-product--id-841678432 .grid-product__image::after,
+.ec-store .grid-product--id-841678431 .grid-product__image::after,
+.ec-store .grid-product--id-880325812 .grid-product__image::after,
+.ec-store .grid-product--id-841678683 .grid-product__image::after,
+.ec-store .grid-product--id-841678183 .grid-product__image::after,
+.ec-store .grid-product--id-841678177 .grid-product__image::after,
+.ec-store .grid-product--id-880281463 .grid-product__image::after,
+.ec-store .grid-product--id-841678433 .grid-product__image::after,
+.ec-store .grid-product--id-841678690 .grid-product__image::after,
+.ec-store .grid-product--id-841678689 .grid-product__image::after,
+.ec-store .grid-product--id-880317065 .grid-product__image::after,
+.ec-store .grid-product--id-841678423 .grid-product__image::after,
+.ec-store .grid-product--id-841678684 .grid-product__image::after,
+.ec-store .grid-product--id-841678678 .grid-product__image::after,
+.ec-store .grid-product--id-880281382 .grid-product__image::after {
+  content: "Our recommendation";
+  position: absolute;
+  left: 4px; right: 4px; bottom: 4px;
+  z-index: 6;
+  padding: 6px 0;
+  border-radius: 7px;
+  background: #23B8A6;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 1px 4px rgba(0,0,0,.18);
+  pointer-events: none;      /* der Klick soll weiter zum Produkt gehen */
+}
+
+.ec-store .grid-product--id-879231902 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-879231901 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-826628185 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-826630617 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-826628203 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-826628202 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678430 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678434 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678688 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678182 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281375 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281376 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880269497 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880270983 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880270984 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880270985 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281377 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880270986 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281378 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281379 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281380 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281381 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880269498 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880270987 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880269499 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281288 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880269479 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880269480 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880269481 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880269482 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880270971 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281366 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880270972 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281367 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880269487 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880270978 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880270981 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880269494 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281373 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880270982 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880269495 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281374 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880269496 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-848628563 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678676 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678427 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678436 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678179 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880325810 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678680 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678687 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678175 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880325811 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678686 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678435 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678425 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281462 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678428 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678432 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678431 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880325812 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678683 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678183 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678177 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281463 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678433 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678690 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678689 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880317065 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678423 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678684 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-841678678 .grid-product__image:lang(de)::after,
+.ec-store .grid-product--id-880281382 .grid-product__image:lang(de)::after {
+  content: "Unsere Empfehlung";
+}
+
+.ec-store .grid-product--id-879231902 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-879231901 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-826628185 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-826630617 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-826628203 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-826628202 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678430 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678434 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678688 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678182 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281375 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281376 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880269497 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880270983 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880270984 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880270985 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281377 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880270986 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281378 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281379 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281380 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281381 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880269498 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880270987 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880269499 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281288 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880269479 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880269480 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880269481 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880269482 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880270971 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281366 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880270972 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281367 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880269487 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880270978 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880270981 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880269494 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281373 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880270982 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880269495 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281374 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880269496 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-848628563 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678676 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678427 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678436 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678179 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880325810 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678680 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678687 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678175 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880325811 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678686 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678435 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678425 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281462 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678428 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678432 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678431 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880325812 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678683 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678183 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678177 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281463 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678433 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678690 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678689 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880317065 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678423 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678684 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-841678678 .grid-product__image:lang(el)::after,
+.ec-store .grid-product--id-880281382 .grid-product__image:lang(el)::after {
+  content: "Η πρότασή μας";
+}
+
+
+/* ======================================================================
+   (v) ZWEITE PILLE "UPGRADE" AUF DER KACHEL
+
+   Die Kanal-Pille ("Volume", "OEM", "Retail") baut softano_cat_cards.js
+   aus dem Merkmal "Licence channel". Eine zweite Pille kommt hier per
+   CSS dazu, damit der Kunde schon in der Uebersicht sieht, dass es eine
+   Upgrade-Lizenz ist - und nicht erst nach dem Kauf.
+
+   Stand 22.11.2026: Nach der Umstellung auf Gebrauchtlizenzen sind es
+   vierzehn Upgrade-Produkte statt einem. Die Liste muss bei jedem
+   weiteren Upgrade-Artikel ergaenzt werden - sonst fehlt die Pille
+   dort stillschweigend, wie es nach der Umstellung der Fall war.
+
+     879231902  11012 Win 11 Pro Volume
+     826193759  11040 Win 11 Education
+     826193757  11030 Win 11 Enterprise
+     826189283  11060 Win 11 Enterprise LTSC 2024
+     826193755  11050 Win 11 IoT Enterprise
+     826189286  11070 Win 11 IoT Ent. LTSC 2024
+     879235477  10012 Win 10 Pro Volume
+     826189284  10040 Win 10 Education
+     826195007  10030 Win 10 Enterprise
+     826193754  10060 Win 10 Enterprise LTSC 2021
+     826193756  10065 Win 10 Enterprise LTSC 2019
+     826189288  10050 Win 10 IoT Enterprise
+     826189287  10070 Win 10 IoT Ent. LTSC 2021
+     826195006  10075 Win 10 IoT Ent. LTSC 2019
+
+   Stil 1:1 wie die vorhandene Pille gemessen:
+   10px / 600 / Navy #1E3A8A auf Weiss / 1px Rahmen / Radius 5 / 3px 7px.
+   Die Reihe .sof-c-chips ist flex mit 4px Luecke - das ::after wird
+   dadurch von selbst zum zweiten Element daneben.
+   ====================================================================== */
+
+.ec-store .grid-product--id-879231902 .sof-c-chips::after,
+.ec-store .grid-product--id-826193759 .sof-c-chips::after,
+.ec-store .grid-product--id-826193757 .sof-c-chips::after,
+.ec-store .grid-product--id-826189283 .sof-c-chips::after,
+.ec-store .grid-product--id-826193755 .sof-c-chips::after,
+.ec-store .grid-product--id-826189286 .sof-c-chips::after,
+.ec-store .grid-product--id-879235477 .sof-c-chips::after,
+.ec-store .grid-product--id-826189284 .sof-c-chips::after,
+.ec-store .grid-product--id-826195007 .sof-c-chips::after,
+.ec-store .grid-product--id-826193754 .sof-c-chips::after,
+.ec-store .grid-product--id-826193756 .sof-c-chips::after,
+.ec-store .grid-product--id-826189288 .sof-c-chips::after,
+.ec-store .grid-product--id-826189287 .sof-c-chips::after,
+.ec-store .grid-product--id-826195006 .sof-c-chips::after {
+  content: "Upgrade";
+  display: block;
+  padding: 3px 7px;
+  border: 1px solid #1E3A8A;
+  border-radius: 5px;
+  background: #fff;
+  color: #1E3A8A;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 13.5px;
+  white-space: nowrap;
+}
+
+.ec-store .grid-product--id-879231902 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826193759 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826193757 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826189283 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826193755 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826189286 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-879235477 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826189284 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826195007 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826193754 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826193756 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826189288 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826189287 .sof-c-chips:lang(el)::after,
+.ec-store .grid-product--id-826195006 .sof-c-chips:lang(el)::after {
+  content: "Αναβάθμιση";
+}
+
+
+/* ======================================================================
+   (w) AUSZEICHNUNG IM CI-PANEL - "Beste Wahl"
+
+   Das Panel (softano_ci_panel.js ab v29) baut dieses Abzeichen aus dem
+   Merkmal "Recommendation" / "Empfehlung" / "Πρόταση". Der Text steht im
+   Merkmalswert, nicht im Skript - Stergios kann die Auszeichnung damit
+   bei jedem Produkt im Ecwid selbst setzen oder wieder entfernen.
+
+   Eigener Farbton: #0f7d70 statt des helleren #23B8A6, das bereits das
+   Abzeichen "Neu" traegt - sonst waeren beide auf einen Blick gleich.
+   Das Haekchen (v5.83, vorher ein Stern) macht den Unterschied
+   zusaetzlich sichtbar und passt zu den uebrigen Vertrauenszeichen
+   im Panel - Zertifikatshinweis und Qualitaetsversprechen.
+   ====================================================================== */
+
+.ec-store .sof-panel-head .sof-bdg.tipp {
+  background: #0f7d70 !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+
+.ec-store .sof-panel-head .sof-bdg.tipp::before {
+  content: "✓";
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  margin-right: 2px;
+}
+
+
+/* ======================================================================
+   (x) EMPFEHLUNGSKASTEN - ERSPARNIS UND GLANZ
+
+   Ersetzt die fruehere Fassung "(x) EMPFEHLUNGSKASTEN - BEWEGUNG"
+   vollstaendig.
+
+   Warum neu gebaut - zwei Fehler der alten Fassung:
+
+   1. KONTRAST. Der Schein war weiss (rgba(255,255,255,.95)) und lief
+      ueber den Kastenhintergrund #e7f6f9 - ein sehr helles Tuerkis.
+      Weiss auf fast weiss ergibt nichts Sichtbares. Nachgemessen an
+      den Pixeln: groesste Helligkeitsaenderung 13 von 255 Stufen,
+      0 % der Flaeche deutlich bewegt. Das liegt unter der Schwelle,
+      ab der das Auge eine bewegte Flaeche ueberhaupt bemerkt.
+      Jetzt laeuft der Glanz ueber das dunkelblaue Ersparnis-Abzeichen
+      (#1E3A8A): 107 von 255 Stufen, 88 % der Flaeche - achtfach
+      staerker, und der Text bleibt dabei lesbar.
+
+   2. TECHNIK. animation-timeline: view() koppelt die Bewegung an das
+      Scrollen. Safari unterstuetzt das nicht - rund ein Fuenftel der
+      Besucher haette nie etwas gesehen. Ausserdem laesst es sich im
+      laufenden Shop nicht verlaesslich nachmessen, weil Chrome solche
+      Animationen auslagert. Jetzt zeitgesteuert: laeuft in jedem
+      Browser und ist pruefbar.
+
+   Alle sieben Sekunden ein Glanz von 1,3 Sekunden, dazwischen Ruhe.
+   Unabhaengig davon, wann der Kunde scrollt.
+
+   Die Ersparnis steht bereits im Abzeichen. Sie wird hier per CSS
+   vergroessert, statt die Produkttexte umzubauen - das wirkt in allen
+   drei Sprachen zugleich und in kuenftigen Kategorien automatisch,
+   ohne dass eine einzige Produktbeschreibung angefasst wird.
+
+   !important ist noetig, weil der Kasten seine Farben als Inline-Stil
+   traegt: die Kurzform "background" setzt background-image sonst
+   zurueck.
+
+   Wer im Betriebssystem "Bewegung reduzieren" eingestellt hat, sieht
+   den Glanz nicht - Vorgabe der Barrierefreiheit. Die Vergroesserung
+   des Abzeichens bleibt, die ist keine Bewegung.
+   ====================================================================== */
+
+@keyframes sof-spar-glanz {
+  0%        { background-position: -160% 0; }
+  18%, 100% { background-position:  260% 0; }
+}
+
+.ec-store .sof-empf .sof-empf-spar {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  padding: 8px 15px !important;
+  border-radius: 8px !important;
+  letter-spacing: .1px !important;
+  box-shadow: 0 2px 6px rgba(30,58,138,.28) !important;
+  background-image: linear-gradient(100deg, transparent 36%,
+                    rgba(255,255,255,.55) 50%, transparent 64%) !important;
+  background-size: 250% 100% !important;
+  background-repeat: no-repeat !important;
+  animation: sof-spar-glanz 7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ec-store .sof-empf .sof-empf-spar {
+    animation: none !important;
+    background-image: none !important;
+  }
+}
+
+/* ==========================================================
+   END · Softano v5.93
+   ========================================================== */
+
+/* ==========================================================
+   Softano v5.97 — Filter: "Loeschen" legt sich auf die Ueberschrift
+   Stand: 12.12.2026
+
+   Ecwid positioniert den Loeschen-Link eines aktiven Filters absolut
+   mit right:0 im Kopf des Filters. Ist die Ueberschrift lang, laufen
+   beide ineinander — in BEIDEN Sprachen, nicht nur auf Griechisch:
+     de  "Nach einer Phrase suchen" + "Loeschen"      -> 14px Ueberlappung
+     el  "Αναζήτηση κατά φράση"    + "Εκκαθάριση"     -> 23px Ueberlappung
+   Gemessen am 11.12.2026 abends auf /products/search mit aktivem Filter.
+
+   Fix: im Kopf Platz fuer den Link freihalten, damit die Ueberschrift
+   vorher umbricht. 96px, weil «Εκκαθάριση» 87px breit ist (de 71px).
+   Nur bei .ec-filter--applied, damit die uebrigen Filterueberschriften
+   ihre volle Breite behalten.
+   ========================================================== */
+
+.ec-filter--applied .ec-filter__name {
+    padding-right: 96px !important;
+}
+
+/* ==========================================================
+   END · Softano v5.97
+   ========================================================== */
+
+/* ==========================================================
+   Softano v5.98 — Banner-Ueberschrift fuer die Einwilligung
+   Stand: 12.12.2026
+
+   Der Anwalt hat am 11.12.2026 verlangt, die Ueberschrift des
+   Einwilligungs-Banners umzubenennen (Punkt 13):
+     de  "Datenschutzerklaerung"  ->  "Datenschutz & Cookies"
+     el  «Προσωπικά Δεδομένα»     ->  «Απόρρητο & cookies»
+
+   Das Ecwid-Label Notice.TrackingConsent.title wurde dafuer gesetzt —
+   es steuert diese Ueberschrift aber NICHT. Das sichtbare Banner
+   gehoert der Instant Site (.ins-cookie-banner), und sein Titel ist
+   weder im Instant-Site-Editor unter #/tracking-settings (dort gibt
+   es nur zwei Schalter, kein Textfeld) noch in der Uebersetzungs-
+   ansicht noch in den Shop-Labels hinterlegt. Er ist fest eingebaut.
+
+   Deshalb hier ueberschrieben. .ins-cookie-banner__title-inner kommt
+   genau einmal je Seite vor; unser CSS und html:lang sind auf
+   normalen Seiten vorhanden (auf der 404-Seite nicht — die laedt
+   weder unser CSS noch unsere Skripte).
+
+   Englisch bleibt, wie Ecwid es liefert.
+   ========================================================== */
+
+html:lang(el) .ins-cookie-banner__title-inner {
+    font-size: 0 !important;
+}
+html:lang(el) .ins-cookie-banner__title-inner::after {
+    content: "Απόρρητο & cookies";
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 28px;
+}
+
+html:lang(de) .ins-cookie-banner__title-inner {
+    font-size: 0 !important;
+}
+html:lang(de) .ins-cookie-banner__title-inner::after {
+    content: "Datenschutz & Cookies";
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 28px;
+}
+
+/* ==========================================================
+   END · Softano v5.98
+   ========================================================== */
+
+/* ==========================================================
+   Softano v5.99 — Einstellungsleiste der Einwilligung
+   Stand: 12.12.2026
+
+   Ergaenzt v5.98: Dieselbe Ueberschrift steht ein zweites Mal in der
+   Leiste hinter "Cookie Einstellungen" / «Ρυθμίσεις cookies».
+   Sie sitzt in .ins-side-bar__title — einer Klasse, die auch andere
+   Leisten benutzen koennten. Deshalb ueber :has(.ins-cookie-settings)
+   nur auf die Einwilligungs-Leiste eingegrenzt.
+   ========================================================== */
+
+html:lang(el) .ins-side-bar:has(.ins-cookie-settings) .ins-side-bar__title {
+    font-size: 0 !important;
+}
+html:lang(el) .ins-side-bar:has(.ins-cookie-settings) .ins-side-bar__title::after {
+    content: "Απόρρητο & cookies";
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 28px;
+}
+
+html:lang(de) .ins-side-bar:has(.ins-cookie-settings) .ins-side-bar__title {
+    font-size: 0 !important;
+}
+html:lang(de) .ins-side-bar:has(.ins-cookie-settings) .ins-side-bar__title::after {
+    content: "Datenschutz & Cookies";
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 28px;
+}
+
+/* ==========================================================
+   END · Softano v5.99
+   ========================================================== */
+
+/* ==========================================================
+   Softano v6.00 — Schreibweise des Einstellungen-Knopfs (de)
+   Stand: 12.12.2026
+
+   Anwaltspunkt 7: die drei Schreibweisen vereinheitlichen.
+   Der Knopf im Banner hiess "Cookie Einstellungen" ohne
+   Bindestrich, waehrend der Banner-Text, der Fussbereich und das
+   Ecwid-Label alle "Cookie-Einstellungen" schreiben.
+
+   Wie die Ueberschrift (v5.98) ist auch dieser Knopf ein
+   Instant-Site-Text ohne Einstellmoeglichkeit, deshalb hier
+   ueberschrieben. .ins-control__text--settings kommt genau einmal
+   je Seite vor.
+
+   Griechisch braucht nichts: dort steht ueberall «Ρυθμίσεις cookies».
+   ========================================================== */
+
+html:lang(de) .ins-cookie-banner .ins-control__text--settings {
+    font-size: 0 !important;
+}
+html:lang(de) .ins-cookie-banner .ins-control__text--settings::after {
+    content: "Cookie-Einstellungen";
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+/* ==========================================================
+   v6.01 · MENUEZEILE — etwas mehr Luft zur Trennlinie darueber
+   ========================================================== */
+
+
+/* ==========================================================
+   END · Softano v6.00
+   ========================================================== */
+
+/* ================================================================
+   v6.05 - Hardware-Produktseite: flaches Bildfeld, Kerndaten oben
+   18.12.2026
+   Ein 2U-Rack-Server ist flach. Im quadratischen Bildfeld von 485x485
+   belegte er nur 393x70 px -- 88% des Feldes blieben leer. Das Feld
+   ist darum auf 258 px Hoehe gesetzt, und das Bild fuellt es mit
+   object-fit:cover; was oben und unten uebersteht, ist ohnehin leer.
+   Gemessen danach: das Geraet 511x91 px und 81% der Feldbreite.
+   Darunter stehen die sechs Kerndaten-Kacheln, die softano_produktseite.js
+   aus der Beschreibung dorthin verschiebt.
+   Die Klasse sof-hwseite setzt dasselbe Skript -- so greifen diese
+   Regeln NUR auf Hardwareseiten und nicht bei den Softwareartikeln,
+   deren Bilder hochformatig sind.
+   ================================================================ */
+.sof-hwflach .details-gallery__wrap{ height:auto !important; }
+.sof-hwflach .details-gallery__images{ height:258px !important; }
+.sof-hwflach .details-gallery__image{ height:258px !important; width:100% !important; }
+.sof-hwflach .details-gallery__image-wrapper,
+.sof-hwflach .details-gallery__image-wrapper-inner,
+.sof-hwflach .details-gallery__main-image-wrapper{
+  height:100% !important; width:100% !important; padding:0 !important; }
+.sof-hwflach .details-gallery__main-image-wrapper img{
+  width:100% !important; height:100% !important;
+  max-height:none !important; object-fit:cover !important; }
+.sof-hwflach .details-gallery__thumbs{ max-height:258px !important; }
+.sof-kerndaten-oben{
+  display:grid !important; grid-template-columns:repeat(3,1fr) !important;
+  gap:9px !important; margin:14px 0 0 !important; }
+@media (max-width:760px){
+  .sof-kerndaten-oben{ grid-template-columns:repeat(2,1fr) !important; }
+}
+
+
+/* ---------------------------------------------------------------------------
+   SOFTANO v6.06 - Sprungleiste auf Hardware-Produktseiten
+   Stand: 18. Dezember 2026
+
+   Die Leiste klebt unter dem Shop-Kopf und bringt jeden Abschnitt der
+   Beschreibung sowie den Konfigurator in einen Klick. Noetig, weil der
+   Konfigurator jetzt hinter der Beschreibung steht und sonst bei rund
+   5.400 px laege.
+   --------------------------------------------------------------------------- */
+.sof-sprung{
+  position:sticky !important; top:0 !important; z-index:40 !important;
+  display:flex !important; align-items:stretch !important; gap:6px !important;
+  margin:0 0 18px !important; padding:0 !important;
+  background:#ffffff !important;
+  border-bottom:1px solid #e2e8ee !important;
+}
+.sof-sprung-innen{
+  flex:1 1 auto !important; min-width:0 !important;
+  display:flex !important; gap:4px !important; align-items:stretch !important;
+  overflow-x:auto !important; overflow-y:hidden !important;
+  scrollbar-width:none; -ms-overflow-style:none;
+  padding:3px 0 !important; margin:0 !important;
+}
+.sof-sprung-innen::-webkit-scrollbar{ display:none; }
+.sof-sprung-knopf{
+  flex:0 0 auto !important;
+  appearance:none; -webkit-appearance:none;
+  background:transparent !important; border:0 !important;
+  border-bottom:2px solid transparent !important;
+  border-radius:0 !important; box-shadow:none !important;
+  margin:0 !important; padding:11px 13px 9px !important; min-height:0 !important;
+  height:auto !important; width:auto !important;
+  font-size:13px !important; font-weight:600 !important; line-height:1.25 !important;
+  letter-spacing:0 !important; text-transform:none !important;
+  color:#4a5a67 !important;
+  white-space:nowrap !important; cursor:pointer;
+  transition:color .13s, border-color .13s;
+}
+.sof-sprung-knopf:hover{ color:#0F2933 !important; border-bottom-color:#cbd5e1 !important; }
+.sof-sprung-knopf:focus-visible{ outline:2px solid #23B8A6; outline-offset:-2px; }
+.sof-sprung-tat{
+  flex:0 0 auto !important; color:#23B8A6 !important;
+  border-left:1px solid #e2e8ee !important; padding-left:16px !important;
+}
+.sof-sprung-tat:hover{ color:#189b8c !important; border-bottom-color:#23B8A6 !important; }
+@media (max-width:760px){
+  .sof-sprung-knopf{ padding:10px 11px 8px !important; font-size:12.5px !important; }
+}
+
+
+/* ---------------------------------------------------------------------------
+   SOFTANO v6.07 - Vierer-Reihe im Kopf der Produktbeschreibung
+   Stand: 18. Dezember 2026
+
+   Die vier Schnellbuttons sind zur Reihe mit Trennlinien geworden (Form aus
+   dem Startseiten-Entwurf). Das Raster steht inline im Beschreibungstext;
+   hier steht nur der Umbruch fuer schmale Schirme, weil sich eine
+   Media-Query nicht inline schreiben laesst.
+   --------------------------------------------------------------------------- */
+.sof-vier{ display:grid !important; }
+@media (max-width:760px){
+  .sof-vier{ grid-template-columns:repeat(2,1fr) !important; row-gap:16px !important; }
+  .sof-vier__z{ padding:0 14px !important; }
+  .sof-vier__z:nth-child(3){ border-left:0 !important; }
+  .sof-vier__z:first-child, .sof-vier__z:nth-child(3){ padding-left:0 !important; }
+}
+@media (max-width:430px){
+  .sof-vier{ grid-template-columns:1fr !important; row-gap:14px !important; }
+  .sof-vier__z{ border-left:0 !important; padding:0 !important; }
+}
+
+
+/* ---------------------------------------------------------------------------
+   SOFTANO v6.08 - Unterlagen-Kasten neben dem Ansprechpartner
+   Stand: 18. Dezember 2026
+
+   Der Knopf "Beratung anfragen" ist weg: Er fuehrte auf dieselbe
+   Anfragestrecke wie "Anfrage senden" oben rechts. Rechts daneben standen
+   560 von 1.120 px leer. Beides loest der zweite Kasten.
+   --------------------------------------------------------------------------- */
+.ec-store .product-details .sof-b-reihe{
+  /* clear und Breite: Die Galerie ist float:left mit 747 px -- ohne clear
+     schrumpft die Reihe daneben auf 0 px. Am 18.12. live gemessen.
+     Die Randwerte uebernehmen, was vorher .sof-b-card trug: Der Kasten
+     wird um 88 px nach oben gezogen, damit er an den Kaufbereich stoesst. */
+  clear:both !important; width:100% !important; max-width:none !important;
+  display:flex !important; gap:16px !important; align-items:stretch !important;
+  flex-wrap:wrap !important;
+  /* unten 24 statt 96 px: Die 96 stammten vom einzelnen Kasten, der nur
+     167 px hoch war. Die Reihe misst 212 px, da klaffte eine Luecke. */
+  margin:-88px 0 24px !important;
+}
+.ec-store .product-details .sof-b-reihe .sof-b-card{
+  flex:1 1 420px !important; min-width:0 !important;
+  margin:0 !important; width:auto !important; max-width:none !important;
+  /* mittig: Der Inhalt ist nur 88 px hoch, der Kasten streckt sich auf die
+     Hoehe des Unterlagen-Kastens. Ohne das klebt alles oben. */
+  align-items:center !important;
+}
+.ec-store .product-details .sof-b-reihe .sof-d-card{
+  flex:0 1 420px !important; min-width:0 !important; margin:0 !important;
+}
+.sof-d-card{
+  flex:0 1 420px !important; min-width:0 !important;
+  border:1px solid #e2e8ee !important; border-radius:12px !important;
+  background:#EFF5F9 !important; padding:16px 20px !important;
+}
+.sof-d-auge{
+  font:700 11px/1 system-ui !important; letter-spacing:.09em !important;
+  text-transform:uppercase !important; color:#23B8A6 !important; margin:0 0 10px !important;
+}
+.sof-d-z, .sof-db--doku a{
+  display:flex !important; align-items:center !important; gap:9px !important;
+  padding:8px 0 !important; border-bottom:1px solid #dde6ed !important;
+  font:600 14px/1.3 system-ui !important; color:#0F2933 !important;
+  text-decoration:none !important;
+}
+.sof-d-card > *:last-child, .sof-d-card > *:last-child a{ border-bottom:0 !important; }
+.sof-d-z:hover, .sof-db--doku a:hover{ color:#018076 !important; }
+.sof-d-z svg, .sof-db--doku svg{ width:16px !important; height:16px !important; flex:0 0 auto !important; }
+.sof-d-dbplatz:empty{ display:none !important; }
+.sof-db--doku{ margin:0 !important; padding:0 !important; border:0 !important; background:none !important; }
+@media (max-width:860px){
+  .sof-b-reihe .sof-b-card, .sof-d-card{ flex:1 1 100% !important; }
+}
+
+
+/* ---------------------------------------------------------------------------
+   SOFTANO v6.09 - Sprungleiste als dunkler Streifen (Entwurf L3)
+   Stand: 18. Dezember 2026
+
+   Ersetzt den hellen Streifen aus v6.06. Grund: Er klebte ohne Abstand am
+   Beschreibungstitel und hob sich kaum vom Text ab. Die Eintraege tragen
+   jetzt Kurznamen (siehe KURZ in softano_produktseite.js), dadurch passen
+   alle acht plus Konfigurieren nebeneinander.
+   --------------------------------------------------------------------------- */
+.sof-sprung{
+  margin:30px 0 20px !important;
+  padding:7px 10px !important;
+  border-radius:12px !important;
+  border-bottom:0 !important;
+  background:linear-gradient(100deg,#004146 0%,#018076 100%) !important;
+  gap:8px !important;
+}
+.sof-sprung-knopf{
+  padding:9px 13px !important;
+  border-bottom:0 !important;
+  border-radius:7px !important;
+  color:rgba(255,255,255,.80) !important;
+}
+.sof-sprung-knopf:hover{
+  color:#fff !important;
+  background:rgba(255,255,255,.12) !important;
+  border-bottom-color:transparent !important;
+}
+.sof-sprung-knopf:focus-visible{ outline:2px solid #03BFB5 !important; }
+.sof-sprung-tat{
+  background:#03BFB5 !important; color:#004146 !important;
+  border-left:0 !important; padding:9px 15px !important;
+  font-weight:700 !important; border-radius:7px !important;
+}
+.sof-sprung-tat:hover{
+  background:#fff !important; color:#004146 !important;
+  border-bottom-color:transparent !important;
+}
+@media (max-width:760px){
+  .sof-sprung{ margin:22px 0 16px !important; padding:6px 8px !important; }
+  .sof-sprung-knopf{ padding:8px 11px !important; }
+}
