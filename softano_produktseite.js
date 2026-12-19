@@ -134,6 +134,32 @@
     konfigKnopf();
     leisteEinpassen();
     empfTitel();
+    kaestenLinks();
+  }
+
+  /* 19.12.2026, Stergios: Bei Switches und Grafikkarten ist rechts das
+     Anfrageformular offen und damit hoeher als Bild + Kacheln links.
+     Ansprechpartner- und Unterlagen-Kasten (aus softano_trust.js) ruecken
+     deshalb dort in die linke Spalte unter die Kacheln, nebeneinander.
+     Nur am Computer: auf dem Handy stehen die Spalten untereinander, da
+     gehoeren die Kaesten weiter hinter Preis und Formular. */
+  function kaestenLinks() {
+    var seite = document.querySelector(".product-details.sof-hwswitch, .product-details.sof-hwmittel");
+    if (!seite) return;
+    if (!(window.matchMedia && window.matchMedia("(min-width: 1000px)").matches)) return;
+    var galerie = seite.querySelector(".product-details__gallery");
+    var reihe = seite.querySelector(".sof-b-reihe");
+    if (!galerie || !reihe || reihe.parentNode === galerie) return;
+    galerie.appendChild(reihe);
+    function setz(e, k, v) { if (e) e.style.setProperty(k, v, "important"); }
+    setz(reihe, "margin-top", "24px"); setz(reihe, "margin-bottom", "0");
+    setz(reihe, "display", "flex"); setz(reihe, "flex-wrap", "nowrap"); setz(reihe, "gap", "12px");
+    var karte = reihe.querySelector(".sof-b-card"), doku = reihe.querySelector(".sof-d-card");
+    setz(karte, "flex", "1 1 auto"); setz(karte, "min-width", "0"); setz(karte, "width", "auto");
+    setz(doku, "flex", "0 0 250px"); setz(doku, "width", "250px");
+    /* Der Abstand von 92 px unter dem Kasten glich das margin-top:-60px
+       der Beschreibung aus; ohne den Kasten davor bekommt sie 0. */
+    setz(seite.querySelector(".product-details__description"), "margin-top", "0");
   }
 
   /* -------------------------------------------------- Sprungleiste
