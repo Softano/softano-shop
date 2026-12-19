@@ -205,7 +205,7 @@
       gehaeusewerte: ["κανένα", "ένα περίβλημα επέκτασης", "δύο περιβλήματα επέκτασης",
                       "σύνδεση σε υπάρχον σύστημα αποθήκευσης"],
       zustand: "Κατάσταση",
-      zustandwerte: ["Refurbished, κατηγορία A", "Refurbished, κατηγορία A+", "καινούργιο"],
+      zustandwerte: ["Refurbished, κατηγορία A", "Refurbished, κατηγορία A+", "καινούριο"],
       os: "Άδεια λειτουργικού συστήματος",
       oswerte: ["δεν χρειάζεται άδεια", "Windows Server 2025", "Windows Server 2022",
                 "Windows Server 2019", "VMware vSphere", "Proxmox VE", "Linux"],
