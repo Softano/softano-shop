@@ -26,13 +26,13 @@ U = {  # Zieltext Bauteil -> Zieltext Switch
   'Server, Karten und Lizenzen aus einer Hand — im selben Angebot': 'Server, Switches und Lizenzen aus einer Hand — im selben Angebot',
   GB.NV_ADR: '{hersteller_adr}',
   'Passt die Karte in Ihren Server, reicht der Luftstrom, genügt das Netzteil? Wir prüfen das anhand Ihres Servermodells vor dem Angebot — und sagen Ihnen auch, wenn eine andere Karte besser passt. Unverbindlich und ohne Kosten.':
-   'Wie viele Ports, welche Uplinks, mit PoE oder ohne, ein oder zwei Netzteile? Nennen Sie uns Ihren Bedarf — wir halten Ausführung, Netzteile und Softwarelizenz im Angebot fest und sagen Ihnen auch, wenn ein anderes Modell besser passt. Unverbindlich und ohne Kosten.',
+   'Wie viele Ports, welche Uplinks, mit PoE oder ohne? Nennen Sie uns Ihren Bedarf — wir halten Ausführung, Netzteile und Softwarelizenz im Angebot fest und sagen Ihnen auch, wenn ein anderes Modell besser passt. Unverbindlich und ohne Kosten.',
   'Sechs Monate Garantie': 'Zwölf Monate Garantie',
   'Sechs Monate Garantie auf die Karte sind im Preis enthalten. Im Garantiefall melden Sie sich bei uns, auf Deutsch, Englisch oder Griechisch. Wir prüfen den Fall und schicken Ihnen eine Ersatzkarte.':
-   'Zwölf Monate Garantie auf den Switch sind im Preis enthalten. Im Garantiefall melden Sie sich bei uns, auf Deutsch, Englisch oder Griechisch. Wir prüfen den Fall und schicken Ihnen ein Ersatzgerät.',
+   'Zwölf Monate Garantie auf den Switch sind im Preis enthalten, Netzteile und Lüfter eingeschlossen. Im Garantiefall melden Sie sich bei uns, auf Deutsch, Englisch oder Griechisch. Wir prüfen den Fall und schicken Ihnen ein Ersatzgerät.',
   'Karte und Server zusammen': 'Switch und Server zusammen',
   'Sie planen einen neuen Server? Nennen Sie die Karte in Ihrer Serveranfrage — wir stimmen beides aufeinander ab und liefern es zusammen, auf einer Rechnung.':
-   'Sie richten ein Rack neu ein? Nennen Sie den Switch in Ihrer Serveranfrage — wir stimmen beides aufeinander ab und liefern es zusammen, auf einer Rechnung.',
+   'Sie richten ein Rack neu ein? Nennen Sie den Switch in Ihrer Serveranfrage — wir stimmen Uplinks und Transceiver auf die Netzwerkkarten Ihrer Server ab und liefern alles zusammen, auf einer Rechnung. Ein Ansprechpartner, eine Lieferung.',
   'Passung geprüft': 'Ausführung bestätigt',
   'für Ihren Server': 'verbindlich im Angebot',
  },
@@ -52,13 +52,13 @@ U = {  # Zieltext Bauteil -> Zieltext Switch
   'Servers, cards and licenses from one source — in the same quotation': 'Servers, switches and licenses from one source — in the same quotation',
   GB.NV_ADR: '{hersteller_adr}',
   'Does the card fit your server, is the airflow sufficient, is the power supply large enough? We check this against your server model before the quotation — and tell you if a different card would suit you better. Free and without obligation.':
-   'How many ports, which uplinks, with or without PoE, one or two power supplies? Tell us what you need — we record version, power supplies and software license in the quotation and tell you if a different model would suit you better. Free and without obligation.',
+   'How many ports, which uplinks, with or without PoE? Tell us what you need — we record version, power supplies and software license in the quotation and tell you if a different model would suit you better. Free and without obligation.',
   'Six-month warranty': 'Twelve-month warranty',
   'A six-month warranty on the card is included in the price. If you have a warranty claim, contact us in English, German or Greek. We examine the case and send you a replacement card.':
-   'A twelve-month warranty on the switch is included in the price. If you have a warranty claim, contact us in English, German or Greek. We examine the case and send you a replacement unit.',
+   'A twelve-month warranty on the switch, covering its power supplies and fans, is included in the price. If you have a warranty claim, contact us in English, German or Greek. We examine the case and send you a replacement unit.',
   'Card and server together': 'Switch and server together',
   'Planning a new server? Name the card in your server enquiry — we match the two and deliver them together, on a single invoice.':
-   'Setting up a new rack? Name the switch in your server enquiry — we match the two and deliver them together, on a single invoice.',
+   'Setting up a new rack? Name the switch in your server enquiry — we match uplinks and transceivers to the network cards in your servers and deliver everything together, on a single invoice. One contact, one delivery.',
   'Compatibility checked': 'Version confirmed',
   'for your server': 'bindingly in the quotation',
  },
@@ -78,13 +78,13 @@ U = {  # Zieltext Bauteil -> Zieltext Switch
   'Διακομιστές, κάρτες και άδειες χρήσης από μία πηγή — στην ίδια προσφορά': 'Διακομιστές, switches και άδειες χρήσης από μία πηγή — στην ίδια προσφορά',
   GB.NV_ADR: '{hersteller_adr}',
   'Χωράει η κάρτα στον διακομιστή σας, επαρκεί η ροή αέρα, αρκεί το τροφοδοτικό; Το ελέγχουμε με βάση το μοντέλο του διακομιστή σας πριν από την προσφορά — και σας λέμε επίσης αν σας ταιριάζει καλύτερα άλλη κάρτα. Χωρίς χρέωση και χωρίς δέσμευση.':
-   'Πόσες θύρες, ποια uplinks, με PoE ή χωρίς, ένα ή δύο τροφοδοτικά; Πείτε μας τι χρειάζεστε — καταγράφουμε στην προσφορά την έκδοση, τα τροφοδοτικά και την άδεια λογισμικού και σας λέμε επίσης αν σας ταιριάζει καλύτερα άλλο μοντέλο. Χωρίς χρέωση και χωρίς δέσμευση.',
+   'Πόσες θύρες, ποια uplinks, με PoE ή χωρίς; Πείτε μας τι χρειάζεστε — καταγράφουμε στην προσφορά την έκδοση, τα τροφοδοτικά και την άδεια λογισμικού και σας λέμε επίσης αν σας ταιριάζει καλύτερα άλλο μοντέλο. Χωρίς χρέωση και χωρίς δέσμευση.',
   'Εγγύηση έξι μηνών': 'Εγγύηση δώδεκα μηνών',
   'Η εγγύηση έξι μηνών για την κάρτα περιλαμβάνεται στην τιμή. Αν προκύψει θέμα εγγύησης, επικοινωνήστε μαζί μας στα ελληνικά, στα αγγλικά ή στα γερμανικά. Εξετάζουμε την περίπτωση και σας στέλνουμε κάρτα αντικατάστασης.':
-   'Η εγγύηση δώδεκα μηνών για το switch περιλαμβάνεται στην τιμή. Αν προκύψει θέμα εγγύησης, επικοινωνήστε μαζί μας στα ελληνικά, στα αγγλικά ή στα γερμανικά. Εξετάζουμε την περίπτωση και σας στέλνουμε συσκευή αντικατάστασης.',
+   'Η εγγύηση δώδεκα μηνών για το switch, με τροφοδοτικά και ανεμιστήρες, περιλαμβάνεται στην τιμή. Αν προκύψει θέμα εγγύησης, επικοινωνήστε μαζί μας στα ελληνικά, στα αγγλικά ή στα γερμανικά. Εξετάζουμε την περίπτωση και σας στέλνουμε συσκευή αντικατάστασης.',
   'Κάρτα και διακομιστής μαζί': 'Switch και διακομιστής μαζί',
   'Σχεδιάζετε νέο διακομιστή; Αναφέρετε την κάρτα στο αίτημα για τον διακομιστή — τα συντονίζουμε μεταξύ τους και τα παραδίδουμε μαζί, σε ένα τιμολόγιο.':
-   'Στήνετε νέο rack; Αναφέρετε το switch στο αίτημα για τον διακομιστή — τα συντονίζουμε μεταξύ τους και τα παραδίδουμε μαζί, σε ένα τιμολόγιο.',
+   'Στήνετε νέο rack; Αναφέρετε το switch στο αίτημα για τον διακομιστή — προσαρμόζουμε uplinks και transceivers στις κάρτες δικτύου των διακομιστών σας και τα παραδίδουμε όλα μαζί, σε ένα τιμολόγιο. Ένας υπεύθυνος επικοινωνίας, μία παράδοση.',
   'Έλεγχος συμβατότητας': 'Επιβεβαίωση έκδοσης',
   'για τον διακομιστή σας': 'δεσμευτικά στην προσφορά',
  },
