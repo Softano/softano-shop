@@ -7343,6 +7343,141 @@
 ],
 "speicher_max_gb": 2048
 },
+"51119": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"HPE Smart Array S100i",
+"HPE Smart Array E208i-a",
+"HPE Smart Array E208i-p",
+"HPE Smart Array E208e-p",
+"HPE Smart Array P408i-a",
+"HPE Smart Array P408i-p",
+"HPE Smart Array P408e-p",
+"HPE Smart Array P816i-a",
+"HPE Smart Array P824i-p MR Gen10"
+],
+"cpu_familien": [
+"1st Generation Intel Xeon Scalable Processor Family",
+"2nd Generation Intel Xeon Scalable Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+8,
+10,
+12,
+14,
+16,
+18,
+20,
+22,
+24,
+26,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 48,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": false,
+"anzahl": 6,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 6,
+"pos": "rear",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "Apollo 4200 Gen10",
+"name": {
+"de": "HPE Apollo 4200 Gen10 – 2U Rack-Server (Refurbished)",
+"el": "HPE Apollo 4200 Gen10 – Διακομιστής rack 2U (Refurbished)",
+"en": "HPE Apollo 4200 Gen10 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"800 W Platinum",
+"800 W Titanium",
+"800 W Universal",
+"800 W −48 V DC",
+"1600 W Platinum",
+"1800 W – 2200 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 2048
+},
 "51201": {
 "bauform": "Tower",
 "beschleuniger": [
@@ -10260,5 +10395,5 @@
 "speicher_max_gb": 1536
 }
 },
-"stand": "2026-12-13"
+"stand": "2026-12-19"
 }
