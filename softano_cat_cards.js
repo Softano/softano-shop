@@ -178,6 +178,13 @@
     en: "3 quotes in 1 business day",
     el: "3 προσφορές σε 1 εργάσιμη"
   };
+  /* Bauteile (Artikelnummer 59xxx, seit 19.12.2026) bekommen EIN Angebot,
+     keine drei Konfigurationen -- die Zeile oben waere dort falsch. */
+  var EIN_TXT    = {
+    de: "Angebot in 1 Werktag",
+    en: "Quote in 1 business day",
+    el: "Προσφορά σε 1 εργάσιμη"
+  };
 
   function esc(x) {
     return (x == null ? "" : String(x))
@@ -415,8 +422,11 @@
       if (inner3 && !inner3.querySelector(".sof-c-drei")) {
         var dr = document.createElement("div");
         dr.className = "sof-c-drei";
+        var skuEl = wrap.querySelector(".grid-product__sku");
+        var bauteil = /\b59\d{3}\b/.test(skuEl ? skuEl.textContent : "");
+        var ZT = bauteil ? EIN_TXT : DREI_TXT;
         dr.innerHTML = '<span class="sof-c-ddot"></span>' +
-                       esc(DREI_TXT[lang()] || DREI_TXT.en);
+                       esc(ZT[lang()] || ZT.en);
         var cz = inner3.querySelector(".sof-c-cert");
         if (cz) cz.parentNode.insertBefore(dr, cz.nextSibling);
         else inner3.appendChild(dr);
