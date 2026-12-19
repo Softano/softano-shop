@@ -370,6 +370,11 @@
       "</span>" +
       '<span class="sof-c-full">' + esc(full) + "</span>";
     wrap.classList.add("sof-card-on");
+    /* Banderole: Ecwid begrenzt sie auf 80 % der Bildbreite (122 px), so
+       brach "Neu od. Refurbished" in zwei Zeilen um und das Bild rutschte
+       tiefer als bei den Nachbarn. Volle Bildbreite reicht (Stergios 19.12.). */
+    var lab = wrap.querySelector(".grid-product__label");
+    if (lab) lab.style.setProperty("max-width", "100%", "important");
 
     /* Ersparnis in Prozent, direkt am Preis. Die Zahl kommt aus dem
        Katalog (Streichpreis gegen Verkaufspreis) und wird nicht
