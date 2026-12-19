@@ -12,6 +12,8 @@ def bauen(s, spr):
     zg, zw, zr, zk = GS.ZUSTAND[spr][s['zustand']]
     f = dict(zustand_gross=zg, zw=zw, zrest=zr, zustand_kurz=zk, karte=s['karte'],
              link_de=s['link_de'], link_en=s['link_en'], hersteller_adr=GS.ADR[s['marke']])
+    if s['marke'] in GS.AUSSER_EU:
+        L = dict(L); L[9] = list(L[9]) + [GS.HERST_LABEL[spr]]
     paare = lambda lst: [(a, b.format(**f)) for a, b in lst]
     aus = []
     for i, (name, h) in enumerate(G.abschnitte(t)):
@@ -37,7 +39,7 @@ def bauen(s, spr):
             for a, b in paare(L[i]): h = B.ersetze(h, a, b)
         aus.append(h)
     html = ''.join(aus)
-    for v in GS.VERBOTEN + s.get('verboten', []):
+    for v in [x for x in GS.VERBOTEN if x not in s.get('erlaubt', [])] + s.get('verboten', []):
         if v in html:
             raise SystemExit('Rest der Vorlage (%s): %r' % (spr, v))
     return html

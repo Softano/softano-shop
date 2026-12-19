@@ -7,7 +7,19 @@ sys.path.insert(0, '/home/claude/softano-shop/werkzeug/bauteile')
 import gemein as GB
 
 JUNIPER_ADR = 'Juniper Networks International B.V. · Boeingavenue 240 · 1119 PZ Schiphol-Rijk · Niederlande · +31 20 712 5700'
-ADR = {'juniper': JUNIPER_ADR}
+ADR = {
+ 'juniper': JUNIPER_ADR,
+ 'cisco': 'Cisco Systems International B.V. · Haarlerbergpark, Haarlerbergweg 13-19 · 1101 CH Amsterdam · Niederlande · +31 20 357 1000',
+ 'dell': 'Dell GmbH · Main Airport Center · Unterschweinstiege 10 · 60549 Frankfurt am Main · Deutschland',
+ 'aruba': GB.HPE_ADR,
+ 'arista': "Arista Networks Limited · 70 Sir John Rogerson's Quay · Dublin 2, D02 R296 · Irland · +353 61 639288",
+ 'fortinet': 'Fortinet, Inc. · 909 Kifer Road · Sunnyvale, CA 94086 · USA',
+ 'ubiquiti': 'Ubiquiti Inc. · 685 Third Avenue · New York, NY 10017 · USA',
+}
+# Ohne veroeffentlichte EU-Adresse: Herstelleranschrift, Beschriftung 'Hersteller:' statt 'Herstelleradresse EU:'
+AUSSER_EU = {'fortinet', 'ubiquiti'}
+HERST_LABEL = {'de': ('Herstelleradresse EU:', 'Hersteller:'), 'en': ('EU manufacturer address:', 'Manufacturer:'),
+               'el': ('Διεύθυνση κατασκευαστή ΕΕ:', 'Κατασκευαστής:')}
 
 U = {  # Zieltext Bauteil -> Zieltext Switch
  'de': {
