@@ -132,7 +132,7 @@
     var l = el("label", "sof-bt__feld");
     l.appendChild(el("span", null, beschriftung + (pflicht ? " *" : "")));
     var i = art === "textarea" ? el("textarea") : el("input");
-    if (art === "textarea") i.rows = 3; else i.type = art || "text";
+    if (art === "textarea") i.rows = 2; else i.type = art || "text";
     /* Stueckzahl leer mit Platzhalter 1: vorbelegt haengte Tippen an die 1
        an ("1" + "4" = 14) -- im Test vom 19.12. so passiert. Leer gilt 1. */
     if (art === "number") { i.min = "1"; i.step = "1"; i.inputMode = "numeric"; i.placeholder = "1"; }
