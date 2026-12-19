@@ -108,14 +108,17 @@
     de: { auge: "Unterlagen und Hilfe",
           klassen: "Zustandsklassen erkl\u00e4rt",   klassen_zu: "/de/condition-grades",
           garantie: "Garantiebedingungen",          garantie_zu: "/de/products/pages/terms",
+          technik: "Technische Daten beim Hersteller",
           mail: "support@softano.eu" },
     en: { auge: "Documents and help",
           klassen: "Condition grades explained",    klassen_zu: "/condition-grades",
           garantie: "Warranty terms",               garantie_zu: "/products/pages/terms",
+          technik: "Specifications from the manufacturer",
           mail: "support@softano.eu" },
     el: { auge: "\u0388\u03b3\u03b3\u03c1\u03b1\u03c6\u03b1 \u03ba\u03b1\u03b9 \u03b2\u03bf\u03ae\u03b8\u03b5\u03b9\u03b1",
           klassen: "\u039f\u03b9 \u03ba\u03b1\u03c4\u03b7\u03b3\u03bf\u03c1\u03af\u03b5\u03c2 \u03ba\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7\u03c2", klassen_zu: "/el/condition-grades",
           garantie: "\u038c\u03c1\u03bf\u03b9 \u03b5\u03b3\u03b3\u03cd\u03b7\u03c3\u03b7\u03c2",            garantie_zu: "/el/products/pages/terms",
+          technik: "\u03a4\u03b5\u03c7\u03bd\u03b9\u03ba\u03ac \u03c3\u03c4\u03bf\u03b9\u03c7\u03b5\u03af\u03b1 \u03b1\u03c0\u03cc \u03c4\u03bf\u03bd \u03ba\u03b1\u03c4\u03b1\u03c3\u03ba\u03b5\u03c5\u03b1\u03c3\u03c4\u03ae",
           mail: "support@softano.eu" }
   };
 
@@ -164,6 +167,22 @@
     if (document.querySelector(".product-details__description .sof-hinweis")) return true;
     var art = sortiment();
     return art === "hardware" || art === "system";
+  }
+
+  /* Bauteile (Artikelnummer 59xxx, seit 19.12.2026) haben keine
+     Zustandsklassen. An deren Stelle steht im Kasten die Herstellerseite der
+     Karte -- dieselbe Adresse, die der Fussteil der Beschreibung unter
+     "Herstellerseite anzeigen" nennt. So bleibt sie nur an einer Stelle
+     gepflegt. Gibt es keine, bleibt die Zeile weg. */
+  var HERSTSEITE = /Herstellerseite anzeigen|View manufacturer page|\u03a0\u03c1\u03bf\u03b2\u03bf\u03bb\u03ae \u03c3\u03b5\u03bb\u03af\u03b4\u03b1\u03c2 \u03ba\u03b1\u03c4\u03b1\u03c3\u03ba\u03b5\u03c5\u03b1\u03c3\u03c4\u03ae/;
+  function istBauteil() {
+    var e = document.querySelector(".product-details__product-sku");
+    return /\b59\d{3}\b/.test(e ? e.textContent : "");
+  }
+  function herstellerseite() {
+    var a = document.querySelectorAll(".product-details__description a[href^='http']");
+    for (var i = 0; i < a.length; i++) if (HERSTSEITE.test(a[i].textContent)) return a[i].href;
+    return null;
   }
 
   function hersteller() {
@@ -467,7 +486,12 @@
            /* Platz fuer das Datenblatt -- softano_datenblatt.js fuellt ihn,
               wenn es fuer dieses Modell eines gibt. Bleibt sonst leer. */
            '<div class="sof-d-dbplatz"></div>' +
-           zeile("", x.klassen_zu, x.klassen, blatt) +
+           (istBauteil()
+             ? (herstellerseite()
+                 ? '<a class="sof-d-z" href="' + esc(herstellerseite()) + '" target="_blank" rel="noopener">' +
+                     blatt + '<span>' + esc(x.technik) + '</span></a>'
+                 : "")
+             : zeile("", x.klassen_zu, x.klassen, blatt)) +
            zeile("", x.garantie_zu, x.garantie, blatt) +
            zeile("sof-d-mail", "mailto:" + x.mail, x.mail, brief);
   }
