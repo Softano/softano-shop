@@ -580,3 +580,8 @@ a.sof-mlogo:hover{ transform:translateY(-1px); opacity:.78; }
      bei 1280 px: 1107 px Inhalt, 1089 px Platz). */
   .ins-header__menu{ margin-right:0 !important; }
 }
+
+/* 19.12.2026: Band "Komponenten & Netzwerk" hat zwei Spalten -- verteilt
+   ueber die Breite, sonst klebten beide links und die Mitte blieb leer. */
+.sof-cols[data-n="2"]{ display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:40px; align-items:start; }
