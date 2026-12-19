@@ -62,6 +62,30 @@
           karte: "Διαμόρφωση τώρα" }
   };
 
+  /* Bauteile (Nummernbereich 59xxx, seit 19.12.2026: zuerst die
+     Grafikkarten) haben nichts zu konfigurieren. Der Knopf oeffnet dort das
+     kurze Formular aus softano_bauteil.js; die Zeilen nennen, was fuer
+     Bauteile gilt -- Zustand je Artikel und 6 Monate Garantie (Vorgabe
+     Stergios, 19.12.). */
+  var TB = {
+    de: { preis: "Individueller Preis", kartenpreis: "Individueller Preis",
+          vorteile: ["Neu oder refurbished, je Artikel gekennzeichnet",
+                     "6 Monate Garantie",
+                     "Angebot binnen eines Werktages"],
+          knopf: "Angebot anfordern", karte: "Angebot anfordern" },
+    en: { preis: "Individual price", kartenpreis: "Individual price",
+          vorteile: ["New or refurbished, marked on each item",
+                     "6-month warranty",
+                     "Quotation within one business day"],
+          knopf: "Request a quotation", karte: "Request a quotation" },
+    el: { preis: "Εξατομικευμένη τιμή", kartenpreis: "Εξατομικευμένη τιμή",
+          vorteile: ["Καινούργιο ή refurbished, με σήμανση σε κάθε προϊόν",
+                     "Εγγύηση 6 μηνών",
+                     "Προσφορά εντός μίας εργάσιμης ημέρας"],
+          knopf: "Ζητήστε προσφορά", karte: "Ζητήστε προσφορά" }
+  };
+  function istBauteil(n) { return !!n && /^59\d{3}$/.test(n); }
+
   /* Ziel des Anfrage-Knopfes je Sprache. Die Modellbezeichnung haengt
      als Parameter dran, damit das Formular sie vorbelegen kann. */
   var ZIEL = { de: "/de/b2b", en: "/b2b", el: "/el/b2b" };
@@ -201,7 +225,7 @@
     if (!preisReihe && !kaufen) return false;              // Seite noch nicht fertig
 
     stil();
-    var w = t();
+    var w = istBauteil(artikelnummer()) ? (TB[lang()] || TB.en) : t();
     var modell = (document.querySelector("h1") || {}).textContent || "";
     modell = modell.trim();
 
@@ -271,7 +295,9 @@
 
     k.setAttribute("data-sof-anf", "1");
     stil();
-    var w = t();
+    var skuK = k.querySelector(".grid-product__sku-inner, .grid-product__sku");
+    var nrK = skuK && ((skuK.textContent || "").match(/(\d{4,6})/) || [])[1];
+    var w = istBauteil(nrK) ? (TB[lang()] || TB.en) : t();
 
     /* Preis durch den Hinweis ersetzen - das Element bleibt stehen,
        damit das Raster der Karte nicht springt. */

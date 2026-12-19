@@ -1452,6 +1452,11 @@
 
     var nr = K.artikelnummer();
     if (!nr || !/^5\d{4}$/.test(nr)) return false;
+    /* 59xxx sind Bauteile (seit 19.12.2026): nichts zu konfigurieren, und
+       ohne Eintrag in modellfelder.json braeche der Konfigurator mit
+       "Modell nicht in den Daten" ab. Den Knopf uebernimmt dort
+       softano_bauteil.js. */
+    if (/^59\d{3}$/.test(nr)) return false;
     var knopf = document.querySelector(".sof-anf__knopf");
     if (!knopf || knopf.getAttribute("data-sof-kf")) return !!knopf;
     knopf.setAttribute("data-sof-kf", "1");
