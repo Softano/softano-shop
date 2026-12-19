@@ -549,3 +549,13 @@ a.sof-mlogo:hover{ transform:translateY(-1px); opacity:.78; }
    sind) steht die Marke allein rechts und darf groesser auftreten. */
 .sof-feat:not(.sof-hasimg) .sof-fmarke{ align-self:flex-end; margin-top:14px; }
 .sof-feat:not(.sof-hasimg) .sof-fmarke > img:last-child{ height:30px; max-width:150px; }
+
+/* Neun oder zehn Spalten (Hardware ab 19.12.2026 mit Komponenten) als zwei
+   Fuenferreihen. In einer Reihe passten bei 1920 px gerade neun; die zehnte
+   ("Komponenten") waere allein in die zweite Zeile gerutscht. */
+.sof-cols[data-n="9"], .sof-cols[data-n="10"]{
+  display:grid; align-items:start; grid-template-columns:repeat(5,minmax(0,1fr));
+  row-gap:32px; }
+.sof-cols[data-n="9"] .sof-col, .sof-cols[data-n="10"] .sof-col{ min-width:0; }
+.sof-cols[data-n="9"] .sof-col h4, .sof-cols[data-n="10"] .sof-col h4{
+  white-space:normal; hyphens:auto; -webkit-hyphens:auto; overflow-wrap:break-word; }
