@@ -16,7 +16,7 @@
 (function () {
   "use strict";
 
-  var BASIS = "https://cdn.jsdelivr.net/gh/Softano/softano-shop@612bc60/lizenzen/";
+  var BASIS = "https://cdn.jsdelivr.net/gh/Softano/softano-shop@c73a7d6/lizenzen/";
   var SPRACHEN = ["de", "en", "el"];
 
   var W = {
