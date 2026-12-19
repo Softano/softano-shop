@@ -243,7 +243,7 @@ K['55103'] = artikel('55103', 'C1300-24P-4G', 'Cisco Catalyst C1300-24P-4G', 'ne
  [('a', [('ports', ('24 × 10/100/1000BASE-T, alle PoE+ (bis 30 W je Port)', '24 × 10/100/1000BASE-T, all PoE+ (up to 30 W per port)', '24 × 10/100/1000BASE-T, όλες PoE+ (έως 30 W ανά θύρα)')),
          ('up', '4 × 1 GbE SFP')]),
   ('l', [('cap', ('56 Gbit/s', '56 Gbps', '56 Gbit/s')), ('rate', z('41,67 Mpps', '41.67 Mpps')), ('mac', z('16.000', '16,000')),
-         ('vlan', z('bis 4.094', 'up to 4,094')), ('jumbo', z('9.000 Byte', '9,000 bytes')),
+         ('vlan', ('bis 4.094', 'up to 4,094', 'έως 4.094')), ('jumbo', z('9.000 Byte', '9,000 bytes')),
          ('l3', ('statisch und RIP, bis 990 IPv4-Routen, 128 IP-Schnittstellen', 'static and RIP, up to 990 IPv4 routes, 128 IP interfaces', 'στατική και RIP, έως 990 διαδρομές IPv4, 128 διεπαφές IP'))]),
   ('s', [('poe', '195 W'), ('cool', ('lüfterlos, geräuschlos', 'fanless, silent', 'χωρίς ανεμιστήρα, αθόρυβο')),
          ('strom', ('ca. 27 W ohne PoE, ca. 233 W mit voller PoE-Last', 'approx. 27 W without PoE, approx. 233 W at full PoE load', 'περίπου 27 W χωρίς PoE, περίπου 233 W με πλήρες φορτίο PoE')),

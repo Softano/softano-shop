@@ -23,7 +23,7 @@ K['55105'] = artikel('55105', 'FS-224E', 'Fortinet FortiSwitch 224E', 'ref', 'fo
          ('up', '4 × 1 GbE SFP'),
          ('mgmtp', ('eigener Management-Port 10/100 und serielle Konsole', 'dedicated 10/100 management port and serial console', 'ξεχωριστή θύρα διαχείρισης 10/100 και σειριακή κονσόλα'))]),
   ('l', [('cap', ('56 Gbit/s', '56 Gbps', '56 Gbit/s')), ('rate', ('83 Mpps', '83 Mpps', '83 Mpps')), ('mac', z('16.000', '16,000')),
-         ('vlan', z('bis 4.096', 'up to 4,096')), ('l3', ('statisch, in Hardware', 'static, in hardware', 'στατική, σε υλικό'))]),
+         ('vlan', ('bis 4.096', 'up to 4,096', 'έως 4.096')), ('l3', ('statisch, in Hardware', 'static, in hardware', 'στατική, σε υλικό'))]),
   ('s', [('cool', OHNE_LUEFTER), ('size', mass('33,0 × 4,4 × 23,0', '33.0 × 4.4 × 23.0')), ('weight', z('2,17 kg', '2.17 kg')), ('form', RACK1)]),
   ('w', [('os', 'FortiSwitchOS'),
          ('mgmt', ('über eine FortiGate (FortiLink) oder eigenständig über Weboberfläche und Kommandozeile', 'via a FortiGate (FortiLink) or standalone via web interface and CLI', 'μέσω FortiGate (FortiLink) ή αυτόνομα μέσω web interface και γραμμής εντολών')),
