@@ -308,7 +308,10 @@
     return "en";
   }
   function t() {
-    if (istBauteilKategorie()) return T_BT[lang()] || T_BT.en;
+    /* Seit 19.12.2026 auch alle Server-Kategorien (Stergios: ja) --
+       "Lizenzexperte" passte dort nicht. Komplettloesungen bleiben beim
+       allgemeinen Text, sie verbinden Hardware und Lizenzen. */
+    if (istBauteilKategorie() || sortiment() === "hardware") return T_BT[lang()] || T_BT.en;
     return T[lang()] || T.en;
   }
 
@@ -350,10 +353,20 @@
            '<path d="M8 44c0-8.8 7.2-14 16-14s16 5.2 16 14z"/></svg>';
   }
 
+  /* Kreise im Beratungskasten der Kategorieseiten (19.12.2026): solange die
+     alte Liste TEAM leer ist, die beiden Ansprechpartner der Sprache aus
+     ANSPRECH -- auf Hardware-Kategorien der Hardware-Kollege zuerst. Ohne
+     Foto steht die Silhouette, der Name erscheint beim Darueberfahren. */
+  function kreisListe() {
+    if (TEAM.length) return TEAM;
+    var a = ANSPRECH[lang()] || ANSPRECH.en;
+    return sortiment() === "hardware" || istBauteilKategorie() ? [a.hw, a.sw] : [a.sw, a.hw];
+  }
   function avatare() {
-    var out = "", n = Math.max(TEAM.length, TEAM_SLOTS);
+    var liste = kreisListe();
+    var out = "", n = TEAM.length ? Math.max(TEAM.length, TEAM_SLOTS) : liste.length;
     for (var i = 0; i < n; i++) {
-      var m = TEAM[i];
+      var m = liste[i];
       if (m && m.datei) {
         /* Faellt die Datei aus, ersetzt onerror sie durch die
            Silhouette — die Seite bleibt also heil. */
@@ -364,8 +377,15 @@
                silhouette().replace(/'/g, "&#39;") + '\'">' +
                "</span>";
       } else {
-        out += '<span class="sof-t-av sof-t-av--leer">' + silhouette() + "</span>";
+        out += '<span class="sof-t-av sof-t-av--leer"' +
+               (m && m.name ? ' title="' + esc(m.name) + '"' : "") + ">" + silhouette() + "</span>";
       }
+    }
+    /* Namen neben den Kreisen, solange die Fotos fehlen -- sonst waeren es
+       zwei anonyme Silhouetten. */
+    if (!TEAM.length) {
+      out += '<span style="margin-left:18px;font-size:12px;line-height:1.35;color:#1E3A8A;font-weight:600;">' +
+             liste.map(function (m) { return esc(m.name); }).join("<br>") + "</span>";
     }
     return out;
   }
