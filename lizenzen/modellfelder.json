@@ -7590,6 +7590,787 @@
 ],
 "speicher_max_gb": 3072
 },
+"51121": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA RTX A400 4GB",
+"NVIDIA RTX A1000 8GB"
+],
+"controller": [
+"Intel VROC",
+"HPE Smart Array E208e-p SR Gen10",
+"HPE MR216i-o Gen11",
+"HPE MR216i-p Gen11",
+"HPE MR408i-o Gen11"
+],
+"cpu_familien": [
+"Intel Xeon 6300 Series",
+"Intel Xeon E-2400 Series",
+"Intel Pentium"
+],
+"hersteller": "HPE",
+"kerne": [
+2,
+4,
+6,
+8,
+12
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 6,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 2,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "DL20 Gen11",
+"name": {
+"de": "HPE ProLiant DL20 Gen11 – 1U Rack-Server (Neu oder Refurbished)",
+"el": "HPE ProLiant DL20 Gen11 – Διακομιστής rack 1U (Καινούριο ή Refurbished)",
+"en": "HPE ProLiant DL20 Gen11 – 1U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"290 W",
+"500 W Platinum",
+"800 W Titanium",
+"1000 W Titanium",
+"800 W −48 V DC"
+],
+"schaechte_vorn": {
+"anzahl": 6,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+16,
+32,
+64,
+128
+],
+"speicher_max_gb": 128
+},
+"51122": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA L40 48GB",
+"NVIDIA L40S 48GB",
+"NVIDIA A16 64GB"
+],
+"controller": [
+"Intel VROC",
+"HPE Smart Array E208e-p SR Gen10",
+"HPE Smart Array E208i-p SR Gen10",
+"HPE MR216i-o Gen11",
+"HPE MR216i-p Gen11",
+"HPE MR408i-o Gen11",
+"HPE MR416i-o Gen11",
+"HPE MR416i-p Gen11",
+"HPE SR932i-p Gen11"
+],
+"cpu_familien": [
+"4th Generation Intel Xeon Scalable Processor Family",
+"5th Generation Intel Xeon Scalable Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+8,
+12,
+16,
+20,
+24,
+28,
+32,
+36,
+60
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "DL320 Gen11",
+"name": {
+"de": "HPE ProLiant DL320 Gen11 – 1U Rack-Server (Neu oder Refurbished)",
+"el": "HPE ProLiant DL320 Gen11 – Διακομιστής rack 1U (Καινούριο ή Refurbished)",
+"en": "HPE ProLiant DL320 Gen11 – 1U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum",
+"1000 W Titanium",
+"1600 W Platinum",
+"1600 W −48 V DC",
+"1800 W – 2200 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 2048
+},
+"51123": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB"
+],
+"controller": [
+"HPE Smart Array E208e-p SR Gen10",
+"HPE MR216i-o Gen11",
+"HPE MR216i-p Gen11",
+"HPE MR408i-o Gen11",
+"HPE MR416i-o Gen11",
+"HPE MR416i-p Gen11",
+"HPE SR932i-p Gen11"
+],
+"cpu_familien": [
+"AMD EPYC 9004 Series",
+"AMD EPYC 9005 Series"
+],
+"hersteller": "HPE",
+"kerne": [
+8,
+16,
+24,
+32,
+36,
+48,
+64,
+72,
+84,
+96,
+128,
+144,
+160
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "DL325 Gen11",
+"name": {
+"de": "HPE ProLiant DL325 Gen11 – 1U Rack-Server (Neu oder Refurbished)",
+"el": "HPE ProLiant DL325 Gen11 – Διακομιστής rack 1U (Καινούριο ή Refurbished)",
+"en": "HPE ProLiant DL325 Gen11 – 1U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum",
+"1000 W Titanium",
+"1600 W Platinum",
+"1600 W −48 V DC",
+"1800 W – 2200 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"51124": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB"
+],
+"controller": [
+"HPE Smart Array E208e-p SR Gen10",
+"HPE MR216i-o Gen11",
+"HPE MR216i-p Gen11",
+"HPE MR408i-o Gen11",
+"HPE MR416i-o Gen11",
+"HPE MR416i-p Gen11",
+"HPE SR932i-p Gen11"
+],
+"cpu_familien": [
+"AMD EPYC 9004 Series",
+"AMD EPYC 9005 Series"
+],
+"hersteller": "HPE",
+"kerne": [
+8,
+16,
+24,
+32,
+36,
+48,
+64,
+72,
+84,
+96,
+128,
+144,
+160
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "mid",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "mid",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": 1
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": 1
+}
+],
+"modell": "DL345 Gen11",
+"name": {
+"de": "HPE ProLiant DL345 Gen11 – 2U Rack-Server (Neu oder Refurbished)",
+"el": "HPE ProLiant DL345 Gen11 – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "HPE ProLiant DL345 Gen11 – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum",
+"1000 W Titanium",
+"1600 W Platinum",
+"1600 W −48 V DC",
+"1800 W – 2200 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"51125": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA A16 64GB",
+"NVIDIA RTX PRO 4500 Blackwell Server Edition 32GB"
+],
+"controller": [
+"HPE Smart Array E208e-p SR Gen10",
+"HPE Smart Array E208i-p SR Gen10",
+"HPE MR216i-o Gen11",
+"HPE MR216i-p Gen11",
+"HPE MR408i-o Gen11",
+"HPE MR416i-o Gen11",
+"HPE MR416i-p Gen11",
+"HPE SR932i-p Gen11"
+],
+"cpu_familien": [
+"AMD EPYC 9004 Series",
+"AMD EPYC 9005 Series"
+],
+"hersteller": "HPE",
+"kerne": [
+8,
+16,
+24,
+32,
+36,
+48,
+64,
+72,
+84,
+96,
+128,
+144,
+160
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "DL365 Gen11",
+"name": {
+"de": "HPE ProLiant DL365 Gen11 – 1U Rack-Server (Neu oder Refurbished)",
+"el": "HPE ProLiant DL365 Gen11 – Διακομιστής rack 1U (Καινούριο ή Refurbished)",
+"en": "HPE ProLiant DL365 Gen11 – 1U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"800 W Platinum",
+"1000 W Titanium",
+"1600 W Platinum",
+"1600 W −48 V DC",
+"1800 W – 2200 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 6144
+},
+"51126": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA L40S 48GB",
+"NVIDIA A16 64GB"
+],
+"controller": [
+"Intel VROC",
+"HPE Smart Array E208e-p SR Gen10",
+"HPE MR216i-o Gen11",
+"HPE MR216i-p Gen11",
+"HPE MR408i-o Gen11",
+"HPE MR416i-o Gen11",
+"HPE MR416i-p Gen11",
+"HPE SR932i-p Gen11"
+],
+"cpu_familien": [
+"4th Generation Intel Xeon Scalable Processor Family",
+"5th Generation Intel Xeon Scalable Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+8,
+12,
+16,
+18,
+20,
+24,
+28,
+32,
+36,
+48,
+56,
+60,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 6,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": 1
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": 2
+}
+],
+"modell": "DL380 Gen11",
+"name": {
+"de": "HPE ProLiant DL380 Gen11 – 2U Rack-Server (Neu oder Refurbished)",
+"el": "HPE ProLiant DL380 Gen11 – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "HPE ProLiant DL380 Gen11 – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"800 W Platinum",
+"1000 W Titanium",
+"1600 W Platinum",
+"1600 W −48 V DC",
+"1800 W – 2200 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 8192
+},
+"51127": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA L40S 48GB",
+"NVIDIA A16 64GB",
+"NVIDIA H200 NVL 141GB",
+"NVIDIA RTX PRO 4500 Blackwell Server Edition 32GB",
+"NVIDIA RTX PRO 6000 Blackwell Server Edition 96GB",
+"NVIDIA RTX PRO 6000D 84GB",
+"AMD Instinct MI350P 144GB"
+],
+"controller": [
+"HPE Smart Array E208e-p SR Gen10",
+"HPE Smart Array E208i-p SR Gen10",
+"HPE MR216i-o Gen11",
+"HPE MR216i-p Gen11",
+"HPE MR408i-o Gen11",
+"HPE MR416i-o Gen11",
+"HPE MR416i-p Gen11",
+"HPE SR932i-p Gen11"
+],
+"cpu_familien": [
+"AMD EPYC 9004 Series",
+"AMD EPYC 9005 Series"
+],
+"hersteller": "HPE",
+"kerne": [
+8,
+16,
+24,
+32,
+36,
+48,
+64,
+72,
+84,
+96,
+128,
+144,
+160
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 48,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "mid",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "mid",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": 2
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": 2
+}
+],
+"modell": "DL385 Gen11",
+"name": {
+"de": "HPE ProLiant DL385 Gen11 – 2U Rack-Server (Neu oder Refurbished)",
+"el": "HPE ProLiant DL385 Gen11 – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "HPE ProLiant DL385 Gen11 – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"800 W Platinum",
+"1000 W Titanium",
+"1600 W Platinum",
+"1600 W −48 V DC",
+"1800 W – 2200 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 6144
+},
 "51201": {
 "bauform": "Tower",
 "beschleuniger": [
@@ -8109,6 +8890,164 @@
 4096
 ],
 "speicher_max_gb": 4096
+},
+"51207": {
+"bauform": "Tower",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA RTX A1000 8GB"
+],
+"controller": [
+"Intel VROC",
+"HPE Smart Array E208e-p SR Gen10",
+"HPE Smart Array E208i-p SR Gen10",
+"HPE MR216i-o Gen11",
+"HPE MR216i-p Gen11",
+"HPE MR408i-o Gen11",
+"HPE MR408i-p Gen11",
+"HPE MR416i-o Gen11",
+"HPE MR416i-p Gen11"
+],
+"cpu_familien": [
+"4th Generation Intel Xeon Scalable Processor Family",
+"5th Generation Intel Xeon Scalable Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+8,
+12,
+16,
+24,
+28,
+32
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "ML110 Gen11",
+"name": {
+"de": "HPE ProLiant ML110 Gen11 – Tower-Server (Neu oder Refurbished)",
+"el": "HPE ProLiant ML110 Gen11 – Διακομιστής tower (Καινούριο ή Refurbished)",
+"en": "HPE ProLiant ML110 Gen11 – Tower Server (New or Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"800 W Platinum",
+"1000 W Titanium",
+"1600 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 16,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024
+],
+"speicher_max_gb": 1536
+},
+"51208": {
+"bauform": "Tower",
+"beschleuniger": [
+"NVIDIA RTX A400 4GB",
+"NVIDIA RTX A1000 8GB"
+],
+"controller": [
+"Intel VROC",
+"HPE Smart Array E208e-p SR Gen10",
+"HPE MR216i-p Gen11",
+"HPE MR408i-p Gen11",
+"HPE MR416i-p Gen11"
+],
+"cpu_familien": [
+"Intel Xeon 6300 Series",
+"Intel Xeon E-2400 Series",
+"Intel Pentium"
+],
+"hersteller": "HPE",
+"kerne": [
+2,
+4,
+6,
+8,
+12
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "ML30 Gen11",
+"name": {
+"de": "HPE ProLiant ML30 Gen11 – Tower-Server (Neu oder Refurbished)",
+"el": "HPE ProLiant ML30 Gen11 – Διακομιστής tower (Καινούριο ή Refurbished)",
+"en": "HPE ProLiant ML30 Gen11 – Tower Server (New or Refurbished)"
+},
+"netzteile": [
+"350 W",
+"500 W Platinum",
+"800 W Titanium",
+"1000 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+16,
+32,
+64,
+128
+],
+"speicher_max_gb": 128
 },
 "51301": {
 "bauform": "2U Array",
