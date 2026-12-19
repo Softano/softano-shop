@@ -575,4 +575,8 @@ a.sof-mlogo:hover{ transform:translateY(-1px); opacity:.78; }
    Fuss, im Ansprechpartner-Kasten und in jedem Unterlagen-Kasten. */
 @media (max-width:1399px){
   .ins-header__right a[href^="mailto:"]{ display:none !important; }
+  /* Ecwid haelt rechts 80 px fuer die Adresse frei; ohne sie brauchen die
+     fuenf Punkte den Platz -- auf Griechisch sonst abgeschnitten (gemessen
+     bei 1280 px: 1107 px Inhalt, 1089 px Platz). */
+  .ins-header__menu{ margin-right:0 !important; }
 }
