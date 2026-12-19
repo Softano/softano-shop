@@ -509,6 +509,10 @@
     var headerTile = document.querySelector(".ins-tile--header") || menu.closest(".ins-tile") || document.querySelector(".ins-header");
     if (!headerTile) return;
     headerTile.classList.add("sof-header");
+    /* Unter 1.400 px zeigt das CSS statt der Adresse einen Briefumschlag --
+       der title nennt sie beim Darueberfahren (19.12.2026). */
+    var post=document.querySelector(".ins-header__email");
+    if (post && !post.title) post.title=(post.textContent||"").trim();
 
     // Host fürs Panel — an BODY (kein Clipping durch Header-overflow)
     var host=document.createElement("div");

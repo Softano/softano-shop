@@ -1,0 +1,587 @@
+/* =====================================================================
+   SOFTANO.EU — MEGA-MENU v1 (Produktions-CSS)
+   Einfügen in: Lightspeed Instant-Site-Editor > Design >
+   Advanced custom CSS  — ans Ende deines v5.x-Blocks ANHÄNGEN.
+   Namespace: alles "sof-". Greift NICHT in native Ecwid-Elemente ein,
+   ausser: Header sticky + natives Flyout-Dropdown ausblenden (nur Desktop).
+   ===================================================================== */
+:root{
+  --sof-teal:#23B8A6; --sof-mint:#43E8C9; --sof-navy:#1E3A8A;
+  --sof-body:#3a4d4a; --sof-muted:#62756f; --sof-line:#e9eff0; --sof-light:#F5FBFA;
+  --sof-panel-sh:0 26px 56px -24px rgba(30,58,138,.26), 0 6px 18px -12px rgba(36,55,52,.14);
+  --sof-head-sh:0 6px 16px -10px rgba(30,58,138,.16);
+}
+
+/* ---- Sticky Header + Schatten beim Scrollen ---- */
+.ins-tile--header.sof-header{ position:sticky; top:0; z-index:9991; transition:box-shadow .25s ease; }
+.ins-tile--header.sof-header.sof-scrolled{ box-shadow:var(--sof-head-sh); }
+
+/* ---- Aktiver Top-Punkt (Teal + Unterstrich) ---- */
+.ins-header__menu-link.sof-active .ins-header__menu-link-title{ color:var(--sof-teal)!important; }
+.ins-header__menu-link.sof-active{ box-shadow: inset 0 -2.5px 0 0 var(--sof-teal); }
+
+/* ---- Natives Flyout-Dropdown nur am Desktop ausblenden ---- */
+@media (min-width:921px){
+  .ins-header__dropdown, .ins-header__submenu, .ins-header__subsubmenu{ display:none!important; }
+}
+
+/* ---- Panel-Host (am Body, fix unter dem Header positioniert per JS) ---- */
+.sof-host{ position:fixed; left:0; right:0; z-index:99998; display:none; }
+.sof-host.sof-show{ display:block; }
+
+/* ---- Mega-Panel ---- */
+.sof-mega{
+  margin:0 auto; background:#fff; border-radius:0 0 14px 14px;
+  box-shadow:var(--sof-panel-sh); border-top:2.5px solid var(--sof-teal);
+  padding:28px 30px 26px; display:flex; gap:30px;
+  font-family:Roboto, system-ui, sans-serif; color:var(--sof-body);
+  animation:sofDrop .2s ease;
+}
+@keyframes sofDrop{ from{opacity:0; transform:translateY(-8px)} to{opacity:1; transform:none} }
+
+/* ---- Spalten ---- */
+.sof-cols{ flex:1; display:flex; flex-wrap:wrap; gap:8px 38px; align-content:flex-start; }
+.sof-col{ min-width:150px; }
+.sof-col h4{ font-size:13.5px; font-weight:600; color:var(--sof-navy); margin:0 0 11px; white-space:nowrap; line-height:1.2; }
+.sof-col h4 .sof-h{ color:var(--sof-navy); }
+.sof-col h4 .sof-h:hover{ color:var(--sof-teal); }
+.sof-col ul{ list-style:none; margin:0; padding:0; }
+.sof-col li{ margin:0; }
+.sof-lnk{ display:block; padding:5px 8px; margin-left:-8px; border-radius:7px; font-size:13px;
+  color:var(--sof-muted); font-weight:400; white-space:nowrap; text-decoration:none; transition:.14s; }
+.sof-lnk:hover{ background:var(--sof-light); color:var(--sof-teal); }
+.sof-sub{ font-size:10.5px; font-weight:600; color:#9aa7a4; text-transform:uppercase; letter-spacing:.05em;
+  padding:8px 8px 2px; margin-left:-8px; white-space:nowrap; }
+.sof-l4 .sof-lnk{ padding-left:18px; font-size:12.5px; }
+
+/* ---- Kacheln (Top-Punkte ohne 3. Ebene) ---- */
+.sof-tiles{ flex:1; display:flex; flex-wrap:wrap; gap:12px; align-content:flex-start; }
+.sof-tile{ display:flex; align-items:center; justify-content:space-between; gap:14px; min-width:230px;
+  border:1px solid var(--sof-line); border-radius:11px; padding:15px 16px; font-weight:500; font-size:14px;
+  color:var(--sof-navy); white-space:nowrap; text-decoration:none; background:#fff; transition:.16s; }
+.sof-tile:hover{ border-color:var(--sof-teal); background:var(--sof-light); box-shadow:0 8px 20px -14px rgba(35,184,166,.6); }
+.sof-tile .sof-ar{ color:var(--sof-teal); transition:transform .18s; }
+.sof-tile:hover .sof-ar{ transform:translateX(3px); }
+
+/* ---- "bald verfügbar" (geplant/NEU, noch keine Kategorieseite) ---- */
+.sof-soon{ color:#9fb0ad!important; cursor:default; background:none!important; }
+.sof-soon:hover{ color:#9fb0ad!important; background:none!important; }
+.sof-nw{ font-size:8.5px; font-weight:700; letter-spacing:.05em; color:#b06a00; background:#fff2dc;
+  padding:2px 6px; border-radius:20px; margin-left:6px; vertical-align:middle; }
+
+/* ---- Featured-Kachel ---- */
+.sof-feat{ flex:0 0 300px; border-radius:13px; padding:20px; color:#fff; position:relative; overflow:hidden;
+  text-decoration:none; display:flex; flex-direction:column; min-height:220px;
+  background:linear-gradient(150deg,#123f4c 0%,#17877a 55%,#23B8A6 100%); }
+.sof-feat::after{ content:""; position:absolute; right:-50px; top:-50px; width:170px; height:170px; border-radius:50%;
+  background:radial-gradient(circle,rgba(67,232,201,.4),transparent 70%); }
+.sof-ftag{ font-size:10px; font-weight:600; letter-spacing:.14em; color:#bdfff1; position:relative; z-index:2; }
+.sof-ft{ font-size:19px; font-weight:600; line-height:1.18; margin-top:12px; position:relative; z-index:2; }
+/* Blocksatz mit Silbentrennung: In der schmalen Textspalte reissen sonst
+   Luecken auf. Gilt in allen drei Sprachen -- lang="de|en|el" steht am
+   Dokument, die Trennmuster kommen vom Browser. */
+.sof-fs{ font-size:13px; opacity:.9; margin-top:7px; line-height:1.4; position:relative; z-index:2; font-weight:400;
+  text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+.sof-fbtn{ margin-top:16px; align-self:flex-start; background:#fff; color:#0f3f4a; font-weight:600; font-size:13px;
+  padding:9px 17px; border-radius:9px; position:relative; z-index:3; transition:.18s; }
+.sof-feat:hover .sof-fbtn{ background:var(--sof-mint); color:#0d2e2a; }
+.sof-hasimg{ padding-bottom:118px; }
+.sof-fimg{ position:absolute; right:6px; bottom:6px; max-width:76%; max-height:148px; z-index:1;
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.35)); }
+.sof-ftext{ position:relative; z-index:2; max-width:80%; }
+
+/* ---- Sicherheit: Panel nur Desktop ---- */
+@media (max-width:920px){ .sof-host{ display:none!important; } }
+
+/* ---- Einheitliche Linkfarbe: auch nach Besuch kein Ecwid-Blau (:visited) ---- */
+.sof-lnk:link, .sof-lnk:visited{ color:var(--sof-muted) !important; }
+.sof-lnk:hover, .sof-lnk:focus{ color:var(--sof-teal) !important; }
+.sof-col h4 .sof-h:link, .sof-col h4 .sof-h:visited{ color:var(--sof-navy) !important; }
+.sof-col h4 .sof-h:hover{ color:var(--sof-teal) !important; }
+.sof-tile:link, .sof-tile:visited{ color:var(--sof-navy) !important; }
+
+/* ---- Featured-Karte: Schrift immer weiss (auch nach Besuch / :visited) ---- */
+.sof-feat:link, .sof-feat:visited, .sof-feat:hover,
+.sof-feat .sof-ft, .sof-feat .sof-fs, .sof-feat .sof-ftag{ color:#fff !important; }
+
+/* ---- Wenig-Spalten-Panels (<=5, z. B. Virtualisierung & Backup): drei gleich breite,
+   gefuellte Anwendungs-Bloecke statt Loecher. Ersetzt das alte space-between. ---- */
+.sof-cols--spread{ display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:6px 34px; align-content:flex-start; }
+/* Hersteller-Gruppen je Anwendung: 2-spaltig, wo Platz ist */
+.sof-vgrps{ display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:8px 26px; align-content:flex-start; }
+.sof-vgrp{ min-width:0; }
+/* Lange Produktnamen im 2-Spalter umbrechen statt ueberlaufen */
+.sof-cols--spread .sof-l4 .sof-lnk{ white-space:normal; }
+
+/* =====================================================================
+   MEGA-MENU v1.1 — Verhalten auf kleinen Bildschirmen
+   (a) Listen ab sechs Eintraegen zweispaltig, damit eine lange Spalte
+       nicht die ganze Zeile in die Hoehe zieht
+   (b) Engere Abstaende, wenn der Bildschirm niedrig ist
+   (c) Notbremse: Panel nie hoeher als der sichtbare Bereich
+   ===================================================================== */
+
+/* (a) --------------------------------------------------------------- */
+.sof-col:has(> ul > li:nth-child(6)){
+  flex: 0 0 auto !important;
+  min-width: 290px !important;
+}
+.sof-col:has(> ul > li:nth-child(6)) > ul{
+  columns: 2;
+  column-gap: 26px;
+}
+.sof-col > ul > li{ break-inside: avoid; }
+
+/* (b) --------------------------------------------------------------- */
+@media (min-width:921px) and (max-height:900px){
+  .sof-mega{ padding:20px 30px 18px; }
+  .sof-col h4{ margin:0 0 7px; }
+  .sof-lnk{ padding:4px 8px; }
+  .sof-cols{ gap:6px 34px; }
+  .sof-cols--spread{ gap:4px 30px; }
+}
+@media (min-width:921px) and (max-height:780px){
+  .sof-mega{ padding:14px 26px 12px; }
+  .sof-col h4{ font-size:13px; margin:0 0 5px; }
+  .sof-lnk{ padding:3px 8px; font-size:12.5px; }
+}
+
+/* (c) --------------------------------------------------------------- */
+.sof-mega{ overflow-y:auto; overscroll-behavior:contain; }
+
+/* (c2) Das Sicherheitsnetz zur Notbremse — 15.12.2026
+   ---------------------------------------------------------------------
+   Die Notbremse oben begrenzt die Panelhoehe. Sie allein genuegte nicht:
+   .sof-cols traegt flex:1, also flex-shrink:1 mit flex-basis:0. Wurde
+   der Platz knapp, schrumpfte der KASTEN unter seine Inhaltshoehe — der
+   TEXT darin aber nicht. Er lief still ueber den Kastenrand hinaus,
+   waehrend .sof-preihe mit margin-top:auto am Boden des geschrumpften
+   Kastens klebte. Ergebnis: Logos lagen mitten im Text.
+
+   Gemessen am 15.12. bei 1280 px Breite und 430 px Panelhoehe:
+   Text reichte bis 515 px, die Logoreihe begann bei 432 — 83 px
+   Ueberdeckung. Und scrollHeight war gleich clientHeight, der Ueberlauf
+   also fuer das Panel gar nicht vorhanden: KEIN Rollbalken, der gewarnt
+   haette. Der Fehler versteckte sich selbst.
+
+   flex:0 0 auto nimmt der Spaltenflaeche das Schrumpfen. Reicht der
+   Platz nicht, waechst das Panel ueber seine Hoehe hinaus, overflow-y
+   oben greift, und es gibt einen ehrlichen Rollbalken statt unlesbarem
+   Text. Nachgemessen: aus 83 px Ueberdeckung wurden 16 px Luft.
+
+   Das ist der NOTFALL, nicht der Normalzustand. Ein Mega-Menue soll
+   ohne Scrollen auskommen (Nielsen Norman Group). Passt ein Panel
+   nicht, gehoert Beiwerk heraus — nicht ein Rollbalken hinein. */
+.sof-links > .sof-cols,
+.sof-links > .sof-tiles{ flex:0 0 auto; }
+.sof-mega::-webkit-scrollbar{ width:8px; }
+.sof-mega::-webkit-scrollbar-thumb{ background:#cfdedc; border-radius:8px; }
+
+/* ---- Werbekasten: Preis, Ersparnis, Lieferzeit (06.11.2026) -------------
+   Die Zeilen sind beim Seitenaufbau leer und werden gefuellt, sobald das
+   Menue zum ersten Mal geoeffnet wurde. Solange nichts da ist, nehmen sie
+   keinen Platz ein — deshalb :empty und der Abstand erst ueber --da. */
+.sof-ft--lang{ font-size:14px; line-height:1.3; margin-top:10px; }
+/* Feste Kastenhoehe: alle vier Menues bleiben in jeder Sprache gleich hoch.
+   282 px ist der griechische Windows-Server-Kasten, der laengste Fall. */
+.sof-feat{ min-height:282px; justify-content:center; }
+/* ⚠ Die Preiszeile ist am 17.12. verdichtet worden (gap 7→5, Streichpreis
+   13→12px, Pille 11→10px mit engerem Polster). Grund: Sie braucht beim
+   Windows Server 197px, beim Office nur 187px -- der Streichpreis
+   "1.499,95 €" ist breiter als "767,95 €". Die Textspalte misst bei einer
+   460px-Kachel 214px, bei 440px nur noch 194px: dort passte das Office
+   noch in eine Zeile, der Windows Server nicht mehr. Verdichtet braucht
+   er 184px und bleibt damit ebenfalls einzeilig.
+   WER HIER SCHRAUBT: Massstab ist der LAENGSTE Streichpreis im Sortiment,
+   nicht der erste, den man sieht. */
+.sof-fpreis{ position:relative; z-index:2; display:flex; align-items:baseline;
+  flex-wrap:wrap; gap:5px; margin:0; min-height:0; }
+.sof-fpreis--da{ margin-top:10px; }
+.sof-fp{ font-size:21px; font-weight:700; letter-spacing:-.01em; }
+/* ⚠ Streichpreis und Prozentpille bilden eine Gruppe, die als Ganzes
+   umbricht. Ohne sie rutschte die Pille bei einem langen Streichpreis
+   ("1.499,95 €") in die naechste Zeile, waehrend sie bei einem kurzen
+   ("767,95 €") in derselben Kachelbreite noch daneben stand. */
+.sof-fgrp{ display:inline-flex; align-items:baseline; gap:5px;
+  white-space:nowrap; }
+.sof-fgrp:empty{ display:none; }
+.sof-fuvp{ font-size:12px; opacity:.62; text-decoration:line-through; }
+.sof-fuvp:empty{ display:none; }
+.sof-frab{ font-size:10px; font-weight:700; letter-spacing:.03em; padding:2px 6px;
+  border-radius:999px; background:var(--sof-mint,#3ee0c5); color:#0d2e2a !important; }
+.sof-frab:empty{ display:none; }
+.sof-flief{ position:relative; z-index:2; font-size:12px; line-height:1.35; opacity:.88; }
+.sof-flief:not(:empty){ margin-top:7px; }
+.sof-flief::before{ content:"\2713\00a0"; font-weight:700; color:var(--sof-mint,#3ee0c5); }
+.sof-flief:empty::before{ content:none; }
+.sof-fanfrage .sof-fs{ font-size:12.5px; line-height:1.45; }
+
+
+/* ==========================================================
+   END · Softano Mega-Menu v2 (06.11.2026)
+   ========================================================== */
+
+/* Produktbild im Werbekasten: Adresse kommt aus dem Shop, nicht aus dem Code.
+   Bis sie da ist, haelt das Feld seinen Platz, damit nichts springt. */
+.sof-feat .sof-fimg[data-sof-bild]{
+  position:static; transform:none; width:104px; height:150px; max-width:104px; max-height:150px;
+  flex:0 0 auto; align-self:center; object-fit:contain; border-radius:8px;
+  opacity:0; transition:opacity .25s ease; }
+.sof-feat .sof-fimg[data-sof-bild].sof-fimg--da{ opacity:1; filter:drop-shadow(0 12px 22px rgba(0,10,12,.34)); }
+
+/* ---- Markenleiste am Kopf des Panels (17.11.2026) ----------------------
+   Herstellerlogos links, Aussage in der Mitte, Partnerabzeichen rechts.
+   Logo und Abzeichen liegen in einer gemeinsamen hellen Schiene, damit der
+   Eigenrahmen des Abzeichens nicht wie ein Versehen wirkt. */
+.sof-mega--marken{ flex-direction:column; gap:0; }
+.sof-mbody{ display:flex; gap:30px; }
+.sof-marken{
+  display:flex; align-items:center; gap:26px; flex-wrap:nowrap;
+  background:#f6fafb; border:1px solid var(--sof-line,#e8eef0); border-radius:11px;
+  padding:11px 16px; margin:0 0 20px; }
+.sof-mlogo{ flex:0 0 auto; display:block; text-decoration:none; border-radius:6px;
+  transition:transform .14s ease, opacity .14s ease; }
+a.sof-mlogo:hover{ transform:translateY(-1px); opacity:.78; }
+.sof-marken img{ display:block; width:auto; }
+.sof-mtext{ flex:1 1 auto; min-width:0; font-size:13px; line-height:1.4;
+  color:#5e767b; font-weight:400; letter-spacing:.002em; }
+.sof-mstark{ font-weight:600; color:var(--sof-navy,#1e3a8a); }
+.sof-mpartner{ flex:0 0 auto; margin-left:auto; display:block; }
+
+/* Leiste ohne Partnerabzeichen: sobald der Satz ausgeblendet ist
+   (schmales Fenster), verteilen sich die Logos ueber die ganze
+   Breite, statt links zusammenzukleben. */
+.sof-marken:not(:has(.sof-mtext)):not(:has(.sof-mpartner)){
+  justify-content:space-between; }
+@media (max-width:1300px){
+  .sof-marken:not(:has(.sof-mpartner)){ justify-content:space-between; }
+}
+
+/* Eng wird es zuerst beim Satz — der verschwindet als Erstes, nie ein Logo. */
+/* Der Bandsatz verschwand bis 16.12. schon unter 1300px. Die Grenze
+   stammt aus der Zeit, als links im Band noch die Microsoft-Logos
+   standen -- da war der Platz eng. Jetzt steht dort nur das Zeichen.
+   Gemessen bei 1186px Panelbreite (Laptop mit 1280 CSS-Pixeln) bleiben
+   in allen vier Baendern 255-503px Luft, auf Deutsch wie auf Griechisch.
+   Darum erst bei 1000px ausblenden. */
+@media (max-width:1000px){ .sof-mtext{ display:none; } }
+@media (max-width:1100px){ .sof-marken{ gap:18px; padding:9px 12px; } }
+
+
+/* ==========================================================
+   (u) Feinschliff: Tiefe und Kopfband — 17.11.2026
+   Vier gestufte Schatten statt einem. Direkt unter dem Panel
+   ist der Schatten klein und dunkel, weiter weg gross und
+   blass — so faellt Licht in der Wirklichkeit.
+   ========================================================== */
+:root{
+  --sof-panel-sh:
+    0 1px 2px rgba(16,40,50,.04),
+    0 4px 9px -3px rgba(16,40,50,.05),
+    0 14px 28px -8px rgba(16,40,50,.08),
+    0 38px 70px -22px rgba(30,58,138,.20);
+}
+
+/* Markenleiste als buendiges Kopfband. Das Panel gibt dafuer
+   seine Polsterung ab; Band und Rumpf tragen sie selbst.
+   (Kein negativer Aussenabstand — der wuerde im scrollbaren
+   Panel eine waagerechte Bildlaufleiste erzeugen.) */
+.sof-mega.sof-mega--marken{ padding:0; }
+.sof-mega--marken .sof-marken{
+  margin:0; border:0; border-radius:0;
+  border-bottom:1px solid #e6eef0;
+  background:linear-gradient(180deg,#f8fbfc,#f2f8f9);
+  box-shadow:inset 0 1px 0 #fff;
+  padding:13px 30px; }
+/* ⚠ Der Abstand zwischen Kopfband und Spalten ist das padding-top DES
+   RUMPFES, nicht ein Aussenabstand am Band -- das Band ist buendig und
+   traegt margin:0. 22 auf 30px angehoben (16.12.2026). Nicht verwechseln
+   mit dem Abstand der Menuezeile zur Trennlinie im Kopfbereich. */
+.sof-mega--marken .sof-mbody{ padding:30px 30px 26px; }
+
+@media (min-width:921px) and (max-height:900px){
+  .sof-mega--marken .sof-marken{ padding:10px 30px; }
+  .sof-mega--marken .sof-mbody{ padding:22px 30px 18px; }
+}
+@media (min-width:921px) and (max-height:780px){
+  .sof-mega--marken .sof-marken{ padding:8px 26px; }
+  .sof-mega--marken .sof-mbody{ padding:17px 26px 14px; }
+}
+@media (max-width:1100px){
+  .sof-mega--marken .sof-marken{ padding:10px 22px; }
+  .sof-mega--marken .sof-mbody{ padding:25px 22px 20px; }
+}
+
+/* Kacheln ruhen leicht erhoben statt flach auf der Flaeche. */
+.sof-tile{ border-color:#eef3f4;
+  box-shadow:0 1px 2px rgba(16,40,50,.05), 0 3px 8px -3px rgba(16,40,50,.07); }
+
+/* Topseller bekommt einen eigenen Schatten und innen eine
+   duenne Lichtkante, damit er sich vom Weiss loest. */
+.sof-feat{
+  box-shadow:0 2px 4px rgba(10,40,45,.10), 0 14px 30px -10px rgba(10,60,65,.34);
+  outline:1px solid rgba(255,255,255,.14); outline-offset:-1px; }
+
+/* Tastaturbedienung: wer mit der Maus klickt, sieht nichts;
+   wer mit der Tastatur wandert, sieht klar, wo er steht. */
+.sof-mega a:focus-visible,
+.ins-header__menu-link-title:focus-visible{
+  outline:2px solid var(--sof-teal,#23B8A6); outline-offset:2px; border-radius:6px; }
+.sof-feat:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+
+/* ==========================================================
+   END · Softano Mega-Menu v3 (17.11.2026)
+   ========================================================== */
+
+/* ---- Logoreihe unter den Unterkategorien (25.11.2026) ----------------
+   Loest das einzelne Partner-Badge ab, das oben rechts in der Kopfleiste
+   sass. Die Reihe sitzt unter den Spalten, gleichmaessig verteilt, und
+   bleibt optisch ruhig: feine Trennlinie darueber, kein Rahmen, keine
+   Flaeche. Bei Virtualisierung stehen hier die Herstellerlogos.
+   Die Badges haben unterschiedliche Seitenverhaeltnisse — deshalb wird
+   die HOEHE vorgegeben und die Breite laeuft mit. */
+.sof-links{ flex:1; min-width:0; display:flex; flex-direction:column; gap:16px; }
+.sof-preihe{
+  display:flex; align-items:center; justify-content:space-around;
+  flex-wrap:wrap; gap:14px 26px;
+  margin-top:auto; padding-top:14px;
+  border-top:1px solid rgba(15,41,51,.08);
+}
+.sof-plogo{ flex:0 0 auto; display:block; line-height:0; }
+/* Die Leiste verteilt mit space-around. Bei fuenf Logos sieht das richtig
+   aus, bei einem einzigen (Betriebssysteme und Office fuehren nur
+   Microsoft) landet es in der Mitte und wirkt verloren. Darum: allein
+   steht es links, buendig mit der ersten Spalte darueber. */
+.sof-preihe:has(.sof-plogo:only-child){ justify-content:flex-start; }
+.sof-preihe img{ display:block; width:auto; }
+@media (max-width:1100px){
+  .sof-preihe{ gap:10px 18px; padding-top:10px; }
+  .sof-preihe img{ max-height:44px; }
+}
+@media (max-width:860px){
+  .sof-preihe img{ max-height:36px; }
+}
+
+/* ---- Angebotskarte: Bild gross genug, um das Produkt zu erkennen (25.11.2026)
+   Das Bild hing bei 104 x 150 px fest, obwohl der Shop 800 x 800 liefert —
+   es war also nur klein gehalten, nicht knapp. Bei der Breite von 336px
+   blieb daneben kein Platz: der Titel brach auf vier Zeilen, die
+   Schaltflaeche auf zwei. Deshalb ist die Karte jetzt breiter statt die
+   Spalten enger. 420/200 ist der Punkt, an dem Titel, Preiszeile und
+   Schaltflaeche wieder je eine Zeile brauchen.
+   WER HIER SCHRAUBT: Kartenbreite und Bildgroesse haengen zusammen. Wird
+   das Bild groesser, muss die Karte mitwachsen, sonst bricht der Text. */
+.sof-feat{ flex:0 0 460px; }
+.sof-feat.sof-hasimg{ flex-direction:row; align-items:center; gap:16px;
+  padding:20px; padding-bottom:20px; min-height:282px; }
+.sof-feat.sof-hasimg .sof-ftext{ flex:1 1 0; max-width:none; min-width:0; }
+.sof-feat .sof-fimg[data-sof-bild]{
+  width:190px; height:190px; max-width:190px; max-height:190px; }
+/* Ab hier ist die Textspalte 214px breit -- gemessen am 16.12. Die gekuerzten
+   Titel brauchen bei 19px hoechstens 204px, passen also in EINE Zeile.
+   ⚠ Unterhalb von 1800px ist die Spalte nur noch 164px: dort bleibt der
+   Umbruch erlaubt, sonst wuerde der Titel abgeschnitten. */
+.sof-feat.sof-hasimg .sof-ft{ white-space:nowrap; }
+
+/* Unterhalb von 1800px wird es eng: dort muessen SECHS Unterkategorien
+   (Betriebssysteme, Infrastruktur) neben die Karte passen UND die
+   Lieferzeile einzeilig bleiben. Beides geht nur mit schmalerer Karte
+   und kleinerem Bild. Die Werte sind ausgemessen, nicht geschaetzt —
+   bei 380/130 passt es ab 1366px aufwaerts, bei 400/165 bricht die
+   Spaltenreihe, bei 380/160 bricht die Lieferzeile. */
+@media (max-width:1800px){
+  .sof-feat{ flex:0 0 380px; }
+  .sof-feat .sof-fimg[data-sof-bild]{ width:130px; height:130px; max-width:130px; max-height:130px; }
+  /* Die Hardware-Kachel hat keinen Preis und keine Lieferzeile -- die beiden
+     Zeilen, wegen denen das Bild oben auf 130px begrenzt ist. Dort passen
+     160px. Gemessen bei 380px Kachelbreite: das Panel waechst dadurch von
+     396 auf 400px, die anderen Menues liegen bei 393-403. */
+  .sof-feat.sof-hasimg:not(:has(.sof-fpreis)) .sof-fimg[data-sof-bild]{
+    width:160px; height:160px; max-width:160px; max-height:160px; }
+}
+
+/* Die breitere Angebotskarte nimmt den Spalten 84px. Damit fuenf
+   Unterkategorien weiterhin in EINER Reihe stehen, ruecken sie enger
+   zusammen — 38px Abstand waren fuer vier Spalten gedacht. */
+.sof-cols{ gap:14px 12px; }
+.sof-col{ min-width:125px; }
+
+/* (d) Raster statt Umbruch nach Textbreite — 16.12.2026
+   ---------------------------------------------------------------------
+   Flex brach die Spalten nach ihrer Textbreite um. Das ergab ungleiche
+   Reihen: bei sechs Spalten 4+2, bei fuenf 4+1 — und die einzelne Spalte
+   stand weit unten, weil die erste Reihe so hoch ist wie ihre laengste
+   Spalte (Office Standalone hat sechs Eintraege, die Nachbarn drei).
+
+   data-n aus dem Skript traegt die Spaltenzahl herein. Sechs Spalten
+   stehen jetzt als 3+3: oben Windows, Windows Server und SQL Server,
+   unten die drei CALs. Das ist nicht nur gleichmaessig, es trifft auch
+   die inhaltliche Trennung zwischen Produkten und Zugriffslizenzen.
+   Fuenf stehen nebeneinander in einer Reihe.
+
+   Gemessen bei 1280 px Breite (Laptop mit 150 % Skalierung):
+   Betriebssysteme 4+2 -> 3+3 bei 402 px, Office 4+1 bei 477 px -> eine
+   Reihe bei 398 px.
+
+   Die Ueberschriften duerfen umbrechen und werden getrennt. Das ist das
+   Sicherheitsnetz: Wird eine Spalte einmal zu schmal fuer ihren Text,
+   kostet das eine Zeile Hoehe statt eines Ueberlaufs. hyphens braucht
+   das lang-Attribut, das panelHTML() am Panel setzt. */
+.sof-cols[data-n="5"],
+.sof-cols[data-n="6"]{ display:grid; align-items:start; }
+.sof-cols[data-n="5"]{ grid-template-columns:repeat(5,minmax(0,1fr)); }
+.sof-cols[data-n="6"]{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+.sof-cols[data-n="5"] .sof-col,
+.sof-cols[data-n="6"] .sof-col{ min-width:0; }
+.sof-cols[data-n="5"] .sof-col h4,
+.sof-cols[data-n="6"] .sof-col h4{
+  white-space:normal; hyphens:auto; -webkit-hyphens:auto; overflow-wrap:break-word; }
+
+/* Spaltenueberschriften in Grossbuchstaben, wie die Hauptmenuezeile.
+   Ueber CSS, nicht im Text: so bleiben die Namen im Menuebaum lesbar,
+   und Griechisch verliert beim Grossschreiben korrekt seine Akzente —
+   dafuer sorgt das lang-Attribut am Panel. */
+.sof-col h4{ text-transform:uppercase; letter-spacing:.02em; }
+
+/* Office Einzelanwendungen standen zweispaltig und belegten rund 300px.
+   Mit der breiteren Angebotskarte reichte der Platz dann nicht mehr fuer
+   fuenf Unterkategorien in einer Reihe — Microsoft Project rutschte nach
+   unten. Erst ab SIEBEN Eintraegen lohnt der Umbruch; bei sechs steht die
+   Liste jetzt einspaltig und alle fuenf Spalten passen nebeneinander. */
+/* ⚠ Die Mindestbreite gilt nur noch ausserhalb der Raster von Block (d).
+   Dort bestimmt das Raster die Spaltenbreite; ein min-width mit
+   !important sprengt es und holt den alten Umbruch zurueck. Die
+   Einspaltigkeit der Liste unten bleibt in beiden Faellen richtig. */
+.sof-cols:not([data-n="5"]):not([data-n="6"])
+  .sof-col:has(> ul > li:nth-child(6)):not(:has(> ul > li:nth-child(7))){
+  min-width: 150px !important;
+}
+.sof-col:has(> ul > li:nth-child(6)):not(:has(> ul > li:nth-child(7))) > ul{
+  columns: 1;
+}
+
+/* Dieser Block steht bewusst GANZ AM ENDE. Eine Regel ohne Medienabfrage,
+   die weiter unten in der Datei steht, schlaegt sonst die Medienabfrage —
+   gleiche Spezifitaet, Reihenfolge entscheidet. */
+@media (max-width:1800px){
+  .sof-cols{ gap:8px 14px; }
+  .sof-col{ min-width:120px; }
+}
+
+/* =====================================================================
+   (e) Ordnung in den Menuespalten — 16.12.2026
+   =====================================================================
+   Vier Wuensche von Stergios, die ineinandergreifen:
+   Eintraege in Grossbuchstaben wie die Ueberschriften, mehr Luft
+   zwischen den Reihen, und bei Office eine Aufteilung, die bei 1280 px
+   aufgeht.
+
+   Die Schriftgroesse bleibt, wie sie war — nur die Schreibweise aendert
+   sich. Grossbuchstaben sind rund 10 % breiter, deshalb steht die
+   Spaltenaufteilung unten darauf abgestimmt. */
+.sof-col .sof-lnk{ text-transform:uppercase; letter-spacing:.02em; }
+
+/* Mehr Abstand zwischen den Reihen, damit die zweite Reihe als eigene
+   Gruppe liest (bei Betriebssystemen: oben die Produkte, unten die
+   Zugriffslizenzen). Waagerecht bleibt es eng, da ist Platz knapp. */
+.sof-cols[data-n="5"], .sof-cols[data-n="6"]{ row-gap:32px; }
+
+/* Fuenf Spalten OHNE lange Liste — Virtualisierung: alle nebeneinander. */
+.sof-cols[data-n="5"]:not(:has(.sof-col > ul > li:nth-child(6))){
+  grid-template-columns:repeat(5,minmax(0,1fr)); }
+
+/* Fuenf Spalten MIT langer Liste — Office: vier oben mit je drei
+   Eintraegen, die lange Liste darunter ueber die ganze Breite und
+   dreispaltig. So ist das Panel fuenf Zeilen hoch statt neun, und
+   "Microsoft Project" steht nicht mehr allein unten links. */
+.sof-cols[data-n="5"]:has(.sof-col > ul > li:nth-child(6)){
+  grid-template-columns:repeat(4,minmax(0,1fr)); }
+.sof-cols[data-n="5"] .sof-col:has(> ul > li:nth-child(6)){
+  grid-row:2; grid-column:1 / -1; }
+.sof-cols[data-n="5"] .sof-col:has(> ul > li:nth-child(6)) > ul{
+  columns:3; column-gap:18px; }
+
+/* Sieben oder acht Spalten (Hardware) als Viererreihen. Ohne Raster
+   richtet sich der Umbruch nach der Textbreite, und die faellt je
+   Sprache anders aus: auf Deutsch ergab das 4+4, auf Griechisch
+   2+2+3+1, weil "Rack Servers (διακομιστές)" laenger ist. */
+.sof-cols[data-n="7"], .sof-cols[data-n="8"]{
+  display:grid; align-items:start; grid-template-columns:repeat(4,minmax(0,1fr));
+  row-gap:32px; }
+.sof-cols[data-n="7"] .sof-col, .sof-cols[data-n="8"] .sof-col{ min-width:0; }
+.sof-cols[data-n="7"] .sof-col h4, .sof-cols[data-n="8"] .sof-col h4{
+  white-space:normal; hyphens:auto; -webkit-hyphens:auto; overflow-wrap:break-word; }
+
+/* Lieber eine zweite Zeile als ein Eintrag, der in die Nachbarspalte
+   laeuft — bei "BACKUP FOR MICROSOFT 365" wird das sonst unlesbar. */
+.sof-cols[data-n="5"] .sof-lnk, .sof-cols[data-n="6"] .sof-lnk,
+.sof-cols[data-n="7"] .sof-lnk, .sof-cols[data-n="8"] .sof-lnk{ white-space:normal; }
+
+/* ---- Zeichen im Band, wo es keine einzelne Herstellermarke gibt ---- */
+.sof-mzeichen{ display:inline-flex; align-items:center; gap:9px; margin-right:16px; flex:0 0 auto; }
+.sof-mzeichen svg{ display:block; }
+.sof-mwort{ font-size:19px; font-weight:600; color:var(--sof-navy); letter-spacing:-.01em; white-space:nowrap; }
+
+/* ---- Angebotskachel ohne Produktbild ------------------------------
+   Die Hardware-Kachel traegt statt eines Preises zwei Saetze. Ohne
+   Bild steht die volle Kachelbreite zur Verfuegung; der Text bekommt
+   Blocksatz und etwas mehr Zeilenabstand, damit der Block ruhig wirkt. */
+.sof-feat:not(.sof-hasimg) .sof-fs{
+  text-align:justify; hyphens:auto; -webkit-hyphens:auto;
+  line-height:1.5; max-width:34em; }
+
+/* ---- Herstellermarke in der Angebotskachel — 16.12.2026 -------------
+   Bis dahin stand das Microsoft-Logo links im Band von Betriebssystemen
+   und Office. Dort sagte es nur, worum die Kategorie geht — das sagt
+   jetzt das Zeichen mit dem Thema. In der Kachel sagt die Marke etwas
+   Konkretes: von wem das gezeigte Geraet ist. Darum steht sie hier,
+   unter dem Produktbild.
+
+   Die Logos sind fuer helle Flaechen gezeichnet; auf dem dunklen
+   Verlauf der Kachel braucht es eine helle Fassung. brightness(0)
+   macht sie schwarz, invert(1) daraus weiss — das traegt jedes Logo,
+   auch mehrfarbige wie Microsoft und Acronis. */
+.sof-fmarke{ display:flex; flex-direction:column; align-items:center; gap:10px; flex:0 0 auto; }
+.sof-fmarke > img:last-child{
+  height:26px; width:auto; max-width:130px; object-fit:contain;
+  filter:brightness(0) invert(1); opacity:.92; }
+/* Ohne Produktbild (Hardware, solange die Server nicht freigestellt
+   sind) steht die Marke allein rechts und darf groesser auftreten. */
+.sof-feat:not(.sof-hasimg) .sof-fmarke{ align-self:flex-end; margin-top:14px; }
+.sof-feat:not(.sof-hasimg) .sof-fmarke > img:last-child{ height:30px; max-width:150px; }
+
+/* Neun oder zehn Spalten (Hardware ab 19.12.2026 mit Komponenten) als zwei
+   Fuenferreihen. In einer Reihe passten bei 1920 px gerade neun; die zehnte
+   ("Komponenten") waere allein in die zweite Zeile gerutscht. */
+.sof-cols[data-n="9"], .sof-cols[data-n="10"]{
+  display:grid; align-items:start; grid-template-columns:repeat(5,minmax(0,1fr));
+  row-gap:32px; }
+.sof-cols[data-n="9"] .sof-col, .sof-cols[data-n="10"] .sof-col{ min-width:0; }
+.sof-cols[data-n="9"] .sof-col h4, .sof-cols[data-n="10"] .sof-col h4{
+  white-space:normal; hyphens:auto; -webkit-hyphens:auto; overflow-wrap:break-word; }
+
+/* Elf oder zwoelf Spalten (Hardware ab 19.12.2026 mit Switches) als zwei
+   Sechserreihen -- in Fuenferreihen stuende die elfte allein in Zeile drei. */
+.sof-cols[data-n="11"], .sof-cols[data-n="12"]{
+  display:grid; align-items:start; grid-template-columns:repeat(6,minmax(0,1fr));
+  row-gap:32px; }
+.sof-cols[data-n="11"] .sof-col, .sof-cols[data-n="12"] .sof-col{ min-width:0; }
+.sof-cols[data-n="11"] .sof-col h4, .sof-cols[data-n="12"] .sof-col h4{
+  white-space:normal; hyphens:auto; -webkit-hyphens:auto; overflow-wrap:break-word; }
+
+/* 19.12.2026: Mit dem fuenften Hauptpunkt "Komponenten & Netzwerk" passt
+   die Kontaktadresse rechts in der Menuezeile erst ab rund 1.400 px
+   daneben -- darunter wuerde sie ueberlappt. Sie steht weiter im
+   Fuss, im Ansprechpartner-Kasten und in jedem Unterlagen-Kasten. */
+@media (max-width:1399px){
+  .ins-header__right a[href^="mailto:"]{ display:none !important; }
+  /* Ecwid haelt rechts 80 px fuer die Adresse frei; ohne sie brauchen die
+     fuenf Punkte den Platz -- auf Griechisch sonst abgeschnitten (gemessen
+     bei 1280 px: 1107 px Inhalt, 1089 px Platz). */
+  .ins-header__menu{ margin-right:0 !important; }
+}
+
+/* 19.12.2026: Band "Komponenten & Netzwerk" hat zwei Spalten -- verteilt
+   ueber die Breite, sonst klebten beide links und die Mitte blieb leer. */
+.sof-cols[data-n="2"]{ display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:40px; align-items:start; }
