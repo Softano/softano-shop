@@ -1,4 +1,4 @@
-/* Softano — Anfrage fuer Bauteile (Nummernbereich 59xxx)
+/* Softano — Anfrage fuer Bauteile (59xxx) und Switches (55xxx, seit 19.12.2026)
  * ------------------------------------------------------------------
  * Seit 19.12.2026, zuerst fuer die Grafikkarten. Ein Bauteil hat nichts
  * zu konfigurieren: Der Knopf "Angebot anfordern" (gesetzt von
@@ -69,7 +69,14 @@
     var m = e && (e.textContent || "").match(/(\d{4,6})/);
     return m ? m[1] : null;
   }
-  function istBauteil() { var n = artikelnummer(); return !!n && /^59\d{3}$/.test(n); }
+  function istBauteil() { var n = artikelnummer(); return !!n && /^5[59]\d{3}$/.test(n); }
+  /* Switches (55xxx) werden nicht in einen Server eingebaut: kein Feld
+     "Fuer welchen Server?" (Vorgabe Stergios, 19.12.2026). */
+  function istSwitch() { var n = artikelnummer(); return !!n && /^55\d{3}$/.test(n); }
+  var TEXT_SW = { de: "Anfrage Switch", en: "Switch enquiry", el: "Αίτημα switch" };
+  function anfrageart() { return istSwitch() ? (TEXT_SW[lang()] || TEXT_SW.en) : t().text; }
+  /* Hersteller = erstes Wort des Namens (NVIDIA, Cisco, Juniper, ...). */
+  function hersteller() { return (modellname().split(/\s+/)[0] || ""); }
   function modellname() {
     var h = document.querySelector("h1");
     return h ? h.textContent.split("–")[0].trim() : "";
@@ -146,7 +153,7 @@
     f.appendChild(el("div", "sof-bt__titel", w.titel));
     f.appendChild(el("p", "sof-bt__unter", w.unter));
     f.appendChild(feld(w.anzahl, "anzahl", "number", true));
-    f.appendChild(feld(w.ziel, "ziel", "text", false, w.zielHilfe));
+    if (!istSwitch()) f.appendChild(feld(w.ziel, "ziel", "text", false, w.zielHilfe));
     f.appendChild(feld(w.frei, "frei", "textarea", false));
     var zwei = el("div", "sof-bt__zwei");
     zwei.appendChild(feld(w.firma, "firma", "text", true));
@@ -181,16 +188,17 @@
 
   function anfragetext() {
     var w = t();
-    return [w.text + ": " + modellname() + " (" + (artikelnummer() || "") + ")",
-            w.anzahl + ": " + (stand.anzahl || "1"),
-            w.ziel + " " + (stand.ziel || "–"),
+    var z = [anfrageart() + ": " + modellname() + " (" + (artikelnummer() || "") + ")",
+            w.anzahl + ": " + (stand.anzahl || "1")];
+    if (!istSwitch()) z.push(w.ziel + " " + (stand.ziel || "–"));
+    return z.concat([
             w.frei + ": " + (stand.frei || "–"),
             "",
             w.firma + ": " + stand.firma,
             w.name + ": " + stand.ansprech,
             w.mail + ": " + stand.mail,
             w.telefon + ": " + (stand.telefon || "–"),
-            w.ustid + ": " + (stand.ustid || "–")].join("\n");
+            w.ustid + ": " + (stand.ustid || "–")]).join("\n");
   }
 
   var laeuft = false;
@@ -209,16 +217,16 @@
 
     var leer = { einsatz: "", wann: "", netzwerk: "", boot: "", schienen: "", gehaeuse: "",
                  zustand: "", os: "", service: "", land: "", garantie: "", lizenzzeilen: "" };
-    var frei = (stand.ziel ? "Zielserver: " + stand.ziel + "\n" : "") + (stand.frei || "");
+    var frei = (stand.ziel && !istSwitch() ? "Zielserver: " + stand.ziel + "\n" : "") + (stand.frei || "");
     var paket = {
       schluessel: SCHLUESSEL,
       falle: (document.getElementById("sof-bt-topf") || {}).value || "",
       sprache: lang(), text: anfragetext(),
       artikel: artikelnummer() || "", modell: modellname(),
-      hersteller: "NVIDIA", modellvoll: modellname(),
+      hersteller: hersteller(), modellvoll: modellname(),
       einsatz: "", vms: "", nutzer: "", anzahl: String(n), wann: "",
       prozessoren: "", kerne: "", speicher: "", laufwerke: "", controller: "",
-      netzteile: "", gpu: modellname(), netzwerk: "", boot: "", schienen: "",
+      netzteile: "", gpu: istSwitch() ? "" : modellname(), netzwerk: "", boot: "", schienen: "",
       gehaeuse: "", zustand: "", os: "", garantie: "", service: "", land: "",
       frei: frei.trim(), lizenzen: "nein", lizenzsumme: "", lizenzzeilen: "",
       passgarantie: "", anrede: "",
@@ -237,7 +245,7 @@
       knopf.textContent = vorher; knopf.disabled = false;
       fe.textContent = w.notfall;
       location.href = "mailto:" + EMPFAENGER +
-        "?subject=" + encodeURIComponent(w.text + " " + (artikelnummer() || "") + " " + modellname()) +
+        "?subject=" + encodeURIComponent(anfrageart() + " " + (artikelnummer() || "") + " " + modellname()) +
         "&body=" + encodeURIComponent(anfragetext());
     }
     var uhr = setTimeout(daneben, 20000);

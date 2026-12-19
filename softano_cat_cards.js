@@ -423,7 +423,7 @@
         var dr = document.createElement("div");
         dr.className = "sof-c-drei";
         var skuEl = wrap.querySelector(".grid-product__sku");
-        var bauteil = /\b59\d{3}\b/.test(skuEl ? skuEl.textContent : "");
+        var bauteil = /\b5[59]\d{3}\b/.test(skuEl ? skuEl.textContent : "");
         var ZT = bauteil ? EIN_TXT : DREI_TXT;
         dr.innerHTML = '<span class="sof-c-ddot"></span>' +
                        esc(ZT[lang()] || ZT.en);

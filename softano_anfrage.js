@@ -84,7 +84,17 @@
                      "Προσφορά εντός μίας εργάσιμης ημέρας"],
           knopf: "Ζητήστε προσφορά", karte: "Ζητήστε προσφορά" }
   };
-  function istBauteil(n) { return !!n && /^59\d{3}$/.test(n); }
+  /* Seit 19.12.2026 auch Switches (55xxx): gleicher Anfrageweg, aber
+     12 Monate Garantie statt 6 (Vorgabe Stergios). */
+  function istBauteil(n) { return !!n && /^5[59]\d{3}$/.test(n); }
+  var GAR12 = { de: "12 Monate Garantie", en: "12-month warranty", el: "Εγγύηση 12 μηνών" };
+  function tb(n) {
+    var l = lang(), b = TB[l] || TB.en;
+    if (!/^55\d{3}$/.test(n || "")) return b;
+    var k = {}; for (var x in b) k[x] = b[x];
+    k.vorteile = b.vorteile.slice(); k.vorteile[1] = GAR12[l] || GAR12.en;
+    return k;
+  }
 
   /* Ziel des Anfrage-Knopfes je Sprache. Die Modellbezeichnung haengt
      als Parameter dran, damit das Formular sie vorbelegen kann. */
@@ -225,7 +235,7 @@
     if (!preisReihe && !kaufen) return false;              // Seite noch nicht fertig
 
     stil();
-    var w = istBauteil(artikelnummer()) ? (TB[lang()] || TB.en) : t();
+    var w = istBauteil(artikelnummer()) ? tb(artikelnummer()) : t();
     var modell = (document.querySelector("h1") || {}).textContent || "";
     modell = modell.trim();
 
@@ -297,7 +307,7 @@
     stil();
     var skuK = k.querySelector(".grid-product__sku-inner, .grid-product__sku");
     var nrK = skuK && ((skuK.textContent || "").match(/(\d{4,6})/) || [])[1];
-    var w = istBauteil(nrK) ? (TB[lang()] || TB.en) : t();
+    var w = istBauteil(nrK) ? tb(nrK) : t();
 
     /* Preis durch den Hinweis ersetzen - das Element bleibt stehen,
        damit das Raster der Karte nicht springt. */

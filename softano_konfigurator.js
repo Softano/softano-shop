@@ -1456,7 +1456,7 @@
        ohne Eintrag in modellfelder.json braeche der Konfigurator mit
        "Modell nicht in den Daten" ab. Den Knopf uebernimmt dort
        softano_bauteil.js. */
-    if (/^59\d{3}$/.test(nr)) return false;
+    if (/^5[59]\d{3}$/.test(nr)) return false;   /* 55xxx Switches seit 19.12.2026 ebenso */
     var knopf = document.querySelector(".sof-anf__knopf");
     if (!knopf || knopf.getAttribute("data-sof-kf")) return !!knopf;
     knopf.setAttribute("data-sof-kf", "1");

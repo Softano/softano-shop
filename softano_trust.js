@@ -177,7 +177,7 @@
   var HERSTSEITE = /Herstellerseite anzeigen|View manufacturer page|\u03a0\u03c1\u03bf\u03b2\u03bf\u03bb\u03ae \u03c3\u03b5\u03bb\u03af\u03b4\u03b1\u03c2 \u03ba\u03b1\u03c4\u03b1\u03c3\u03ba\u03b5\u03c5\u03b1\u03c3\u03c4\u03ae/;
   function istBauteil() {
     var e = document.querySelector(".product-details__product-sku");
-    return /\b59\d{3}\b/.test(e ? e.textContent : "");
+    return /\b5[59]\d{3}\b/.test(e ? e.textContent : "");   /* 55xxx Switches seit 19.12.2026 */
   }
   function herstellerseite() {
     var a = document.querySelectorAll(".product-details__description a[href^='http']");
