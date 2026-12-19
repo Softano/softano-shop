@@ -375,6 +375,13 @@
        tiefer als bei den Nachbarn. Volle Bildbreite reicht (Stergios 19.12.). */
     var lab = wrap.querySelector(".grid-product__label");
     if (lab) lab.style.setProperty("max-width", "100%", "important");
+    /* "NEU od. REFURBISHED": die Banderole steht im Katalog schon in der
+       gewuenschten Schreibweise -- das kleine Bindewort darf nicht durch die
+       Grossschreibung der Kacheln wieder zu "OD." werden (Stergios 19.12.). */
+    var lt = wrap.querySelector(".grid-product__label .label__text");
+    if (lt && /\s(od\.|or|\u03ae)\s/.test(lt.textContent)) {
+      lt.style.setProperty("text-transform", "none", "important");
+    }
 
     /* Ersparnis in Prozent, direkt am Preis. Die Zahl kommt aus dem
        Katalog (Streichpreis gegen Verkaufspreis) und wird nicht

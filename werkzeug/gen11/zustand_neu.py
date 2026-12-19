@@ -7,7 +7,7 @@ ABZEICHEN = {'de': 'Neu oder Refurbished', 'en': 'New or Refurbished', 'el': 'Κ
 ERSETZEN = {
  'de': [
   ('>bis 5 Jahre<', '>Hersteller oder bis 5 Jahre<'),
-  ('>Bis zu 5 Jahre<', '>Neu: Herstellergarantie<br>Refurbished: bis zu 5 Jahre<'),
+  ('>Bis zu 5 Jahre<', '>Hersteller oder bis 5 Jahre<'),
   ('✓ Bis 5 Jahre Garantie', '✓ Garantie je nach Zustand'),
   ('Sie wählen die Laufzeit selbst. Im Preis', 'Neugeräte haben die Garantie des Herstellers. Bei refurbished Geräten wählen Sie die Laufzeit selbst. Im Preis'),
   ('>Bis zu fünf Jahre Garantie<', '>Garantie je nach Zustand<'),
@@ -20,7 +20,7 @@ ERSETZEN = {
  ],
  'en': [
   ('>up to 5 years<', '>Manufacturer or up to 5 years<'),
-  ('>Up to 5 years<', '>New: manufacturer’s warranty<br>Refurbished: up to 5 years<'),
+  ('>Up to 5 years<', '>Manufacturer or up to 5 years<'),
   ('✓ Up to 5 years warranty', '✓ Warranty by condition'),
   ('You choose the term yourself. One year', 'New units carry the manufacturer’s warranty. For refurbished units you choose the term yourself. One year'),
   ('>Up to five years of warranty<', '>Warranty by condition<'),
@@ -33,7 +33,7 @@ ERSETZEN = {
  ],
  'el': [
   ('>έως 5 έτη<', '>Κατασκευαστή ή έως 5 έτη<'),
-  ('>Έως 5 έτη<', '>Καινούριο: εγγύηση κατασκευαστή<br>Refurbished: έως 5 έτη<'),
+  ('>Έως 5 έτη<', '>Κατασκευαστή ή έως 5 έτη<'),
   ('✓ Εγγύηση έως 5 έτη', '✓ Εγγύηση ανά κατάσταση'),
   ('Επιλέγετε εσείς τη διάρκεια. Ένα έτος', 'Οι καινούριες συσκευές έχουν την εγγύηση του κατασκευαστή. Για τις refurbished επιλέγετε εσείς τη διάρκεια. Ένα έτος'),
   ('>Έως πέντε χρόνια εγγύηση<', '>Εγγύηση ανά κατάσταση<'),
