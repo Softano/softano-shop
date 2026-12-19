@@ -57,6 +57,8 @@
                 "Windows Server 2019", "VMware vSphere", "Proxmox VE", "Linux"],
       service: "Garantieabwicklung",
       serviceFest: "Teiletausch — das Ersatzteil wird Ihnen zugesandt",
+      serviceHersteller: "nach den Garantiebedingungen des Herstellers",
+      herstellerGarantie: "Herstellergarantie",
       sofort: "Lizenzen liefern wir digital, Hardware per Spedition. Sie können die Einrichtung vorbereiten, während der Server noch unterwegs ist.",
       gar_titel: "Lizenz-Passgarantie",
       gar_punkte: ["Einsatzzweck", "Nutzer oder virtuelle Maschinen", "Kernzahl des Servers"],
@@ -132,6 +134,8 @@
                 "Windows Server 2019", "VMware vSphere", "Proxmox VE", "Linux"],
       service: "Warranty handling",
       serviceFest: "Parts replacement — the spare part is shipped to you",
+      serviceHersteller: "according to the manufacturer\u2019s warranty terms",
+      herstellerGarantie: "Manufacturer\u2019s warranty",
       sofort: "Licences are delivered digitally, hardware by freight. You can prepare the setup while the server is still on its way.",
       gar_titel: "Licence fit guarantee",
       gar_punkte: ["Intended use", "Users or virtual machines", "Server core count"],
@@ -207,6 +211,8 @@
                 "Windows Server 2019", "VMware vSphere", "Proxmox VE", "Linux"],
       service: "Διαχείριση εγγύησης",
       serviceFest: "Αντικατάσταση εξαρτήματος — το ανταλλακτικό αποστέλλεται σε εσάς",
+      serviceHersteller: "σύμφωνα με τους όρους εγγύησης του κατασκευαστή",
+      herstellerGarantie: "Εγγύηση κατασκευαστή",
       sofort: "Οι άδειες παραδίδονται ψηφιακά, το υλικό με μεταφορική. Μπορείτε να προετοιμάσετε την εγκατάσταση όσο ο διακομιστής είναι ακόμη καθ' οδόν.",
       gar_titel: "Εγγύηση σωστής αδειοδότησης",
       gar_punkte: ["Σκοπός χρήσης", "Χρήστες ή εικονικές μηχανές", "Αριθμός πυρήνων του διακομιστή"],
@@ -267,6 +273,12 @@
     return (W[ziel] || W.de)[name] || "";
   }
 
+  /* Zustand "neu" erkennen, gleich in welcher Sprache er gewaehlt wurde. */
+  function istNeu(s, w) {
+    var l = (w && w.zustandwerte) || [];
+    return !!s.zustand && s.zustand === l[2];
+  }
+
   function inSprache(liste, wert, ziel) {
     if (!wert) return wert;
     var hier = (W[lang()] || {})[liste], dort = (W[ziel] || {})[liste];
@@ -308,7 +320,7 @@
   }
 
   window.SofKonfig = { lang: lang, w: w, geld: geld, datum: datum,
-    inSprache: inSprache, einsatzIn: einsatzIn, festIn: festIn,
+    inSprache: inSprache, einsatzIn: einsatzIn, festIn: festIn, istNeu: istNeu,
                        artikelnummer: artikelnummer,
                        BASIS: BASIS, SPRACHEN: SPRACHEN };
 })();
@@ -795,8 +807,27 @@
     }
     leib.appendChild(B.feld(w.gehaeuse, B.auswahl(w.gehaeusewerte, s.gehaeuse,
       function (v) { s.gehaeuse = v; }, "—")));
+    /* 19.12.2026 (Stergios): Neugeraete haben immer die Garantie des
+       Herstellers - die Laufzeit 1-5 Jahre und der Teiletausch gelten nur
+       fuer Refurbished. Beide Felder richten sich deshalb nach dem Zustand
+       und werden beim Wechsel neu gezeichnet. */
+    var serviceFeld = B.el("div"), garantieFeld = B.el("div");
+    function garantieFelder() {
+      var neu = K.istNeu(s, w);
+      serviceFeld.innerHTML = ""; garantieFeld.innerHTML = "";
+      s.service = neu ? w.serviceHersteller : w.serviceFest;
+      serviceFeld.appendChild(B.feld(w.service, B.el("div", "sof-kf__fest", s.service)));
+      if (neu) {
+        s.garantie = w.herstellerGarantie;
+        garantieFeld.appendChild(B.feld(w.garantie, B.el("div", "sof-kf__fest", w.herstellerGarantie)));
+      } else {
+        if (s.garantie === w.herstellerGarantie) s.garantie = "";
+        garantieFeld.appendChild(B.feld(w.garantie, B.auswahl(w.garantiewerte, s.garantie,
+          function (v) { s.garantie = v; }, "—")));
+      }
+    }
     leib.appendChild(B.feld(w.zustand, B.auswahl(w.zustandwerte, s.zustand,
-      function (v) { s.zustand = v; }, "—")));
+      function (v) { s.zustand = v; garantieFelder(); }, "—")));
     leib.appendChild(B.feld(w.os, B.auswahl(w.oswerte, s.os,
       function (v) { s.os = v; }, "—")));
     /* Keine Auswahl mehr: Es gibt genau eine Garantieabwicklung, den
@@ -805,13 +836,11 @@
        die Softano nicht anbietet und laut Vertrag (§6.4) selbst haetten
        tragen muessen. Der Wert wird fest gesetzt, damit er unveraendert
        in Bestaetigung und Angebot steht. */
-    s.service = w.serviceFest;
-    leib.appendChild(B.feld(w.service,
-      B.el("div", "sof-kf__fest", w.serviceFest)));
+    leib.appendChild(serviceFeld);
     leib.appendChild(B.feld(w.land, B.auswahl(w.landwerte, s.land,
       function (v) { s.land = v; }, "—")));
-    leib.appendChild(B.feld(w.garantie, B.auswahl(w.garantiewerte, s.garantie,
-      function (v) { s.garantie = v; }, "—")));
+    leib.appendChild(garantieFeld);
+    garantieFelder();
     var ta = document.createElement("textarea");
     if (s.frei) ta.value = s.frei;
     ta.addEventListener("input", function () { s.frei = ta.value; });
@@ -1104,9 +1133,10 @@
         gehaeuse: K.inSprache("gehaeusewerte", s.gehaeuse, ziel),
         zustand: K.inSprache("zustandwerte", s.zustand, ziel),
         os: K.inSprache("oswerte", s.os, ziel),
-        service: K.festIn("serviceFest", ziel),
+        service: K.festIn(K.istNeu(s, t()) ? "serviceHersteller" : "serviceFest", ziel),
         land: K.inSprache("landwerte", s.land, ziel),
-        garantie: K.inSprache("garantiewerte", s.garantie, ziel)
+        garantie: K.istNeu(s, t()) ? K.festIn("herstellerGarantie", ziel)
+                                : K.inSprache("garantiewerte", s.garantie, ziel)
       };
     };
     var paket = {
