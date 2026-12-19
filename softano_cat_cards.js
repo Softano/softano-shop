@@ -174,9 +174,9 @@
      Vorteil: der Kunde konfiguriert nach seinen Vorgaben und bekommt drei
      Angebote. Darum sagt die Kachel das jetzt auch so. */
   var DREI_TXT   = {
-    de: "3 Angebote in 1 Werktag",
-    en: "3 quotes in 1 business day",
-    el: "3 προσφορές σε 1 εργάσιμη"
+    de: "3 Angebote zur Auswahl",
+    en: "3 quotes to choose from",
+    el: "3 προσφορές προς επιλογή"
   };
   /* Bauteile (Artikelnummer 59xxx, seit 19.12.2026) bekommen EIN Angebot,
      keine drei Konfigurationen -- die Zeile oben waere dort falsch. */
