@@ -278,6 +278,14 @@
       f = formular();
       kasten.parentNode.insertBefore(f, kasten.nextSibling);
     }
+    /* Am Computer steht das Formular gleich offen da und fuellt die rechte
+       Spalte; der Knopf "Angebot anfordern" entfaellt dort, die Ueberschrift
+       des Formulars sagt dasselbe. Auf dem Handy bleibt es zu, sonst
+       schoebe es Bild und Daten weit nach unten. Stergios, 19.12.2026. */
+    if (window.matchMedia && window.matchMedia("(min-width: 1000px)").matches) {
+      if (f.hidden) f.hidden = false;
+      if (knopf.style.display !== "none") knopf.style.setProperty("display", "none", "important");
+    }
     if (!knopf.getAttribute("data-sof-bt")) {
       knopf.setAttribute("data-sof-bt", "1");
       knopf.addEventListener("click", function (e) {

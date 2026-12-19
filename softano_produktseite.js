@@ -87,6 +87,36 @@
     // Im Zweifel NICHT flach: ein zu hohes Feld ist haesslich, ein
     // abgeschnittenes Geraet ist falsch.
     if (!/Tower/i.test(titel) && FLACH.test(titel)) seite.classList.add("sof-hwflach");
+
+    /* 19.12.2026, Stergios: Bei Switches und Grafikkarten war unter dem Bild
+       eine grosse Luecke, und das Serverbild wirkte "zu maechtig".
+       - Switches (55xxx) sind alle flach -- ihr Titel nennt aber keine
+         Bauform, darum hier an der Artikelnummer. Geprueft: bei allen 16
+         liegt das Geraet samt Schein im sichtbaren Mittelstreifen.
+       - Grafikkarten (59xxx) liegen schraeg im Bild und passen nicht in
+         den 258-px-Streifen; sie bekommen ein mittelhohes Feld (440 px)
+         mit object-fit:contain, damit nichts abgeschnitten wird.
+       - Server (50xxx/51xxx): Bild um 13 % kleiner. */
+    var sku = document.querySelector(".product-details__product-sku");
+    var nr = ((sku ? sku.textContent : "").match(/(\d{5})/) || [])[1] || "";
+    if (/^55\d{3}$/.test(nr)) seite.classList.add("sof-hwflach");
+    if (/^59\d{3}$/.test(nr)) { seite.classList.add("sof-hwflach"); seite.classList.add("sof-hwmittel"); }
+    if (/^5[01]\d{3}$/.test(nr)) seite.classList.add("sof-hwserver");
+    bildfeldStil();
+  }
+
+  function bildfeldStil() {
+    if (document.getElementById("sof-bildfeld-stil")) return;
+    var st = document.createElement("style");
+    st.id = "sof-bildfeld-stil";
+    var M = ".product-details.sof-hwmittel ";
+    st.textContent =
+      [M + ".details-gallery__images", M + ".details-gallery__image", M + ".details-gallery__image-wrapper",
+       M + ".details-gallery__image-wrapper-inner", M + ".details-gallery__main-image-wrapper",
+       M + ".details-gallery__picture"].join(",") + "{height:440px !important;}" +
+      M + ".details-gallery__picture{object-fit:contain !important;}" +
+      ".product-details.sof-hwserver .details-gallery__picture{transform:scale(.87);}";
+    (document.head || document.documentElement).appendChild(st);
   }
 
   function versorgen() {
