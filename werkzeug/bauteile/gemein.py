@@ -5,7 +5,7 @@
 
 LINKSTIL = ' style="color:#0F7D70;text-decoration:underline;text-underline-offset:2px;"><strong>'
 HPE_ADR = 'Hewlett-Packard GmbH · Herrenberger Str. 140 · 71034 Böblingen · Deutschland · enterprise.kunden@hpe.com · +49 7031 6929793'
-NV_ADR = 'NVIDIA Corporation · 2788 San Tomas Expressway · Santa Clara, CA 95051 · USA'
+NV_ADR = 'NVIDIA GmbH · Adenauerstraße 20/A4 · 52146 Würselen · Deutschland · +49 2405 478-0'
 HPE_LINK = 'href="https://www.hpe.com/de/de/about/impressum.html"'
 
 T = {}
@@ -40,7 +40,7 @@ T['de'] = {
  7: [('3 bis 4 Werktage ab Freigabe der Konfiguration', '3 bis 4 Werktage ab Bestellung')],
  8: [('Hardware und Lizenzen aus einer Hand — Server und Windows Server im selben Angebot', 'Server, Karten und Lizenzen aus einer Hand — im selben Angebot')],
  9: [('3–4 Werktage ab Freigabe der Konfiguration. Expressversand am nächsten Werktag für 250,00 €.', '3–4 Werktage ab Bestellung. Expressversand am nächsten Werktag für 250,00 €.'),
-     ('Herstelleradresse EU:', 'Hersteller:'), (HPE_ADR, NV_ADR),
+     (HPE_ADR, NV_ADR),
      ('RAW' + HPE_LINK, 'href="{link_de}"'), ('Herstellerhinweise anzeigen →', 'Herstellerseite anzeigen →'),
      ('Welche Prozessoren, wie viel Arbeitsspeicher, welche Laufwerke? Wir stellen die Konfiguration gemeinsam mit Ihnen zusammen — und sagen Ihnen auch, worauf Sie verzichten können, ohne dass es im Betrieb fehlt. Das alles vor der Bestellung und ohne Verpflichtung für Sie.',
       'Passt die Karte in Ihren Server, reicht der Luftstrom, genügt das Netzteil? Wir prüfen das anhand Ihres Servermodells vor dem Angebot — und sagen Ihnen auch, wenn eine andere Karte besser passt. Unverbindlich und ohne Kosten.'),
@@ -84,7 +84,7 @@ T['en'] = {
  7: [('3 to 4 business days once the configuration is approved', '3 to 4 business days after ordering')],
  8: [('Hardware and licenses from one source — server and Windows Server in the same quotation', 'Servers, cards and licenses from one source — in the same quotation')],
  9: [('3–4 business days after the configuration is released. Next business day express for 250,00 €.', '3–4 business days after ordering. Next business day express for 250,00 €.'),
-     ('EU manufacturer address:', 'Manufacturer:'), (HPE_ADR, NV_ADR),
+     (HPE_ADR, NV_ADR),
      ('RAW' + HPE_LINK, 'href="{link_en}"'), ('View manufacturer information →', 'View manufacturer page →'),
      ('Which processors, how much memory, which drives? We put the configuration together with you — and we also tell you where you can save without missing it in daily operation. All of this happens before you order, and it commits you to nothing.',
       'Does the card fit your server, is the airflow sufficient, is the power supply large enough? We check this against your server model before the quotation — and tell you if a different card would suit you better. Free and without obligation.'),
@@ -128,7 +128,7 @@ T['el'] = {
  7: [('3 έως 4 εργάσιμες ημέρες από την έγκριση της διαμόρφωσης', '3 έως 4 εργάσιμες ημέρες από την παραγγελία')],
  8: [('Υλικό και άδειες χρήσης από μία πηγή — διακομιστής και Windows Server στην ίδια προσφορά', 'Διακομιστές, κάρτες και άδειες χρήσης από μία πηγή — στην ίδια προσφορά')],
  9: [('3–4 εργάσιμες ημέρες από την έγκριση της διαμόρφωσης. Express την επόμενη εργάσιμη για 250,00 €.', '3–4 εργάσιμες ημέρες από την παραγγελία. Express την επόμενη εργάσιμη για 250,00 €.'),
-     ('Διεύθυνση κατασκευαστή ΕΕ:', 'Κατασκευαστής:'), (HPE_ADR, NV_ADR),
+     (HPE_ADR, NV_ADR),
      ('RAW' + HPE_LINK, 'href="{link_en}"'), ('Προβολή πληροφοριών κατασκευαστή →', 'Προβολή σελίδας κατασκευαστή →'),
      ('Ποιοι επεξεργαστές, πόση μνήμη, ποιοι δίσκοι; Διαμορφώνουμε τη σύνθεση μαζί σας — και σας λέμε επίσης πού μπορείτε να περιορίσετε χωρίς να το στερηθείτε στην καθημερινή λειτουργία. Όλα αυτά πριν από την παραγγελία και χωρίς καμία δέσμευση για εσάς.',
       'Χωράει η κάρτα στον διακομιστή σας, επαρκεί η ροή αέρα, αρκεί το τροφοδοτικό; Το ελέγχουμε με βάση το μοντέλο του διακομιστή σας πριν από την προσφορά — και σας λέμε επίσης αν σας ταιριάζει καλύτερα άλλη κάρτα. Χωρίς χρέωση και χωρίς δέσμευση.'),
