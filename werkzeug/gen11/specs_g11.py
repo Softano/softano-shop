@@ -185,7 +185,7 @@ SEO_ART = {
 
 MODELLE = [
  spec(sku='51121', vorlage='51204', modell='DL20 Gen11', bauform='1U Rack', art=SEO_ART['1U'], gen='Gen11',
-      sockel=1, proz=KLEIN, kerne=8, baenke=4, typ='DDR5 UDIMM', mts='4400',
+      sockel=1, proz=KLEIN + ', Intel Pentium', kerne=12, baenke=4, typ='DDR5 UDIMM', mts='4400',
       max=dreisp('128 GB'), max_k=dreisp('128 GB'), ueb_max=dreisp('128 GB'),
       lw_k=dreisp('6x 2,5"', '6x 2.5"', '6x 2,5"'),
       ctrl=['Intel VROC', E8E, 'HPE MR216i-o Gen11', 'HPE MR216i-p Gen11', 'HPE MR408i-o Gen11'],
@@ -205,7 +205,7 @@ MODELLE = [
                    '37,8 cm· 38,2 cm με θέσεις 3,5"'),
       zeichnung=[('v', 1, 6, '2.5', 'SAS/SATA', None), ('v', 2, 2, '3.5', 'SAS/SATA', None)],
       ueb_alt=ueb_alt('ML30 Gen10', 'Tower', 'Gen10', 1, 4, dreisp('64 GB')),
-      verboten=['ML30', 'Tower', 'DDR4 UDIMM', 'bis 6 je CPU'],
+      verboten=['ML30', 'Tower', 'DDR4 UDIMM', 'bis 6 je CPU', 'bis 8 je CPU'],
       seo=dict(sockel=1, max=dreisp('128 GB', '128 GB', '128 GB'), lw=dreisp('6× 2,5"', '6× 2.5"', '6× 2,5"'))),
 
  spec(sku='51122', vorlage='51113', modell='DL320 Gen11', bauform='1U Rack', art=SEO_ART['1U'], gen='Gen11',
@@ -334,7 +334,7 @@ MODELLE = [
       seo=dict(sockel=1, max=dreisp('1,5 TB', '1.5 TB', '1,5 TB'), lw=dreisp('16× 2,5"', '16× 2.5"', '16× 2,5"'))),
 
  spec(sku='51208', vorlage='51204', modell='ML30 Gen11', bauform='Tower', art=SEO_ART['Tower'], gen='Gen11',
-      sockel=1, proz=KLEIN + ', Intel Pentium', kerne=8, baenke=4, typ='DDR5 UDIMM', mts='4800',
+      sockel=1, proz=KLEIN + ', Intel Pentium', kerne=12, baenke=4, typ='DDR5 UDIMM', mts='4800',
       max=dreisp('128 GB'), max_k=dreisp('128 GB'), ueb_max=dreisp('128 GB'),
       lw_k=dreisp('8x 2,5"', '8x 2.5"', '8x 2,5"'),
       ctrl=['Intel VROC', E8E, 'HPE MR216i-p Gen11', 'HPE MR408i-p Gen11', 'HPE MR416i-p Gen11'],
