@@ -30,6 +30,7 @@
           anzahl: "Stückzahl", ziel: "Für welchen Server?", zielHilfe: "z. B. Dell PowerEdge R750 – wir prüfen, ob die Karte passt",
           frei: "Anmerkung", firma: "Firma", name: "Ansprechpartner", mail: "E-Mail",
           telefon: "Telefon", ustid: "USt-IdNr.", pflicht: "Bitte ausfüllen",
+          strasse: "Straße und Hausnummer", plz: "PLZ", ort: "Ort", land: "Land", adresse: "Adresse",
           senden: "Anfrage absenden", sendet: "Anfrage wird gesendet …",
           danke: "Vielen Dank! Ihre Anfrage ist eingegangen.",
           nummer: "Ihre Anfragenummer", bestaetigung: "Eine Bestätigung ist unterwegs an",
@@ -40,6 +41,7 @@
           anzahl: "Quantity", ziel: "For which server?", zielHilfe: "e.g. Dell PowerEdge R750 – we check that the card fits",
           frei: "Notes", firma: "Company", name: "Contact person", mail: "Email",
           telefon: "Phone", ustid: "VAT ID", pflicht: "Please fill in",
+          strasse: "Street and number", plz: "Postcode", ort: "City", land: "Country", adresse: "Address",
           senden: "Send enquiry", sendet: "Sending enquiry …",
           danke: "Thank you! Your enquiry has been received.",
           nummer: "Your enquiry number", bestaetigung: "A confirmation is on its way to",
@@ -50,6 +52,7 @@
           anzahl: "Ποσότητα", ziel: "Για ποιον διακομιστή;", zielHilfe: "π.χ. Dell PowerEdge R750 – ελέγχουμε αν η κάρτα ταιριάζει",
           frei: "Σημειώσεις", firma: "Εταιρεία", name: "Υπεύθυνος επικοινωνίας", mail: "E-mail",
           telefon: "Τηλέφωνο", ustid: "ΑΦΜ / VAT ID", pflicht: "Συμπληρώστε",
+          strasse: "Οδός και αριθμός", plz: "Τ.Κ.", ort: "Πόλη", land: "Χώρα", adresse: "Διεύθυνση",
           senden: "Αποστολή αιτήματος", sendet: "Αποστολή αιτήματος …",
           danke: "Ευχαριστούμε! Το αίτημά σας ελήφθη.",
           nummer: "Ο αριθμός του αιτήματός σας", bestaetigung: "Μια επιβεβαίωση έχει σταλεί στο",
@@ -84,7 +87,7 @@
 
   /* Eingaben ueberleben einen Neuaufbau der Seite durch Ecwid. */
   var stand = { anzahl: "", ziel: "", frei: "", firma: "", ansprech: "", mail: "",
-                telefon: "", ustid: "" };
+                telefon: "", ustid: "", strasse: "", plz: "", ort: "", land: "" };
   var gesendet = null;
 
   function stil() {
@@ -106,7 +109,8 @@
       ".sof-bt__feld input:focus,.sof-bt__feld textarea:focus{outline:2px solid #23B8A6!important;outline-offset:0!important;border-color:#23B8A6!important;}" +
       ".sof-bt__feld small{display:block;font-size:12px!important;color:#7b8794!important;margin-top:3px!important;}" +
       ".sof-bt__zwei{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;}" +
-      "@media (max-width:480px){.sof-bt__zwei{grid-template-columns:1fr;}}" +
+      ".sof-bt__drei{display:grid;grid-template-columns:1fr 2fr 2fr;gap:0 10px;}" +
+      "@media (max-width:480px){.sof-bt__zwei,.sof-bt__drei{grid-template-columns:1fr;}}" +
       ".sof-bt__topf{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important;}" +
       ".sof-bt__fehler{min-height:0;font-size:13px!important;color:#b3261e!important;margin:2px 0 8px!important;}" +
       /* !important wie bei sof-anf: Ecwids ".ec-size .ec-store *" setzt den
@@ -161,6 +165,14 @@
     zwei.appendChild(feld(w.mail, "mail", "email", true));
     zwei.appendChild(feld(w.telefon, "telefon", "tel", false));
     f.appendChild(zwei);
+    /* Adresse (Stergios 19.12.): Strasse ueber die ganze Breite, darunter
+       PLZ, Ort und Land in einer Zeile. Keine Pflichtfelder. */
+    f.appendChild(feld(w.strasse, "strasse", "text", false));
+    var drei = el("div", "sof-bt__drei");
+    drei.appendChild(feld(w.plz, "plz", "text", false));
+    drei.appendChild(feld(w.ort, "ort", "text", false));
+    drei.appendChild(feld(w.land, "land", "text", false));
+    f.appendChild(drei);
     f.appendChild(feld(w.ustid, "ustid", "text", false));
     var topf = el("input", "sof-bt__topf");
     topf.id = "sof-bt-topf"; topf.tabIndex = -1; topf.autocomplete = "off";
@@ -198,7 +210,13 @@
             w.name + ": " + stand.ansprech,
             w.mail + ": " + stand.mail,
             w.telefon + ": " + (stand.telefon || "–"),
+            w.adresse + ": " + (adresstext().replace(/\n/g, ", ") || "–"),
             w.ustid + ": " + (stand.ustid || "–")]).join("\n");
+  }
+  /* Adresse als ein Block, wie sie der Konfigurator im Feld "adresse" schickt */
+  function adresstext() {
+    var ort = [stand.plz.trim(), stand.ort.trim()].filter(Boolean).join(" ");
+    return [stand.strasse.trim(), ort, stand.land.trim()].filter(Boolean).join("\n");
   }
 
   var laeuft = false;
@@ -232,7 +250,7 @@
       passgarantie: "", anrede: "",
       de: leer, en: leer,
       firma: stand.firma.trim(), ustid: stand.ustid.trim(), ansprech: stand.ansprech.trim(),
-      mail: stand.mail.trim(), telefon: stand.telefon.trim(), adresse: ""
+      mail: stand.mail.trim(), telefon: stand.telefon.trim(), adresse: adresstext()
     };
 
     laeuft = true;
