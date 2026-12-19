@@ -7478,6 +7478,118 @@
 ],
 "speicher_max_gb": 2048
 },
+"51120": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA RTX A1000 8GB"
+],
+"controller": [
+"HPE Alletra Storage Server 41X0 SR 32-port",
+"HPE Alletra Storage Server 41X0 MR 16-port",
+"HPE SR932i-p Gen11",
+"HPE MR416i-p Gen11",
+"HPE MR216i-p Gen11"
+],
+"cpu_familien": [
+"4th Generation Intel Xeon Scalable Processor Family",
+"5th Generation Intel Xeon Scalable Processor Family"
+],
+"hersteller": "HPE",
+"kerne": [
+8,
+12,
+16,
+20,
+24,
+28,
+32,
+36,
+40,
+48
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 48,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD"
+],
+"zoll": 3.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": false,
+"anzahl": 6,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"SSD",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "Alletra 4120",
+"name": {
+"de": "HPE Alletra 4120 – 2U Rack-Server (Refurbished)",
+"el": "HPE Alletra 4120 – Διακομιστής rack 2U (Refurbished)",
+"en": "HPE Alletra 4120 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"800 W Platinum",
+"1000 W Titanium",
+"1600 W Platinum",
+"1600 W −48 V DC",
+"1800 W – 2200 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+3072
+],
+"speicher_max_gb": 3072
+},
 "51201": {
 "bauform": "Tower",
 "beschleuniger": [
