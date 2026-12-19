@@ -80,7 +80,8 @@ def tiefe(a, b=None):
               '%s cm; %s cm με πρόσοψη' % (a, b))
 def erw(n, gens, extra=None):
     g = ' und '.join(gens); ge = ' and '.join(gens); gl = ' και '.join(gens)
-    o = d3('%s Steckplätze %s' % (n, g), '%s slots %s' % (n, ge), '%s υποδοχές %s' % (n, gl))
+    ne = n.replace('bis ', 'up to '); nl = n.replace('bis ', 'έως ')
+    o = d3('%s Steckplätze %s' % (n, g), '%s slots %s' % (ne, ge), '%s υποδοχές %s' % (nl, gl))
     if extra:
         for s in S3: o[s] += extra[s]
     return o
