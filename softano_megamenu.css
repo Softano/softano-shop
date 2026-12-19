@@ -568,3 +568,11 @@ a.sof-mlogo:hover{ transform:translateY(-1px); opacity:.78; }
 .sof-cols[data-n="11"] .sof-col, .sof-cols[data-n="12"] .sof-col{ min-width:0; }
 .sof-cols[data-n="11"] .sof-col h4, .sof-cols[data-n="12"] .sof-col h4{
   white-space:normal; hyphens:auto; -webkit-hyphens:auto; overflow-wrap:break-word; }
+
+/* 19.12.2026: Mit dem fuenften Hauptpunkt "Komponenten & Netzwerk" passt
+   die Kontaktadresse rechts in der Menuezeile erst ab rund 1.400 px
+   daneben -- darunter wuerde sie ueberlappt. Sie steht weiter im
+   Fuss, im Ansprechpartner-Kasten und in jedem Unterlagen-Kasten. */
+@media (max-width:1399px){
+  .ins-header__right a[href^="mailto:"]{ display:none !important; }
+}
