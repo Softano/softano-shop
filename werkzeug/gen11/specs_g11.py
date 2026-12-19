@@ -218,11 +218,11 @@ MODELLE = [
       gpu='NVIDIA L4 24GB, NVIDIA L40 48GB, NVIDIA L40S 48GB, NVIDIA A16 64GB',
       netz=netz('2x 1GbE', 1),
       nt=dreisp('500 W Platinum, 800 W Platinum, 1.000 W Titanium, 1.600 W Platinum, 1.600 W −48 V DC, '
-                '2.000 W Titanium, 1.800–2.200 W Titanium<br>' + T['hotplug']['de'],
+                '1.800–2.200 W Titanium<br>' + T['hotplug']['de'],
                 '500 W Platinum, 800 W Platinum, 1,000 W Titanium, 1,600 W Platinum, 1,600 W −48 V DC, '
-                '2,000 W Titanium, 1,800–2,200 W Titanium<br>' + T['hotplug']['en'],
+                '1,800–2,200 W Titanium<br>' + T['hotplug']['en'],
                 '500 W Platinum, 800 W Platinum, 1.000 W Titanium, 1.600 W Platinum, 1.600 W −48 V DC, '
-                '2.000 W Titanium, 1.800–2.200 W Titanium<br>' + T['hotplug']['el']),
+                '1.800–2.200 W Titanium<br>' + T['hotplug']['el']),
       tiefe=dreisp('60,5 cm mit 2,5"-Einschüben', '60.5 cm with 2.5" bays', '60,5 cm με θέσεις 2,5"'),
       zeichnung=[('v', 1, 10, '2.5', 'SAS/SATA/NVMe', None), ('v', 2, 12, '3.5', 'SAS/SATA', None),
                  ('v', 3, 4, '3.5', 'SAS/SATA', None)],
@@ -274,7 +274,7 @@ MODELLE = [
       erw=dreisp('2 Steckplätze PCIe 5.0, im GPU-Gehäuse 2 weitere; dazu 2 Träger OCP 3.0',
                  '2 slots PCIe 5.0, 2 more in the GPU chassis; plus 2 OCP 3.0 carriers',
                  '2 υποδοχές PCIe 5.0, 2 επιπλέον στο πλαίσιο GPU· και 2 φορείς OCP 3.0'),
-      gpu='NVIDIA L4 24GB, NVIDIA A16 64GB',
+      gpu='NVIDIA L4 24GB, NVIDIA A16 64GB, NVIDIA RTX PRO 4500 Blackwell Server Edition 32GB',
       netz=netz(None, 2),
       nt=NT_2P,
       tiefe=dreisp('64,9 cm; 70,9 cm mit EDSFF-Einschüben', '64.9 cm; 70.9 cm with EDSFF bays',
@@ -322,7 +322,7 @@ MODELLE = [
       erw=dreisp('2 Steckplätze PCIe 5.0, mit GPU-Riser 4; dazu 1 Träger OCP 3.0',
                  '2 slots PCIe 5.0, 4 with GPU riser; plus 1 OCP 3.0 carrier',
                  '2 υποδοχές PCIe 5.0, 4 με riser GPU· και 1 φορέας OCP 3.0'),
-      gpu='NVIDIA L4 24GB, NVIDIA RTX 4000 Ada, NVIDIA RTX A1000 8GB',
+      gpu='NVIDIA L4 24GB, NVIDIA RTX A1000 8GB',
       netz=netz('2x 1GbE', 1),
       nt=dreisp('500 W Platinum, 800 W Platinum, 1.000 W Titanium, 1.600 W Platinum<br>' + T['hotplug']['de'],
                 '500 W Platinum, 800 W Platinum, 1,000 W Titanium, 1,600 W Platinum<br>' + T['hotplug']['en'],

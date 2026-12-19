@@ -747,7 +747,9 @@
     }
     leib.appendChild(B.feld(w.speicher, stufen.length
       ? B.auswahl(stufen.map(function (g) {
-            return { wert: g, text: (g >= 1024 ? (g / 1024) + " TB" : g + " GB") };
+            return { wert: g, text: (g >= 1024
+              ? String(g / 1024).replace(".", K.lang() === "en" ? "." : ",") + " TB"
+              : g + " GB") };
           }), s.speicher_gb,
           function (v) { s.speicher_gb = parseInt(v, 10) || null; tippe(); }, "—")
       : B.zahl(s.speicher_gb, function (v) { s.speicher_gb = v; tippe(); }, 1)));
