@@ -102,10 +102,14 @@
       "@media (max-width:480px){.sof-bt__zwei{grid-template-columns:1fr;}}" +
       ".sof-bt__topf{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important;}" +
       ".sof-bt__fehler{min-height:0;font-size:13px!important;color:#b3261e!important;margin:2px 0 8px!important;}" +
-      ".sof-bt__knopf{display:block;width:100%;border:0;border-radius:10px;padding:12px 16px;cursor:pointer;" +
-        "background:#23B8A6;color:#fff;font:600 15px/1.2 Roboto,Arial,sans-serif;}" +
-      ".sof-bt__knopf:hover{background:#1ea493;}" +
-      ".sof-bt__knopf[disabled]{opacity:.7;cursor:default;}" +
+      /* !important wie bei sof-anf: Ecwids ".ec-size .ec-store *" setzt den
+         Hintergrund aller Elemente zurueck -- live am 19.12. war der Knopf
+         dadurch weiss auf durchsichtig, im Testaufbau ohne Ecwid-CSS nicht. */
+      ".sof-bt__knopf{display:block!important;width:100%!important;border:0!important;border-radius:10px!important;" +
+        "padding:12px 16px!important;cursor:pointer!important;background:#23B8A6!important;color:#fff!important;" +
+        "font:600 15px/1.2 Roboto,Arial,sans-serif!important;text-align:center!important;}" +
+      ".sof-bt__knopf:hover{background:#1ea493!important;}" +
+      ".sof-bt__knopf[disabled]{opacity:.7!important;cursor:default!important;}" +
       ".sof-bt__danke{font-size:15px!important;line-height:1.6!important;color:#0F2933!important;}" +
       ".sof-bt__danke b{color:#018076;}";
     document.head.appendChild(s);
