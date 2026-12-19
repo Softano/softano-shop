@@ -3551,6 +3551,1269 @@
 ],
 "speicher_max_gb": 6144
 },
+"50137": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA A2 16GB"
+],
+"controller": [
+"PERC H355",
+"PERC H755",
+"HBA355i",
+"HBA355e",
+"S160"
+],
+"cpu_familien": [
+"Intel Xeon E-2400",
+"Intel Xeon 6300",
+"Intel Pentium G7400"
+],
+"hersteller": "Dell",
+"kerne": [
+2,
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "R360",
+"name": {
+"de": "Dell PowerEdge R360 – 1U Rack-Server (Neu oder Refurbished)",
+"el": "Dell PowerEdge R360 – Διακομιστής rack 1U (Καινούριο ή Refurbished)",
+"en": "Dell PowerEdge R360 – 1U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"600 W Platinum",
+"700 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
+},
+"50138": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"HBA355i",
+"HBA465i",
+"PERC H355",
+"PERC H755",
+"PERC H755N",
+"PERC H965i",
+"HBA355e",
+"S160"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen",
+"Intel Xeon Scalable 5. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R660xs",
+"name": {
+"de": "Dell PowerEdge R660xs – 1U Rack-Server (Neu oder Refurbished)",
+"el": "Dell PowerEdge R660xs – Διακομιστής rack 1U (Καινούριο ή Refurbished)",
+"en": "Dell PowerEdge R660xs – 1U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"600 W Platinum",
+"700 W Titanium",
+"800 W Platinum",
+"1100 W Titanium",
+"1100 W −48–60 V DC",
+"1400 W Platinum",
+"1400 W Titanium",
+"1400 W Titanium (277 V)",
+"1800 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+1536
+],
+"speicher_max_gb": 1536
+},
+"50139": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"HBA355i",
+"PERC H355",
+"PERC H755",
+"PERC H755N",
+"PERC H965i",
+"HBA355e",
+"S160"
+],
+"cpu_familien": [
+"AMD EPYC 9004"
+],
+"hersteller": "Dell",
+"kerne": [
+16,
+24,
+32,
+48,
+64,
+84,
+96,
+112,
+128
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R6615",
+"name": {
+"de": "Dell PowerEdge R6615 – 1U Rack-Server (Neu oder Refurbished)",
+"el": "Dell PowerEdge R6615 – Διακομιστής rack 1U (Καινούριο ή Refurbished)",
+"en": "Dell PowerEdge R6615 – 1U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"700 W Titanium",
+"800 W Platinum",
+"1100 W Titanium",
+"1100 W −48–60 V DC",
+"1400 W Platinum",
+"1400 W Titanium (277 V)",
+"1800 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+3072
+],
+"speicher_max_gb": 3072
+},
+"50140": {
+"bauform": "1U Rack",
+"beschleuniger": [],
+"controller": [
+"HBA355i",
+"PERC H355",
+"PERC H755",
+"PERC H755N",
+"PERC H965i",
+"HBA355e",
+"S160"
+],
+"cpu_familien": [
+"AMD EPYC 9004"
+],
+"hersteller": "Dell",
+"kerne": [
+16,
+24,
+32,
+48,
+64,
+84,
+96,
+112,
+128
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R6625",
+"name": {
+"de": "Dell PowerEdge R6625 – 1U Rack-Server (Neu oder Refurbished)",
+"el": "Dell PowerEdge R6625 – Διακομιστής rack 1U (Καινούριο ή Refurbished)",
+"en": "Dell PowerEdge R6625 – 1U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"800 W Platinum",
+"1100 W Titanium",
+"1100 W −48–60 V DC",
+"1400 W Platinum",
+"1400 W Titanium (277 V)",
+"1800 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+6144
+],
+"speicher_max_gb": 6144
+},
+"50141": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA A2 16GB",
+"NVIDIA A30 24GB",
+"NVIDIA A100 80GB",
+"Intel Data Center GPU Flex 140 12GB"
+],
+"controller": [
+"HBA355i",
+"HBA465i",
+"PERC H355",
+"PERC H755",
+"PERC H755N",
+"PERC H965i",
+"HBA355e",
+"HBA465e",
+"PERC H965e",
+"S160"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen",
+"Intel Xeon Scalable 5. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32,
+36,
+40,
+48,
+52,
+56,
+60,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 6,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R760xa",
+"name": {
+"de": "Dell PowerEdge R760xa – 2U Rack-Server (Neu oder Refurbished)",
+"el": "Dell PowerEdge R760xa – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "Dell PowerEdge R760xa – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"2400 W Platinum",
+"2800 W Titanium",
+"3200 W Titanium (277 V)"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"50142": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA A2 16GB",
+"NVIDIA A30 24GB"
+],
+"controller": [
+"HBA355i",
+"HBA465i",
+"PERC H355",
+"PERC H755",
+"PERC H965i",
+"HBA355e",
+"HBA465e",
+"PERC H965e"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen",
+"Intel Xeon Scalable 5. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 12,
+"pos": "mid",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R760xd2",
+"name": {
+"de": "Dell PowerEdge R760xd2 – 2U Rack-Server (Neu oder Refurbished)",
+"el": "Dell PowerEdge R760xd2 – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "Dell PowerEdge R760xd2 – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"700 W Titanium",
+"1100 W Titanium",
+"1100 W −48–60 V DC",
+"1400 W Platinum",
+"1400 W Titanium",
+"1400 W Titanium (277 V)",
+"1800 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 12,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+1536
+],
+"speicher_max_gb": 1536
+},
+"50143": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA A2 16GB"
+],
+"controller": [
+"HBA355i",
+"HBA465i",
+"PERC H355",
+"PERC H755",
+"PERC H755N",
+"PERC H965i",
+"HBA355e",
+"S160"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen",
+"Intel Xeon Scalable 5. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 3
+}
+],
+"modell": "R760xs",
+"name": {
+"de": "Dell PowerEdge R760xs – 2U Rack-Server (Neu oder Refurbished)",
+"el": "Dell PowerEdge R760xs – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "Dell PowerEdge R760xs – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"600 W Platinum",
+"700 W Titanium",
+"800 W Platinum",
+"1100 W Titanium",
+"1100 W −48–60 V DC",
+"1400 W Platinum",
+"1400 W Titanium",
+"1400 W Titanium (277 V)",
+"1800 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+1536
+],
+"speicher_max_gb": 1536
+},
+"50144": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA A2 16GB",
+"NVIDIA A10 24GB",
+"NVIDIA A16 64GB",
+"NVIDIA A30 24GB",
+"NVIDIA A40 48GB",
+"NVIDIA A100 80GB",
+"NVIDIA H100 80GB",
+"NVIDIA L4 24GB",
+"NVIDIA L40 48GB",
+"AMD MI210 64GB"
+],
+"controller": [
+"HBA355i",
+"PERC H355",
+"PERC H755",
+"PERC H755N",
+"PERC H965i",
+"HBA355e",
+"S160"
+],
+"cpu_familien": [
+"AMD EPYC 9004"
+],
+"hersteller": "Dell",
+"kerne": [
+16,
+24,
+32,
+48,
+64,
+84,
+96,
+112,
+128
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R7615",
+"name": {
+"de": "Dell PowerEdge R7615 – 2U Rack-Server (Neu oder Refurbished)",
+"el": "Dell PowerEdge R7615 – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "Dell PowerEdge R7615 – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"700 W Titanium",
+"800 W Platinum",
+"1100 W Titanium",
+"1100 W −48–60 V DC",
+"1400 W Platinum",
+"1400 W Titanium (277 V)",
+"1800 W Titanium",
+"2400 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+3072
+],
+"speicher_max_gb": 3072
+},
+"50145": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA A2 16GB",
+"NVIDIA A16 64GB",
+"NVIDIA A30 24GB",
+"NVIDIA A40 48GB",
+"NVIDIA A100 80GB",
+"NVIDIA H100 80GB",
+"AMD MI210 64GB"
+],
+"controller": [
+"HBA355i",
+"PERC H355",
+"PERC H755",
+"PERC H755N",
+"PERC H965i",
+"HBA355e",
+"S160"
+],
+"cpu_familien": [
+"AMD EPYC 9004"
+],
+"hersteller": "Dell",
+"kerne": [
+16,
+24,
+32,
+48,
+64,
+84,
+96,
+112,
+128
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R7625",
+"name": {
+"de": "Dell PowerEdge R7625 – 2U Rack-Server (Neu oder Refurbished)",
+"el": "Dell PowerEdge R7625 – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "Dell PowerEdge R7625 – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"800 W Platinum",
+"1100 W Titanium",
+"1100 W −48–60 V DC",
+"1400 W Platinum",
+"1400 W Titanium (277 V)",
+"1800 W Titanium",
+"2400 W Platinum",
+"2800 W Titanium",
+"3200 W Titanium (277 V)"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+6144
+],
+"speicher_max_gb": 6144
+},
+"50146": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"HBA355i",
+"HBA465i",
+"PERC H355",
+"PERC H755",
+"PERC H965i",
+"HBA355e",
+"HBA465e",
+"PERC H965e",
+"S160"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+8,
+16,
+18,
+24,
+28,
+32,
+40,
+48,
+60
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R860",
+"name": {
+"de": "Dell PowerEdge R860 – 2U Rack-Server (Neu oder Refurbished)",
+"el": "Dell PowerEdge R860 – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "Dell PowerEdge R860 – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"1100 W Titanium",
+"1400 W Platinum",
+"1800 W Titanium",
+"2400 W Platinum",
+"2800 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 4,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192,
+16384
+],
+"speicher_max_gb": 16384
+},
+"50147": {
+"bauform": "4U Rack",
+"beschleuniger": [
+"NVIDIA A16 64GB"
+],
+"controller": [
+"HBA355i",
+"HBA465i",
+"PERC H355",
+"PERC H755",
+"PERC H965i",
+"HBA355e",
+"HBA465e",
+"S160"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+8,
+16,
+18,
+24,
+28,
+32,
+40,
+48,
+60
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 32,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "R960",
+"name": {
+"de": "Dell PowerEdge R960 – 4U Rack-Server (Neu oder Refurbished)",
+"el": "Dell PowerEdge R960 – Διακομιστής rack 4U (Καινούριο ή Refurbished)",
+"en": "Dell PowerEdge R960 – 4U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"1100 W Titanium",
+"1100 W −48–60 V DC",
+"1400 W Platinum",
+"1800 W Titanium",
+"2400 W Platinum",
+"2800 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 32,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 4,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192,
+16384
+],
+"speicher_max_gb": 16384
+},
 "50201": {
 "bauform": "Tower",
 "beschleuniger": [],
@@ -4800,6 +6063,212 @@
 128
 ],
 "speicher_max_gb": 128
+},
+"50216": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"PERC H355",
+"PERC H755",
+"HBA355i",
+"HBA355e",
+"S160"
+],
+"cpu_familien": [
+"Intel Xeon E-2400",
+"Intel Xeon 6300",
+"Intel Pentium G7400"
+],
+"hersteller": "Dell",
+"kerne": [
+2,
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 3,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "T160",
+"name": {
+"de": "Dell PowerEdge T160 – Tower-Server (Neu oder Refurbished)",
+"el": "Dell PowerEdge T160 – Διακομιστής tower (Καινούριο ή Refurbished)",
+"en": "Dell PowerEdge T160 – Tower Server (New or Refurbished)"
+},
+"netzteile": [
+"300 W Bronze",
+"500 W Platinum"
+],
+"schaechte_vorn": {
+"anzahl": 3,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
+},
+"50217": {
+"bauform": "Tower",
+"beschleuniger": [
+"NVIDIA A2 16GB",
+"NVIDIA L4 24GB",
+"NVIDIA A30 24GB",
+"NVIDIA A40 48GB",
+"NVIDIA L40 48GB"
+],
+"controller": [
+"HBA355i",
+"HBA465i",
+"PERC H355",
+"PERC H755",
+"PERC H755N",
+"PERC H965i",
+"HBA355e",
+"S160"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen",
+"Intel Xeon Scalable 5. Gen"
+],
+"hersteller": "Dell",
+"kerne": [
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 4
+}
+],
+"modell": "T560",
+"name": {
+"de": "Dell PowerEdge T560 – Tower-Server (Neu oder Refurbished)",
+"el": "Dell PowerEdge T560 – Διακομιστής tower (Καινούριο ή Refurbished)",
+"en": "Dell PowerEdge T560 – Tower Server (New or Refurbished)"
+},
+"netzteile": [
+"600 W Platinum",
+"700 W Titanium",
+"800 W Platinum",
+"1100 W Titanium",
+"1100 W −48–60 V DC",
+"1400 W Platinum",
+"1400 W Titanium",
+"1400 W Titanium (277 V)",
+"1800 W Titanium",
+"2400 W Platinum",
+"2800 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+1536
+],
+"speicher_max_gb": 1536
 },
 "50301": {
 "bauform": "2U Shelf",
