@@ -79,7 +79,7 @@
                      "Quotation within one business day"],
           knopf: "Request a quotation", karte: "Request a quotation" },
     el: { preis: "Εξατομικευμένη τιμή", kartenpreis: "Εξατομικευμένη τιμή",
-          vorteile: ["Καινούργιο ή refurbished, με σήμανση σε κάθε προϊόν",
+          vorteile: ["Καινούριο ή refurbished, με σήμανση σε κάθε προϊόν",
                      "Εγγύηση 6 μηνών",
                      "Προσφορά εντός μίας εργάσιμης ημέρας"],
           knopf: "Ζητήστε προσφορά", karte: "Ζητήστε προσφορά" }

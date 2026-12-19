@@ -109,7 +109,7 @@ T['el'] = {
      ('refurbished', '{zw}'),
      (': ελεγμένος επαγγελματικός εξοπλισμός, τεχνικά αποκατεστημένος και καθαρισμένος, με έλεγχο λειτουργίας σε όλα τα εξαρτήματα. Ίχνη χρήσης στο πλαίσιο είναι πιθανά — στη λειτουργία δεν γίνονται συμβιβασμοί.', '{zrest}'),
      ('Παραδίδεται τουλάχιστον σε ', 'Το αν ένα προϊόν είναι '),
-     ('κατηγορία κατάστασης A (πολύ καλή)', 'καινούργιο ή refurbished'),
+     ('κατηγορία κατάστασης A (πολύ καλή)', 'καινούριο ή refurbished'),
      ('. Κατηγορία A+ (σαν καινούργιο) κατόπιν αιτήματος — τη βεβαιώνουμε δεσμευτικά στην προσφορά.', ' αναγράφεται σε κάθε σελίδα προϊόντος — και δεσμευτικά στην προσφορά σας.'),
      ('RAW<a href="/el/condition-grades"' + LINKSTIL, ''), ('RAW</strong></a>', '')],
  4: ['Επεξεργαστής', 'Περισσότεροι πυρήνες βοηθούν στην εικονικοποίηση, υψηλότερη συχνότητα βοηθά εφαρμογές που εκτελούνται σε μεμονωμένους πυρήνες. Η αδειοδότηση Microsoft μετρά πυρήνες — μια μικρότερη CPU μπορεί να μειώσει αισθητά το κόστος των αδειών χρήσης.',
@@ -148,7 +148,7 @@ ZUSTAND = {   # zustand_gross, zw (fett), zrest, zustand_kurz
         'ref': ('Refurbished', 'refurbished', ': geprüft, technisch instandgesetzt und gereinigt, mit Funktionsprüfung. Gebrauchsspuren sind möglich, Einbußen bei der Funktion nicht.', 'refurbished, geprüft')},
  'en': {'neu': ('New', 'new', ' and unused.', 'new'),
         'ref': ('Refurbished', 'refurbished', ': tested, technically reconditioned and cleaned, with a function check. Cosmetic marks are possible; compromises on function are not.', 'refurbished, tested')},
- 'el': {'neu': ('Καινούργιο', 'καινούργια', ' και αχρησιμοποίητη.', 'καινούργιο'),
+ 'el': {'neu': ('Καινούριο', 'καινούρια', ' και αχρησιμοποίητη.', 'καινούριο'),
         'ref': ('Refurbished', 'refurbished', ': ελεγμένη, τεχνικά αποκατεστημένη και καθαρισμένη, με έλεγχο λειτουργίας. Ίχνη χρήσης είναι πιθανά — στη λειτουργία δεν γίνονται συμβιβασμοί.', 'refurbished, ελεγμένο')},
 }
 VERBOTEN = ['Apollo', 'HPE', 'Hewlett', 'Klasse A', 'class A', 'κατηγορία A', 'Zustandsklasse', 'condition class',
