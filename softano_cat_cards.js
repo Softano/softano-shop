@@ -439,6 +439,13 @@
         var ZT = bauteil ? EIN_TXT : DREI_TXT;
         dr.innerHTML = '<span class="sof-c-ddot"></span>' +
                        esc(ZT[lang()] || ZT.en);
+        /* Wie die Lieferzeit-Zeile darueber: linksbuendig, Punkt oben.
+           Zentriert sah es beim Umbruch (Griechisch) schief aus
+           (Stergios 19.12.). */
+        dr.style.setProperty("text-align", "left", "important");
+        dr.style.setProperty("align-items", "flex-start", "important");
+        var dd = dr.querySelector(".sof-c-ddot");
+        if (dd) dd.style.setProperty("margin-top", "4px", "important");
         var cz = inner3.querySelector(".sof-c-cert");
         if (cz) cz.parentNode.insertBefore(dr, cz.nextSibling);
         else inner3.appendChild(dr);
