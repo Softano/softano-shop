@@ -250,6 +250,17 @@
            ["Ελεγμένος εξοπλισμός",         "Refurbished, κατηγορία κατάστασης A"],
            ["Παράδοση με τεκμηρίωση",       "Τιμολόγιο και έγγραφα κατασκευαστή"]]
     },
+    bauteil: {
+      de: [["Kostenlose Beratung",     "Passend zu Ihrer Infrastruktur"],
+           ["Neu oder refurbished",    "Zustand bei jedem Artikel angegeben"],
+           ["Lieferung mit Nachweis",  "Rechnung und Herstellerunterlagen"]],
+      en: [["Free advice",             "Matched to your infrastructure"],
+           ["New or refurbished",      "Condition stated for every item"],
+           ["Documented delivery",     "Invoice and manufacturer papers"]],
+      el: [["Δωρεάν συμβουλές",        "Προσαρμοσμένες στην υποδομή σας"],
+           ["Καινούριο ή refurbished", "Η κατάσταση αναφέρεται σε κάθε προϊόν"],
+           ["Παράδοση με τεκμηρίωση",  "Τιμολόγιο και έγγραφα κατασκευαστή"]]
+    },
     system: {
       de: [["Kostenlose Projektberatung", "Hardware und Lizenzen aus einer Hand"],
            ["Abgestimmt konfiguriert",    "Passend zum geplanten Einsatzzweck"],
@@ -296,7 +307,31 @@
     if (/^\/el(\/|$)/.test(p)) return "el";
     return "en";
   }
-  function t() { return T[lang()] || T.en; }
+  function t() {
+    if (istBauteilKategorie()) return T_BT[lang()] || T_BT.en;
+    return T[lang()] || T.en;
+  }
+
+  /* ---- Kategorien Komponenten, Grafikkarten und Switches (19.12.2026) --
+     Bauteile und Switches haben keine Zustandsklasse, und ein Teil ist
+     neu. Der Hardware-Satz ("Refurbished, Zustandsklasse A") und der
+     Beratungskasten mit dem "Lizenzexperten" passten dort nicht --
+     Stergios' Freigabe vom 19.12. Erkannt an der Adresse (Slug), damit es
+     in allen drei Sprachen gleich greift. */
+  function istBauteilKategorie() {
+    return /\/products\/(switches|server-components|gpus-and-accelerators)\/?$/.test(location.pathname);
+  }
+  var T_BT = {
+    de: { auge: "Beratung", titel: "Unsere Expertise – Ihr Vorteil",
+          text: "Sprechen Sie direkt mit unserem Hardware-Team – kostenlos und unverbindlich.",
+          knopf: "Beratung anfragen" },
+    en: { auge: "Consulting", titel: "Our expertise – your advantage",
+          text: "Talk directly to our hardware team – free of charge and without obligation.",
+          knopf: "Request advice" },
+    el: { auge: "Συμβουλευτική", titel: "Η τεχνογνωσία μας – το πλεονέκτημά σας",
+          text: "Μιλήστε απευθείας με τους ειδικούς μας σε hardware – δωρεάν και χωρίς δέσμευση.",
+          knopf: "Ζητήστε συμβουλή" }
+  };
 
   function isBlockedPage() {
     var p = location.pathname;
@@ -395,7 +430,7 @@
       ziel = null;
     } else if (ziel.querySelector(".sof-f-bar")) return;
 
-    var satz = (FAKTEN[sortiment()] || FAKTEN.software);
+    var satz = (FAKTEN[istBauteilKategorie() ? "bauteil" : sortiment()] || FAKTEN.software);
     var f = satz[lang()] || satz.en;
     var reihe = [ICONS.beratung, ICONS.lieferung, ICONS.geprueft];
     var bar = document.createElement("div");
