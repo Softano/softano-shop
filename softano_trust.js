@@ -241,13 +241,13 @@
     },
     hardware: {
       de: [["Kostenlose Konfigurationsberatung", "Passend zu Ihrer Infrastruktur"],
-           ["Geprüfte Hardware",                 "Refurbished, Zustandsklasse A"],
+           ["Geprüfte Hardware",                 "Refurbished, Klasse A"],
            ["Lieferung mit Nachweis",            "Rechnung und Herstellerunterlagen"]],
       en: [["Free configuration advice", "Matched to your infrastructure"],
-           ["Verified hardware",         "Refurbished, condition grade A"],
+           ["Verified hardware",         "Refurbished, class A"],
            ["Documented delivery",       "Invoice and manufacturer papers"]],
       el: [["Δωρεάν συμβουλές διαμόρφωσης", "Προσαρμοσμένες στην υποδομή σας"],
-           ["Ελεγμένος εξοπλισμός",         "Refurbished, κατηγορία κατάστασης A"],
+           ["Ελεγμένος εξοπλισμός",         "Refurbished, κατηγορία A"],
            ["Παράδοση με τεκμηρίωση",       "Τιμολόγιο και έγγραφα κατασκευαστή"]]
     },
     bauteil: {
