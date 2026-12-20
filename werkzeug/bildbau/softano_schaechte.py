@@ -143,8 +143,8 @@ def zeichne(d, anzahl, hoeheneinheiten):
 def unterschrift(d, anzahl, zoll, bauform, sprache='de'):
     wort = {'de': 'Laufwerksschächte vorn: ', 'en': 'Front drive bays: ',
             'el': 'Θέσεις δίσκων εμπρός: '}[sprache]
-    if zoll == 'E3.S':   # EDSFF, keine Zollgroesse (20.12.2026)
-        stark = '%d × E3.S' % anzahl
+    if isinstance(zoll, str) and zoll.upper().startswith('E'):   # EDSFF (E1.S, E3.S ...), keine Zollgroesse (20.12.2026)
+        stark = '%d × %s' % (anzahl, zoll)
     else:
         zahl = ('%g' % zoll).replace('.', ',') if sprache == 'de' else '%g' % zoll
         stark = '%d × %s Zoll' % (anzahl, zahl) if sprache == 'de' else \
