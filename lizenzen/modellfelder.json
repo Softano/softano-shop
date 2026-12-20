@@ -12537,6 +12537,684 @@
 ],
 "speicher_max_gb": 12288
 },
+"52110": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB"
+],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard NVMe (Intel VROC)",
+"Tri-Mode RAID (NVMe)"
+],
+"cpu_familien": [
+"Intel Xeon 6 (P-Core)",
+"Intel Xeon 6 (E-Core)"
+],
+"hersteller": "Lenovo",
+"kerne": [
+8,
+12,
+16,
+24,
+32,
+36,
+48,
+64,
+80,
+86,
+96,
+112,
+128,
+144
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "SR630 V4",
+"name": {
+"de": "Lenovo ThinkSystem SR630 V4 – 1U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR630 V4 – Διακομιστής rack 1U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR630 V4 – 1U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"800 W",
+"1300 W",
+"2000 W"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"52111": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA L40S 48GB",
+"NVIDIA H100 NVL 94GB",
+"NVIDIA RTX 4000 Ada 20GB",
+"NVIDIA RTX 4500 Ada 24GB",
+"NVIDIA RTX 6000 Ada 48GB",
+"NVIDIA RTX PRO 6000 Blackwell Max-Q"
+],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard NVMe (Intel VROC)",
+"Tri-Mode RAID (NVMe)"
+],
+"cpu_familien": [
+"Intel Xeon 6700P/6500P (P-Core)"
+],
+"hersteller": "Lenovo",
+"kerne": [
+8,
+12,
+16,
+24,
+32,
+36,
+48,
+64,
+80,
+86
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "mid",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": 1
+}
+],
+"modell": "SR650 V4",
+"name": {
+"de": "Lenovo ThinkSystem SR650 V4 – 2U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR650 V4 – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR650 V4 – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"800 W",
+"1300 W",
+"2000 W",
+"2700 W",
+"3200 W"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"52112": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA L40S 48GB",
+"NVIDIA H100 NVL 94GB",
+"NVIDIA H200 NVL 141GB",
+"NVIDIA RTX PRO 4500 Blackwell Server Edition",
+"NVIDIA RTX PRO 6000 Blackwell Server Edition"
+],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard NVMe (Intel VROC)",
+"Tri-Mode RAID (NVMe)"
+],
+"cpu_familien": [
+"Intel Xeon 6700P/6500P (P-Core)"
+],
+"hersteller": "Lenovo",
+"kerne": [
+8,
+12,
+16,
+24,
+32,
+36,
+48,
+64,
+80,
+86
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "SR650a V4",
+"name": {
+"de": "Lenovo ThinkSystem SR650a V4 – 2U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR650a V4 – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR650a V4 – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"800 W",
+"1300 W",
+"2000 W",
+"2700 W",
+"3200 W"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"52113": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA L40S 48GB"
+],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard NVMe (Intel VROC)",
+"Tri-Mode RAID (NVMe)"
+],
+"cpu_familien": [
+"Intel Xeon 6700P (P-Core)"
+],
+"hersteller": "Lenovo",
+"kerne": [
+8,
+16,
+24,
+32,
+48,
+64,
+86
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "SR850 V4",
+"name": {
+"de": "Lenovo ThinkSystem SR850 V4 – 2U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR850 V4 – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR850 V4 – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"1300 W",
+"2000 W",
+"2700 W",
+"3200 W"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 4,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192,
+16384
+],
+"speicher_max_gb": 16384
+},
+"52114": {
+"bauform": "4U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA L40S 48GB"
+],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard NVMe (Intel VROC)",
+"Tri-Mode RAID (NVMe)"
+],
+"cpu_familien": [
+"Intel Xeon 6700P (P-Core)"
+],
+"hersteller": "Lenovo",
+"kerne": [
+8,
+16,
+24,
+32,
+48,
+64,
+86
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 48,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "SR860 V4",
+"name": {
+"de": "Lenovo ThinkSystem SR860 V4 – 4U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR860 V4 – Διακομιστής rack 4U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR860 V4 – 4U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"1300 W",
+"2000 W",
+"2700 W",
+"3200 W"
+],
+"schaechte_vorn": {
+"anzahl": 48,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 4,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192,
+16384
+],
+"speicher_max_gb": 16384
+},
+"52115": {
+"bauform": "2U Rack",
+"beschleuniger": [],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard NVMe (Intel VROC)"
+],
+"cpu_familien": [
+"Intel Xeon 6700P/6500P (P-Core)"
+],
+"hersteller": "Lenovo",
+"kerne": [
+8,
+12,
+16,
+24,
+32
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "SR450 V4",
+"name": {
+"de": "Lenovo ThinkSystem SR450 V4 – 2U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR450 V4 – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR450 V4 – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"800 W Titanium",
+"1300 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512
+],
+"speicher_max_gb": 512
+},
+"52116": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"AMD Instinct MI350P 144GB",
+"NVIDIA RTX PRO 4500 Blackwell Server Edition",
+"NVIDIA RTX PRO 6000 Blackwell Server Edition"
+],
+"controller": [
+"Onboard NVMe (PCIe 6.0)",
+"NVMe RAID"
+],
+"cpu_familien": [
+"AMD EPYC 9006"
+],
+"hersteller": "Lenovo",
+"kerne": [
+64,
+96,
+128,
+168,
+192,
+256
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"E3.S NVMe"
+],
+"zoll": null,
+"zusammen_mit": null
+}
+],
+"modell": "SR755 V5",
+"name": {
+"de": "Lenovo ThinkSystem SR755 V5 – 2U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR755 V5 – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR755 V5 – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"1300 W",
+"2000 W",
+"3200 W"
+],
+"schaechte_vorn": {
+"anzahl": 16,
+"toplader": false,
+"zoll": null
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 4096
+},
+"52117": {
+"bauform": "8U Rack",
+"beschleuniger": [
+"NVIDIA HGX B300 NVL8 (8 GPUs)"
+],
+"controller": [
+"Onboard NVMe"
+],
+"cpu_familien": [
+"Intel Xeon 6700P (P-Core)"
+],
+"hersteller": "Lenovo",
+"kerne": [
+48,
+64,
+86
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "SR680a V4",
+"name": {
+"de": "Lenovo ThinkSystem SR680a V4 – 8U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR680a V4 – Διακομιστής rack 8U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR680a V4 – 8U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"3200 W (N+1)",
+"3800 W HVAC (N+N)"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 4096
+},
 "52201": {
 "bauform": "Tower",
 "beschleuniger": [],
