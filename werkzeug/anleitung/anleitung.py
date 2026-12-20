@@ -29,7 +29,8 @@ T['W-RETAIL'] = {
   s1_t='1 · Windows bei Microsoft herunterladen',
   s1_text='Laden Sie Windows ausschließlich von der offiziellen Microsoft-Seite herunter:',
   s1_wege=[('Installationsmedien erstellen', 'Empfohlen. Das Media Creation Tool erstellt einen '
-            'bootfähigen USB-Stick für eine Neuinstallation.'),
+            'bootfähigen USB-Stick für eine Neuinstallation. Vorhandene Daten auf dem USB-Stick '
+            'werden dabei überschrieben.'),
            ('Installations-Assistent', 'Für das Upgrade eines bereits installierten Windows auf '
             'diesem PC.'),
            ('Datenträgerimage (ISO)', 'Für virtuelle Maschinen oder eigene Installationswerkzeuge.')],
