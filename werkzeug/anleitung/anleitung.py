@@ -22,7 +22,7 @@ T['W-RETAIL'] = {
              'AES-256-verschlüsseltes PDF-Lizenzzertifikat; das Passwort dazu senden wir Ihnen getrennt, '
              'in der Regel per SMS.',
   brauchen_t='Das brauchen Sie',
-  brauchen=[('USB-Stick', 'mindestens 8 GB, wird dabei gelöscht'),
+  brauchen=[('USB-Stick', 'mindestens 8 GB'),
             ('Internet', 'für Download und Aktivierung'),
             ('Rechte', 'Administratorkonto am PC'),
             ('Lizenzzertifikat', 'verschlüsseltes PDF, Passwort per SMS')],
