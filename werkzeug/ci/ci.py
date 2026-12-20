@@ -1,0 +1,127 @@
+"""Softano-CI-Baustein für alle Kunden-PDFs — 20.12.2026.
+
+Eine Quelle für Schrift, Farben, Logo, Kopfband, Fuß und Wasserzeichen.
+Regeln: Projektdokument claude/softano-ci-plan.md (Stergios, 20.12.):
+  · Schrift Roboto überall (hier als feste Schnitte „SofRoboto“ eingebettet)
+  · Kopf: dunkles Band im Verlauf der Startseite, helles Logo
+  · Rufnummer je Sprache: DE nur 0800 (kostenfrei), EN/EL nur +30
+Druck: node ci/render.js <ordner> [liste.json]  (liste: name, fuss)
+"""
+import base64, html, os
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+SHOP = os.path.abspath(os.path.join(HIER, '..', '..'))
+
+# ---------------------------------------------------------------- Farben (Startseite)
+F = dict(
+    blau='#1E3A8A',        # Überschriften
+    tuerkis='#23B8A6',     # Akzent, Linien
+    tuerkis_d='#0F7D70',   # kleine Hervorhebung auf Weiß
+    text='#5B6F6B',        # Fließtext
+    dunkel='#243734',      # Haupttext dunkel
+    nacht='#1B232B',       # dunkle Flächen
+    hell='#F2FBFA',        # helle Kästen
+    linie='#DCE8E6',       # feine Linien
+    leise='#8A9A97',       # Quellen, Seitenzahl
+)
+VERLAUF = 'linear-gradient(118deg,#0D6F66 0%,#125F6E 38%,#1A3F7E 72%,#1E3A8A 100%)'
+
+# ---------------------------------------------------------------- Kontakt je Sprache
+KONTAKT = {
+    'de': ('0800 588 55 22', 'kostenfrei aus dem deutschen Festnetz · Mo–Fr 9:00–17:00 Uhr'),
+    'en': ('+30 2311 768203', 'Mon–Fri 10:00–18:00'),
+    'el': ('+30 2311 768203', 'Δευ–Παρ 10:00–18:00'),
+}
+MAIL = 'support@softano.eu'
+SEITE = {'de': 'Seite', 'en': 'Page', 'el': 'Σελίδα'}
+
+GEWICHTE = {400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold'}
+
+
+def e(x):
+    return html.escape(x or '')
+
+
+def _b64(pfad, mime):
+    with open(pfad, 'rb') as f:
+        return 'data:%s;base64,%s' % (mime, base64.b64encode(f.read()).decode())
+
+
+def schriften():
+    """@font-face für SofRoboto (feste Roboto-Schnitte mit Griechisch)."""
+    return ''.join(
+        "@font-face{font-family:SofRoboto;font-weight:%d;src:url('file://%s') format('truetype');}"
+        % (w, os.path.join(HIER, 'schrift', 'SofRoboto-%s.ttf' % n)) for w, n in GEWICHTE.items())
+
+
+def logo_hell():
+    return _b64(os.path.join(SHOP, 'mail', 'logo-hell.png'), 'image/png')
+
+
+def logo_dunkel():
+    return _b64(os.path.join(SHOP, 'werkzeug', 'datenblatt', 'logo.png'), 'image/png')
+
+
+def wasserzeichen():
+    """Kleine „softano.eu“, schräg, Reihen versetzt — wie auf den Produktkarten."""
+    t = []
+    for z in range(9):
+        for s in range(5):
+            t.append('<span style="left:%dmm;top:%dmm">softano.eu</span>'
+                     % (s * 50 + (25 if z % 2 else 0) - 8, z * 38 + 6))
+    return '<div class="ci-wz">' + ''.join(t) + '</div>'
+
+
+def kontakt(lang):
+    """(Nummer, Zusatz) nach der Rufnummernregel."""
+    return KONTAKT[lang]
+
+
+# Grundgerüst: Seite, Schrift, Kopfband, Wasserzeichen, Blocksatz
+BASIS_CSS = r"""
+@page { size: A4; margin: 0 0 17mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: SofRoboto, Roboto, Arial, sans-serif; color: %(dunkel)s;
+       font-size: 9.4pt; line-height: 1.46; }
+.ci-wz { position: fixed; top: 0; left: 0; width: 210mm; height: 297mm; overflow: hidden; z-index: -1; }
+.ci-wz span { position: absolute; font-size: 8.5pt; font-weight: 600; color: %(blau)s; opacity: .10;
+              transform: rotate(22deg); transform-origin: 0 0; white-space: nowrap; }
+.ci-band { background: %(verlauf)s; color: #fff; padding: 9mm 15mm 7mm; }
+.ci-band .o { display: flex; justify-content: space-between; align-items: center; }
+.ci-band .o img { height: 30px; }
+.ci-band .o .r { text-align: right; font-size: 8pt; color: rgba(255,255,255,.78); }
+.ci-band .o .r b { display: block; font-size: 11pt; font-weight: 600; color: #fff; }
+.ci-band .z { margin-top: 7mm; font-size: 7.8pt; font-weight: 600; letter-spacing: .12em;
+              color: #9FE8DE; text-transform: uppercase; }
+.ci-band h1 { margin: 1px 0 5px; font-size: 21pt; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
+.ci-band .chip { display: inline-block; font-size: 7.8pt; font-weight: 600; padding: 2px 10px;
+                 border: 1px solid rgba(255,255,255,.55); border-radius: 20px; background: rgba(255,255,255,.10); }
+.ci-inhalt { padding: 0 15mm; }
+p, li, .bs { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+""" % dict(F, verlauf=VERLAUF)
+
+
+def band(lang, zeile, titel, chip, dok, stand):
+    """Dunkles Kopfband: Logo hell, rechts Dokumentart und Stand, darunter Titel."""
+    return ('<div class="ci-band"><div class="o"><img src="%s"><div class="r"><b>%s</b>%s</div></div>'
+            '<div class="z">%s</div><h1>%s</h1>%s</div>') % (
+        logo_hell(), e(dok), e(stand), e(zeile), e(titel),
+        ('<span class="chip">%s</span>' % e(chip)) if chip else '')
+
+
+def fuss(lang):
+    """Fußzeile (Puppeteer-Vorlage): Logo · Kontakt nach Sprache · Mail · Seitenzahl."""
+    nr, zus = KONTAKT[lang]
+    return (
+        '<div style="width:100%%;margin:0 15mm;font-family:SofRoboto,Roboto,sans-serif;font-size:7px;'
+        'line-height:1.55;border-top:1.2px solid %(t)s;padding-top:5px;display:flex;align-items:center;'
+        'gap:14px;-webkit-print-color-adjust:exact;">'
+        '<img src="%(logo)s" style="height:14px;">'
+        '<div style="flex:1;border-left:1px solid %(l)s;padding-left:12px;">'
+        '<div><b style="color:%(b)s;font-weight:700;">%(nr)s</b><span style="color:%(x)s;"> · %(zus)s</span></div>'
+        '<div><span style="color:%(td)s;font-weight:600;">%(mail)s</span><span style="color:%(x)s;"> · softano.eu</span></div></div>'
+        '<div style="color:%(le)s;white-space:nowrap;">%(s)s <span class="pageNumber"></span> / '
+        '<span class="totalPages"></span></div></div>') % dict(
+        t=F['tuerkis'], l=F['linie'], b=F['blau'], x=F['text'], td=F['tuerkis_d'], le=F['leise'],
+        logo=logo_dunkel(), nr=e(nr), zus=e(zus), mail=MAIL, s=SEITE[lang])
