@@ -18153,6 +18153,389 @@
 ],
 "speicher_max_gb": 2048
 },
+"53117": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA RTX A400 4GB"
+],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA (Fujitsu PSAS)",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon 6300",
+"Intel Xeon E-2400",
+"Intel Pentium G7400"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+2,
+4,
+6,
+8,
+12
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "RX1330 M6",
+"name": {
+"de": "Fujitsu PRIMERGY RX1330 M6 – 1U Rack-Server (Neu oder Refurbished)",
+"el": "Fujitsu PRIMERGY RX1330 M6 – Διακομιστής rack 1U (Καινούριο ή Refurbished)",
+"en": "Fujitsu PRIMERGY RX1330 M6 – 1U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"400 W Platinum (fest)",
+"500 W Titanium",
+"900 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
+},
+"53118": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA A2 16GB",
+"NVIDIA T400 4GB"
+],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID Tri-Mode RAID (SAS/SATA/NVMe)",
+"HBA 12 Gbit/s SAS/SATA (Fujitsu PSAS)",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 3. Gen"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+8,
+12,
+16,
+18,
+20,
+24,
+26,
+28,
+32,
+36,
+38,
+40
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "RX2530 M6",
+"name": {
+"de": "Fujitsu PRIMERGY RX2530 M6 – 1U Rack-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY RX2530 M6 – Διακομιστής rack 1U (Refurbished)",
+"en": "Fujitsu PRIMERGY RX2530 M6 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"500 W Titanium",
+"900 W Platinum",
+"900 W Titanium",
+"1600 W Platinum",
+"1600 W Titanium",
+"1300 W −48 V DC"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 4096
+},
+"53119": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA A100 80GB",
+"NVIDIA A40 48GB",
+"NVIDIA RTX A6000 48GB",
+"NVIDIA A30 24GB",
+"NVIDIA A16 64GB",
+"NVIDIA RTX A4500 20GB",
+"NVIDIA L4 24GB",
+"NVIDIA A2 16GB",
+"NVIDIA T400 4GB"
+],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID Tri-Mode RAID (SAS/SATA/NVMe)",
+"HBA 12 Gbit/s SAS/SATA (Fujitsu PSAS)",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 3. Gen"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+8,
+12,
+16,
+18,
+20,
+24,
+26,
+28,
+32,
+36,
+38,
+40
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "RX2540 M6",
+"name": {
+"de": "Fujitsu PRIMERGY RX2540 M6 – 2U Rack-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY RX2540 M6 – Διακομιστής rack 2U (Refurbished)",
+"en": "Fujitsu PRIMERGY RX2540 M6 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"500 W Platinum",
+"500 W Titanium",
+"900 W Platinum",
+"900 W Titanium",
+"1600 W Platinum",
+"1600 W Titanium",
+"2200 W Platinum",
+"2400 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"53120": {
+"bauform": "3U Rack",
+"beschleuniger": [
+"NVIDIA A100 80GB",
+"NVIDIA A100 40GB",
+"NVIDIA A40 48GB",
+"NVIDIA RTX A6000 48GB",
+"NVIDIA A30 24GB",
+"NVIDIA A16 64GB",
+"NVIDIA A10 24GB",
+"NVIDIA RTX A4500 20GB",
+"NVIDIA A2 16GB",
+"NVIDIA T400 4GB"
+],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID Tri-Mode RAID (SAS/SATA/NVMe)",
+"HBA 12 Gbit/s SAS/SATA (Fujitsu PSAS)",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 3. Gen"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+8,
+16,
+18,
+20,
+24,
+28
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "RX4770 M6",
+"name": {
+"de": "Fujitsu PRIMERGY RX4770 M6 – 3U Rack-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY RX4770 M6 – Διακομιστής rack 3U (Refurbished)",
+"en": "Fujitsu PRIMERGY RX4770 M6 – 3U Rack Server (Refurbished)"
+},
+"netzteile": [
+"1600 W Platinum",
+"2200 W Platinum",
+"2400 W Titanium"
+],
+"prozessoren_wahl": [
+2,
+4
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 4,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 12288
+},
 "53201": {
 "bauform": "Tower",
 "beschleuniger": [],
@@ -18522,6 +18905,153 @@
 4096
 ],
 "speicher_max_gb": 4096
+},
+"53206": {
+"bauform": "Tower",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA RTX PRO 4000 Blackwell 24GB",
+"NVIDIA RTX A1000 8GB",
+"NVIDIA RTX A400 4GB"
+],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA (Fujitsu PSAS)",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon 6300",
+"Intel Xeon E-2400",
+"Intel Pentium G7400"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+2,
+4,
+6,
+8,
+12
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "TX1330 M6",
+"name": {
+"de": "Fujitsu PRIMERGY TX1330 M6 – Tower-Server (Neu oder Refurbished)",
+"el": "Fujitsu PRIMERGY TX1330 M6 – Διακομιστής tower (Καινούριο ή Refurbished)",
+"en": "Fujitsu PRIMERGY TX1330 M6 – Tower Server (New or Refurbished)"
+},
+"netzteile": [
+"450 W Platinum (fest)",
+"500 W Titanium",
+"900 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
+},
+"53207": {
+"bauform": "Tower",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA RTX A1000 8GB",
+"NVIDIA RTX A400 4GB"
+],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA (Fujitsu PSAS)",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon 6300",
+"Intel Xeon E-2400",
+"Intel Pentium G7400"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+2,
+4,
+6,
+8,
+12
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 2,
+"pos": "front",
+"typen": [
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "TX1320 M6",
+"name": {
+"de": "Fujitsu PRIMERGY TX1320 M6 – Tower-Server (Neu oder Refurbished)",
+"el": "Fujitsu PRIMERGY TX1320 M6 – Διακομιστής tower (Καινούριο ή Refurbished)",
+"en": "Fujitsu PRIMERGY TX1320 M6 – Tower Server (New or Refurbished)"
+},
+"netzteile": [
+"280 W Platinum (fest)",
+"500 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
 }
 },
 "stand": "2026-12-19"
