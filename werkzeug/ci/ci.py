@@ -99,12 +99,12 @@ body { margin: 0; font-family: SofRoboto, Roboto, Arial, sans-serif; color: %(du
 .ci-wz { position: fixed; top: 0; left: 0; width: 210mm; height: 297mm; overflow: hidden; z-index: -1; }
 .ci-wz span { position: absolute; font-size: 8.5pt; font-weight: 600; color: %(blau)s; opacity: .10;
               transform: rotate(22deg); transform-origin: 0 0; white-space: nowrap; }
-.ci-band { background: %(verlauf)s; color: #fff; padding: 9mm 15mm 7mm; }
+.ci-band { background: %(verlauf)s; color: #fff; padding: 8mm 15mm 6mm; }
 .ci-band .o { display: flex; justify-content: space-between; align-items: center; }
 .ci-band .o img { height: 30px; }
 .ci-band .o .r { text-align: right; font-size: 8pt; color: rgba(255,255,255,.78); }
 .ci-band .o .r b { display: block; font-size: 11pt; font-weight: 600; color: #fff; }
-.ci-band .z { margin-top: 7mm; font-size: 7.8pt; font-weight: 600; letter-spacing: .12em;
+.ci-band .z { margin-top: 5mm; font-size: 7.8pt; font-weight: 600; letter-spacing: .12em;
               color: #9FE8DE; text-transform: uppercase; }
 .ci-band h1 { margin: 1px 0 5px; font-size: 21pt; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
 .ci-band .chip { display: inline-block; font-size: 7.8pt; font-weight: 600; padding: 2px 10px;

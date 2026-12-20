@@ -18,12 +18,14 @@ T['W-RETAIL'] = {
  'de': dict(
   titel='Installationsanleitung', stand='Stand',
   einleitung='So laden Sie Windows bei Microsoft herunter, installieren es und aktivieren es mit '
-             'Ihrem Product Key. Den Product Key senden wir Ihnen in einer separaten E-Mail.',
+             'Ihrem Product Key. Den Product Key erhalten Sie in einer separaten E-Mail als '
+             'AES-256-verschlüsseltes PDF-Lizenzzertifikat; das Passwort dazu senden wir Ihnen getrennt, '
+             'in der Regel per SMS.',
   brauchen_t='Das brauchen Sie',
   brauchen=[('USB-Stick', 'mindestens 8 GB, wird dabei gelöscht'),
             ('Internet', 'für Download und Aktivierung'),
             ('Rechte', 'Administratorkonto am PC'),
-            ('Product Key', 'aus unserer zweiten E-Mail')],
+            ('Lizenzzertifikat', 'verschlüsseltes PDF, Passwort per SMS')],
   s1_t='1 · Windows bei Microsoft herunterladen',
   s1_text='Laden Sie Windows ausschließlich von der offiziellen Microsoft-Seite herunter:',
   s1_wege=[('Installationsmedien erstellen', 'Empfohlen. Das Media Creation Tool erstellt einen '
@@ -36,7 +38,7 @@ T['W-RETAIL'] = {
       'Stecken Sie den USB-Stick ein, starten Sie den PC neu und starten Sie vom USB-Stick. Das '
       'Startmenü öffnet sich je nach Hersteller meist mit F12, F11, F8 oder Esc.',
       'Wählen Sie Sprache, Uhrzeit und Tastatur, dann <b>Jetzt installieren</b>.',
-      'Geben Sie Ihren Product Key ein, wenn Windows danach fragt. Windows wählt dann selbst die '
+      'Öffnen Sie das Lizenzzertifikat mit Ihrem Passwort und geben Sie den Product Key ein, wenn Windows danach fragt. Windows wählt dann selbst die '
       'richtige Edition. Alternativ: <b>Ich habe keinen Product Key</b> und anschließend '
       '<b>{edition}</b> auswählen.',
       'Wählen Sie <b>Benutzerdefiniert: nur Windows installieren</b>, das Ziellaufwerk, und folgen '
@@ -70,7 +72,7 @@ UPGRADE = {'de': {'Pro': 'Ist bereits Windows {v} Home installiert, genügt Schr
 
 CSS = r"""
 .ein { margin: 5mm 0 0; color: #5B6F6B; }
-h2 { margin: 4.2mm 0 0; font-size: 8.2pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+h2 { margin: 3.8mm 0 0; font-size: 8.2pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
      color: #1E3A8A; border-bottom: 1.2px solid #23B8A6; padding-bottom: 3px; }
 .blk { break-inside: avoid; }
 .kach { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
