@@ -13252,6 +13252,1129 @@
 ],
 "speicher_max_gb": 4096
 },
+"52118": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA A2 16GB",
+"NVIDIA L4 24GB"
+],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard SATA/NVMe (Intel VROC)",
+"NVMe-Retimer"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen",
+"Intel Xeon Scalable 5. Gen"
+],
+"hersteller": "Lenovo",
+"kerne": [
+8,
+10,
+12,
+16,
+18,
+20,
+24,
+28,
+32,
+36,
+40,
+44,
+48,
+52,
+56,
+60,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "SR630 V3",
+"name": {
+"de": "Lenovo ThinkSystem SR630 V3 – 1U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR630 V3 – Διακομιστής rack 1U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR630 V3 – 1U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"750 W",
+"1100 W",
+"1800 W",
+"1100 W -48 V DC"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"52119": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA A2 16GB",
+"NVIDIA L4 24GB"
+],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard SATA/NVMe"
+],
+"cpu_familien": [
+"AMD EPYC 9004",
+"AMD EPYC 9005"
+],
+"hersteller": "Lenovo",
+"kerne": [
+8,
+16,
+24,
+32,
+36,
+48,
+64,
+72,
+84,
+96,
+112,
+128,
+144,
+160
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "SR635 V3",
+"name": {
+"de": "Lenovo ThinkSystem SR635 V3 – 1U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR635 V3 – Διακομιστής rack 1U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR635 V3 – 1U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"750 W",
+"1100 W",
+"1800 W",
+"1100 W -48 V DC"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"52120": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA L40 48GB",
+"NVIDIA L40S 48GB",
+"NVIDIA A2 16GB",
+"NVIDIA A16 64GB",
+"NVIDIA A30 24GB",
+"NVIDIA A40 48GB",
+"NVIDIA A100 80GB",
+"NVIDIA H100 80GB",
+"NVIDIA H100 NVL 94GB",
+"NVIDIA RTX A2000 12GB",
+"NVIDIA RTX A4500 20GB",
+"NVIDIA RTX A6000 48GB",
+"NVIDIA RTX 4500 Ada 24GB",
+"NVIDIA RTX 6000 Ada 48GB"
+],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard SATA/NVMe"
+],
+"cpu_familien": [
+"AMD EPYC 9004",
+"AMD EPYC 9005"
+],
+"hersteller": "Lenovo",
+"kerne": [
+8,
+16,
+24,
+32,
+36,
+48,
+64,
+72,
+84,
+96,
+112,
+128,
+144,
+160
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "mid",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "mid",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": 1
+},
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": 1
+}
+],
+"modell": "SR655 V3",
+"name": {
+"de": "Lenovo ThinkSystem SR655 V3 – 2U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR655 V3 – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR655 V3 – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"750 W",
+"1100 W",
+"1800 W",
+"2400 W",
+"2600 W",
+"1100 W -48 V DC"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"52121": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA L40 48GB",
+"NVIDIA L40S 48GB",
+"NVIDIA A2 16GB",
+"NVIDIA A16 64GB",
+"NVIDIA A30 24GB",
+"NVIDIA A40 48GB",
+"NVIDIA A100 80GB",
+"NVIDIA H100 80GB",
+"NVIDIA H100 NVL 94GB",
+"NVIDIA RTX A2000 12GB",
+"NVIDIA RTX A4500 20GB",
+"NVIDIA RTX A6000 48GB",
+"NVIDIA RTX 4500 Ada 24GB",
+"NVIDIA RTX 6000 Ada 48GB",
+"NVIDIA RTX PRO 4500 Blackwell Server Edition"
+],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard SATA/NVMe"
+],
+"cpu_familien": [
+"AMD EPYC 9004",
+"AMD EPYC 9005"
+],
+"hersteller": "Lenovo",
+"kerne": [
+8,
+16,
+24,
+32,
+36,
+48,
+64,
+72,
+84,
+96,
+112,
+128,
+144,
+160
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "mid",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "mid",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": 1
+},
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": 1
+}
+],
+"modell": "SR665 V3",
+"name": {
+"de": "Lenovo ThinkSystem SR665 V3 – 2U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR665 V3 – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR665 V3 – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"750 W",
+"1100 W",
+"1800 W",
+"2400 W",
+"2600 W",
+"1100 W -48 V DC"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 6144
+},
+"52122": {
+"bauform": "3U Rack",
+"beschleuniger": [
+"NVIDIA HGX H200 141GB (4× SXM5)",
+"NVIDIA H200 NVL 141GB",
+"NVIDIA H100 NVL 94GB",
+"NVIDIA H100 80GB",
+"NVIDIA L40S 48GB",
+"NVIDIA L40 48GB",
+"NVIDIA L4 24GB",
+"NVIDIA A100 80GB",
+"NVIDIA A40 48GB",
+"NVIDIA A30 24GB",
+"NVIDIA RTX PRO 6000 Blackwell Server Edition"
+],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA"
+],
+"cpu_familien": [
+"AMD EPYC 9004",
+"AMD EPYC 9005"
+],
+"hersteller": "Lenovo",
+"kerne": [
+8,
+16,
+24,
+32,
+36,
+48,
+64,
+72,
+84,
+96,
+112,
+128,
+144,
+160
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "SR675 V3",
+"name": {
+"de": "Lenovo ThinkSystem SR675 V3 – 3U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR675 V3 – Διακομιστής rack 3U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR675 V3 – 3U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"1800 W",
+"2400 W",
+"2600 W"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"52123": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA L40 48GB",
+"NVIDIA A2 16GB",
+"NVIDIA A100 80GB",
+"NVIDIA H100 80GB",
+"NVIDIA RTX A4500 20GB",
+"NVIDIA RTX A6000 48GB"
+],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard SATA/NVMe (Intel VROC)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen"
+],
+"hersteller": "Lenovo",
+"kerne": [
+8,
+16,
+18,
+24,
+28,
+32,
+40,
+48,
+60
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "SR850 V3",
+"name": {
+"de": "Lenovo ThinkSystem SR850 V3 – 2U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR850 V3 – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR850 V3 – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"1100 W",
+"1800 W",
+"2400 W",
+"2600 W"
+],
+"prozessoren_wahl": [
+2,
+4
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 4,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192,
+16384
+],
+"speicher_max_gb": 16384
+},
+"52124": {
+"bauform": "4U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA L40 48GB",
+"NVIDIA A2 16GB",
+"NVIDIA A100 80GB",
+"NVIDIA H100 80GB",
+"NVIDIA RTX A4500 20GB",
+"NVIDIA RTX A6000 48GB"
+],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard SATA/NVMe (Intel VROC)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen"
+],
+"hersteller": "Lenovo",
+"kerne": [
+8,
+16,
+18,
+24,
+28,
+32,
+40,
+48,
+60
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 48,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "SR860 V3",
+"name": {
+"de": "Lenovo ThinkSystem SR860 V3 – 4U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR860 V3 – Διακομιστής rack 4U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR860 V3 – 4U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"1100 W",
+"1800 W",
+"2400 W",
+"2600 W"
+],
+"prozessoren_wahl": [
+2,
+4
+],
+"schaechte_vorn": {
+"anzahl": 48,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 4,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192,
+16384
+],
+"speicher_max_gb": 16384
+},
+"52125": {
+"bauform": "8U Rack",
+"beschleuniger": [],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard SATA/NVMe (Intel VROC)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen"
+],
+"hersteller": "Lenovo",
+"kerne": [
+16,
+28,
+32,
+40,
+48,
+60
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "SR950 V3",
+"name": {
+"de": "Lenovo ThinkSystem SR950 V3 – 8U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR950 V3 – Διακομιστής rack 8U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR950 V3 – 8U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"1800 W Titanium"
+],
+"prozessoren_wahl": [
+8
+],
+"schaechte_vorn": {
+"anzahl": 16,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 8,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192,
+16384,
+32768
+],
+"speicher_max_gb": 32768
+},
+"52126": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA RTX A400 4GB",
+"NVIDIA RTX A1000 8GB",
+"NVIDIA T400 4GB",
+"NVIDIA T1000 8GB"
+],
+"controller": [
+"Onboard SATA (Intel VROC)",
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA"
+],
+"cpu_familien": [
+"Intel Xeon 6300",
+"Intel Xeon E-2400",
+"Intel Pentium G7400"
+],
+"hersteller": "Lenovo",
+"kerne": [
+2,
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "SR250 V3",
+"name": {
+"de": "Lenovo ThinkSystem SR250 V3 – 1U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR250 V3 – Διακομιστής rack 1U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR250 V3 – 1U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"300 W (fest)",
+"800 W (redundant)"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
+},
+"52127": {
+"bauform": "8U Rack",
+"beschleuniger": [
+"NVIDIA HGX H100 (8 GPUs)",
+"NVIDIA HGX H200 (8 GPUs)",
+"NVIDIA HGX B200 (8 GPUs)"
+],
+"controller": [
+"Onboard NVMe"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 5. Gen"
+],
+"hersteller": "Lenovo",
+"kerne": [
+48,
+56,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "SR680a V3",
+"name": {
+"de": "Lenovo ThinkSystem SR680a V3 – 8U Rack-Server (Refurbished)",
+"el": "Lenovo ThinkSystem SR680a V3 – Διακομιστής rack 8U (Refurbished)",
+"en": "Lenovo ThinkSystem SR680a V3 – 8U Rack Server (Refurbished)"
+},
+"netzteile": [
+"2600 W",
+"3200 W (B200)"
+],
+"schaechte_vorn": {
+"anzahl": 16,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 4096
+},
+"52128": {
+"bauform": "8U Rack",
+"beschleuniger": [
+"AMD Instinct MI300X (8 GPUs)",
+"NVIDIA HGX H100 (8 GPUs)",
+"NVIDIA HGX H200 (8 GPUs)"
+],
+"controller": [
+"Onboard NVMe"
+],
+"cpu_familien": [
+"AMD EPYC 9004",
+"AMD EPYC 9005"
+],
+"hersteller": "Lenovo",
+"kerne": [
+48,
+64,
+96,
+128
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "SR685a V3",
+"name": {
+"de": "Lenovo ThinkSystem SR685a V3 – 8U Rack-Server (Refurbished)",
+"el": "Lenovo ThinkSystem SR685a V3 – Διακομιστής rack 8U (Refurbished)",
+"en": "Lenovo ThinkSystem SR685a V3 – 8U Rack Server (Refurbished)"
+},
+"netzteile": [
+"2600 W"
+],
+"schaechte_vorn": {
+"anzahl": 16,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 3072
+},
+"52129": {
+"bauform": "5U Rack",
+"beschleuniger": [
+"NVIDIA HGX H100 (8 GPUs)",
+"NVIDIA HGX H200 (8 GPUs)",
+"NVIDIA HGX B200 (8 GPUs)"
+],
+"controller": [
+"Onboard NVMe"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 5. Gen"
+],
+"hersteller": "Lenovo",
+"kerne": [
+32,
+48,
+56,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "SR780a V3",
+"name": {
+"de": "Lenovo ThinkSystem SR780a V3 – 5U Rack-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem SR780a V3 – Διακομιστής rack 5U (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem SR780a V3 – 5U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"2600 W"
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 4096
+},
 "52201": {
 "bauform": "Tower",
 "beschleuniger": [],
@@ -13362,6 +14485,305 @@
 768
 ],
 "speicher_max_gb": 768
+},
+"52202": {
+"bauform": "Tower",
+"beschleuniger": [
+"NVIDIA A2 16GB",
+"NVIDIA L4 24GB",
+"NVIDIA RTX A2000 12GB",
+"NVIDIA RTX A4500 20GB",
+"NVIDIA RTX A6000 48GB"
+],
+"controller": [
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA",
+"Onboard SATA/NVMe (Intel VROC)",
+"NVMe-Retimer"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen",
+"Intel Xeon Scalable 5. Gen"
+],
+"hersteller": "Lenovo",
+"kerne": [
+8,
+10,
+12,
+16,
+18,
+20,
+24,
+28,
+32
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 32,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "ST650 V3",
+"name": {
+"de": "Lenovo ThinkSystem ST650 V3 – Tower-Server (Refurbished)",
+"el": "Lenovo ThinkSystem ST650 V3 – Διακομιστής tower (Refurbished)",
+"en": "Lenovo ThinkSystem ST650 V3 – Tower Server (Refurbished)"
+},
+"netzteile": [
+"750 W",
+"1100 W",
+"1800 W",
+"2600 W"
+],
+"schaechte_vorn": {
+"anzahl": 32,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 4096
+},
+"52203": {
+"bauform": "Tower",
+"beschleuniger": [
+"NVIDIA RTX A400 4GB",
+"NVIDIA RTX A1000 8GB",
+"NVIDIA T400 4GB",
+"NVIDIA T1000 8GB"
+],
+"controller": [
+"Onboard SATA (Intel VROC)",
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA"
+],
+"cpu_familien": [
+"Intel Xeon 6300",
+"Intel Xeon E-2400",
+"Intel Pentium G7400"
+],
+"hersteller": "Lenovo",
+"kerne": [
+2,
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 16,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "ST250 V3",
+"name": {
+"de": "Lenovo ThinkSystem ST250 V3 – Tower-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem ST250 V3 – Διακομιστής tower (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem ST250 V3 – Tower Server (New or Refurbished)"
+},
+"netzteile": [
+"300 W (fest)",
+"500 W (fest)",
+"800 W (redundant)"
+],
+"schaechte_vorn": {
+"anzahl": 16,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
+},
+"52204": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"Onboard SATA (Intel VROC)",
+"RAID 12 Gbit/s SAS/SATA",
+"HBA 12 Gbit/s SAS/SATA"
+],
+"cpu_familien": [
+"Intel Xeon 6300",
+"Intel Xeon E-2400",
+"Intel Pentium G7400"
+],
+"hersteller": "Lenovo",
+"kerne": [
+2,
+4,
+6,
+8
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 3,
+"pos": "front",
+"typen": [
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 1,
+"pos": "front",
+"typen": [
+"SATA SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "ST50 V3",
+"name": {
+"de": "Lenovo ThinkSystem ST50 V3 – Tower-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem ST50 V3 – Διακομιστής tower (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem ST50 V3 – Tower Server (New or Refurbished)"
+},
+"netzteile": [
+"300 W (fest)",
+"500 W (fest)"
+],
+"schaechte_vorn": {
+"anzahl": 3,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128
+],
+"speicher_max_gb": 128
+},
+"52205": {
+"bauform": "Tower",
+"beschleuniger": [],
+"controller": [
+"Onboard SATA (Software-RAID)",
+"RAID 5350-8i",
+"HBA 4350-8i"
+],
+"cpu_familien": [
+"AMD EPYC 4005"
+],
+"hersteller": "Lenovo",
+"kerne": [
+4,
+6,
+8,
+12,
+16
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 3,
+"pos": "front",
+"typen": [
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 1,
+"pos": "front",
+"typen": [
+"SATA SSD"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "ST45 V3",
+"name": {
+"de": "Lenovo ThinkSystem ST45 V3 – Tower-Server (Neu oder Refurbished)",
+"el": "Lenovo ThinkSystem ST45 V3 – Διακομιστής tower (Καινούριο ή Refurbished)",
+"en": "Lenovo ThinkSystem ST45 V3 – Tower Server (New or Refurbished)"
+},
+"netzteile": [
+"300 W (fest)",
+"500 W (fest)"
+],
+"schaechte_vorn": {
+"anzahl": 3,
+"toplader": false,
+"zoll": 3.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64
+],
+"speicher_max_gb": 64
 },
 "53101": {
 "bauform": "1U Rack",
