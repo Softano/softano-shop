@@ -4,7 +4,7 @@ const puppeteer = require('/opt/npm-tools/node_modules/puppeteer');
 const fs = require('fs'), path = require('path');
 (async () => {
   const dir = process.argv[2];
-  const liste = JSON.parse(fs.readFileSync(path.join(dir, 'liste.json')));
+  const liste = JSON.parse(fs.readFileSync(path.join(dir, process.argv[3] || 'liste.json')));
   const b = await puppeteer.launch({ args: ['--no-sandbox'] });
   const pg = await b.newPage();
   for (const e of liste) {
