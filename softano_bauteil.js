@@ -235,7 +235,15 @@
 
     var leer = { einsatz: "", wann: "", netzwerk: "", boot: "", schienen: "", gehaeuse: "",
                  zustand: "", os: "", service: "", land: "", garantie: "", lizenzzeilen: "" };
-    var frei = (stand.ziel && !istSwitch() ? "Zielserver: " + stand.ziel + "\n" : "") + (stand.frei || "");
+    /* Der Zielserver steht im Freitext. Vorher fest "Zielserver:" - das stand
+       dann auch in der griechischen und englischen Kundenmail (20.12.2026).
+       Jetzt in der Sprache des Kunden; dazu eine deutsche und eine englische
+       Fassung fuer die interne Mail und den Lieferanten. */
+    var mitZiel = function (L) {
+      return ((stand.ziel && !istSwitch() ? (T[L] || T.en).ziel + " " + stand.ziel + "\n" : "") +
+              (stand.frei || "")).trim();
+    };
+    var frei = mitZiel(lang());
     var paket = {
       schluessel: SCHLUESSEL,
       falle: (document.getElementById("sof-bt-topf") || {}).value || "",
@@ -248,7 +256,8 @@
       gehaeuse: "", zustand: "", os: "", garantie: "", service: "", land: "",
       frei: frei.trim(), lizenzen: "nein", lizenzsumme: "", lizenzzeilen: "",
       passgarantie: "", anrede: "",
-      de: leer, en: leer,
+      de: Object.assign({}, leer, { frei: mitZiel("de") }),
+      en: Object.assign({}, leer, { frei: mitZiel("en") }),
       firma: stand.firma.trim(), ustid: stand.ustid.trim(), ansprech: stand.ansprech.trim(),
       mail: stand.mail.trim(), telefon: stand.telefon.trim(), adresse: adresstext()
     };
