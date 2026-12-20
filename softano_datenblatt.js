@@ -16,7 +16,16 @@
 (function () {
   "use strict";
 
-  var QUELLE = "https://cdn.jsdelivr.net/gh/Softano/softano-datenblaetter@91b0ff4/";
+  /* Je Sprache ein eigener Zweig (blaetter-de/-en/-el) des Repos
+     softano-datenblaetter: jsDelivr liefert nur Pakete bis 50 MB, alle drei
+     Sprachen zusammen sind 112 MB. Am 20.12.2026 gemessen: mit einem
+     gemeinsamen Stand lieferte jsDelivr nicht zwischengespeicherte Blaetter
+     mit 403 aus. */
+  var QUELLE = {
+    de: "https://cdn.jsdelivr.net/gh/Softano/softano-datenblaetter@96c80ff/",
+    en: "https://cdn.jsdelivr.net/gh/Softano/softano-datenblaetter@da60ddf/",
+    el: "https://cdn.jsdelivr.net/gh/Softano/softano-datenblaetter@9763745/"
+  };
 
   var W = {
     de: "Technisches Datenblatt (PDF)",
@@ -282,7 +291,7 @@
     /* Solange der Commit der Datenblatt-Ablage nicht eingesetzt ist, zeigen
        alle Verweise ins Leere. Dann lieber gar keinen Verweis als einen
        kaputten: ein toter Knopf auf einer Produktseite kostet Vertrauen. */
-    if (QUELLE.indexOf("@COMMIT/") !== -1) return false;
+    if (QUELLE[lang()].indexOf("@COMMIT/") !== -1) return false;
 
     var nr = artikelnummer();
     if (!nr || !/^5\d{4}$/.test(nr)) return false;
@@ -308,7 +317,7 @@
     var kasten = document.createElement("div");
     kasten.className = "sof-db";
     var a = document.createElement("a");
-    a.href = QUELLE + "Softano_" + modell + "_" + lang() + ".pdf";
+    a.href = QUELLE[lang()] + "Softano_" + modell + "_" + lang() + ".pdf";
     a.target = "_blank";
     a.rel = "noopener";
     a.innerHTML =
