@@ -16,7 +16,7 @@
 (function () {
   "use strict";
 
-  var BASIS = "https://cdn.jsdelivr.net/gh/Softano/softano-shop@7b6018f/lizenzen/";
+  var BASIS = "https://cdn.jsdelivr.net/gh/Softano/softano-shop@9f43d21/lizenzen/";
   var SPRACHEN = ["de", "en", "el"];
 
   var W = {
@@ -727,7 +727,11 @@
     }
     var zwei = B.el("div", "sof-kf__zwei");
     if (m.sockel > 1) {
-      var proz = []; for (var i = 1; i <= m.sockel; i++) proz.push(i);
+      /* Viele 4- und 8-Sockel-Server laufen nur mit bestimmten Zahlen
+         (z. B. 2 oder 4). Steht das beim Modell, gilt diese Liste (20.12.2026). */
+      var proz = [];
+      if (m.prozessoren_wahl && m.prozessoren_wahl.length) proz = m.prozessoren_wahl.slice();
+      else for (var i = 1; i <= m.sockel; i++) proz.push(i);
       zwei.appendChild(B.feld(w.prozessoren, B.auswahl(proz, s.prozessoren,
         function (v) { s.prozessoren = parseInt(v, 10) || null; tippe(); })));
     }
