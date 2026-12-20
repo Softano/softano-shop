@@ -53,10 +53,10 @@
           hint: "[kostenfrei aus dem deutschen Festnetz]",
           zeit: "Mo - Fr 9:00 - 17:00 Uhr" },
     en: { nummer: "+30 2311 768203", link: "tel:+302311768203",
-          hint: "[Greek landline rates]",
+          hint: "",   /* +30: nur Oeffnungszeiten, kein Kostenhinweis (Stergios 20.12.) */
           zeit: "Mon - Fri 10 a.m. - 6 p.m." },
     el: { nummer: "+30 2311 768203",     link: "tel:+302311768203",
-          hint: "[χρέωση ελληνικού σταθερού]",
+          hint: "",
           zeit: "Δευ–Παρ 10:00 - 18:00" }
   };
 
@@ -408,7 +408,7 @@
       '<a class="sof-t-knopf" href="' + (B2B[lang()] || B2B.en) + '">' +
         esc(x.knopf) + '<span class="sof-t-pfeil">→</span></a>' +
       '<div class="sof-t-tel"><a href="' + tel.link + '">' +
-        esc(tel.nummer) + "</a><span>" + esc(tel.hint) + "</span></div>";
+        esc(tel.nummer) + "</a>" + (tel.hint ? "<span>" + esc(tel.hint) + "</span>" : "") + "</div>";
     d.appendChild(box);
     d.classList.add("sof-t-on");
   }
@@ -531,7 +531,7 @@
                  '<svg class="sof-b-telic" viewBox="0 0 24 24" aria-hidden="true">' +
                  '<path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>' +
                  "</svg>" + esc(tel.nummer) + "</a>" +
-               '<span class="sof-b-telhint">' + esc(tel.hint) + "</span>" +
+               (tel.hint ? '<span class="sof-b-telhint">' + esc(tel.hint) + "</span>" : "") +
                /* Erreichbarkeit: Die Zeiten stehen sonst nur in der
                   Ankuendigungsleiste ganz oben und sind beim Scrollen
                   weg. Wer abends auf die Nummer schaut, ruft sonst
