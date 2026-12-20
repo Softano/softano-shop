@@ -1,0 +1,1 @@
+for id in 1600 1609 1610 1608 1611 1605 1606 1729 1802 1909 2247 1910 1980 1604 1803 1907 1994; do f=lp/lp$id.html; [ -s $f ] || { curl -sL "https://lenovopress.lenovo.com/lp$id" -o $f; echo "lp$id $(stat -c %s $f)"; sleep 61; }; done; echo FERTIG
