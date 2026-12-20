@@ -17512,6 +17512,647 @@
 ],
 "speicher_max_gb": 6144
 },
+"53110": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB"
+],
+"controller": [
+"Fujitsu PRAID Tri-Mode RAID (SAS/SATA/NVMe)",
+"HBA 12 Gbit/s SAS/SATA (Fujitsu PSAS)",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon 6 (P-Core)"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+8,
+12,
+16,
+24,
+32,
+36,
+48,
+64,
+80,
+86
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "RX2530 M8",
+"name": {
+"de": "Fujitsu PRIMERGY RX2530 M8 – 1U Rack-Server (Neu oder Refurbished)",
+"el": "Fujitsu PRIMERGY RX2530 M8 – Διακομιστής rack 1U (Καινούριο ή Refurbished)",
+"en": "Fujitsu PRIMERGY RX2530 M8 – 1U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"900 W Platinum",
+"900 W Titanium",
+"1600 W Platinum",
+"1600 W Titanium",
+"2200 W Platinum",
+"2400 W Titanium",
+"1300 W −48 V DC",
+"1600 W −48 V DC"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"53111": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA H200 NVL 141GB",
+"NVIDIA RTX PRO 6000 Blackwell Server Edition 96GB",
+"NVIDIA A16 64GB",
+"NVIDIA L4 24GB",
+"NVIDIA RTX PRO 4000 Blackwell 24GB"
+],
+"controller": [
+"Fujitsu PRAID Tri-Mode RAID (SAS/SATA/NVMe)",
+"HBA 12 Gbit/s SAS/SATA (Fujitsu PSAS)",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon 6 (P-Core)"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+8,
+12,
+16,
+24,
+32,
+36,
+48,
+64,
+80,
+86
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 6,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "RX2540 M8",
+"name": {
+"de": "Fujitsu PRIMERGY RX2540 M8 – 2U Rack-Server (Neu oder Refurbished)",
+"el": "Fujitsu PRIMERGY RX2540 M8 – Διακομιστής rack 2U (Καινούριο ή Refurbished)",
+"en": "Fujitsu PRIMERGY RX2540 M8 – 2U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"900 W Titanium",
+"1600 W Titanium",
+"2400 W Titanium",
+"1300 W −48 V DC",
+"1600 W −48 V DC"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"53112": {
+"bauform": "3U Rack",
+"beschleuniger": [],
+"controller": [
+"Fujitsu PRAID Tri-Mode RAID (SAS/SATA/NVMe)",
+"HBA 12 Gbit/s SAS/SATA (Fujitsu PSAS)",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon 6700P"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+8,
+16,
+24,
+32,
+48,
+64,
+86
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "RX4770 M8",
+"name": {
+"de": "Fujitsu PRIMERGY RX4770 M8 – 3U Rack-Server (Neu oder Refurbished)",
+"el": "Fujitsu PRIMERGY RX4770 M8 – Διακομιστής rack 3U (Καινούριο ή Refurbished)",
+"en": "Fujitsu PRIMERGY RX4770 M8 – 3U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"1600 W Titanium",
+"2400 W Titanium"
+],
+"prozessoren_wahl": [
+2,
+4
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 4,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192,
+16384
+],
+"speicher_max_gb": 16384
+},
+"53113": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA RTX A400 4GB"
+],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID Tri-Mode RAID (SAS/SATA/NVMe)",
+"HBA 12 Gbit/s SAS/SATA (Fujitsu PSAS)",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen",
+"Intel Xeon Scalable 5. Gen"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32,
+36,
+40,
+44,
+48,
+52,
+56,
+60,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "RX2530 M7",
+"name": {
+"de": "Fujitsu PRIMERGY RX2530 M7 – 1U Rack-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY RX2530 M7 – Διακομιστής rack 1U (Refurbished)",
+"en": "Fujitsu PRIMERGY RX2530 M7 – 1U Rack Server (Refurbished)"
+},
+"netzteile": [
+"500 W Titanium",
+"900 W Titanium",
+"1600 W Titanium",
+"2400 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"53114": {
+"bauform": "2U Rack",
+"beschleuniger": [
+"NVIDIA L40S 48GB",
+"NVIDIA A16 64GB",
+"NVIDIA L4 24GB",
+"NVIDIA RTX 6000 Ada 48GB",
+"NVIDIA RTX 4000 Ada 20GB",
+"NVIDIA RTX A400 4GB"
+],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID Tri-Mode RAID (SAS/SATA/NVMe)",
+"HBA 12 Gbit/s SAS/SATA (Fujitsu PSAS)",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen",
+"Intel Xeon Scalable 5. Gen"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32,
+36,
+40,
+44,
+48,
+52,
+56,
+60,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 12,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 4,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "RX2540 M7",
+"name": {
+"de": "Fujitsu PRIMERGY RX2540 M7 – 2U Rack-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY RX2540 M7 – Διακομιστής rack 2U (Refurbished)",
+"en": "Fujitsu PRIMERGY RX2540 M7 – 2U Rack Server (Refurbished)"
+},
+"netzteile": [
+"500 W Titanium",
+"900 W Titanium",
+"1600 W Titanium",
+"2400 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
+"53115": {
+"bauform": "3U Rack",
+"beschleuniger": [
+"NVIDIA H100 80GB",
+"NVIDIA A16 64GB",
+"NVIDIA L4 24GB",
+"NVIDIA RTX A400 4GB"
+],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID Tri-Mode RAID (SAS/SATA/NVMe)",
+"HBA 12 Gbit/s SAS/SATA (Fujitsu PSAS)",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+8,
+16,
+18,
+24,
+28,
+32,
+40,
+48,
+60
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "RX4770 M7",
+"name": {
+"de": "Fujitsu PRIMERGY RX4770 M7 – 3U Rack-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY RX4770 M7 – Διακομιστής rack 3U (Refurbished)",
+"en": "Fujitsu PRIMERGY RX4770 M7 – 3U Rack Server (Refurbished)"
+},
+"netzteile": [
+"1600 W Titanium",
+"2400 W Titanium"
+],
+"prozessoren_wahl": [
+2,
+4
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 4,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192,
+16384
+],
+"speicher_max_gb": 16384
+},
+"53116": {
+"bauform": "4U Rack",
+"beschleuniger": [
+"NVIDIA HGX H100 80GB (4× SXM5)"
+],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID RAID (SAS/SATA/NVMe)",
+"HBA 12 Gbit/s SAS/SATA (Fujitsu PSAS)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen",
+"Intel Xeon Scalable 5. Gen"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+24,
+28,
+32,
+36,
+40,
+44,
+48,
+52,
+56,
+60,
+64
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 6,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "GX2560 M7",
+"name": {
+"de": "Fujitsu PRIMERGY GX2560 M7 – 4U Rack-Server (Refurbished)",
+"el": "Fujitsu PRIMERGY GX2560 M7 – Διακομιστής rack 4U (Refurbished)",
+"en": "Fujitsu PRIMERGY GX2560 M7 – 4U Rack Server (Refurbished)"
+},
+"netzteile": [
+"3000 W (4×, redundant)"
+],
+"prozessoren_wahl": [
+2
+],
+"schaechte_vorn": {
+"anzahl": 6,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048
+],
+"speicher_max_gb": 2048
+},
 "53201": {
 "bauform": "Tower",
 "beschleuniger": [],
@@ -17795,6 +18436,92 @@
 1536
 ],
 "speicher_max_gb": 1536
+},
+"53205": {
+"bauform": "Tower",
+"beschleuniger": [
+"NVIDIA L40S 48GB",
+"NVIDIA RTX PRO 4500 Blackwell Server Edition 32GB",
+"NVIDIA A16 64GB",
+"NVIDIA L4 24GB",
+"NVIDIA RTX PRO 4000 Blackwell 24GB",
+"NVIDIA RTX A400 4GB"
+],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID Tri-Mode RAID (SAS/SATA/NVMe)",
+"HBA 12 Gbit/s SAS/SATA (Fujitsu PSAS)",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen",
+"Intel Xeon Scalable 5. Gen"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+8,
+10,
+12,
+16,
+20,
+24,
+28,
+32
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 32,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+}
+],
+"modell": "TX2550 M7",
+"name": {
+"de": "Fujitsu PRIMERGY TX2550 M7 – Tower-Server (Neu oder Refurbished)",
+"el": "Fujitsu PRIMERGY TX2550 M7 – Διακομιστής tower (Καινούριο ή Refurbished)",
+"en": "Fujitsu PRIMERGY TX2550 M7 – Tower Server (New or Refurbished)"
+},
+"netzteile": [
+"500 W Titanium",
+"900 W Titanium",
+"1600 W Titanium",
+"2400 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 32,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 4096
 }
 },
 "stand": "2026-12-19"
