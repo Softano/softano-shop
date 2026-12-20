@@ -24,7 +24,8 @@ for e in liste:
     info = subprocess.run(['pdfinfo', pdf], capture_output=True, text=True).stdout
     s = int(re.search(r'Pages:\s+(\d+)', info).group(1)); seiten[s] += 1
     r = D.zerlegen(stand[e['sku']]['descriptionTranslated'][e['lang']])
-    soll = [r['modell'], r['zustand'], r['lieferzeit'], r.get('hersteller', ''), r.get('hinweis', '')[:60]]
+    soll = [r['modell'], r['zustand'], r['lieferzeit'], r.get('hersteller', ''), r.get('hinweis', '')[:60],
+            r.get('haendler', ''), r.get('gewaehr', '')[:60]]
     soll += [b for a, b in r['kacheln']] + [a for a, b in r['kacheln']]
     for ueb, zeilen in r['tech']:
         soll.append(ueb)
@@ -35,9 +36,12 @@ for e in liste:
         punkte += 1
         if not x or norm(x) not in n:
             fehler[e['name']].append(x)
+    # 20.12.2026: „χρέωση“ nur in der Telefonzeile verboten (Kostenhinweis bei +30);
+    # im Gewährleistungssatz steht „χωρίς χρέωση“ (kostenlos) zu Recht.
+    tel = '\n'.join(z for z in txt.split('\n') if '+30' in z or '2311' in z)
     for x in FUSS_NICHT + ['None', '{', '}']:
         punkte += 1
-        if x in txt:
+        if x in (tel if x == 'χρέωση' else txt):
             fehler[e['name']].append('VERBOTEN ' + x)
     if txt.count('softano.eu') < 15:
         fehler[e['name']].append('Wasserzeichen fehlt?')

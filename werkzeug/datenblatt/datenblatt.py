@@ -124,6 +124,14 @@ def zerlegen(desc):
     if hst:
         r['hersteller_label'] = _t(hst)
         r['hersteller'] = _t(hst.find_parent('div').find_next_sibling('div'))
+    # 20.12.2026: Händlerangaben (GPSR) und Gewährleistungssatz aus dem Produkttext
+    hd = s.find('b', string=re.compile(r'(Händleradresse EU|EU distributor address|Διεύθυνση διανομέα)'))
+    if hd:
+        r['haendler_label'] = _t(hd)
+        r['haendler'] = _t(hd.find_parent('div').find_next_sibling('div'))
+    gw = s.find('p', class_='sof-gewaehr')
+    if gw:
+        r['gewaehr'] = _t(gw)
     m = re.search(r'(Lieferzeit|Delivery time|Χρόνος παράδοσης):\s*</[^>]+>\s*(?:<[^>]+>\s*)?([^<]+)', desc)
     r['lieferzeit'] = html.unescape(m.group(2)).strip() if m else ''
     return r
@@ -230,6 +238,9 @@ def bauen(p, lang):
     hersteller = ''
     if r.get('hersteller'):
         hersteller = '<div class="hst"><b>%s</b> %s</div>' % (e(r['hersteller_label']), e(r['hersteller']))
+    if r.get('haendler'):
+        hersteller += '<div class="hst hd"><b>%s</b> %s</div>' % (e(r['haendler_label']), e(r['haendler']))
+    gewaehr = ('<div class="gw">%s</div>' % e(r['gewaehr'])) if r.get('gewaehr') else ''
     zeichnung = ''
     if zeich:
         zeichnung = ('<div class="abschnitt"><h2>%s</h2></div><div class="zeich">%s</div>'
@@ -244,7 +255,7 @@ def bauen(p, lang):
         klasse_t=e(T['klasse_t']), klasse=e(T['klasse']) if refurb_moeglich else '',
         l_garantie=e(T['garantie']), garantie=e(garantie),
         l_lieferzeit=e(T['lieferzeit']), lieferzeit=e(r['lieferzeit']),
-        hersteller=hersteller, l_quelle=e(T['quelle']), quelle=e(QUELLE[marke][lang]),
+        hersteller=hersteller, gewaehr=gewaehr, l_quelle=e(T['quelle']), quelle=e(QUELLE[marke][lang]),
         hinweis=e(r.get('hinweis', '')))
 
 
@@ -306,6 +317,8 @@ h2 {{ margin: 0; font-size: 8.5pt; font-weight: 700; letter-spacing: .09em;
 .box b {{ display: block; margin-bottom: 1px; }}
 .hst {{ margin-top: 12px; font-size: 8pt; color: #5f6368; break-inside: avoid; }}
 .hst b {{ color: #374151; }}
+.hst.hd {{ margin-top: 4px; }}
+.gw {{ margin-top: 8px; font-size: 7.5pt; line-height: 1.45; color: #5f6368; text-align: justify; hyphens: auto; }}
 .q {{ margin-top: 6px; font-size: 8pt; color: #5f6368; }}
 .q b {{ color: #374151; }}
 .hinw {{ margin-top: 6px; font-size: 7.5pt; color: #8792a0; text-align: justify; }}
@@ -324,7 +337,7 @@ h2 {{ margin: 0; font-size: 8.5pt; font-weight: 700; letter-spacing: .09em;
 <div class="zust"><div class="l">{absaetze}
 <div class="box"><b>{klasse_t}</b>{klasse}</div></div>
 <div class="r"><div class="tz"><div class="ta">{l_garantie}</div><div class="tb">{garantie}</div></div>
-<div class="tz"><div class="ta">{l_lieferzeit}</div><div class="tb">{lieferzeit}</div></div></div></div></div>
+<div class="tz"><div class="ta">{l_lieferzeit}</div><div class="tb">{lieferzeit}</div></div>{gewaehr}</div></div></div>
 {hersteller}
 <div class="q"><b>{l_quelle}:</b> {quelle}</div>
 <div class="hinw">{hinweis}</div>
