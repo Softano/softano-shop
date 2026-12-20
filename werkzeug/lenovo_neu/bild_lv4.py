@@ -30,13 +30,19 @@ def frei_weiss(quelle, ziel, schwelle=252):
     im.save(ziel); info['geraet_px'] = int(fest.sum())
     return info
 ROH = '/home/claude/hw/lenovo_neu/roh/'; AUS = '/home/claude/hw/lenovo_neu/bilder/'
-LP = {'52110': 1971, '52111': 2127, '52112': 2128, '52113': 2230, '52114': 2231, '52115': 2494, '52116': 2539, '52117': 2264}
-SCH = {'52110': (10, 2.5, '1U Rack', 1), '52111': (24, 2.5, '2U Rack', 2), '52112': (8, 2.5, '2U Rack', 2),
+LP = {'52118': 1600, '52119': 1609, '52120': 1610, '52121': 1608, '52122': 1611, '52123': 1605, '52124': 1606, '52125': 1729, '52126': 1802, '52127': 1909, '52128': 1910, '52129': 1980, '52202': 1604, '52203': 1803, '52204': 1907, '52205': 1994,
+      '52110': 1971, '52111': 2127, '52112': 2128, '52113': 2230, '52114': 2231, '52115': 2494, '52116': 2539, '52117': 2264}
+SCH = {'52118': (10, 2.5, '1U Rack', 1), '52119': (10, 2.5, '1U Rack', 1), '52120': (24, 2.5, '2U Rack', 2), '52121': (24, 2.5, '2U Rack', 2),
+       '52122': (8, 2.5, '3U Rack', 3), '52123': (24, 2.5, '2U Rack', 2), '52124': (48, 2.5, '4U Rack', 4), '52125': (16, 2.5, '8U Rack', 8),
+       '52126': (10, 2.5, '1U Rack', 1), '52127': (16, 2.5, '8U Rack', 8), '52128': (16, 2.5, '8U Rack', 8), '52129': (8, 2.5, '5U Rack', 5),
+       '52202': (32, 2.5, 'Tower', 0), '52203': (16, 2.5, 'Tower', 0), '52204': (3, 3.5, 'Tower', 0), '52205': (3, 3.5, 'Tower', 0),
+       '52110': (10, 2.5, '1U Rack', 1), '52111': (24, 2.5, '2U Rack', 2), '52112': (8, 2.5, '2U Rack', 2),
        '52113': (24, 2.5, '2U Rack', 2), '52114': (48, 2.5, '4U Rack', 4), '52115': (8, 3.5, '2U Rack', 2),
        '52116': (16, 'E3.S', '2U Rack', 2), '52117': (8, 2.5, '8U Rack', 8)}
 import os; os.makedirs(AUS, exist_ok=True)
 for sku in (sys.argv[1:] or LP):
-    i1 = frei_weiss(ROH + 'lp%d.jpg' % LP[sku], AUS + sku + '_bild1.png')
+    import glob; q = glob.glob(ROH + 'lp%d.*' % LP[sku])[0]
+    i1 = (B.bauen_foto if q.endswith('.png') else frei_weiss)(q, AUS + sku + '_bild1.png')
     n, z, bf, he = SCH[sku]; roh = AUS + sku + '_bild2_roh.png'
     SB.schaechtebild(n, z, bf, he, roh); i2 = B.bauen_zeichnung(roh, AUS + sku + '_bild2.png')
     print(sku, i1, i2, flush=True)
