@@ -29,11 +29,7 @@ L = {
                klasse_t='Klasse A — sehr gut',
                klasse='Feine Kratzer und leichte Rackspuren zulässig. Keine Dellen, '
                       'kein Rost, keine Fremdbeschriftung, alle Blenden vorhanden. '
-                      'Voll funktionsfähig.',
-               kontakt=[('0800 588 55 22', 'kostenfrei aus dem deutschen Festnetz',
-                         'Mo–Fr 9:00–17:00 Uhr'),
-                        ('+30 2311 768203', 'Griechenland und international',
-                         'Mo–Fr 10:00–18:00 Uhr')]),
+                      'Voll funktionsfähig.'),
     'en': dict(titel='Datasheet', stand='As of', preis='Individual price',
                preis2='3 quotes to choose from', zeich='Drives and controllers',
                garantie='Warranty', lieferzeit='Delivery time',
@@ -41,9 +37,7 @@ L = {
                klasse_t='Class A — very good',
                klasse='Fine scratches and light rack marks permissible. No dents, '
                       'no corrosion, no third-party markings, all bezels present. '
-                      'Fully functional.',
-               kontakt=[('+30 2311 768203', 'Greek landline rates',
-                         'Mon–Fri 10:00–18:00')]),
+                      'Fully functional.'),
     'el': dict(titel='Datasheet', stand='Ενημέρωση', preis='Εξατομικευμένη τιμή',
                preis2='3 προσφορές προς επιλογή', zeich='Δίσκοι και ελεγκτές',
                garantie='Εγγύηση', lieferzeit='Χρόνος παράδοσης',
@@ -51,9 +45,7 @@ L = {
                klasse_t='Κατηγορία A — πολύ καλή',
                klasse='Επιτρέπονται λεπτές γρατζουνιές και ελαφρά ίχνη από ικρίωμα. '
                       'Χωρίς βαθουλώματα, χωρίς σκουριά, χωρίς ξένες σημάνσεις, με '
-                      'όλες τις προσόψεις. Πλήρως λειτουργικό.',
-               kontakt=[('+30 2311 768203', 'χρέωση ελληνικού σταθερού',
-                         'Δευ–Παρ 10:00–18:00')]),
+                      'όλες τις προσόψεις. Πλήρως λειτουργικό.'),
 }
 
 # Quelle je Marke — die Unterlagen, aus denen die Produkttexte gebaut sind.
@@ -153,19 +145,23 @@ def logo():
 
 
 def wasserzeichen():
-    """Wie auf den Softwarekarten: kleine „softano.eu", schräg (+22°), versetzt."""
-    t = ('<text font-family="Inter" font-weight="500" font-size="10" fill="#1C3A88" '
-         'fill-opacity=".10" transform="translate({x} {y}) rotate(22)">softano.eu</text>')
-    sv = ('<svg xmlns="http://www.w3.org/2000/svg" width="210" height="150">'
-          + t.format(x=18, y=30) + t.format(x=123, y=105) + '</svg>')
-    return 'data:image/svg+xml;base64,' + base64.b64encode(sv.encode()).decode()
+    """Wie auf den Softwarekarten: kleine „softano.eu", schräg (+22°), Reihen
+    versetzt. Als echte Schrift gesetzt, damit sie im PDF scharf bleibt; das
+    feste Element wiederholt Chromium auf jeder Seite."""
+    teile = []
+    for zeile in range(9):
+        for spalte in range(5):
+            x = spalte * 50 + (25 if zeile % 2 else 0) - 8
+            y = zeile * 38 + 6
+            teile.append('<span style="left:%dmm;top:%dmm">softano.eu</span>' % (x, y))
+    return ''.join(teile)
 
 
 FUSS = {
     'de': [('0800 588 55 22', 'kostenfrei aus dem deutschen Festnetz · Mo–Fr 9:00–17:00 Uhr'),
-           ('+30 2311 768203', 'Griechenland und international · Mo–Fr 10:00–18:00 Uhr')],
-    'en': [('+30 2311 768203', 'Greek landline rates · Mon–Fri 10:00–18:00')],
-    'el': [('+30 2311 768203', 'χρέωση ελληνικού σταθερού · Δευ–Παρ 10:00–18:00')],
+           ('+30 2311 768203', 'Mo–Fr 10:00–18:00 Uhr')],
+    'en': [('+30 2311 768203', 'Mon–Fri 10:00–18:00')],
+    'el': [('+30 2311 768203', 'Δευ–Παρ 10:00–18:00')],
 }
 SEITE_W = {'de': 'Seite', 'en': 'Page', 'el': 'Σελίδα'}
 
@@ -212,8 +208,6 @@ def bauen(p, lang):
     refurb_moeglich = True
     absaetze = ''.join('<p>%s</p>' % e(a) for a in r['zustand_absaetze'])
     garantie = next((b for a, b in r['kacheln'] if a in ('Garantie', 'Warranty', 'Εγγύηση')), '')
-    kontakt = ''.join('<div>%s <span class="g">(%s)</span> · %s</div>' % (e(n), e(h), e(z))
-                      for n, h, z in T['kontakt'])
     hersteller = ''
     if r.get('hersteller'):
         hersteller = '<div class="hst"><b>%s</b> %s</div>' % (e(r['hersteller_label']), e(r['hersteller']))
@@ -232,7 +226,7 @@ def bauen(p, lang):
         l_garantie=e(T['garantie']), garantie=e(garantie),
         l_lieferzeit=e(T['lieferzeit']), lieferzeit=e(r['lieferzeit']),
         hersteller=hersteller, l_quelle=e(T['quelle']), quelle=e(QUELLE[marke][lang]),
-        hinweis=e(r.get('hinweis', '')), kontakt=kontakt)
+        hinweis=e(r.get('hinweis', '')))
 
 
 SEITE = r"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8">
@@ -242,7 +236,11 @@ SEITE = r"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8">
 html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
 body {{ margin: 0; font-family: Inter, sans-serif; color: #0F2933; font-size: 9.6pt;
         line-height: 1.45; }}
-.wz {{ position: fixed; top: -15mm; left: -15mm; right: -15mm; bottom: -24mm; background: url({wz}) repeat; z-index: -1; }}
+.wz {{ position: fixed; top: -15mm; left: -15mm; width: 210mm; height: 297mm;
+       overflow: hidden; z-index: -1; }}
+.wz span {{ position: absolute; font-size: 8.5pt; font-weight: 600; color: #1C3A88;
+            opacity: .13; transform: rotate(22deg); transform-origin: 0 0;
+            white-space: nowrap; letter-spacing: .01em; }}
 .kopf {{ display: flex; justify-content: space-between; align-items: center;
          padding-bottom: 9px; border-bottom: 1.6px solid #23B8A6; }}
 .kopf img {{ height: 34px; }}
@@ -294,7 +292,7 @@ h2 {{ margin: 0; font-size: 8.5pt; font-weight: 700; letter-spacing: .09em;
 .kont {{ margin-top: 10px; padding-top: 8px; border-top: 1px solid #e2e8ee; font-size: 8pt;
          color: #374151; line-height: 1.7; break-inside: avoid; }}
 .kont .g {{ color: #6b7785; }}
-</style></head><body><div class="wz"></div>
+</style></head><body><div class="wz">{wz}</div>
 <div class="kopf"><img src="{logo}"><div class="r"><b>{titel}</b><span>{stand}</span></div></div>
 <div class="zeile">{zeile}</div>
 <div class="titel"><div><h1>{modell}</h1><span class="chip">{zustand}</span></div>
