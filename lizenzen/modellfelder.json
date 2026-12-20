@@ -3436,6 +3436,10 @@
 "1100 W Platinum 336-380 VDC",
 "1100 W Gold 48 VDC"
 ],
+"prozessoren_wahl": [
+2,
+4
+],
 "schaechte_vorn": {
 "anzahl": 24,
 "toplader": false,
@@ -4685,6 +4689,10 @@
 "2400 W Platinum",
 "2800 W Titanium"
 ],
+"prozessoren_wahl": [
+2,
+4
+],
 "schaechte_vorn": {
 "anzahl": 24,
 "toplader": false,
@@ -4793,6 +4801,10 @@
 "1800 W Titanium",
 "2400 W Platinum",
 "2800 W Titanium"
+],
+"prozessoren_wahl": [
+2,
+4
 ],
 "schaechte_vorn": {
 "anzahl": 32,
@@ -8795,6 +8807,11 @@
 "1600 W Platinum",
 "1800 W Titanium"
 ],
+"prozessoren_wahl": [
+1,
+2,
+4
+],
 "schaechte_vorn": {
 "anzahl": 24,
 "toplader": false,
@@ -12427,6 +12444,13 @@
 "1100 W Platinum",
 "1600 W Platinum"
 ],
+"prozessoren_wahl": [
+2,
+3,
+4,
+6,
+8
+],
 "schaechte_vorn": {
 "anzahl": 24,
 "toplader": false,
@@ -12517,6 +12541,11 @@
 "900 W Platinum",
 "1400 W Platinum",
 "750 W -48 V DC"
+],
+"prozessoren_wahl": [
+1,
+2,
+4
 ],
 "schaechte_vorn": {
 "anzahl": 8,
@@ -12914,6 +12943,10 @@
 "2700 W",
 "3200 W"
 ],
+"prozessoren_wahl": [
+2,
+4
+],
 "schaechte_vorn": {
 "anzahl": 24,
 "toplader": false,
@@ -12995,6 +13028,10 @@
 "2000 W",
 "2700 W",
 "3200 W"
+],
+"prozessoren_wahl": [
+2,
+4
 ],
 "schaechte_vorn": {
 "anzahl": 48,
@@ -13959,6 +13996,10 @@
 "netzteile": [
 "1600 W Platinum"
 ],
+"prozessoren_wahl": [
+2,
+4
+],
 "schaechte_vorn": {
 "anzahl": 16,
 "toplader": false,
@@ -14027,6 +14068,10 @@
 },
 "netzteile": [
 "1600 W Platinum"
+],
+"prozessoren_wahl": [
+2,
+4
 ],
 "schaechte_vorn": {
 "anzahl": 16,
