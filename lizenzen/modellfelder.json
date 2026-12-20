@@ -18957,6 +18957,307 @@
 ],
 "speicher_max_gb": 384
 },
+"53126": {
+"bauform": "1U Rack",
+"beschleuniger": [
+"NVIDIA L4 24GB",
+"NVIDIA A2 16GB",
+"NVIDIA RTX A400 4GB",
+"NVIDIA T400 4GB"
+],
+"controller": [
+"Onboard SATA (AMD)",
+"Fujitsu PRAID Tri-Mode RAID (SAS/SATA/NVMe)",
+"HBA 12 Gbit/s SAS/SATA (Fujitsu PSAS)",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"AMD EPYC 9004",
+"AMD EPYC 9005"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+8,
+16,
+24,
+32,
+48,
+64,
+84,
+96,
+128,
+144,
+160
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 10,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+},
+{
+"alternativ": true,
+"anzahl": 4,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 3.5,
+"zusammen_mit": null
+},
+{
+"alternativ": false,
+"anzahl": 2,
+"pos": "rear",
+"typen": [
+"SAS",
+"SATA"
+],
+"zoll": 2.5,
+"zusammen_mit": 0
+}
+],
+"modell": "RX1440 M2",
+"name": {
+"de": "Fujitsu PRIMERGY RX1440 M2 – 1U Rack-Server (Neu oder Refurbished)",
+"el": "Fujitsu PRIMERGY RX1440 M2 – Διακομιστής rack 1U (Καινούριο ή Refurbished)",
+"en": "Fujitsu PRIMERGY RX1440 M2 – 1U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"900 W Platinum",
+"900 W Titanium",
+"1600 W Platinum",
+"1600 W Titanium",
+"2200 W Platinum",
+"2400 W Titanium"
+],
+"schaechte_vorn": {
+"anzahl": 10,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 1,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 6144
+},
+"53127": {
+"bauform": "6U Rack",
+"beschleuniger": [],
+"controller": [
+"Onboard SATA (Intel)",
+"Fujitsu PRAID Tri-Mode RAID (SAS/SATA/NVMe)",
+"HBA 12 Gbit/s SAS/SATA (Fujitsu PSAS)",
+"M.2-Adapter (PDUAL)"
+],
+"cpu_familien": [
+"Intel Xeon Scalable 4. Gen"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+16,
+28,
+32,
+40,
+48,
+60
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 24,
+"pos": "front",
+"typen": [
+"SAS",
+"SATA",
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "RX8770 M7",
+"name": {
+"de": "Fujitsu PRIMERGY RX8770 M7 – 6U Rack-Server (Neu oder Refurbished)",
+"el": "Fujitsu PRIMERGY RX8770 M7 – Διακομιστής rack 6U (Καινούριο ή Refurbished)",
+"en": "Fujitsu PRIMERGY RX8770 M7 – 6U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"2600 W Titanium"
+],
+"prozessoren_wahl": [
+4,
+8
+],
+"schaechte_vorn": {
+"anzahl": 24,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 8,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192,
+16384,
+32768
+],
+"speicher_max_gb": 32768
+},
+"53128": {
+"bauform": "4U Rack",
+"beschleuniger": [
+"NVIDIA RTX PRO 6000 Blackwell Server Edition 96GB",
+"NVIDIA H200 NVL 141GB"
+],
+"controller": [
+"NVMe direkt (PCIe 5.0)"
+],
+"cpu_familien": [
+"Intel Xeon 6 (P-Core)"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+72,
+96,
+120,
+128
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"NVMe"
+],
+"zoll": 2.5,
+"zusammen_mit": null
+}
+],
+"modell": "GX2550 M8s",
+"name": {
+"de": "Fujitsu PRIMERGY GX2550 M8s – 4U Rack-Server (Neu oder Refurbished)",
+"el": "Fujitsu PRIMERGY GX2550 M8s – Διακομιστής rack 4U (Καινούριο ή Refurbished)",
+"en": "Fujitsu PRIMERGY GX2550 M8s – 4U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"3200 W Titanium (4×, 3+1)"
+],
+"prozessoren_wahl": [
+2
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": 2.5
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096
+],
+"speicher_max_gb": 6144
+},
+"53129": {
+"bauform": "8U Rack",
+"beschleuniger": [
+"NVIDIA HGX B300 (8×)"
+],
+"controller": [
+"NVMe direkt (PCIe 5.0)"
+],
+"cpu_familien": [
+"Intel Xeon 6 (P-Core)"
+],
+"hersteller": "Fujitsu",
+"kerne": [
+48,
+64,
+86
+],
+"laufwerke": [
+{
+"alternativ": false,
+"anzahl": 8,
+"pos": "front",
+"typen": [
+"E1.S NVMe"
+],
+"zoll": null,
+"zusammen_mit": null
+}
+],
+"modell": "GX2580 M8s",
+"name": {
+"de": "Fujitsu PRIMERGY GX2580 M8s – 8U Rack-Server (Neu oder Refurbished)",
+"el": "Fujitsu PRIMERGY GX2580 M8s – Διακομιστής rack 8U (Καινούριο ή Refurbished)",
+"en": "Fujitsu PRIMERGY GX2580 M8s – 8U Rack Server (New or Refurbished)"
+},
+"netzteile": [
+"6600 W Titanium (6×, 3+3)"
+],
+"prozessoren_wahl": [
+2
+],
+"schaechte_vorn": {
+"anzahl": 8,
+"toplader": false,
+"zoll": null
+},
+"sockel": 2,
+"speicher_gb": [
+32,
+64,
+128,
+256,
+512,
+1024,
+2048,
+4096,
+8192
+],
+"speicher_max_gb": 8192
+},
 "53201": {
 "bauform": "Tower",
 "beschleuniger": [],
