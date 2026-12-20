@@ -20,7 +20,7 @@ T['W-RETAIL'] = {
   einleitung='So laden Sie Windows bei Microsoft herunter, installieren es und aktivieren es mit '
              'Ihrem Product Key.',
   sicher='Ihren Product Key erhalten Sie in einer separaten E-Mail als AES-256-verschlüsseltes '
-         'PDF-Lizenzzertifikat, das Passwort dazu getrennt, in der Regel per SMS. Ihr Product Key steht '
+         'PDF-Lizenzzertifikat, das Passwort dazu getrennt per SMS. Ihr Product Key steht '
          'nie lesbar in einer E-Mail. Ohne das Passwort aus der SMS kann ihn niemand aus Ihrem Postfach '
          'auslesen – auch kein Bot und kein KI-Programm.',
   brauchen_t='Das brauchen Sie',
