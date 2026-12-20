@@ -84,6 +84,17 @@ def tel(farbe=None, groesse='1em'):
             '<path fill="%s" d="%s"/></svg>') % (groesse, groesse, farbe or F['tuerkis_d'], TEL_PFAD)
 
 
+SCHLOSS_PFAD = ('M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 '
+                '2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 '
+                '1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z')
+
+
+def schloss(farbe=None, groesse='1em'):
+    """Schloss-Zeichen (Material-Symbol „lock“, Apache 2.0) für den sicheren Schlüsselversand."""
+    return ('<svg viewBox="0 0 24 24" style="width:%s;height:%s;vertical-align:-0.14em;margin-right:.35em;">'
+            '<path fill="%s" d="%s"/></svg>') % (groesse, groesse, farbe or F['tuerkis_d'], SCHLOSS_PFAD)
+
+
 def kontakt(lang):
     """(Nummer, Zusatz) nach der Rufnummernregel."""
     return KONTAKT[lang]
@@ -99,7 +110,7 @@ body { margin: 0; font-family: SofRoboto, Roboto, Arial, sans-serif; color: %(du
 .ci-wz { position: fixed; top: 0; left: 0; width: 210mm; height: 297mm; overflow: hidden; z-index: 50; pointer-events: none; }
 .ci-wz span { position: absolute; font-size: 9.5pt; font-weight: 700; color: %(blau)s; opacity: .13;
               transform: rotate(22deg); transform-origin: 0 0; white-space: nowrap; }
-.ci-band { background: %(verlauf)s; color: #fff; padding: 8mm 15mm 6mm; }
+.ci-band { background: %(verlauf)s; color: #fff; padding: 7.5mm 15mm 5.5mm; }
 .ci-band .o { display: flex; justify-content: space-between; align-items: center; }
 .ci-band .o img { height: 30px; }
 .ci-band .o .r { text-align: right; font-size: 8pt; color: rgba(255,255,255,.78); }

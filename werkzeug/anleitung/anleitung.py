@@ -18,9 +18,11 @@ T['W-RETAIL'] = {
  'de': dict(
   titel='Installationsanleitung', stand='Stand',
   einleitung='So laden Sie Windows bei Microsoft herunter, installieren es und aktivieren es mit '
-             'Ihrem Product Key. Den Product Key erhalten Sie in einer separaten E-Mail als '
-             'AES-256-verschlüsseltes PDF-Lizenzzertifikat; das Passwort dazu senden wir Ihnen getrennt, '
-             'in der Regel per SMS.',
+             'Ihrem Product Key.',
+  sicher='Ihren Product Key erhalten Sie in einer separaten E-Mail als AES-256-verschlüsseltes '
+         'PDF-Lizenzzertifikat, das Passwort dazu getrennt, in der Regel per SMS. Ihr Product Key steht '
+         'nie lesbar in einer E-Mail. Ohne das Passwort aus der SMS kann ihn niemand aus Ihrem Postfach '
+         'auslesen – auch kein Bot und kein KI-Programm.',
   brauchen_t='Das brauchen Sie',
   brauchen=[('USB-Stick', 'mindestens 8 GB'),
             ('Internet', 'für Download und Aktivierung'),
@@ -72,19 +74,19 @@ UPGRADE = {'de': {'Pro': 'Ist bereits Windows {v} Home installiert, genügt Schr
                          'Pro-Schlüssel wird Home direkt zu Pro, ohne Neuinstallation.'}}
 
 CSS = r"""
-.ein { margin: 5mm 0 0; color: #5B6F6B; }
-h2 { margin: 3.8mm 0 0; font-size: 8.2pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+.ein { margin: 4mm 0 0; color: #5B6F6B; }
+h2 { margin: 3mm 0 0; font-size: 8.2pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
      color: #1E3A8A; border-bottom: 1.2px solid #23B8A6; padding-bottom: 3px; }
 .blk { break-inside: avoid; }
 .kach { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
-.k { border: 1px solid #DCE8E6; border-radius: 6px; padding: 5px 9px 6px; background: rgba(255,255,255,.9); }
+.k { border: 1px solid #DCE8E6; border-radius: 6px; padding: 4px 9px 5px; background: rgba(255,255,255,.9); }
 .kl { font-size: 9.2pt; font-weight: 700; color: #1E3A8A; } .kw { font-size: 7.8pt; color: #5B6F6B; }
-.link { margin: 6px 0 5px; padding: 6px 11px; border-left: 3px solid #23B8A6; background: #F2FBFA;
+.link { margin: 5px 0 4px; padding: 5px 11px; border-left: 3px solid #23B8A6; background: #F2FBFA;
         font-weight: 600; color: #0F7D70; word-break: break-all; }
 .wege { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
 .weg { font-size: 8.3pt; color: #5B6F6B; text-align: justify; hyphens: auto; border-top: 1px solid #DCE8E6; padding-top: 4px; }
 .weg b { display: block; color: #243734; font-size: 8.8pt; }
-ol { margin: 5px 0 0; padding-left: 17px; } li { margin: 0 0 3px; color: #5B6F6B; }
+ol { margin: 4px 0 0; padding-left: 17px; } li { margin: 0 0 2px; color: #5B6F6B; }
 li b { color: #243734; } li::marker { color: #0F7D70; font-weight: 700; }
 .zwei { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6mm; }
 .box { margin-top: 6px; border-left: 3px solid #23B8A6; background: #F2FBFA; padding: 6px 11px; }
@@ -92,7 +94,11 @@ li b { color: #243734; } li::marker { color: #0F7D70; font-weight: 700; }
 .hilfe p { margin: 6px 0 5px; color: #5B6F6B; }
 .nr { font-size: 11pt; font-weight: 700; color: #1E3A8A; } .nz { font-size: 8pt; color: #5B6F6B; }
 .ml { margin-top: 3px; font-weight: 600; color: #0F7D70; }
-.q { margin-top: 4mm; font-size: 7.2pt; color: #8A9A97; }
+.sicher { margin: 2.5mm 0 0; padding: 5px 11px; border: 1px solid #23B8A6; border-radius: 6px;
+          background: #F2FBFA; color: #243734; font-size: 8.8pt; display: flex; align-items: center; gap: 2px; }
+.sicher svg { flex: 0 0 auto; }
+.sicher span { text-align: justify; hyphens: auto; }
+.q { margin-top: 2mm; font-size: 7.2pt; color: #8A9A97; }
 """
 
 STAND_W = {'de': 'Stand', 'en': 'As of', 'el': 'Ενημέρωση'}
@@ -113,7 +119,7 @@ def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz):
     kopf = C.band(lang, 'Microsoft Windows %s' % version, produkt, lizenz, t['titel'],
                   '%s %s' % (STAND_W[lang], STAND[lang]))
     return ('<!DOCTYPE html><html lang="%s"><head><meta charset="utf-8"><style>%s%s%s</style></head><body>'
-            '%s%s<div class="ci-inhalt"><p class="ein">%s</p>'
+            '%s%s<div class="ci-inhalt"><p class="ein">%s</p><div class="sicher">%s<span>%s</span></div>'
             '<div class="blk"><h2>%s</h2><div class="kach">%s</div></div>'
             '<div class="blk"><h2>%s</h2><p class="ein" style="margin-top:5px">%s</p>'
             '<div class="link">%s</div><div class="wege">%s</div></div>'
@@ -123,7 +129,7 @@ def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz):
             '<div class="blk hilfe"><h2>%s</h2><p>%s</p><div class="nr">%s%s</div><div class="nz">%s</div>'
             '<div class="ml">%s</div></div></div>'
             '<p class="q">%s</p></div></body></html>') % (
-        lang, C.schriften(), C.BASIS_CSS, CSS, C.wasserzeichen(), kopf, e(t['einleitung']),
+        lang, C.schriften(), C.BASIS_CSS, CSS, C.wasserzeichen(), kopf, e(t['einleitung']), C.schloss(groesse='18px'), e(t['sicher']),
         e(t['brauchen_t']), kach,
         e(t['s1_t']), e(t['s1_text']), e(v['link']), wege,
         e(t['s2_t']), s2, e(t['s3_t']), s3,
