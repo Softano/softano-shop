@@ -95,10 +95,16 @@ def zeichne(d, anzahl, hoeheneinheiten):
     stehend = anzahl > 12
     if stehend:
         luft = 4
-        breite = (feld_x1 - feld_x0 - luft * (anzahl - 1)) / anzahl
+        # Ab 25 stehenden Schaechten zwei Reihen (z. B. 48x 2,5" in 4 HE), 20.12.2026
+        reihen_s = 2 if anzahl > 24 else 1
+        je = -(-anzahl // reihen_s)
+        breite = (feld_x1 - feld_x0 - luft * (je - 1)) / je
+        rh = (y1 - y0 - 18 - 6 * (reihen_s - 1)) / reihen_s
         for i in range(anzahl):
-            sx = feld_x0 + i * (breite + luft)
-            _schlitz(d, round(sx), y0 + 9, round(sx + breite), y1 - 9)
+            r, c = divmod(i, je)
+            sx = feld_x0 + c * (breite + luft)
+            sy = y0 + 9 + r * (rh + 6)
+            _schlitz(d, round(sx), round(sy), round(sx + breite), round(sy + rh))
     else:
         reihen = 2 if anzahl > 4 else 1
         spalten = -(-anzahl // reihen)
@@ -137,9 +143,12 @@ def zeichne(d, anzahl, hoeheneinheiten):
 def unterschrift(d, anzahl, zoll, bauform, sprache='de'):
     wort = {'de': 'Laufwerksschächte vorn: ', 'en': 'Front drive bays: ',
             'el': 'Θέσεις δίσκων εμπρός: '}[sprache]
-    zahl = ('%g' % zoll).replace('.', ',') if sprache == 'de' else '%g' % zoll
-    stark = '%d × %s Zoll' % (anzahl, zahl) if sprache == 'de' else \
-            ('%d × %s"' % (anzahl, zahl))
+    if zoll == 'E3.S':   # EDSFF, keine Zollgroesse (20.12.2026)
+        stark = '%d × E3.S' % anzahl
+    else:
+        zahl = ('%g' % zoll).replace('.', ',') if sprache == 'de' else '%g' % zoll
+        stark = '%d × %s Zoll' % (anzahl, zahl) if sprache == 'de' else \
+                ('%d × %s"' % (anzahl, zahl))
     rest = ' · ' + bauform
     # Groesse an der Vorlage geeicht: Tinte 24 px hoch, 596 px breit
     f1 = _schrift(28, 'Regular')
