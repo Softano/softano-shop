@@ -96,8 +96,8 @@ BASIS_CSS = r"""
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { margin: 0; font-family: SofRoboto, Roboto, Arial, sans-serif; color: %(dunkel)s;
        font-size: 9.4pt; line-height: 1.46; }
-.ci-wz { position: fixed; top: 0; left: 0; width: 210mm; height: 297mm; overflow: hidden; z-index: -1; }
-.ci-wz span { position: absolute; font-size: 8.5pt; font-weight: 600; color: %(blau)s; opacity: .10;
+.ci-wz { position: fixed; top: 0; left: 0; width: 210mm; height: 297mm; overflow: hidden; z-index: 50; pointer-events: none; }
+.ci-wz span { position: absolute; font-size: 9.5pt; font-weight: 700; color: %(blau)s; opacity: .13;
               transform: rotate(22deg); transform-origin: 0 0; white-space: nowrap; }
 .ci-band { background: %(verlauf)s; color: #fff; padding: 8mm 15mm 6mm; }
 .ci-band .o { display: flex; justify-content: space-between; align-items: center; }
