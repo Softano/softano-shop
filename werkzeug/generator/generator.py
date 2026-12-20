@@ -89,6 +89,7 @@ MASS = {   # Zoll -> (Breite, Hoehe, Schritt x, Schritt y, je Reihe)
     '3.5': (147, 34, 150, 37, 4),
     '2.5': (21, 79, 24, 82, 24),
     '1.8': (21, 79, 24, 82, 24),
+    'E3.S': (12, 79, 15, 82, 32),   # EDSFF E3.S, schmal und hochkant (20.12.2026)
 }
 
 ETIKETT = ('<text x="14" y="%d" font-size="10" font-weight="700" letter-spacing=".07em" '
