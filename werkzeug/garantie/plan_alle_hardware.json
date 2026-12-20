@@ -1,0 +1,4042 @@
+[
+{
+"sku": "59109",
+"bereich": "komponente",
+"zustand": "New",
+"neu": true,
+"refurbished": false,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "6 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "59108",
+"bereich": "komponente",
+"zustand": "New",
+"neu": true,
+"refurbished": false,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "6 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "59107",
+"bereich": "komponente",
+"zustand": "New",
+"neu": true,
+"refurbished": false,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "6 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "59106",
+"bereich": "komponente",
+"zustand": "New",
+"neu": true,
+"refurbished": false,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "6 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "59105",
+"bereich": "komponente",
+"zustand": "New",
+"neu": true,
+"refurbished": false,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "6 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "59104",
+"bereich": "komponente",
+"zustand": "New",
+"neu": true,
+"refurbished": false,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "6 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "59103",
+"bereich": "komponente",
+"zustand": "New",
+"neu": true,
+"refurbished": false,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "6 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "59102",
+"bereich": "komponente",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "6 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "59101",
+"bereich": "komponente",
+"zustand": "New",
+"neu": true,
+"refurbished": false,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "6 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "55116",
+"bereich": "switch",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "12 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "55115",
+"bereich": "switch",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "12 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "55114",
+"bereich": "switch",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "12 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "55113",
+"bereich": "switch",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "12 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "55112",
+"bereich": "switch",
+"zustand": "New",
+"neu": true,
+"refurbished": false,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "12 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "55111",
+"bereich": "switch",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "12 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "55110",
+"bereich": "switch",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "12 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "55109",
+"bereich": "switch",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "12 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "55108",
+"bereich": "switch",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "12 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "55107",
+"bereich": "switch",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "12 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "55106",
+"bereich": "switch",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "12 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "55105",
+"bereich": "switch",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "12 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "55104",
+"bereich": "switch",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "12 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "55103",
+"bereich": "switch",
+"zustand": "New",
+"neu": true,
+"refurbished": false,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "12 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "55102",
+"bereich": "switch",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "12 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "55101",
+"bereich": "switch",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "12 Monate",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"D"
+]
+},
+{
+"sku": "53211",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53210",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "fest 1 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "53209",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53208",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53207",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "fest 1 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "53206",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "fest 1 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "53205",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "53204",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53203",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53202",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53201",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53129",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "53128",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "53127",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "53126",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "53125",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53124",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53123",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53122",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53121",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "53120",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53119",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53118",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53117",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "fest 1 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "53116",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53115",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53114",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53113",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53112",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "53111",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "53110",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "53109",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53108",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53107",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53106",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53105",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53104",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53103",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53102",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "53101",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52210",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52209",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52208",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52207",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52206",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52205",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52204",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52203",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52202",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52201",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52146",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52145",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52144",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52143",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52142",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52141",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52140",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52139",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52138",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52137",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52136",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52135",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52134",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52133",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52132",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52131",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52130",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52129",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "52128",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52127",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52126",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52125",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52124",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52123",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52122",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52121",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52120",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52119",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52118",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52117",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "52116",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "52115",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "52114",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52113",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52112",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52111",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52110",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52109",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52108",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52107",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52106",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52105",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "52104",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52103",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52102",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "52101",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51309",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51308",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51307",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51306",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51305",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51304",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51303",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51302",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51301",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51209",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "51208",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "51207",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "51206",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "51205",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51204",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51203",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51202",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51201",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51130",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "51129",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "51128",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "51127",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "51126",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "51125",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "51124",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "51123",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "51122",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "51121",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "51120",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51119",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51118",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51117",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51116",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": true,
+"garan_jahre": 3,
+"garan_hinweis_nur_neu": true,
+"herstellergarantie": "fest 3 J.",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"A",
+"C"
+]
+},
+{
+"sku": "51115",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51114",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51113",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51112",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51111",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51110",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51109",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51108",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51107",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51106",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51105",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51104",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51103",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51102",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "51101",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50312",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50311",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50310",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50309",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50308",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50307",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50306",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50305",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50304",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50303",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50302",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50301",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50217",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50216",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50215",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50214",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50213",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50212",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50211",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50210",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50209",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50208",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50207",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50206",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50205",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50204",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50203",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50202",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50201",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50150",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50149",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50148",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50147",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50146",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50145",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50144",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50143",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50142",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50141",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50140",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50139",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50138",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50137",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50136",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50135",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50134",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50133",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50132",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50131",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50130",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50129",
+"bereich": "server",
+"zustand": "New or Refurbished",
+"neu": true,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": "variabel/unbekannt",
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"B",
+"C"
+]
+},
+{
+"sku": "50128",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50127",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50126",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50125",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50124",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50123",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50122",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50121",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50120",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50119",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50118",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50117",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50116",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50115",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50114",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50113",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50112",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50111",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50110",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50109",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50108",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50107",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50106",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50105",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50104",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50103",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50102",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+},
+{
+"sku": "50101",
+"bereich": "server",
+"zustand": "Refurbished",
+"neu": false,
+"refurbished": true,
+"garan": false,
+"garan_jahre": null,
+"garan_hinweis_nur_neu": false,
+"herstellergarantie": null,
+"haendlergarantie": "bis 5 Jahre (wählbar 1–5), Teiletausch",
+"gewaehrleistung": "B2C 2 Jahre ab Lieferung · B2B 1 Jahr",
+"textbaustein": [
+"C"
+]
+}
+]
