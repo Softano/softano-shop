@@ -176,8 +176,17 @@ UPGRADE = {
  'el': {'Pro': 'Αν είναι ήδη εγκατεστημένα τα Windows {v} Home, αρκεί το βήμα 3: με τον αριθμό-κλειδί '
                'Pro τα Home αναβαθμίζονται απευθείας σε Pro, χωρίς νέα εγκατάσταση.'},
 }
-CHIP = {'de': 'Retail · Online-Aktivierung', 'en': 'Retail · Online activation',
-        'el': 'Retail · Ενεργοποίηση online'}
+CHIP = {
+ 'Retail': {'de': 'Retail · Online-Aktivierung', 'en': 'Retail · Online activation',
+            'el': 'Retail · Ενεργοποίηση online'},
+ 'SB': {'de': 'System Builder · Online-Aktivierung', 'en': 'System Builder · Online activation',
+        'el': 'System Builder · Ενεργοποίηση online'},
+}
+# Artikel → (Dateiname, Produkt, Edition, Version, Kurzedition, Lizenzart)
+ARTIKEL = {
+ '11010': ('Windows_11_Pro', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'Retail'),
+ '11011': ('Windows_11_Pro_System_Builder', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'SB'),
+}
 
 CSS = r"""
 .ein { margin: 3.5mm 0 0; color: #5B6F6B; }
@@ -244,10 +253,13 @@ def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz):
 
 if __name__ == '__main__':
     aus = sys.argv[1]; os.makedirs(aus, exist_ok=True)
+    skus = sys.argv[2:] or list(ARTIKEL)
     liste = []
-    for lang in ('de', 'en', 'el'):
-        name = 'Softano_Anleitung_Windows_11_Pro_%s' % lang
-        open(os.path.join(aus, name + '.html'), 'w').write(
-            bauen('W-RETAIL', lang, 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', CHIP[lang]))
-        liste.append({'name': name, 'fuss': C.fuss(lang)})
+    for sku in skus:
+        datei, produkt, edition, version, ed_kurz, art = ARTIKEL[sku]
+        for lang in ('de', 'en', 'el'):
+            name = 'Softano_Anleitung_%s_%s' % (datei, lang)
+            open(os.path.join(aus, name + '.html'), 'w').write(
+                bauen('W-RETAIL', lang, produkt, edition, version, ed_kurz, CHIP[art][lang]))
+            liste.append({'name': name, 'fuss': C.fuss(lang)})
     json.dump(liste, open(os.path.join(aus, 'liste.json'), 'w'), ensure_ascii=False)
