@@ -117,14 +117,14 @@ def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz):
             '<div class="blk"><h2>%s</h2><ol>%s</ol></div>'
             '<div class="blk"><h2>%s</h2><ol>%s</ol></div>'
             '<div class="zwei"><div class="blk"><h2>%s</h2><div class="box">%s</div></div>'
-            '<div class="blk hilfe"><h2>%s</h2><p>%s</p><div class="nr">%s</div><div class="nz">%s</div>'
+            '<div class="blk hilfe"><h2>%s</h2><p>%s</p><div class="nr">%s%s</div><div class="nz">%s</div>'
             '<div class="ml">%s</div></div></div>'
             '<p class="q">%s</p></div></body></html>') % (
         lang, C.schriften(), C.BASIS_CSS, CSS, C.wasserzeichen(), kopf, e(t['einleitung']),
         e(t['brauchen_t']), kach,
         e(t['s1_t']), e(t['s1_text']), e(v['link']), wege,
         e(t['s2_t']), s2, e(t['s3_t']), s3,
-        e(t['hinweis_t']), hin, e(t['hilfe_t']), e(t['hilfe']), e(nr), e(zus), C.MAIL, e(t['quelle']))
+        e(t['hinweis_t']), hin, e(t['hilfe_t']), e(t['hilfe']), C.tel(), e(nr), e(zus), C.MAIL, e(t['quelle']))
 
 
 if __name__ == '__main__':

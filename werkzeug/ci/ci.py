@@ -72,6 +72,18 @@ def wasserzeichen():
     return '<div class="ci-wz">' + ''.join(t) + '</div>'
 
 
+# Telefonzeichen (Material-Symbol „phone“, Apache 2.0) als SVG — bleibt im PDF scharf
+TEL_PFAD = ('M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 '
+            '3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 '
+            '1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z')
+
+
+def tel(farbe=None, groesse='1em'):
+    """Telefonzeichen, wird vor jede Rufnummer gesetzt."""
+    return ('<svg viewBox="0 0 24 24" style="width:%s;height:%s;vertical-align:-0.12em;margin-right:.3em;">'
+            '<path fill="%s" d="%s"/></svg>') % (groesse, groesse, farbe or F['tuerkis_d'], TEL_PFAD)
+
+
 def kontakt(lang):
     """(Nummer, Zusatz) nach der Rufnummernregel."""
     return KONTAKT[lang]
@@ -119,9 +131,9 @@ def fuss(lang):
         'gap:14px;-webkit-print-color-adjust:exact;">'
         '<img src="%(logo)s" style="height:14px;">'
         '<div style="flex:1;border-left:1px solid %(l)s;padding-left:12px;">'
-        '<div><b style="color:%(b)s;font-weight:700;">%(nr)s</b><span style="color:%(x)s;"> · %(zus)s</span></div>'
+        '<div>%(tel)s<b style="color:%(b)s;font-weight:700;">%(nr)s</b><span style="color:%(x)s;"> · %(zus)s</span></div>'
         '<div><span style="color:%(td)s;font-weight:600;">%(mail)s</span><span style="color:%(x)s;"> · softano.eu</span></div></div>'
         '<div style="color:%(le)s;white-space:nowrap;">%(s)s <span class="pageNumber"></span> / '
         '<span class="totalPages"></span></div></div>') % dict(
         t=F['tuerkis'], l=F['linie'], b=F['blau'], x=F['text'], td=F['tuerkis_d'], le=F['leise'],
-        logo=logo_dunkel(), nr=e(nr), zus=e(zus), mail=MAIL, s=SEITE[lang])
+        logo=logo_dunkel(), tel=tel(groesse='8px'), nr=e(nr), zus=e(zus), mail=MAIL, s=SEITE[lang])
