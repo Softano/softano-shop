@@ -179,8 +179,8 @@ UPGRADE = {
 CHIP = {
  'Retail': {'de': 'Retail · Online-Aktivierung', 'en': 'Retail · Online activation',
             'el': 'Retail · Ενεργοποίηση online'},
- 'SB': {'de': 'System Builder · Online-Aktivierung', 'en': 'System Builder · Online activation',
-        'el': 'System Builder · Ενεργοποίηση online'},
+ 'SB': {'de': 'System Builder (OEM) · Online-Aktivierung', 'en': 'System Builder (OEM) · Online activation',
+        'el': 'System Builder (OEM) · Ενεργοποίηση online'},
 }
 # Artikel → (Dateiname, Produkt, Edition, Version, Kurzedition, Lizenzart)
 ARTIKEL = {
