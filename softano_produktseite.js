@@ -135,6 +135,35 @@
     leisteEinpassen();
     empfTitel();
     kaestenLinks();
+    garanHinweis();
+  }
+
+  /* 20.12.2026, Stergios: Das EU-Garantielabel (GARAN) gilt bei Artikeln
+     „Neu oder Refurbished“ nur fuer Neugeraete. Rechts neben das Label, das
+     Ecwid selbst zeichnet, kommt deshalb ein kurzer Hinweis. Nur wenn das
+     Label da ist UND der Zustand beides nennt. */
+  function garanHinweis() {
+    var b = document.querySelector(".product-details__general-info-eu-guarantee-label-button");
+    if (!b) return;
+    var nach = b.nextElementSibling;
+    if (nach && nach.classList.contains("sof-garan-hinweis")) return;
+    var werte = [].map.call(document.querySelectorAll(".details-product-attribute__value"),
+                            function (e) { return e.textContent; });
+    var gemischt = werte.some(function (t) { return /Refurbished/.test(t) && /(Neu|New|Καινούρ)/.test(t); });
+    if (!gemischt) return;
+    var T = {
+      de: "Herstellergarantie \u2013 gilt nur f\u00fcr Neuger\u00e4te. Refurbished Ger\u00e4te erhalten unsere eigene Garantie.",
+      en: "Manufacturer\u2019s warranty \u2013 applies to new units only. Refurbished units carry our own warranty.",
+      el: "\u0395\u03b3\u03b3\u03cd\u03b7\u03c3\u03b7 \u03ba\u03b1\u03c4\u03b1\u03c3\u03ba\u03b5\u03c5\u03b1\u03c3\u03c4\u03ae \u2013 \u03b9\u03c3\u03c7\u03cd\u03b5\u03b9 \u03bc\u03cc\u03bd\u03bf \u03b3\u03b9\u03b1 \u03ba\u03b1\u03b9\u03bd\u03bf\u03cd\u03c1\u03b9\u03b5\u03c2 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ad\u03c2. \u039f\u03b9 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ad\u03c2 refurbished \u03ad\u03c7\u03bf\u03c5\u03bd \u03c4\u03b7 \u03b4\u03b9\u03ba\u03ae \u03bc\u03b1\u03c2 \u03b5\u03b3\u03b3\u03cd\u03b7\u03c3\u03b7."
+    };
+    b.style.display = "inline-block";
+    b.style.verticalAlign = "middle";
+    var s = document.createElement("span");
+    s.className = "sof-garan-hinweis";
+    s.textContent = T[sprache()] || T.en;
+    s.style.cssText = "display:inline-block;vertical-align:middle;max-width:560px;margin:8px 0 8px 18px;" +
+      "font-size:13px;line-height:1.55;color:#5f6368;text-align:justify;hyphens:auto;-webkit-hyphens:auto;";
+    b.parentNode.insertBefore(s, b.nextSibling);
   }
 
   /* 19.12.2026, Stergios: Bei Switches und Grafikkarten ist rechts das
