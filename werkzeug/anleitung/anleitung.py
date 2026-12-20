@@ -16,7 +16,7 @@ STAND = {'de': '20.12.2026', 'en': '20 Dec 2026', 'el': '20.12.2026'}
 T = {}
 T['W-RETAIL'] = {
  'de': dict(
-  titel='Installationsanleitung', stand='Stand',
+  titel='Installationsanleitung',
   einleitung='So laden Sie Windows bei Microsoft herunter, installieren es und aktivieren es mit '
              'Ihrem Product Key.',
   sicher='Ihren Product Key erhalten Sie in einer separaten E-Mail als AES-256-verschlüsseltes '
@@ -37,49 +37,155 @@ T['W-RETAIL'] = {
             'diesem PC.'),
            ('Datenträgerimage (ISO)', 'Für virtuelle Maschinen oder eigene Installationswerkzeuge.')],
   s2_t='2 · Windows installieren',
-  s2=['Sichern Sie Ihre Daten. Eine Neuinstallation löscht die gewählte Partition.',
+  s2=['Sichern Sie Ihre Daten. Eine Neuinstallation löscht das Ziellaufwerk.',
       'Stecken Sie den USB-Stick ein, starten Sie den PC neu und starten Sie vom USB-Stick. Das '
       'Startmenü öffnet sich je nach Hersteller meist mit F12, F11, F8 oder Esc.',
-      'Wählen Sie Sprache, Uhrzeit und Tastatur, dann <b>Jetzt installieren</b>.',
-      'Öffnen Sie das Lizenzzertifikat mit Ihrem Passwort und geben Sie den Product Key ein, wenn Windows danach fragt. Windows wählt dann selbst die '
-      'richtige Edition. Alternativ: <b>Ich habe keinen Product Key</b> und anschließend '
-      '<b>{edition}</b> auswählen.',
-      'Wählen Sie <b>Benutzerdefiniert: nur Windows installieren</b>, das Ziellaufwerk, und folgen '
-      'Sie den Anweisungen.'],
+      'Wählen Sie Sprache und Tastatur, dann <b>Windows {v} installieren</b>, und bestätigen Sie, dass '
+      'dabei alle Daten auf dem PC gelöscht werden.',
+      'Öffnen Sie das Lizenzzertifikat mit Ihrem Passwort und geben Sie den Product Key ein, wenn '
+      'Windows danach fragt. Windows wählt dann selbst die richtige Edition. Alternativ: '
+      '<b>Ich habe keinen Product Key</b> und anschließend <b>{edition}</b> auswählen.',
+      'Stimmen Sie den Lizenzbedingungen zu, wählen Sie das Ziellaufwerk und folgen Sie den '
+      'Anweisungen.'],
   s3_t='3 · Windows aktivieren',
   s3=['Haben Sie den Product Key schon bei der Installation eingegeben, aktiviert sich Windows '
       'automatisch, sobald der PC mit dem Internet verbunden ist.',
       'Sonst: <b>{pfad}</b>, Product Key eingeben und <b>Aktivieren</b> wählen.',
       'Unter <b>{pfad_kurz}</b> sollte danach „Aktiv“ stehen.'],
   hinweis_t='Gut zu wissen',
-  hinweise=['{upgrade}',
-            '{zusatz}'],
+  hinweise=['{upgrade}', '{zusatz}'],
   hilfe_t='Wir helfen Ihnen',
-  hilfe='Bei Fragen zur Installation oder Aktivierung erreichen Sie uns auf Deutsch, Englisch '
-        'oder Griechisch. Halten Sie bitte Ihre Bestellnummer bereit.',
+  hilfe='Bei Fragen zur Installation oder Aktivierung erreichen Sie uns auf Deutsch oder Englisch. '
+        'Halten Sie bitte Ihre Bestellnummer bereit.',
   quelle='Quelle der Schritte: Microsoft, Download-Seite und Support-Artikel „Windows aktivieren“. '
          'Bezeichnungen können je nach Windows-Version leicht abweichen.',
+ ),
+ 'en': dict(
+  titel='Installation guide',
+  einleitung='This guide shows you how to download Windows from Microsoft, install it and activate it '
+             'with your product key.',
+  sicher='You will receive your product key in a separate email as an AES-256-encrypted PDF licence '
+         'certificate, with the password sent separately by text message (SMS). Your product key is never '
+         'readable in an email. Without the password from the SMS, nobody can read it from your '
+         'mailbox – not even a bot or an AI program.',
+  brauchen_t='What you need',
+  brauchen=[('USB flash drive', 'at least 8 GB'),
+            ('Internet', 'for download and activation'),
+            ('Permissions', 'administrator account on the PC'),
+            ('Licence certificate', 'encrypted PDF, password by SMS')],
+  s1_t='1 · Download Windows from Microsoft',
+  s1_text='Download Windows only from the official Microsoft website:',
+  s1_wege=[('Create installation media', 'Recommended. The Media Creation Tool creates a bootable USB '
+            'flash drive for a clean installation. Any existing data on the USB drive will be '
+            'overwritten.'),
+           ('Installation Assistant', 'For upgrading a version of Windows that is already installed '
+            'on this PC.'),
+           ('Disk image (ISO)', 'For virtual machines or your own deployment tools.')],
+  s2_t='2 · Install Windows',
+  s2=['Back up your data. A clean installation erases the target drive.',
+      'Insert the USB drive, restart the PC and boot from the USB drive. Depending on the manufacturer, '
+      'the boot menu usually opens with F12, F11, F8 or Esc.',
+      'Select your language and keyboard, then <b>Install Windows {v}</b>, and confirm that all data on '
+      'the PC will be deleted.',
+      'Open the licence certificate with your password and enter the product key when Windows asks for '
+      'it. Windows then selects the correct edition automatically. Alternatively, choose '
+      '<b>I don’t have a product key</b> and then select <b>{edition}</b>.',
+      'Accept the licence terms, select the target drive and follow the instructions.'],
+  s3_t='3 · Activate Windows',
+  s3=['If you entered the product key during installation, Windows activates automatically as soon as '
+      'the PC is connected to the internet.',
+      'Otherwise: <b>{pfad}</b>, enter the product key and select <b>Activate</b>.',
+      'Under <b>{pfad_kurz}</b>, the activation state should then show “Active”.'],
+  hinweis_t='Good to know',
+  hinweise=['{upgrade}', '{zusatz}'],
+  hilfe_t='We are here to help',
+  hilfe='If you have any questions about installation or activation, you can reach us in English or '
+        'Greek. Please have your order number ready.',
+  quelle='Source of the steps: Microsoft, download page and support article “Activate Windows”. '
+         'Labels may differ slightly depending on the Windows version.',
+ ),
+ 'el': dict(
+  titel='Οδηγός εγκατάστασης',
+  einleitung='Λήψη, εγκατάσταση και ενεργοποίηση των Windows με τον αριθμό-κλειδί προϊόντος σας.',
+  sicher='Ο αριθμός-κλειδί προϊόντος έρχεται σε ξεχωριστό email ως πιστοποιητικό άδειας χρήσης σε PDF '
+         'με κρυπτογράφηση AES-256 και ο κωδικός ξεχωριστά με SMS. Δεν εμφανίζεται ποτέ αναγνώσιμος σε '
+         'email: χωρίς τον κωδικό από το SMS κανείς δεν μπορεί να τον διαβάσει από το γραμματοκιβώτιό '
+         'σας – ούτε bot ούτε πρόγραμμα τεχνητής νοημοσύνης.',
+  brauchen_t='Τι χρειάζεστε',
+  brauchen=[('Μονάδα USB', 'τουλάχιστον 8 GB'),
+            ('Internet', 'για λήψη και ενεργοποίηση'),
+            ('Δικαιώματα', 'λογαριασμός διαχειριστή'),
+            ('Πιστοποιητικό άδειας', 'κρυπτογραφημένο PDF, κωδικός με SMS')],
+  s1_t='1 · Λήψη των Windows από τη Microsoft',
+  s1_text='Κατεβάστε τα Windows αποκλειστικά από την επίσημη ιστοσελίδα της Microsoft:',
+  s1_wege=[('Δημιουργία μέσων εγκατάστασης', 'Συνιστάται. Δημιουργεί μονάδα USB εκκίνησης για '
+            'καθαρή εγκατάσταση. Τα δεδομένα της μονάδας USB αντικαθίστανται.'),
+           ('Βοηθός εγκατάστασης', 'Για αναβάθμιση των Windows που υπάρχουν ήδη στον υπολογιστή.'),
+           ('Εικόνα δίσκου (ISO)', 'Για εικονικές μηχανές ή δικά σας εργαλεία εγκατάστασης.')],
+  s2_t='2 · Εγκατάσταση των Windows',
+  s2=['Δημιουργήστε αντίγραφα ασφαλείας των δεδομένων σας. Η καθαρή εγκατάσταση διαγράφει τη μονάδα '
+      'προορισμού.',
+      'Συνδέστε τη μονάδα USB, επανεκκινήστε τον υπολογιστή και ξεκινήστε από τη μονάδα USB. Ανάλογα '
+      'με τον κατασκευαστή, το μενού εκκίνησης ανοίγει συνήθως με F12, F11, F8 ή Esc.',
+      'Επιλέξτε γλώσσα και πληκτρολόγιο, στη συνέχεια την εγκατάσταση των Windows {v} και επιβεβαιώστε '
+      'ότι θα διαγραφούν όλα τα δεδομένα του υπολογιστή.',
+      'Ανοίξτε το πιστοποιητικό άδειας χρήσης με τον κωδικό σας και πληκτρολογήστε τον αριθμό-κλειδί '
+      'προϊόντος, όταν σας ζητηθεί. Τα Windows επιλέγουν τότε αυτόματα τη σωστή έκδοση. Εναλλακτικά: '
+      '<b>Δεν έχω αριθμό-κλειδί προϊόντος</b> και στη συνέχεια επιλέξτε <b>{edition}</b>.',
+      'Αποδεχτείτε τους όρους άδειας χρήσης, επιλέξτε τη μονάδα προορισμού και ακολουθήστε τις οδηγίες.'],
+  s3_t='3 · Ενεργοποίηση των Windows',
+  s3=['Αν πληκτρολογήσατε τον αριθμό-κλειδί κατά την εγκατάσταση, τα Windows ενεργοποιούνται αυτόματα '
+      'μόλις ο υπολογιστής συνδεθεί στο internet.',
+      'Διαφορετικά: <b>{pfad}</b>, πληκτρολογήστε τον αριθμό-κλειδί και επιλέξτε <b>Ενεργοποίηση</b>.',
+      'Στις <b>{pfad_kurz}</b> θα εμφανίζεται πλέον ότι τα Windows είναι ενεργοποιημένα.'],
+  hinweis_t='Καλό να γνωρίζετε',
+  hinweise=['{upgrade}', '{zusatz}'],
+  hilfe_t='Σας βοηθάμε',
+  hilfe='Για ερωτήσεις σχετικά με την εγκατάσταση ή την ενεργοποίηση μιλήστε μαζί μας στα ελληνικά '
+        'ή στα αγγλικά. Έχετε έτοιμο τον αριθμό παραγγελίας σας.',
+  quelle='Πηγή: Microsoft, σελίδα λήψης και άρθρο «Ενεργοποίηση των Windows». Οι ονομασίες ενδέχεται '
+         'να διαφέρουν ελαφρώς ανά έκδοση.',
  ),
 }
 # Werte je Produkt (Windows-Version), je Sprache
 V = {
- '11': {'de': dict(link='https://www.microsoft.com/de-de/software-download/windows11',
-                   pfad='Start › Einstellungen › System › Aktivierung › Product Key ändern',
-                   pfad_kurz='Einstellungen › System › Aktivierung',
-                   zusatz='Windows 11 setzt TPM 2.0, Secure Boot und einen unterstützten Prozessor '
-                          'voraus. Prüfen können Sie das vorab mit der App „PC-Integritätsprüfung“ '
-                          'von Microsoft.')},
+ '11': {
+  'de': dict(link='https://www.microsoft.com/de-de/software-download/windows11',
+             pfad='Start › Einstellungen › System › Aktivierung › Product Key ändern',
+             pfad_kurz='Einstellungen › System › Aktivierung',
+             zusatz='Windows 11 setzt TPM 2.0, Secure Boot und einen unterstützten Prozessor '
+                    'voraus. Prüfen können Sie das vorab mit der App „PC-Integritätsprüfung“ '
+                    'von Microsoft.'),
+  'en': dict(link='https://www.microsoft.com/software-download/windows11',
+             pfad='Start › Settings › System › Activation › Change product key',
+             pfad_kurz='Settings › System › Activation',
+             zusatz='Windows 11 requires TPM 2.0, Secure Boot and a supported processor. You can '
+                    'check this in advance with Microsoft’s PC Health Check app.'),
+  'el': dict(link='https://www.microsoft.com/el-gr/software-download/windows11',
+             pfad='Έναρξη › Ρυθμίσεις › Σύστημα › Ενεργοποίηση › Αλλαγή αριθμού-κλειδιού προϊόντος',
+             pfad_kurz='Ρυθμίσεις › Σύστημα › Ενεργοποίηση',
+             zusatz='Τα Windows 11 απαιτούν TPM 2.0, Secure Boot και υποστηριζόμενο επεξεργαστή. '
+                    'Ελέγξτε τα πρώτα με την εφαρμογή PC Health Check της Microsoft.'),
+ },
 }
-UPGRADE = {'de': {'Pro': 'Ist bereits Windows {v} Home installiert, genügt Schritt 3: Mit Ihrem '
-                         'Pro-Schlüssel wird Home direkt zu Pro, ohne Neuinstallation.'}}
+UPGRADE = {
+ 'de': {'Pro': 'Ist bereits Windows {v} Home installiert, genügt Schritt 3: Mit Ihrem '
+               'Pro-Schlüssel wird Home direkt zu Pro, ohne Neuinstallation.'},
+ 'en': {'Pro': 'If Windows {v} Home is already installed, step 3 is all you need: your Pro key '
+               'upgrades Home directly to Pro, without reinstalling.'},
+ 'el': {'Pro': 'Αν είναι ήδη εγκατεστημένα τα Windows {v} Home, αρκεί το βήμα 3: με τον αριθμό-κλειδί '
+               'Pro τα Home αναβαθμίζονται απευθείας σε Pro, χωρίς νέα εγκατάσταση.'},
+}
+CHIP = {'de': 'Retail · Online-Aktivierung', 'en': 'Retail · Online activation',
+        'el': 'Retail · Ενεργοποίηση online'}
 
 CSS = r"""
-.ein { margin: 4mm 0 0; color: #5B6F6B; }
+.ein { margin: 3.5mm 0 0; color: #5B6F6B; }
 h2 { margin: 3mm 0 0; font-size: 8.2pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
      color: #1E3A8A; border-bottom: 1.2px solid #23B8A6; padding-bottom: 3px; }
 .blk { break-inside: avoid; }
 .kach { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
-.k { border: 1px solid #DCE8E6; border-radius: 6px; padding: 4px 9px 5px; background: rgba(255,255,255,.9); }
+.k { border: 1px solid #DCE8E6; border-radius: 6px; padding: 3px 9px 4px; background: rgba(255,255,255,.9); }
 .kl { font-size: 9.2pt; font-weight: 700; color: #1E3A8A; } .kw { font-size: 7.8pt; color: #5B6F6B; }
 .link { margin: 5px 0 4px; padding: 5px 11px; border-left: 3px solid #23B8A6; background: #F2FBFA;
         font-weight: 600; color: #0F7D70; word-break: break-all; }
@@ -138,7 +244,10 @@ def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz):
 
 if __name__ == '__main__':
     aus = sys.argv[1]; os.makedirs(aus, exist_ok=True)
-    name = 'Softano_Anleitung_Windows_11_Pro_de'
-    open(os.path.join(aus, name + '.html'), 'w').write(
-        bauen('W-RETAIL', 'de', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'Retail · Online-Aktivierung'))
-    json.dump([{'name': name, 'fuss': C.fuss('de')}], open(os.path.join(aus, 'liste.json'), 'w'), ensure_ascii=False)
+    liste = []
+    for lang in ('de', 'en', 'el'):
+        name = 'Softano_Anleitung_Windows_11_Pro_%s' % lang
+        open(os.path.join(aus, name + '.html'), 'w').write(
+            bauen('W-RETAIL', lang, 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', CHIP[lang]))
+        liste.append({'name': name, 'fuss': C.fuss(lang)})
+    json.dump(liste, open(os.path.join(aus, 'liste.json'), 'w'), ensure_ascii=False)

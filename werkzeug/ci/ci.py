@@ -110,14 +110,15 @@ body { margin: 0; font-family: SofRoboto, Roboto, Arial, sans-serif; color: %(du
 .ci-wz { position: fixed; top: 0; left: 0; width: 210mm; height: 297mm; overflow: hidden; z-index: 50; pointer-events: none; }
 .ci-wz span { position: absolute; font-size: 9.5pt; font-weight: 700; color: %(blau)s; opacity: .13;
               transform: rotate(22deg); transform-origin: 0 0; white-space: nowrap; }
-.ci-band { background: %(verlauf)s; color: #fff; padding: 7.5mm 15mm 5.5mm; }
+.ci-band { background: %(verlauf)s; color: #fff; padding: 7mm 15mm 5.5mm; }
 .ci-band .o { display: flex; justify-content: space-between; align-items: center; }
 .ci-band .o img { height: 30px; }
 .ci-band .o .r { text-align: right; font-size: 8pt; color: rgba(255,255,255,.78); }
 .ci-band .o .r b { display: block; font-size: 11pt; font-weight: 600; color: #fff; }
-.ci-band .z { margin-top: 5mm; font-size: 7.8pt; font-weight: 600; letter-spacing: .12em;
+.ci-band .z { margin-top: 4mm; font-size: 7.8pt; font-weight: 600; letter-spacing: .12em;
               color: #9FE8DE; text-transform: uppercase; }
-.ci-band h1 { margin: 1px 0 5px; font-size: 21pt; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
+.ci-band .t { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ci-band h1 { margin: 1px 0 0; font-size: 21pt; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
 .ci-band .chip { display: inline-block; font-size: 7.8pt; font-weight: 600; padding: 2px 10px;
                  border: 1px solid rgba(255,255,255,.55); border-radius: 20px; background: rgba(255,255,255,.10); }
 .ci-inhalt { padding: 0 15mm; }
@@ -128,7 +129,7 @@ p, li, .bs { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 def band(lang, zeile, titel, chip, dok, stand):
     """Dunkles Kopfband: Logo hell, rechts Dokumentart und Stand, darunter Titel."""
     return ('<div class="ci-band"><div class="o"><img src="%s"><div class="r"><b>%s</b>%s</div></div>'
-            '<div class="z">%s</div><h1>%s</h1>%s</div>') % (
+            '<div class="z">%s</div><div class="t"><h1>%s</h1>%s</div></div>') % (
         logo_hell(), e(dok), e(stand), e(zeile), e(titel),
         ('<span class="chip">%s</span>' % e(chip)) if chip else '')
 
