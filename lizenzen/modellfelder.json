@@ -3293,7 +3293,21 @@
 "Intel Xeon 6"
 ],
 "hersteller": "Dell",
-"kerne": [],
+"kerne": [
+8,
+12,
+16,
+24,
+32,
+36,
+48,
+64,
+86,
+96,
+112,
+128,
+144
+],
 "laufwerke": [
 {
 "alternativ": false,
