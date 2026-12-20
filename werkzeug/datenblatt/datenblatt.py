@@ -172,7 +172,7 @@ def fuss(lang):
         '<div><b style="color:#1C3A88;font-weight:700;">%s</b>'
         '<span style="color:#6b7785;"> · %s</span></div>' % (e(n), e(t)) for n, t in FUSS[lang])
     return (
-        '<div style="width:100%;margin:0 15mm;font-family:Inter,sans-serif;font-size:7px;'
+        '<div style="width:100%;margin:0 15mm;font-family:SofInter,sans-serif;font-size:7px;'
         'line-height:1.55;border-top:1.2px solid #13B8A7;padding-top:5px;display:flex;'
         'align-items:center;gap:14px;-webkit-print-color-adjust:exact;">'
         '<img src="' + logo() + '" style="height:15px;">'
@@ -181,6 +181,25 @@ def fuss(lang):
         '<span style="color:#6b7785;"> · softano.eu</span></div></div>'
         '<div style="color:#8792a0;white-space:nowrap;">' + SEITE_W[lang] +
         ' <span class="pageNumber"></span> / <span class="totalPages"></span></div></div>')
+
+
+GEWICHTE = {400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold'}
+
+
+def schriften(eingebettet=False):
+    """@font-face für die TrueType-Fassung von Inter (werkzeug/datenblatt/schrift).
+    Als TrueType bettet Chromium die Schrift klein ein; die installierte
+    OTF-Fassung würde als großer Type-3-Font eingebettet."""
+    css = ''
+    for w, n in GEWICHTE.items():
+        pfad = os.path.join(HIER, 'schrift', 'SofInter-%s.ttf' % n)
+        if eingebettet:
+            with open(pfad, 'rb') as f:
+                src = 'data:font/ttf;base64,' + base64.b64encode(f.read()).decode()
+        else:
+            src = 'file://' + pfad
+        css += "@font-face{font-family:SofInter;font-weight:%d;src:url('%s') format('truetype');}" % (w, src)
+    return css
 
 
 def e(x):
@@ -216,7 +235,7 @@ def bauen(p, lang):
         zeichnung = ('<div class="abschnitt"><h2>%s</h2></div><div class="zeich">%s</div>'
                      % (e(T['zeich']), zeich))
     return SEITE.format(
-        lang=lang, logo=logo(), wz=wasserzeichen(), titel=e(T['titel']),
+        lang=lang, schrift=schriften(), logo=logo(), wz=wasserzeichen(), titel=e(T['titel']),
         stand='%s %s' % (e(T['stand']), DATUM[lang]),
         zeile=e(r.get('zeile', '')).upper(), modell=e(r.get('modell', '')),
         zustand=e(r.get('zustand', '')), preis=e(T['preis']), preis2=e(T['preis2']),
@@ -230,11 +249,11 @@ def bauen(p, lang):
 
 
 SEITE = r"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8">
-<style>
+<style>{schrift}
 @page {{ size: A4; margin: 15mm 15mm 24mm; }}
 * {{ box-sizing: border-box; }}
 html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
-body {{ margin: 0; font-family: Inter, sans-serif; color: #0F2933; font-size: 9.6pt;
+body {{ margin: 0; font-family: SofInter, sans-serif; color: #0F2933; font-size: 9.6pt;
         line-height: 1.45; }}
 .wz {{ position: fixed; top: -15mm; left: -15mm; width: 210mm; height: 297mm;
        overflow: hidden; z-index: -1; }}
@@ -266,6 +285,7 @@ h1 {{ font-size: 21pt; margin: 1px 0 4px; font-weight: 700; letter-spacing: -.01
 h2 {{ margin: 0; font-size: 8.5pt; font-weight: 700; letter-spacing: .09em;
       text-transform: uppercase; color: #23B8A6; }}
 .zeich {{ margin-top: 8px; break-inside: avoid; }}
+.zeich svg, .zeich svg text {{ font-family: SofInter, sans-serif !important; }}
 .zeich svg {{ width: 100%; max-width: 150mm !important; height: auto; max-height: 95mm;
               display: block; margin: 0 auto; }}
 .tg {{ margin-top: 9px; }}

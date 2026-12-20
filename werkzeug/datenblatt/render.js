@@ -5,7 +5,9 @@ const fs = require('fs'), path = require('path');
 (async () => {
   const dir = process.argv[2];
   const liste = JSON.parse(fs.readFileSync(path.join(dir, process.argv[3] || 'liste.json')));
-  const b = await puppeteer.launch({ args: ['--no-sandbox'] });
+  // eigene Schriftkonfiguration, siehe schrift/fonts.conf
+  const b = await puppeteer.launch({ args: ['--no-sandbox'],
+    env: Object.assign({}, process.env, { FONTCONFIG_FILE: path.join(__dirname, 'schrift', 'fonts.conf') }) });
   const pg = await b.newPage();
   for (const e of liste) {
     await pg.goto('file://' + path.resolve(dir, e.name + '.html'), { waitUntil: 'load' });
