@@ -2,7 +2,6 @@
 // Aufruf: node render.js <ordner>
 const puppeteer = require('/opt/npm-tools/node_modules/puppeteer');
 const fs = require('fs'), path = require('path');
-const SEITE = { de: 'Seite', en: 'Page', el: 'Σελίδα' };
 (async () => {
   const dir = process.argv[2];
   const liste = JSON.parse(fs.readFileSync(path.join(dir, 'liste.json')));
@@ -15,9 +14,7 @@ const SEITE = { de: 'Seite', en: 'Page', el: 'Σελίδα' };
       path: path.join(dir, e.name + '.pdf'), format: 'A4', printBackground: true,
       preferCSSPageSize: true, displayHeaderFooter: true,
       headerTemplate: '<span></span>',
-      footerTemplate: '<div style="width:100%;font-family:Inter,sans-serif;font-size:7px;' +
-        'color:#8792a0;text-align:right;padding:0 15mm;">softano.eu &nbsp;·&nbsp; ' +
-        SEITE[e.lang] + ' <span class="pageNumber"></span> / <span class="totalPages"></span></div>'
+      footerTemplate: e.fuss
     });
   }
   await b.close();

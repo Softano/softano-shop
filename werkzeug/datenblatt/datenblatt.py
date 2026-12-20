@@ -153,10 +153,38 @@ def logo():
 
 
 def wasserzeichen():
-    sv = ('<svg xmlns="http://www.w3.org/2000/svg" width="260" height="160">'
-          '<text x="20" y="90" transform="rotate(-18.7 130 80)" font-family="Inter" '
-          'font-size="13" fill="#23B8A6" fill-opacity=".085">softano.eu</text></svg>')
+    """Wie auf den Softwarekarten: kleine „softano.eu", schräg (+22°), versetzt."""
+    t = ('<text font-family="Inter" font-weight="500" font-size="10" fill="#1C3A88" '
+         'fill-opacity=".10" transform="translate({x} {y}) rotate(22)">softano.eu</text>')
+    sv = ('<svg xmlns="http://www.w3.org/2000/svg" width="210" height="150">'
+          + t.format(x=18, y=30) + t.format(x=123, y=105) + '</svg>')
     return 'data:image/svg+xml;base64,' + base64.b64encode(sv.encode()).decode()
+
+
+FUSS = {
+    'de': [('0800 588 55 22', 'kostenfrei aus dem deutschen Festnetz · Mo–Fr 9:00–17:00 Uhr'),
+           ('+30 2311 768203', 'Griechenland und international · Mo–Fr 10:00–18:00 Uhr')],
+    'en': [('+30 2311 768203', 'Greek landline rates · Mon–Fri 10:00–18:00')],
+    'el': [('+30 2311 768203', 'χρέωση ελληνικού σταθερού · Δευ–Παρ 10:00–18:00')],
+}
+SEITE_W = {'de': 'Seite', 'en': 'Page', 'el': 'Σελίδα'}
+
+
+def fuss(lang):
+    """Fußzeile jeder Seite im Softano-Auftritt, Kontakt je Sprache."""
+    zeilen = ''.join(
+        '<div><b style="color:#1C3A88;font-weight:700;">%s</b>'
+        '<span style="color:#6b7785;"> · %s</span></div>' % (e(n), e(t)) for n, t in FUSS[lang])
+    return (
+        '<div style="width:100%;margin:0 15mm;font-family:Inter,sans-serif;font-size:7px;'
+        'line-height:1.55;border-top:1.2px solid #13B8A7;padding-top:5px;display:flex;'
+        'align-items:center;gap:14px;-webkit-print-color-adjust:exact;">'
+        '<img src="' + logo() + '" style="height:15px;">'
+        '<div style="flex:1;border-left:1px solid #e2e8ee;padding-left:12px;">' + zeilen +
+        '<div><span style="color:#13B8A7;font-weight:600;">support@softano.eu</span>'
+        '<span style="color:#6b7785;"> · softano.eu</span></div></div>'
+        '<div style="color:#8792a0;white-space:nowrap;">' + SEITE_W[lang] +
+        ' <span class="pageNumber"></span> / <span class="totalPages"></span></div></div>')
 
 
 def e(x):
@@ -209,12 +237,12 @@ def bauen(p, lang):
 
 SEITE = r"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8">
 <style>
-@page {{ size: A4; margin: 15mm 15mm 16mm; }}
+@page {{ size: A4; margin: 15mm 15mm 24mm; }}
 * {{ box-sizing: border-box; }}
 html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
 body {{ margin: 0; font-family: Inter, sans-serif; color: #0F2933; font-size: 9.6pt;
         line-height: 1.45; }}
-.wz {{ position: fixed; inset: -15mm; background: url({wz}) repeat; z-index: -1; }}
+.wz {{ position: fixed; top: -15mm; left: -15mm; right: -15mm; bottom: -24mm; background: url({wz}) repeat; z-index: -1; }}
 .kopf {{ display: flex; justify-content: space-between; align-items: center;
          padding-bottom: 9px; border-bottom: 1.6px solid #23B8A6; }}
 .kopf img {{ height: 34px; }}
@@ -282,7 +310,6 @@ h2 {{ margin: 0; font-size: 8.5pt; font-weight: 700; letter-spacing: .09em;
 {hersteller}
 <div class="q"><b>{l_quelle}:</b> {quelle}</div>
 <div class="hinw">{hinweis}</div>
-<div class="kont"><div>softano.eu · support@softano.eu</div>{kontakt}</div>
 </body></html>"""
 
 
@@ -301,7 +328,7 @@ if __name__ == '__main__':
             name = dateiname(p, lang)
             with open(os.path.join(aus, name + '.html'), 'w') as f:
                 f.write(bauen(p, lang))
-            liste.append({'sku': sku, 'lang': lang, 'name': name})
+            liste.append({'sku': sku, 'lang': lang, 'name': name, 'fuss': fuss(lang)})
     with open(os.path.join(aus, 'liste.json'), 'w') as f:
         json.dump(liste, f, ensure_ascii=False, indent=1)
     print(len(liste), 'HTML gebaut')
