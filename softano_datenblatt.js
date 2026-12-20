@@ -22,9 +22,9 @@
      gemeinsamen Stand lieferte jsDelivr nicht zwischengespeicherte Blaetter
      mit 403 aus. */
   var QUELLE = {
-    de: "https://cdn.jsdelivr.net/gh/Softano/softano-datenblaetter@96c80ff/",
-    en: "https://cdn.jsdelivr.net/gh/Softano/softano-datenblaetter@da60ddf/",
-    el: "https://cdn.jsdelivr.net/gh/Softano/softano-datenblaetter@9763745/"
+    de: "https://cdn.jsdelivr.net/gh/Softano/softano-datenblaetter@667367f/",
+    en: "https://cdn.jsdelivr.net/gh/Softano/softano-datenblaetter@00f7c84/",
+    el: "https://cdn.jsdelivr.net/gh/Softano/softano-datenblaetter@0046bb9/"
   };
 
   var W = {
