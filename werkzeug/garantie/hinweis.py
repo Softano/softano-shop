@@ -4,7 +4,7 @@ import json, re, sys
 sys.path.insert(0, '/home/claude/hw'); sys.path.insert(0, '/home/claude/softano-shop/werkzeug/garantie')
 import anlegen as A, regel
 SCHREIBEN = '--schreiben' in sys.argv
-STIL = '<p class="sof-gewaehr" style="margin:14px 0 0;padding-top:10px;border-top:1px solid #eef2f6;font-size:13px;line-height:1.6;color:#5f6368;max-width:640px;">'
+STIL = '<p class="sof-gewaehr" style="margin:14px 0 0;padding-top:10px;border-top:1px solid #eef2f6;font-size:13px;line-height:1.6;color:#5f6368;max-width:640px;text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;">'
 FIRMA = {'de': '[Softano Enterprise Solutions IKE] · [Straße und Hausnummer] · [Postleitzahl] [Ort] · Griechenland',
          'en': '[Softano Enterprise Solutions IKE] · [Street and number] · [Postcode] [City] · Greece',
          'el': '[Softano Enterprise Solutions IKE] · [Οδός και αριθμός] · [Τ.Κ.] [Πόλη] · Ελλάδα'}
