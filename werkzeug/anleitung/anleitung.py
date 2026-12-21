@@ -176,6 +176,38 @@ for _l, _w in _VOL.items():
     T['W-VOL'][_l]['s3'] = _w['s3']
     T['W-VOL'][_l]['hinweise'] = ['{zusatz}']
 
+# Enterprise/Education: Pro über das Media Creation Tool installieren, dann
+# Edition per Product Key wechseln (Microsoft „Windows edition upgrade“:
+# Pro > Enterprise ohne Neustart, Pro > Education mit Neustart)
+T['W-EDITION'] = copy.deepcopy(T['W-VOL'])
+_ED = {
+ 'de': dict(s2_4='Wählen Sie <b>Ich habe keinen Product Key</b> und anschließend <b>Windows {v} Pro</b>. '
+                 'Ihren {ed}-Key geben Sie erst nach der Installation ein (Schritt 3).',
+            s3=['Verbinden Sie den PC mit dem Internet.',
+                'Öffnen Sie das Lizenzzertifikat mit Ihrem Passwort. Dann: <b>{pfad}</b>, Ihren {ed}-Key '
+                'eingeben und bestätigen. Windows wechselt damit von Pro zu {ed}.',
+                'Unter <b>{pfad_kurz}</b> sollten danach {edition} und „Aktiv“ stehen.']),
+ 'en': dict(s2_4='Choose <b>I don’t have a product key</b> and then select <b>Windows {v} Pro</b>. You enter '
+                 'your {ed} key only after installation (step 3).',
+            s3=['Connect the PC to the internet.',
+                'Open the licence certificate with your password. Then: <b>{pfad}</b>, enter your {ed} key '
+                'and confirm. Windows then switches from Pro to {ed}.',
+                'Under <b>{pfad_kurz}</b>, {edition} and the activation state “Active” should then be '
+                'shown.']),
+ 'el': dict(s2_4='Επιλέξτε <b>Δεν έχω αριθμό-κλειδί προϊόντος</b> και στη συνέχεια <b>Windows {v} Pro</b>. '
+                 'Τον αριθμό-κλειδί {ed} τον πληκτρολογείτε μετά την εγκατάσταση (βήμα 3).',
+            s3=['Συνδέστε τον υπολογιστή στο internet.',
+                'Ανοίξτε το πιστοποιητικό άδειας χρήσης με τον κωδικό σας. Στη συνέχεια: <b>{pfad}</b>, '
+                'πληκτρολογήστε τον αριθμό-κλειδί {ed} και επιβεβαιώστε. Τα Windows αλλάζουν έτσι από Pro '
+                'σε {ed}.',
+                'Στις <b>{pfad_kurz}</b> θα εμφανίζονται πλέον η έκδοση {edition} και ότι τα Windows '
+                'είναι ενεργοποιημένα.']),
+}
+for _l, _w in _ED.items():
+    T['W-EDITION'][_l]['s2'][3] = _w['s2_4']
+    T['W-EDITION'][_l]['s3'] = _w['s3']
+    T['W-EDITION'][_l]['hinweise'] = ['{upgrade}', '{zusatz}']
+
 # Werte je Produkt (Windows-Version), je Sprache
 V = {
  '11': {
@@ -204,19 +236,31 @@ UPGRADE = {
                 'Microsoft-Konto.',
         'PfW': 'Ist bereits Windows {v} Pro installiert, genügt Schritt 3: Mit Ihrem '
                'Pro-for-Workstations-Schlüssel wird Pro direkt zu Pro for Workstations, ohne '
-               'Neuinstallation.'},
+               'Neuinstallation.',
+        'Enterprise': 'Der Wechsel von Pro auf Enterprise läuft per Product Key, ohne Neuinstallation und '
+                      'ohne Neustart.',
+        'Education': 'Der Wechsel von Pro auf Education läuft per Product Key, ohne Neuinstallation; '
+                     'danach ist ein Neustart nötig.'},
  'en': {'Pro': 'If Windows {v} Home is already installed, step 3 is all you need: your Pro key '
                'upgrades Home directly to Pro, without reinstalling.',
         'Home': 'Windows {v} Home requires an internet connection and a Microsoft account during '
                 'initial setup.',
         'PfW': 'If Windows {v} Pro is already installed, step 3 is all you need: your Pro for '
-               'Workstations key upgrades Pro directly to Pro for Workstations, without reinstalling.'},
+               'Workstations key upgrades Pro directly to Pro for Workstations, without reinstalling.',
+        'Enterprise': 'The switch from Pro to Enterprise is done with the product key, without '
+                      'reinstalling and without a restart.',
+        'Education': 'The switch from Pro to Education is done with the product key, without '
+                     'reinstalling; a restart is required afterwards.'},
  'el': {'Pro': 'Αν είναι ήδη εγκατεστημένα τα Windows {v} Home, αρκεί το βήμα 3: με τον αριθμό-κλειδί '
                'Pro τα Home αναβαθμίζονται απευθείας σε Pro, χωρίς νέα εγκατάσταση.',
         'Home': 'Τα Windows {v} Home απαιτούν σύνδεση στο internet και λογαριασμό Microsoft κατά την '
                 'αρχική ρύθμιση.',
         'PfW': 'Αν υπάρχουν ήδη Windows {v} Pro, αρκεί το βήμα 3: με τον αριθμό-κλειδί Pro for '
-               'Workstations αναβαθμίζονται απευθείας, χωρίς νέα εγκατάσταση.'},
+               'Workstations αναβαθμίζονται απευθείας, χωρίς νέα εγκατάσταση.',
+        'Enterprise': 'Η αλλαγή από Pro σε Enterprise γίνεται με τον αριθμό-κλειδί, χωρίς νέα εγκατάσταση '
+                      'και χωρίς επανεκκίνηση.',
+        'Education': 'Η αλλαγή από Pro σε Education γίνεται με τον αριθμό-κλειδί, χωρίς νέα εγκατάσταση· '
+                     'στη συνέχεια απαιτείται επανεκκίνηση.'},
 }
 CHIP = {
  'Retail': {'de': 'Retail · Online-Aktivierung', 'en': 'Retail · Online activation',
@@ -235,6 +279,10 @@ ARTIKEL = {
            'W-RETAIL'),
  '11020': ('Windows_11_Pro_for_Workstations', 'Windows 11 Pro for Workstations',
            'Windows 11 Pro for Workstations', '11', 'PfW', 'Retail', 'W-RETAIL'),
+ '11030': ('Windows_11_Enterprise', 'Windows 11 Enterprise', 'Windows 11 Enterprise', '11',
+           'Enterprise', 'VOL', 'W-EDITION'),
+ '11040': ('Windows_11_Education', 'Windows 11 Education', 'Windows 11 Education', '11',
+           'Education', 'VOL', 'W-EDITION'),
  '11012': ('Windows_11_Pro_Volume', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'VOL', 'W-VOL'),
 }
 
@@ -272,6 +320,7 @@ STAND_W = {'de': 'Stand', 'en': 'As of', 'el': 'Ενημέρωση'}
 def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz):
     t = T[gruppe][lang]; v = V[version][lang]
     fmt = dict(edition=edition, v=version, **v)
+    fmt['ed'] = ed_kurz
     fmt['upgrade'] = UPGRADE[lang].get(ed_kurz, '').format(v=version)
     f = lambda s: s.format(**fmt)
     kach = ''.join('<div class="k"><div class="kl">%s</div><div class="kw">%s</div></div>' % (e(a), e(b))
