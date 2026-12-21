@@ -201,15 +201,22 @@ UPGRADE = {
  'de': {'Pro': 'Ist bereits Windows {v} Home installiert, genügt Schritt 3: Mit Ihrem '
                'Pro-Schlüssel wird Home direkt zu Pro, ohne Neuinstallation.',
         'Home': 'Windows {v} Home verlangt bei der ersten Einrichtung eine Internetverbindung und ein '
-                'Microsoft-Konto.'},
+                'Microsoft-Konto.',
+        'PfW': 'Ist bereits Windows {v} Pro installiert, genügt Schritt 3: Mit Ihrem '
+               'Pro-for-Workstations-Schlüssel wird Pro direkt zu Pro for Workstations, ohne '
+               'Neuinstallation.'},
  'en': {'Pro': 'If Windows {v} Home is already installed, step 3 is all you need: your Pro key '
                'upgrades Home directly to Pro, without reinstalling.',
         'Home': 'Windows {v} Home requires an internet connection and a Microsoft account during '
-                'initial setup.'},
+                'initial setup.',
+        'PfW': 'If Windows {v} Pro is already installed, step 3 is all you need: your Pro for '
+               'Workstations key upgrades Pro directly to Pro for Workstations, without reinstalling.'},
  'el': {'Pro': 'Αν είναι ήδη εγκατεστημένα τα Windows {v} Home, αρκεί το βήμα 3: με τον αριθμό-κλειδί '
                'Pro τα Home αναβαθμίζονται απευθείας σε Pro, χωρίς νέα εγκατάσταση.',
         'Home': 'Τα Windows {v} Home απαιτούν σύνδεση στο internet και λογαριασμό Microsoft κατά την '
-                'αρχική ρύθμιση.'},
+                'αρχική ρύθμιση.',
+        'PfW': 'Αν υπάρχουν ήδη Windows {v} Pro, αρκεί το βήμα 3: με τον αριθμό-κλειδί Pro for '
+               'Workstations αναβαθμίζονται απευθείας, χωρίς νέα εγκατάσταση.'},
 }
 CHIP = {
  'Retail': {'de': 'Retail · Online-Aktivierung', 'en': 'Retail · Online activation',
@@ -226,6 +233,8 @@ ARTIKEL = {
  '11010': ('Windows_11_Pro', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'Retail', 'W-RETAIL'),
  '11011': ('Windows_11_Pro_System_Builder', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'SB',
            'W-RETAIL'),
+ '11020': ('Windows_11_Pro_for_Workstations', 'Windows 11 Pro for Workstations',
+           'Windows 11 Pro for Workstations', '11', 'PfW', 'Retail', 'W-RETAIL'),
  '11012': ('Windows_11_Pro_Volume', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'VOL', 'W-VOL'),
 }
 
