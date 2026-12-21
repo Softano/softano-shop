@@ -199,11 +199,17 @@ V = {
 }
 UPGRADE = {
  'de': {'Pro': 'Ist bereits Windows {v} Home installiert, genügt Schritt 3: Mit Ihrem '
-               'Pro-Schlüssel wird Home direkt zu Pro, ohne Neuinstallation.'},
+               'Pro-Schlüssel wird Home direkt zu Pro, ohne Neuinstallation.',
+        'Home': 'Windows {v} Home verlangt bei der ersten Einrichtung eine Internetverbindung und ein '
+                'Microsoft-Konto.'},
  'en': {'Pro': 'If Windows {v} Home is already installed, step 3 is all you need: your Pro key '
-               'upgrades Home directly to Pro, without reinstalling.'},
+               'upgrades Home directly to Pro, without reinstalling.',
+        'Home': 'Windows {v} Home requires an internet connection and a Microsoft account during '
+                'initial setup.'},
  'el': {'Pro': 'Αν είναι ήδη εγκατεστημένα τα Windows {v} Home, αρκεί το βήμα 3: με τον αριθμό-κλειδί '
-               'Pro τα Home αναβαθμίζονται απευθείας σε Pro, χωρίς νέα εγκατάσταση.'},
+               'Pro τα Home αναβαθμίζονται απευθείας σε Pro, χωρίς νέα εγκατάσταση.',
+        'Home': 'Τα Windows {v} Home απαιτούν σύνδεση στο internet και λογαριασμό Microsoft κατά την '
+                'αρχική ρύθμιση.'},
 }
 CHIP = {
  'Retail': {'de': 'Retail · Online-Aktivierung', 'en': 'Retail · Online activation',
@@ -215,6 +221,8 @@ CHIP = {
 }
 # Artikel → (Dateiname, Produkt, Edition, Version, Kurzedition, Lizenzart, Textgruppe)
 ARTIKEL = {
+ '11000': ('Windows_11_Home', 'Windows 11 Home', 'Windows 11 Home', '11', 'Home', 'Retail',
+           'W-RETAIL'),
  '11010': ('Windows_11_Pro', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'Retail', 'W-RETAIL'),
  '11011': ('Windows_11_Pro_System_Builder', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'SB',
            'W-RETAIL'),
