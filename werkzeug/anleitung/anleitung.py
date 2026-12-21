@@ -147,6 +147,35 @@ T['W-RETAIL'] = {
          'να διαφέρουν ελαφρώς ανά έκδοση.',
  ),
 }
+# Volumenlizenz: Key erst nach der Installation (Media-Creation-Tool-Setup lehnt
+# Volumen-Keys oft ab), kein Upgrade-Hinweis Home→Pro
+import copy
+T['W-VOL'] = copy.deepcopy(T['W-RETAIL'])
+_VOL = {
+ 'de': dict(s2_4='Wählen Sie <b>Ich habe keinen Product Key</b> und anschließend <b>{edition}</b>. Den '
+                 'Product Key geben Sie erst nach der Installation ein (Schritt 3).',
+            s3=['Verbinden Sie den PC mit dem Internet.',
+                'Öffnen Sie das Lizenzzertifikat mit Ihrem Passwort. Dann: <b>{pfad}</b>, Product Key '
+                'eingeben und <b>Aktivieren</b> wählen.',
+                'Unter <b>{pfad_kurz}</b> sollte danach „Aktiv“ stehen.']),
+ 'en': dict(s2_4='Choose <b>I don’t have a product key</b> and then select <b>{edition}</b>. You enter the '
+                 'product key only after installation (step 3).',
+            s3=['Connect the PC to the internet.',
+                'Open the licence certificate with your password. Then: <b>{pfad}</b>, enter the product '
+                'key and select <b>Activate</b>.',
+                'Under <b>{pfad_kurz}</b>, the activation state should then show “Active”.']),
+ 'el': dict(s2_4='Επιλέξτε <b>Δεν έχω αριθμό-κλειδί προϊόντος</b> και στη συνέχεια <b>{edition}</b>. Τον '
+                 'αριθμό-κλειδί τον πληκτρολογείτε μετά την εγκατάσταση (βήμα 3).',
+            s3=['Συνδέστε τον υπολογιστή στο internet.',
+                'Ανοίξτε το πιστοποιητικό άδειας χρήσης με τον κωδικό σας. Στη συνέχεια: <b>{pfad}</b>, '
+                'πληκτρολογήστε τον αριθμό-κλειδί και επιλέξτε <b>Ενεργοποίηση</b>.',
+                'Στις <b>{pfad_kurz}</b> θα εμφανίζεται πλέον ότι τα Windows είναι ενεργοποιημένα.']),
+}
+for _l, _w in _VOL.items():
+    T['W-VOL'][_l]['s2'][3] = _w['s2_4']
+    T['W-VOL'][_l]['s3'] = _w['s3']
+    T['W-VOL'][_l]['hinweise'] = ['{zusatz}']
+
 # Werte je Produkt (Windows-Version), je Sprache
 V = {
  '11': {
@@ -179,13 +208,17 @@ UPGRADE = {
 CHIP = {
  'Retail': {'de': 'Retail · Online-Aktivierung', 'en': 'Retail · Online activation',
             'el': 'Retail · Ενεργοποίηση online'},
+ 'VOL': {'de': 'Volume · Online-Aktivierung', 'en': 'Volume · Online activation',
+         'el': 'Volume · Ενεργοποίηση online'},
  'SB': {'de': 'System Builder (OEM) · Online-Aktivierung', 'en': 'System Builder (OEM) · Online activation',
         'el': 'System Builder (OEM) · Ενεργοποίηση online'},
 }
-# Artikel → (Dateiname, Produkt, Edition, Version, Kurzedition, Lizenzart)
+# Artikel → (Dateiname, Produkt, Edition, Version, Kurzedition, Lizenzart, Textgruppe)
 ARTIKEL = {
- '11010': ('Windows_11_Pro', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'Retail'),
- '11011': ('Windows_11_Pro_System_Builder', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'SB'),
+ '11010': ('Windows_11_Pro', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'Retail', 'W-RETAIL'),
+ '11011': ('Windows_11_Pro_System_Builder', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'SB',
+           'W-RETAIL'),
+ '11012': ('Windows_11_Pro_Volume', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'VOL', 'W-VOL'),
 }
 
 CSS = r"""
@@ -256,10 +289,10 @@ if __name__ == '__main__':
     skus = sys.argv[2:] or list(ARTIKEL)
     liste = []
     for sku in skus:
-        datei, produkt, edition, version, ed_kurz, art = ARTIKEL[sku]
+        datei, produkt, edition, version, ed_kurz, art, gruppe = ARTIKEL[sku]
         for lang in ('de', 'en', 'el'):
             name = 'Softano_Anleitung_%s_%s' % (datei, lang)
             open(os.path.join(aus, name + '.html'), 'w').write(
-                bauen('W-RETAIL', lang, produkt, edition, version, ed_kurz, CHIP[art][lang]))
+                bauen(gruppe, lang, produkt, edition, version, ed_kurz, CHIP[art][lang]))
             liste.append({'name': name, 'fuss': C.fuss(lang)})
     json.dump(liste, open(os.path.join(aus, 'liste.json'), 'w'), ensure_ascii=False)
