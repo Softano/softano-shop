@@ -20,6 +20,10 @@ for _k, _a in (('30', 'Word'), ('31', 'Excel'), ('32', 'Outlook'), ('33', 'Power
         VOL['20' + _k + _n] = ('%s %s' % (_a, _j), _j, _a, '%s%sVolume' % (_a, _j), '%s-%s' % (_a.lower(), _j))
 VOL['20350'] = ('Publisher 2021', '2021', 'Publisher', 'Publisher2021Volume', 'publisher-2021')
 VOL['20351'] = ('Publisher 2019', '2019', 'Publisher', 'Publisher2019Volume', 'publisher-2019')
+for _k, _a in (('5', 'Visio'), ('6', 'Project')):
+    for _n, _j in (('0', '2024'), ('1', '2021'), ('2', '2019')):
+        for _m, _e, _i in (('0', 'Standard', 'Std'), ('1', 'Professional', 'Pro')):
+            VOL['20' + _k + _n + _m] = ('%s %s %s' % (_a, _j, _e), _j, _a, '%s%s%sVolume' % (_a, _i, _j), '%s-%s-%s' % (_a.lower(), _j, _e.lower()))
 RETAIL = {'20000': ('Office 2024 Home', '2024', 'Word'), '20001': ('Office 2024 Home & Business', '2024', 'Word'),
           '20010': ('Office 2021 Home & Student', '2021', 'Word'), '20011': ('Office 2021 Home & Business', '2021', 'Word'),
           '20020': ('Office 2019 Home & Student', '2019', 'Word'), '20021': ('Office 2019 Home & Business', '2019', 'Word'),
