@@ -71,7 +71,7 @@ R = {
   kopf_k=['Server / serial number', 'Processors', 'Total cores', 'Base licence cores', 'Additional cores', 'Date'],
   hilfe='If you have any questions about licensing, you can reach us in English or Greek. Please have your order number ready.',
   quelle='Source: Microsoft, licensing guidance and Product Terms. The current Microsoft Product Terms apply.'),
-'el': dict(titel='Σύντομος οδηγός', chip='%s · χωρίς Product Key', zk='πρόσθετοι πυρήνες',
+'el': dict(titel='Σύντομος οδηγός', chip='%s · χωρίς Product Key', zk='Add-On',
   ein='Η άδεια αυτή δεν χρειάζεται εγκατάσταση ούτε κλειδί προϊόντος λογισμικού (Product Key). Δείτε πώς την εκχωρείτε σωστά, ώστε να είστε έτοιμοι σε περίπτωση ελέγχου αδειών.',
   box={'OEM': 'Αποδεικτικό της άδειάς σας είναι το τιμολόγιο. Φυλάξτε το μαζί με αυτό το έντυπο.',
        'Volume': 'Αποδεικτικά της άδειάς σας είναι το τιμολόγιο, το πιστοποιητικό άδειας χρήσης και το πιστοποιητικό διαγραφής του προηγούμενου κατόχου. Φυλάξτε τα όλα μαζί με αυτό το έντυπο.',
@@ -114,7 +114,7 @@ def bauen(k, lang):
         prod = '%s %s %s' % (pn, v, x); t1 = t['t1']; br = ['6%', '34%', '20%', '16%', '24%']; n = 13
     else:
         pts = [s.format(v=v, ed=x) for s in t['kern']] + [t['ed'][x]]; kopf_t = t['kopf_k']
-        prod = '%s %s %s · %s' % (pn, v, x, t['zk']); t1 = t['t1k']; br = ['30%', '14%', '14%', '16%', '13%', '13%']; n = 12
+        prod = '%s %s %s · %s' % (pn, v, x, t['zk']); t1 = t['t1k']; br = ['30%', '14%', '14%', '16%', '13%', '13%']; n = 11
     zeilen = ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % (i + 1 if cal and j == 0 else '') for j in range(len(kopf_t))) for i in range(n))
     tab = '<table><colgroup>%s</colgroup><tr>%s</tr>%s</table>' % (''.join('<col style="width:%s">' % b for b in br), ''.join('<th>%s</th>' % e(h) for h in kopf_t), zeilen)
     nr, zus = C.kontakt(lang)
