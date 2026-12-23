@@ -402,23 +402,34 @@ V = {
              pfad_kurz='Einstellungen › Update und Sicherheit › Aktivierung',
              zusatz='Microsoft hat den Support für Windows 10 am 14.10.2025 beendet. Für privat genutzte PCs gibt '
                     'es über das ESU-Programm Sicherheitsupdates bis 12.10.2027 (Anmeldung unter Windows '
-                    'Update, mit Microsoft-Konto).'),
+                    'Update, mit Microsoft-Konto).',
+             zusatz_firma='Microsoft hat den Support für Windows 10 am 14.10.2025 beendet. Sicherheitsupdates '
+                    'gibt es über das ESU-Programm: für private PCs bis 12.10.2027, für '
+                    'Unternehmen kostenpflichtig, bis zu drei Jahre ab Support-Ende.'),
   'en': dict(link='https://www.microsoft.com/software-download/windows10',
              pfad='Start › Settings › Update & Security › Activation › Change product key',
              pfad_kurz='Settings › Update & Security › Activation',
              zusatz='Microsoft ended support for Windows 10 on 14 October 2025. PCs in personal use can receive '
                     'security updates until 12 October 2027 through the ESU programme (enrol under Windows '
-                    'Update with a Microsoft account).'),
+                    'Update with a Microsoft account).',
+             zusatz_firma='Microsoft ended support for Windows 10 on 14 October 2025. Security updates are '
+                    'available through the ESU programme: until 12 October 2027 for PCs in personal '
+                    'use; for businesses as a paid service, up to three years after end of support.'),
   'el': dict(link='https://www.microsoft.com/el-gr/software-download/windows10',
              pfad='Έναρξη › Ρυθμίσεις › Ενημέρωση και ασφάλεια › Ενεργοποίηση › Αλλαγή αριθμού-κλειδιού προϊόντος',
              pfad_kurz='Ρυθμίσεις › Ενημέρωση και ασφάλεια › Ενεργοποίηση',
              zusatz='Η υποστήριξη των Windows 10 έληξε στις 14/10/2025. Για υπολογιστές προσωπικής χρήσης, το '
                     'πρόγραμμα ESU της Microsoft παρέχει ενημερώσεις ασφαλείας έως τις 12/10/2027 (εγγραφή '
-                    'από το Windows Update με λογαριασμό Microsoft).'),
+                    'από το Windows Update με λογαριασμό Microsoft).',
+             zusatz_firma='Η υποστήριξη των Windows 10 έληξε στις 14/10/2025. Ενημερώσεις ασφαλείας παρέχονται '
+                    'μέσω του προγράμματος ESU: για προσωπική χρήση έως τις 12/10/2027, για '
+                    'επιχειρήσεις επί πληρωμή, για έως τρία χρόνια μετά τη λήξη.'),
  },
 }
 UPGRADE = {
- 'de': {'Home10': 'Erfüllt Ihr PC die Voraussetzungen, können Sie kostenlos auf Windows 11 umsteigen.',
+ 'de': {'Pro10': 'Ist Windows 10 Home installiert und aktiviert, genügt Schritt 3: Ihr Pro-Schlüssel macht '
+                 'daraus direkt Pro.',
+        'Home10': 'Erfüllt Ihr PC die Voraussetzungen, können Sie kostenlos auf Windows 11 umsteigen.',
         'Pro': 'Ist bereits Windows {v} Home installiert, genügt Schritt 3: Mit Ihrem '
                'Pro-Schlüssel wird Home direkt zu Pro, ohne Neuinstallation.',
         'Home': 'Windows {v} Home verlangt bei der ersten Einrichtung eine Internetverbindung und ein '
@@ -430,7 +441,9 @@ UPGRADE = {
                       'ohne Neustart.',
         'Education': 'Der Wechsel von Pro auf Education läuft per Product Key, ohne Neuinstallation; '
                      'danach ist ein Neustart nötig.'},
- 'en': {'Home10': 'If your PC meets the requirements, you can upgrade to Windows 11 free of charge.',
+ 'en': {'Pro10': 'If Windows 10 Home is already installed and activated, step 3 is all you need: your Pro '
+                 'key upgrades Home directly to Pro, without reinstalling.',
+        'Home10': 'If your PC meets the requirements, you can upgrade to Windows 11 free of charge.',
         'Pro': 'If Windows {v} Home is already installed, step 3 is all you need: your Pro key '
                'upgrades Home directly to Pro, without reinstalling.',
         'Home': 'Windows {v} Home requires an internet connection and a Microsoft account during '
@@ -441,7 +454,8 @@ UPGRADE = {
                       'reinstalling and without a restart.',
         'Education': 'The switch from Pro to Education is done with the product key, without '
                      'reinstalling; a restart is required afterwards.'},
- 'el': {'Home10': 'Αν ο υπολογιστής σας πληροί τις απαιτήσεις, μπορείτε να αναβαθμίσετε δωρεάν σε Windows 11.',
+ 'el': {'Pro10': 'Έχετε ήδη ενεργοποιημένα Windows 10 Home; Για την αναβάθμιση σε Pro αρκεί το βήμα 3.',
+        'Home10': 'Αν ο υπολογιστής σας πληροί τις απαιτήσεις, μπορείτε να αναβαθμίσετε δωρεάν σε Windows 11.',
         'Pro': 'Έχετε ήδη Windows {v} Home; Αρκεί το βήμα 3: το κλειδί προϊόντος λογισμικού για Pro '
                'αναβαθμίζει απευθείας τα Windows σε Pro, χωρίς επανεγκατάσταση.',
         'Home': 'Τα Windows {v} Home απαιτούν σύνδεση στο Internet και λογαριασμό Microsoft κατά την '
@@ -465,6 +479,7 @@ CHIP = {
 ARTIKEL = {
  '10000': ('Windows_10_Home', 'Windows 10 Home', 'Windows 10 Home', '10', 'Home', 'Retail',
            'W10-RETAIL'),
+ '10010': ('Windows_10_Pro', 'Windows 10 Pro', 'Windows 10 Pro', '10', 'Pro', 'Retail', 'W10-RETAIL'),
  '11000': ('Windows_11_Home', 'Windows 11 Home', 'Windows 11 Home', '11', 'Home', 'Retail',
            'W-RETAIL'),
  '11010': ('Windows_11_Pro', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'Retail', 'W-RETAIL'),
@@ -522,6 +537,8 @@ STAND_W = {'de': 'Stand', 'en': 'As of', 'el': 'Ενημέρωση'}
 
 def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz, sku=None):
     t = T[gruppe][lang]; v = dict(V[version][lang])
+    if version == '10' and ed_kurz != 'Home':
+        v['zusatz'] = v['zusatz_firma']
     if gruppe == 'W-LTSC':
         ui = LTSC[sku][lang]
         v['pfad'] = V[version][ui]['pfad']; v['pfad_kurz'] = V[version][ui]['pfad_kurz']
