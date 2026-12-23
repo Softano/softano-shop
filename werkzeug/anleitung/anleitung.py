@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.join(HIER, '..', 'ci'))
 import ci as C
 e = C.e
 STAND = {'de': '20.12.2026', 'en': '20 Dec 2026', 'el': '20.12.2026'}
+STAND_LTSC = {'de': '23.12.2026', 'en': '23 Dec 2026', 'el': '23.12.2026'}
 
 # ---------------------------------------------------------------- Texte
 # Gruppe W-RETAIL: Windows Home / Pro / Pro for Workstations, Online-Aktivierung
@@ -208,6 +209,127 @@ for _l, _w in _ED.items():
     T['W-EDITION'][_l]['s3'] = _w['s3']
     T['W-EDITION'][_l]['hinweise'] = ['{upgrade}', '{zusatz}']
 
+# LTSC 2024 (11060/11070): ISO über den Link in der Schlüssel-Mail (Softano-Ablage,
+# Quelle Lieferant), USB-Stick mit Rufus, Key nach der Installation. Nur DE/EN-ISO
+# bzw. nur EN-ISO → wo die ISO englisch ist, Schritt 4 Sprachwechsel
+# (Microsoft „Sprach- und Tastatureinstellungen verwalten“), Menünamen englisch.
+T['W-LTSC'] = copy.deepcopy(T['W-VOL'])
+_LT = {
+ 'de': dict(
+  einleitung='Download, USB-Stick, Installation und Aktivierung von {edition} mit Ihrem Product Key.',
+  brauchen=[('USB-Stick', 'mindestens 8 GB'),
+            ('Internet', 'für Download und Aktivierung'),
+            ('Windows-PC', 'für Rufus, mit Administratorrechten'),
+            ('Lizenzzertifikat', 'verschlüsseltes PDF, Passwort per SMS')],
+  s1_t='1 · ISO herunterladen und USB-Stick erstellen',
+  s1_text='Den Download-Link zur ISO-Datei ({iso}) finden Sie in der E-Mail mit Ihrem Lizenzzertifikat. '
+          'Den USB-Stick erstellen Sie mit dem kostenlosen Programm Rufus:',
+  s1_wege=[('ISO herunterladen', 'Über den Link in der E-Mail. Die Datei ist rund 5 GB groß.'),
+           ('Rufus starten', 'Rufus braucht keine Installation. Stecken Sie den USB-Stick ein und '
+            'wählen Sie ihn als Laufwerk.'),
+           ('Stick erstellen', 'ISO-Datei auswählen, Partitionsschema GPT, dann Start. Ein Fenster mit '
+            'Anpassungen bestätigen Sie ohne Änderung. Daten auf dem Stick werden überschrieben.')],
+  s2_3={'de': 'Wählen Sie Sprache und Tastatur, dann <b>Windows 11 installieren</b>, und bestätigen Sie, '
+              'dass dabei alle Daten auf dem PC gelöscht werden.',
+        'en': 'Die Installation läuft auf Englisch. Wählen Sie bei <b>Time and currency format</b> und '
+              '<b>Keyboard</b> Deutsch, dann <b>Install Windows 11</b>, und bestätigen Sie, dass alle '
+              'Daten auf dem PC gelöscht werden.'},
+  s2_4='Fragt Windows nach einem Product Key, wählen Sie <b>{ohne_key}</b>. Fragt Windows nach der '
+       'Edition, wählen Sie <b>{edition}</b>. Den Product Key geben Sie erst nach der Installation '
+       'ein (Schritt 3).',
+  s4_t='4 · Windows auf Deutsch umstellen',
+  s4=['PC mit dem Internet verbunden: <b>Settings › Time &amp; language › Language &amp; region</b>, '
+      'neben „Preferred languages“ <b>Add a language</b> wählen, „Deutsch“ suchen, <b>Next</b>.',
+      '<b>Set as my Windows display language</b> aktivieren, <b>Install</b> wählen und sich danach '
+      'abmelden (<b>Sign out</b>). Einzelne Systembereiche wie die Wiederherstellung können '
+      'Englisch bleiben.'],
+  quelle='Quellen: Microsoft („Windows aktivieren“, „Sprach- und Tastatureinstellungen verwalten“), '
+         'rufus.ie. Bezeichnungen können leicht abweichen.',
+ ),
+ 'en': dict(
+  einleitung='Download, USB flash drive, installation and activation of {edition} with your product key.',
+  brauchen=[('USB flash drive', 'at least 8 GB'),
+            ('Internet', 'for download and activation'),
+            ('Windows PC', 'for Rufus, with administrator rights'),
+            ('Licence certificate', 'encrypted PDF, password by SMS')],
+  s1_t='1 · Download the ISO and create a USB drive',
+  s1_text='You will find the download link for the ISO file ({iso}) in the email with your licence '
+          'certificate. Create the USB flash drive with the free program Rufus:',
+  s1_wege=[('Download the ISO', 'Using the link in the email. The file is about 5 GB.'),
+           ('Start Rufus', 'Rufus does not need to be installed. Insert the USB flash drive and select '
+            'it as the device.'),
+           ('Create the drive', 'Select the ISO file, partition scheme GPT, then Start. Confirm any '
+            'customisation window without changes. Data on the drive will be overwritten.')],
+  s2_3={'en': 'Select your language and keyboard, then <b>Install Windows 11</b>, and confirm that all '
+              'data on the PC will be deleted.'},
+  s2_4='If Windows asks for a product key, choose <b>{ohne_key}</b>. If Windows asks for the edition, '
+       'select <b>{edition}</b>. You enter the product key only after installation (step 3).',
+  quelle='Sources: Microsoft (“Activate Windows”, “Manage the language and keyboard/input layout '
+         'settings”), rufus.ie. Labels may differ slightly.',
+ ),
+ 'el': dict(
+  einleitung='Λήψη, μονάδα USB, εγκατάσταση και ενεργοποίηση των {edition} με τον αριθμό-κλειδί σας.',
+  brauchen=[('Μονάδα USB', 'τουλάχιστον 8 GB'),
+            ('Internet', 'για λήψη και ενεργοποίηση'),
+            ('Υπολογιστής Windows', 'για το Rufus, με δικαιώματα διαχειριστή'),
+            ('Πιστοποιητικό άδειας', 'κρυπτογραφημένο PDF, κωδικός με SMS')],
+  s1_t='1 · Λήψη του ISO και δημιουργία μονάδας USB',
+  s1_text='Τον σύνδεσμο λήψης του αρχείου ISO ({iso}) θα τον βρείτε στο email με το πιστοποιητικό άδειας '
+          'χρήσης. Τη μονάδα USB τη δημιουργείτε με το δωρεάν πρόγραμμα Rufus:',
+  s1_wege=[('Λήψη του ISO', 'Από τον σύνδεσμο στο email. Το αρχείο είναι περίπου 5 GB.'),
+           ('Εκκίνηση του Rufus', 'Το Rufus δεν χρειάζεται εγκατάσταση. Συνδέστε τη μονάδα USB και '
+            'επιλέξτε την ως συσκευή.'),
+           ('Δημιουργία μονάδας', 'Επιλέξτε το ISO, σχήμα διαμερισμάτων GPT και έναρξη. Το παράθυρο '
+            'προσαρμογής επιβεβαιώνεται χωρίς αλλαγές. Η μονάδα διαγράφεται.')],
+  s2_3={'en': 'Η εγκατάσταση γίνεται στα αγγλικά. Στα <b>Time and currency format</b> και <b>Keyboard</b> '
+              'επιλέξτε ελληνικά, στη συνέχεια <b>Install Windows 11</b> και επιβεβαιώστε ότι θα '
+              'διαγραφούν όλα τα δεδομένα του υπολογιστή.'},
+  s2_1='Κρατήστε αντίγραφα ασφαλείας: η εγκατάσταση διαγράφει τη μονάδα προορισμού. Ξεκινήστε τον '
+       'υπολογιστή από τη μονάδα USB (μενού εκκίνησης συνήθως με F12, F11, F8 ή Esc).',
+  s2_4='Αν σας ζητηθεί αριθμός-κλειδί, επιλέξτε <b>{ohne_key}</b>. Αν σας ζητηθεί έκδοση, επιλέξτε '
+       '<b>{edition}</b>. Τον αριθμό-κλειδί τον πληκτρολογείτε μετά την εγκατάσταση (βήμα 3).',
+  s4_t='4 · Αλλαγή της γλώσσας σε ελληνικά',
+  s4=['Με σύνδεση στο internet: <b>Settings › Time &amp; language › Language &amp; region</b>, δίπλα στο '
+      '«Preferred languages» επιλέξτε <b>Add a language</b>, αναζητήστε «Ελληνικά», <b>Next</b>.',
+      'Ενεργοποιήστε το <b>Set as my Windows display language</b>, επιλέξτε <b>Install</b> και '
+      'αποσυνδεθείτε (<b>Sign out</b>). Ορισμένα τμήματα του συστήματος, όπως η αποκατάσταση, '
+      'μπορεί να παραμείνουν στα αγγλικά.'],
+  quelle='Πηγές: Microsoft («Ενεργοποίηση των Windows», «Διαχείριση ρυθμίσεων γλώσσας»), rufus.ie.',
+ ),
+}
+for _l, _w in _LT.items():
+    _t = T['W-LTSC'][_l]
+    for _k in ('einleitung', 'brauchen', 's1_t', 's1_text', 's1_wege', 'quelle'):
+        _t[_k] = _w[_k]
+    _t['s2_3'] = _w['s2_3']; _t['s2'][3] = _w['s2_4']
+    _t['s2'] = [_w.get('s2_1', _t['s2'][0] + ' ' + _t['s2'][1])] + _t['s2'][2:]
+    _t['s3'] = [_t['s3'][0] + ' ' + _t['s3'][1]] + _t['s3'][2:]
+    if 's4' in _w:
+        _t['s4_t'] = _w['s4_t']; _t['s4'] = _w['s4']
+    _t['hinweise'] = ['{laufzeit}']
+
+# je Artikel und Sprache: Sprache der ISO (= Sprache von Setup und Menüs)
+LTSC = {
+ '11060': {'de': 'de', 'en': 'en', 'el': 'en'},
+ '11070': {'de': 'en', 'en': 'en', 'el': 'en'},
+}
+ISO_NAME = {'de': {'de': 'Deutsch', 'en': 'Englisch'}, 'en': {'de': 'German', 'en': 'English'},
+            'el': {'de': 'γερμανικά', 'en': 'αγγλικά'}}
+OHNE_KEY = {'de': 'Ich habe keinen Product Key', 'en': 'I don’t have a product key'}
+LAUFZEIT = {
+ 'Enterprise LTSC': {'de': 'Microsoft versorgt Windows 11 Enterprise LTSC 2024 fünf Jahre lang mit '
+                           'Sicherheitsupdates. LTSC enthält keinen Microsoft Store.',
+                     'en': 'Microsoft provides security updates for Windows 11 Enterprise LTSC 2024 for '
+                           'five years. LTSC does not include the Microsoft Store.',
+                     'el': 'Ενημερώσεις ασφαλείας από τη Microsoft για πέντε χρόνια, χωρίς Microsoft Store.'},
+ 'IoT LTSC': {'de': 'Microsoft versorgt Windows 11 IoT Enterprise LTSC 2024 zehn Jahre lang mit '
+                    'Sicherheitsupdates. LTSC enthält keinen Microsoft Store.',
+              'en': 'Microsoft provides security updates for Windows 11 IoT Enterprise LTSC 2024 for ten '
+                    'years. LTSC does not include the Microsoft Store.',
+              'el': 'Ενημερώσεις ασφαλείας από τη Microsoft για δέκα χρόνια, χωρίς Microsoft Store.'},
+}
+LINK_RUFUS = 'https://rufus.ie'
+
 # Werte je Produkt (Windows-Version), je Sprache
 V = {
  '11': {
@@ -284,6 +406,10 @@ ARTIKEL = {
  '11040': ('Windows_11_Education', 'Windows 11 Education', 'Windows 11 Education', '11',
            'Education', 'VOL', 'W-EDITION'),
  '11012': ('Windows_11_Pro_Volume', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'VOL', 'W-VOL'),
+ '11060': ('Windows_11_Enterprise_LTSC_2024', 'Windows 11 Enterprise LTSC 2024',
+           'Windows 11 Enterprise LTSC', '11', 'Enterprise LTSC', 'VOL', 'W-LTSC'),
+ '11070': ('Windows_11_IoT_Enterprise_LTSC_2024', 'Windows 11 IoT Enterprise LTSC 2024',
+           'Windows 11 IoT Enterprise LTSC', '11', 'IoT LTSC', 'VOL', 'W-LTSC'),
 }
 
 CSS = r"""
@@ -302,6 +428,10 @@ h2 { margin: 3mm 0 0; font-size: 8.2pt; font-weight: 700; letter-spacing: .1em; 
 ol { margin: 4px 0 0; padding-left: 17px; } li { margin: 0 0 2px; color: #5B6F6B; }
 li b { color: #243734; } li::marker { color: #0F7D70; font-weight: 700; }
 .zwei { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6mm; }
+.paar { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.paar li { text-align: justify; hyphens: auto; }
+.hz { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6mm; align-items: center; }
+.hz p { margin: 4px 0 0; }
 .box { margin-top: 6px; border-left: 3px solid #23B8A6; background: #F2FBFA; padding: 6px 11px; }
 .box p { margin: 0 0 4px; color: #5B6F6B; } .box p:last-child { margin: 0; }
 .hilfe p { margin: 6px 0 5px; color: #5B6F6B; }
@@ -317,9 +447,19 @@ li b { color: #243734; } li::marker { color: #0F7D70; font-weight: 700; }
 STAND_W = {'de': 'Stand', 'en': 'As of', 'el': 'Ενημέρωση'}
 
 
-def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz):
-    t = T[gruppe][lang]; v = V[version][lang]
+def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz, sku=None):
+    t = T[gruppe][lang]; v = dict(V[version][lang])
+    if gruppe == 'W-LTSC':
+        ui = LTSC[sku][lang]
+        v['pfad'] = V[version][ui]['pfad']; v['pfad_kurz'] = V[version][ui]['pfad_kurz']
+        v['link'] = LINK_RUFUS
+        t = dict(t); t['s2'] = list(t['s2']); t['s2'][1] = t['s2_3'][ui]
+        if ui == lang:
+            t.pop('s4', None)
     fmt = dict(edition=edition, v=version, **v)
+    if gruppe == 'W-LTSC':
+        fmt['iso'] = ISO_NAME[lang][ui]; fmt['ohne_key'] = OHNE_KEY[ui]
+        fmt['laufzeit'] = LAUFZEIT[ed_kurz][lang]
     fmt['ed'] = ed_kurz
     fmt['upgrade'] = UPGRADE[lang].get(ed_kurz, '').format(v=version)
     f = lambda s: s.format(**fmt)
@@ -328,26 +468,41 @@ def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz):
     wege = ''.join('<div class="weg"><b>%s</b>%s</div>' % (e(a), e(b)) for a, b in t['s1_wege'])
     s2 = ''.join('<li>%s</li>' % f(x) for x in t['s2'])
     s3 = ''.join('<li>%s</li>' % f(x) for x in t['s3'])
+    b3 = '<div class="blk"><h2>%s</h2><ol>%s</ol></div>' % (e(t['s3_t']), s3)
+    if t.get('s4'):
+        b4 = '<div class="blk"><h2>%s</h2><ol>%s</ol></div>' % (e(t['s4_t']), ''.join('<li>%s</li>' % x for x in t['s4']))
+        s34 = '<div class="paar">%s%s</div>' % (b3, b4)
+    else:
+        s34 = b3
     hin = ''.join('<p>%s</p>' % e(f(x)) for x in t['hinweise'] if f(x).strip())
     nr, zus = C.kontakt(lang)
+    ein = e(f(t['einleitung']))
+    if t.get('s4'):
+        # Platz für Schritt 4: Hinweis in die Einleitung, Hilfe als flache Zeile
+        ein += ' ' + ' '.join(e(f(x)) for x in t['hinweise'] if f(x).strip())
+        unten = ('<div class="blk hilfe"><h2>%s</h2><div class="hz"><p>%s</p><div><div class="nr">%s%s</div>'
+                 '<div class="nz">%s</div><div class="ml">%s</div></div></div></div>') % (
+                 e(t['hilfe_t']), e(t['hilfe']), C.tel(), e(nr), e(zus), C.MAIL)
+    else:
+        unten = ('<div class="zwei"><div class="blk"><h2>%s</h2><div class="box">%s</div></div>'
+                 '<div class="blk hilfe"><h2>%s</h2><p>%s</p><div class="nr">%s%s</div><div class="nz">%s</div>'
+                 '<div class="ml">%s</div></div></div>') % (
+                 e(t['hinweis_t']), hin, e(t['hilfe_t']), e(t['hilfe']), C.tel(), e(nr), e(zus), C.MAIL)
+    stand = STAND_LTSC if gruppe == 'W-LTSC' else STAND
     kopf = C.band(lang, 'Microsoft Windows %s' % version, produkt, lizenz, t['titel'],
-                  '%s %s' % (STAND_W[lang], STAND[lang]))
+                  '%s %s' % (STAND_W[lang], stand[lang]))
     return ('<!DOCTYPE html><html lang="%s"><head><meta charset="utf-8"><style>%s%s%s</style></head><body>'
             '%s%s<div class="ci-inhalt"><p class="ein">%s</p><div class="sicher">%s<span>%s</span></div>'
             '<div class="blk"><h2>%s</h2><div class="kach">%s</div></div>'
             '<div class="blk"><h2>%s</h2><p class="ein" style="margin-top:5px">%s</p>'
             '<div class="link">%s</div><div class="wege">%s</div></div>'
             '<div class="blk"><h2>%s</h2><ol>%s</ol></div>'
-            '<div class="blk"><h2>%s</h2><ol>%s</ol></div>'
-            '<div class="zwei"><div class="blk"><h2>%s</h2><div class="box">%s</div></div>'
-            '<div class="blk hilfe"><h2>%s</h2><p>%s</p><div class="nr">%s%s</div><div class="nz">%s</div>'
-            '<div class="ml">%s</div></div></div>'
+            '%s%s'
             '<p class="q">%s</p></div></body></html>') % (
-        lang, C.schriften(), C.BASIS_CSS, CSS, C.wasserzeichen(), kopf, e(t['einleitung']), C.schloss(groesse='18px'), e(t['sicher']),
+        lang, C.schriften(), C.BASIS_CSS, CSS, C.wasserzeichen(), kopf, ein, C.schloss(groesse='18px'), e(t['sicher']),
         e(t['brauchen_t']), kach,
-        e(t['s1_t']), e(t['s1_text']), e(v['link']), wege,
-        e(t['s2_t']), s2, e(t['s3_t']), s3,
-        e(t['hinweis_t']), hin, e(t['hilfe_t']), e(t['hilfe']), C.tel(), e(nr), e(zus), C.MAIL, e(t['quelle']))
+        e(t['s1_t']), e(f(t['s1_text'])), e(v['link']), wege,
+        e(t['s2_t']), s2, s34, unten, e(t['quelle']))
 
 
 if __name__ == '__main__':
@@ -359,6 +514,6 @@ if __name__ == '__main__':
         for lang in ('de', 'en', 'el'):
             name = 'Softano_Anleitung_%s_%s' % (datei, lang)
             open(os.path.join(aus, name + '.html'), 'w').write(
-                bauen(gruppe, lang, produkt, edition, version, ed_kurz, CHIP[art][lang]))
+                bauen(gruppe, lang, produkt, edition, version, ed_kurz, CHIP[art][lang], sku))
             liste.append({'name': name, 'fuss': C.fuss(lang)})
     json.dump(liste, open(os.path.join(aus, 'liste.json'), 'w'), ensure_ascii=False)
