@@ -430,7 +430,7 @@ UPGRADE = {
  'de': {'Pro10': 'Ist Windows 10 Home installiert und aktiviert, genügt Schritt 3: Ihr Pro-Schlüssel macht '
                  'daraus direkt Pro.',
         'Home10': 'Erfüllt Ihr PC die Voraussetzungen, können Sie kostenlos auf Windows 11 umsteigen.',
-        'Pro': 'Ist bereits Windows {v} Home installiert, genügt Schritt 3: Mit Ihrem '
+        'Pro': 'Ist Windows {v} Home bereits installiert und aktiviert, genügt Schritt 3: Mit Ihrem '
                'Pro-Schlüssel wird Home direkt zu Pro, ohne Neuinstallation.',
         'Home': 'Windows {v} Home verlangt bei der ersten Einrichtung eine Internetverbindung und ein '
                 'Microsoft-Konto.',
@@ -444,7 +444,7 @@ UPGRADE = {
  'en': {'Pro10': 'If Windows 10 Home is already installed and activated, step 3 is all you need: your Pro '
                  'key upgrades Home directly to Pro, without reinstalling.',
         'Home10': 'If your PC meets the requirements, you can upgrade to Windows 11 free of charge.',
-        'Pro': 'If Windows {v} Home is already installed, step 3 is all you need: your Pro key '
+        'Pro': 'If Windows {v} Home is already installed and activated, step 3 is all you need: your Pro key '
                'upgrades Home directly to Pro, without reinstalling.',
         'Home': 'Windows {v} Home requires an internet connection and a Microsoft account during '
                 'initial setup.',
@@ -456,8 +456,7 @@ UPGRADE = {
                      'reinstalling; a restart is required afterwards.'},
  'el': {'Pro10': 'Έχετε ήδη ενεργοποιημένα Windows 10 Home; Για την αναβάθμιση σε Pro αρκεί το βήμα 3.',
         'Home10': 'Αν ο υπολογιστής σας πληροί τις απαιτήσεις, μπορείτε να αναβαθμίσετε δωρεάν σε Windows 11.',
-        'Pro': 'Έχετε ήδη Windows {v} Home; Αρκεί το βήμα 3: το κλειδί προϊόντος λογισμικού για Pro '
-               'αναβαθμίζει απευθείας τα Windows σε Pro, χωρίς επανεγκατάσταση.',
+        'Pro': 'Έχετε ήδη ενεργοποιημένα Windows {v} Home; Για την αναβάθμιση σε Pro αρκεί το βήμα 3.',
         'Home': 'Τα Windows {v} Home απαιτούν σύνδεση στο Internet και λογαριασμό Microsoft κατά την '
                 'αρχική ρύθμιση.',
         'PfW': 'Έχετε ήδη Windows {v} Pro; Αρκεί το βήμα 3: με το κλειδί προϊόντος λογισμικού για Pro for '
@@ -582,7 +581,7 @@ def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz, sku=None):
                  '<div class="blk hilfe"><h2>%s</h2><p>%s</p><div class="nr">%s%s</div><div class="nz">%s</div>'
                  '<div class="ml">%s</div></div></div>') % (
                  e(t['hinweis_t']), hin, e(t['hilfe_t']), e(t['hilfe']), C.tel(), e(nr), e(zus), C.MAIL)
-    stand = STAND_LTSC if gruppe == 'W-LTSC' or version == '10' else STAND
+    stand = STAND_LTSC if gruppe == 'W-LTSC' or version == '10' or (ed_kurz, gruppe) == ('Pro', 'W-RETAIL') else STAND
     kopf = C.band(lang, 'Microsoft Windows %s' % version, produkt, lizenz, t['titel'],
                   '%s %s' % (STAND_W[lang], stand[lang]))
     html = ('<!DOCTYPE html><html lang="%s"><head><meta charset="utf-8"><style>%s%s%s</style></head><body>'
