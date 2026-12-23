@@ -26,8 +26,8 @@ R = {
   box={'OEM': 'Ihr Lizenznachweis ist die Rechnung. Bitte bewahren Sie sie zusammen mit diesem Blatt auf.',
        'Volume': 'Ihr Lizenznachweis besteht aus der Rechnung, dem Lizenzzertifikat und dem Löschungszertifikat des Vorbesitzers. '
                  'Bitte bewahren Sie alles zusammen mit diesem Blatt auf.',
-       'CSP': 'Ihr Lizenznachweis ist die Rechnung. Außerdem finden Sie die Lizenz im Microsoft 365 Admin Center unter '
-              'Abrechnung › Ihre Produkte. Bitte bewahren Sie die Rechnung zusammen mit diesem Blatt auf.'},
+       'CSP': 'Ihre Lizenz ist in Ihrem Microsoft-Organisationskonto (Tenant) hinterlegt. Sie finden sie im Microsoft 365 Admin Center unter '
+              'Abrechnung › Ihre Produkte. Bewahren Sie bitte zusätzlich die Rechnung zusammen mit diesem Blatt auf.'},
   t1='So ordnen Sie die CALs zu', t1k='So ordnen Sie die Zusatzkerne zu', t2='Ihre Zuordnungsliste zum Ausfüllen',
   user=['Ordnen Sie jede User-CAL <b>genau einer Person</b> zu. Diese Person darf von allen ihren Geräten auf Ihre Server zugreifen.',
         'Sie brauchen für jede Person, die auf den Server zugreift, eine eigene CAL. Bei Schichtarbeit an gemeinsamen Geräten ist die Device-CAL oft günstiger.'],
@@ -51,7 +51,7 @@ R = {
   ein='This licence works without installation and without a product key. This is how you assign it correctly and stay prepared for a licence audit.',
   box={'OEM': 'Your invoice is your proof of licence. Please keep it together with this sheet.',
        'Volume': 'Your proof of licence consists of the invoice, the licence certificate and the previous owner’s deletion certificate. Please keep everything together with this sheet.',
-       'CSP': 'Your invoice is your proof of licence. You can also find the licence in the Microsoft 365 admin center under Billing › Your products. Please keep the invoice together with this sheet.'},
+       'CSP': 'Your licence is registered in your Microsoft organisation account (tenant). You can find it in the Microsoft 365 admin center under Billing › Your products. Please also keep the invoice together with this sheet.'},
   t1='How to assign the CALs', t1k='How to assign the additional cores', t2='Your assignment list to fill in',
   user=['Assign each User CAL to <b>exactly one person</b>. This person may access your servers from all of their devices.',
         'Every person who accesses the server needs their own CAL. For shift work on shared devices, the Device CAL is often more economical.'],
@@ -75,7 +75,7 @@ R = {
   ein='Η άδεια αυτή δεν χρειάζεται εγκατάσταση ούτε κλειδί προϊόντος λογισμικού (Product Key). Δείτε πώς την εκχωρείτε σωστά, ώστε να είστε έτοιμοι σε περίπτωση ελέγχου αδειών.',
   box={'OEM': 'Αποδεικτικό της άδειάς σας είναι το τιμολόγιο. Φυλάξτε το μαζί με αυτό το έντυπο.',
        'Volume': 'Αποδεικτικά της άδειάς σας είναι το τιμολόγιο, το πιστοποιητικό άδειας χρήσης και το πιστοποιητικό διαγραφής του προηγούμενου κατόχου. Φυλάξτε τα όλα μαζί με αυτό το έντυπο.',
-       'CSP': 'Αποδεικτικό της άδειάς σας είναι το τιμολόγιο. Θα βρείτε την άδεια και στο Κέντρο διαχείρισης του Microsoft 365 (Billing › Your products). Φυλάξτε το τιμολόγιο μαζί με αυτό το έντυπο.'},
+       'CSP': 'Η άδειά σας είναι καταχωρισμένη στον λογαριασμό του οργανισμού σας στη Microsoft (tenant). Θα τη βρείτε στο Κέντρο διαχείρισης του Microsoft 365 (Billing › Your products). Φυλάξτε επίσης το τιμολόγιο μαζί με αυτό το έντυπο.'},
   t1='Εκχώρηση των αδειών CAL', t1k='Εκχώρηση των πρόσθετων πυρήνων', t2='Πίνακας εκχώρησης για συμπλήρωση',
   user=['Κάθε User CAL εκχωρείται σε <b>ένα συγκεκριμένο άτομο</b>, το οποίο έχει πρόσβαση στους διακομιστές σας από όλες τις συσκευές του.',
         'Κάθε άτομο που συνδέεται στον διακομιστή χρειάζεται δική του CAL. Για εργασία σε βάρδιες με κοινόχρηστες συσκευές, η Device CAL είναι συχνά πιο οικονομική.'],
