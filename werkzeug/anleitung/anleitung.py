@@ -374,7 +374,41 @@ for _g, _q, _i in (('W10-VOL', _VOL, 0), ('W10-EDITION', _ED, 2)):
         for _l in T[_g]:
             T[_g][_l]['hinweise'] = ['{zusatz}']
 
+# Windows 10 LTSC (10060/10065/10075): wie W-LTSC, Setup- und Menünamen von Windows 10.
+# IoT Enterprise LTSC 2019 nutzt dasselbe Medium wie Enterprise LTSC 2019 (Microsoft Tech Community).
+T['W10-LTSC'] = copy.deepcopy(T['W-LTSC'])
+_LT10 = {
+ 'de': dict(s2_3={'de': 'Wählen Sie Sprache und Tastatur, dann <b>Weiter</b> und <b>Jetzt installieren</b>.'},
+  s2_5='Stimmen Sie den Lizenzbedingungen zu, wählen Sie <b>Benutzerdefiniert</b> und danach das Ziellaufwerk. Folgen Sie dann den Anweisungen.',
+  s3_2='Unter <b>{pfad_kurz}</b> sollte danach stehen, dass Windows aktiviert ist.'),
+ 'en': dict(s2_3={'en': 'Select your language and keyboard, then <b>Next</b> and <b>Install now</b>.'},
+  s2_5='Accept the licence terms, select <b>Custom</b> and then the target drive. Then follow the instructions.',
+  s3_2='<b>{pfad_kurz}</b> should then show that Windows is activated.'),
+ 'el': dict(s2_3={'en': 'Η εγκατάσταση γίνεται στα αγγλικά. Στα <b>Time and currency format</b> και <b>Keyboard</b> επιλέξτε '
+                        'ελληνικά και πατήστε <b>Next</b> και <b>Install now</b>.'},
+  s2_5='Αποδεχτείτε τους όρους άδειας χρήσης, επιλέξτε <b>Custom</b> και στη συνέχεια τη μονάδα προορισμού.',
+  s4=['Συνδεθείτε στο Internet και ανοίξτε <b>Settings › Time &amp; Language › Language</b>. Πατήστε <b>Add a language</b>, '
+      'επιλέξτε «Ελληνικά» και πατήστε <b>Next</b>.', 'Επιλέξτε τα ελληνικά ως γλώσσα εμφάνισης των Windows (<b>display language</b>), '
+      'πατήστε <b>Install</b> και αποσυνδεθείτε (<b>Sign out</b>). Ορισμένα στοιχεία ενδέχεται να μείνουν στα αγγλικά.']),
+}
+for _l, _w in _LT10.items():
+    _x = T['W10-LTSC'][_l]; _x['s2_3'] = _w['s2_3']; _x['s2'][3] = _w['s2_5']; _x['hinweise'] = ['{laufzeit}', '{iot}']
+    if 's3_2' in _w: _x['s3'][1] = _w['s3_2']
+    if 's4' in _w: _x['s4'] = _w['s4']
+    _x['s1_text'] = _x['s1_text'].replace('rund 5 GB', 'rund {gb} GB').replace('about 5 GB', 'about {gb} GB').replace('περίπου 5 GB', 'περίπου {gb} GB')
+IOT = {'de': 'Für IoT Enterprise LTSC 2019 verwendet Microsoft dasselbe Installationsmedium wie für Enterprise LTSC 2019. Windows zeigt '
+             'deshalb „Enterprise LTSC“ ohne den Zusatz „IoT“ an.',
+       'en': 'Microsoft uses the same installation media for IoT Enterprise LTSC 2019 and Enterprise LTSC 2019. Windows therefore shows '
+             '“Enterprise LTSC” without “IoT”.',
+       'el': 'Τα IoT Enterprise LTSC 2019 έχουν το ίδιο μέσο εγκατάστασης με τα Enterprise LTSC 2019, γι’ αυτό τα Windows εμφανίζονται ως '
+             '«Enterprise LTSC», χωρίς την ένδειξη «IoT».'}
+_LZ = {'10060': ('12.01.2027', '12 January 2027', '12/1/2027'), '10065': ('09.01.2029', '9 January 2029', '9/1/2029')}
+_LZ['10075'] = _LZ['10065']
+
 LTSC = {
+ '10060': {'de': 'de', 'en': 'en', 'el': 'en'},
+ '10065': {'de': 'de', 'en': 'en', 'el': 'en'},
+ '10075': {'de': 'de', 'en': 'en', 'el': 'en'},
  '11060': {'de': 'de', 'en': 'en', 'el': 'en'},
  '11070': {'de': 'en', 'en': 'en', 'el': 'en'},
 }
@@ -395,6 +429,19 @@ LAUFZEIT = {
               'el': 'Η Microsoft παρέχει ενημερώσεις ασφαλείας για δέκα χρόνια. Η έκδοση LTSC δεν διαθέτει Microsoft '
                     'Store.'},
 }
+ESU21 = {'de': ' Danach gibt es das kostenpflichtige ESU-Programm für Unternehmen, bis zu drei Jahre.',
+         'en': ' After that, businesses can buy the paid ESU programme for up to three years.',
+         'el': ' Στη συνέχεια διατίθεται το πρόγραμμα ESU για επιχειρήσεις, επί πληρωμή, για έως τρία χρόνια.'}
+
+
+def laufzeit10(sku, lang):
+    d = _LZ[sku][('de', 'en', 'el').index(lang)]
+    return {'de': 'Microsoft liefert Sicherheitsupdates bis %s.', 'en': 'Microsoft provides security updates until %s.',
+            'el': 'Η Microsoft παρέχει ενημερώσεις ασφαλείας έως τις %s.'}[lang] % d + (ESU21[lang] if sku == '10060' else '') + {
+            'de': ' LTSC enthält keinen Microsoft Store.', 'en': ' LTSC does not include the Microsoft Store.',
+            'el': ' Η έκδοση LTSC δεν διαθέτει Microsoft Store.'}[lang]
+
+
 LINK_RUFUS = 'https://rufus.ie'
 # ISO-Adressen NICHT ins öffentliche Repo: private Datei {sku: {iso-sprache: url}}
 ISO_LINKS = os.environ.get('SOFTANO_ISO_LINKS', '/home/claude/cards/zugang/iso_links.json')
@@ -523,6 +570,12 @@ ARTIKEL = {
            'Enterprise', 'VOL', 'W10-EDITION'),
  '10040': ('Windows_10_Education', 'Windows 10 Education', 'Windows 10 Education', '10', 'Education',
            'VOL', 'W10-EDITION'),
+ '10060': ('Windows_10_Enterprise_LTSC_2021', 'Windows 10 Enterprise LTSC 2021', 'Windows 10 Enterprise LTSC', '10',
+           'Enterprise LTSC', 'VOL', 'W10-LTSC'),
+ '10065': ('Windows_10_Enterprise_LTSC_2019', 'Windows 10 Enterprise LTSC 2019', 'Windows 10 Enterprise LTSC', '10',
+           'Enterprise LTSC', 'VOL', 'W10-LTSC'),
+ '10075': ('Windows_10_IoT_Enterprise_LTSC_2019', 'Windows 10 IoT Enterprise LTSC 2019', 'Windows 10 Enterprise LTSC', '10',
+           'IoT LTSC', 'VOL', 'W10-LTSC'),
  '11000': ('Windows_11_Home', 'Windows 11 Home', 'Windows 11 Home', '11', 'Home', 'Retail',
            'W-RETAIL'),
  '11010': ('Windows_11_Pro', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'Retail', 'W-RETAIL'),
@@ -583,7 +636,7 @@ def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz, sku=None):
     if version == '10' and ed_kurz != 'Home':
         # Privat-ESU gilt laut Microsoft nur für Home, Pro, Pro Education, Workstations
         v['zusatz'] = v['zusatz_org' if ed_kurz in ('Enterprise', 'Education') else 'zusatz_firma']
-    if gruppe == 'W-LTSC':
+    if gruppe.endswith('-LTSC'):
         ui = LTSC[sku][lang]
         v['pfad'] = V[version][ui]['pfad']; v['pfad_kurz'] = V[version][ui]['pfad_kurz']
         v['link'] = json.load(open(ISO_LINKS))[sku][ui]
@@ -591,9 +644,11 @@ def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz, sku=None):
         if ui == lang:
             t.pop('s4', None)
     fmt = dict(edition=edition, v=version, **v)
-    if gruppe == 'W-LTSC':
+    if gruppe.endswith('-LTSC'):
         fmt['iso'] = ISO_NAME[lang][ui]; fmt['ohne_key'] = OHNE_KEY[ui]
-        fmt['laufzeit'] = LAUFZEIT[ed_kurz][lang]
+        fmt['laufzeit'] = laufzeit10(sku, lang) if version == '10' else LAUFZEIT[ed_kurz][lang]
+        fmt['iot'] = IOT[lang] if sku == '10075' else ''
+        fmt['gb'] = '5' if sku == '10060' else ('4.5' if lang == 'en' else '4,5')
     fmt['ed'] = {'PfW': 'Pro for Workstations'}.get(ed_kurz, ed_kurz)
     fmt['upgrade'] = UPGRADE[lang].get(ed_kurz + version, UPGRADE[lang].get(ed_kurz, '')).format(v=version)
     f = lambda s: s.format(**fmt)
@@ -601,7 +656,7 @@ def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz, sku=None):
                    for a, b in t['brauchen'])
     wege = ''.join('<div class="weg"><b>%s</b>%s</div>' % (e(a), e(b)) for a, b in t['s1_wege'])
     link = e(v['link'])
-    if gruppe == 'W-LTSC':
+    if gruppe.endswith('-LTSC'):
         link = '<a class="iso" href="%s">%s</a>' % (link, link)
         wege = wege.replace('rufus.ie', '<a href="%s">rufus.ie</a>' % LINK_RUFUS)
     s2 = ''.join('<li>%s</li>' % f(x) for x in t['s2'])
