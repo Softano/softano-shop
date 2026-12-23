@@ -33,6 +33,9 @@ RETAIL = {'20000': ('Office 2024 Home', '2024', 'Word'), '20001': ('Office 2024 
 MAC = {'20100': ('Office 2024 Home & Business für Mac', '2024', 'Word'), '20110': ('Office 2021 Home & Student für Mac', '2021', 'Word'),
        '20111': ('Office 2021 Home & Business für Mac', '2021', 'Word')}
 MACV = {'20101': ('Office 2024 Standard für Mac', '2024', 'Word'), '20112': ('Office 2021 Standard für Mac', '2021', 'Word')}
+# CSP: Installation wie VOL bzw. MACV; Key/Aktivierungsdatei holt der Kunde im Admin Center (learn.microsoft.com, download-software-licenses-csp)
+CSP = {'21002': '20002', '21004': '20004', '21101': '20101'}
+VOL.update({k: VOL[v] for k, v in CSP.items() if v in VOL}); MACV['21101'] = MACV['20101']
 PKG = 'https://go.microsoft.com/fwlink/p/?linkid=2244846'   # Microsoft: gleiches Paket fuer LTSC 2024 und 2021
 PRIVAT = ('20000', '20010', '20020', '20110')   # nur private, nicht kommerzielle Nutzung
 
@@ -205,6 +208,39 @@ _M = {
      'Ακολουθήστε τις οδηγίες και πληκτρολογήστε το συνθηματικό του Mac σας.', 'Ανοίξτε το <b>Word</b>. Δεν χρειάζεται σύνδεση με λογαριασμό. Στις πληροφορίες της εφαρμογής (μενού <b>Word</b>) εμφανίζεται η άδειά σας.'],
    hin=['Εκτελέστε το αρχείο ενεργοποίησης σε κάθε Mac που καλύπτει η άδειά σας.', '{alt}', '{sup}'])),
 }
+ADM = 'https://admin.microsoft.com'
+_C = {
+ 'de': dict(chip='CSP · Microsoft 365 Admin Center', rolle=('Rolle', 'Globaler Administrator im Admin Center'),
+  ein='So installieren Sie {p} und aktivieren es über Ihr Microsoft-Organisationskonto.',
+  sicher='Ihre Lizenz liegt in Ihrem Microsoft-Organisationskonto (Tenant). Dort rufen Sie {was} selbst ab, sobald die Lizenz bereitgestellt ist, in der Regel nach 1–3 Werktagen.',
+  key='Ihren Product Key', datei='Ihre Aktivierungsdatei',
+  adm=['Öffnen Sie <b>{adm}</b> und melden Sie sich als <b>Globaler Administrator</b> an.',
+       'Wählen Sie unter <b>Abrechnung › Ihre Produkte</b> im Abschnitt <b>Software</b> Ihr Office-Produkt aus.'],
+  t_key='3 · Product Key im Admin Center abrufen', hol_key='Klicken Sie unter <b>Downloads & Schlüssel</b> auf <b>Schlüssel in Zwischenablage kopieren</b> und dann auf <b>Kopieren</b>. Bewahren Sie den Key sicher auf.',
+  t_dat='3 · Aktivierungsdatei im Admin Center laden', hol_dat='Laden Sie unter <b>Downloads & Schlüssel</b> die Aktivierungsdatei (VL Serializer) herunter: <b>Microsoft_<wbr>Office_<wbr>LTSC_<wbr>{j}_<wbr>VL_<wbr>Serializer.pkg</b>. Wenn Sie die Datei dort nicht finden, melden Sie sich bitte bei uns.',
+  t4='4 · Aktivieren', mac4=['Öffnen Sie die heruntergeladene Aktivierungsdatei, folgen Sie den Anweisungen und geben Sie das Kennwort Ihres Macs ein.'],
+  neu='Haben wir Ihr Organisationskonto neu angelegt? Dann melden Sie sich mit dem Administratorkonto an, das Sie von uns erhalten haben.'),
+ 'en': dict(chip='CSP · Microsoft 365 admin center', rolle=('Role', 'Global Administrator in the admin center'),
+  ein='This guide shows you how to install {p} and activate it through your Microsoft organisation account.',
+  sicher='Your licence is held in your Microsoft organisation account (tenant). Once it has been provisioned, you can retrieve {was} there yourself at any time. This usually takes 1–3 working days.',
+  key='your product key', datei='your activation file',
+  adm=['Go to <b>{adm}</b> and sign in as a <b>Global Administrator</b>.',
+       'Under <b>Billing › Your products</b>, select your Office product in the <b>Software</b> section.'],
+  t_key='3 · Get your product key from the admin center', hol_key='Under <b>Downloads & keys</b>, select <b>Copy key to clipboard</b> and then <b>Copy</b>. Save the product key in a secure place.',
+  t_dat='3 · Download the activation file from the admin center', hol_dat='Under <b>Downloads & keys</b>, download the activation file (VL Serializer): <b>Microsoft_<wbr>Office_<wbr>LTSC_<wbr>{j}_<wbr>VL_<wbr>Serializer.pkg</b>. If you cannot find the file there, please contact us.',
+  t4='4 · Activate', mac4=['Open the downloaded activation file, follow the instructions and enter your Mac password.'],
+  neu='If we created your Microsoft organisation account for you, sign in with the administrator account you received from us.'),
+ 'el': dict(chip='CSP · Microsoft 365 admin center', rolle=('Ρόλος', 'Global Administrator στο admin center'),
+  ein='Εγκατάσταση του {p} και ενεργοποίηση μέσω του εταιρικού σας λογαριασμού Microsoft.',
+  sicher='Η άδειά σας είναι καταχωρισμένη στον λογαριασμό του οργανισμού σας στη Microsoft (tenant). Μόλις ολοκληρωθεί η καταχώριση, συνήθως σε 1–3 εργάσιμες ημέρες, θα βρίσκετε εκεί {was} όποτε το χρειαστείτε.',
+  key='το κλειδί προϊόντος λογισμικού (Product Key)', datei='το αρχείο ενεργοποίησης',
+  adm=['Μεταβείτε στη σελίδα <b>{adm}</b> και συνδεθείτε ως <b>Global Administrator</b>.',
+       'Στο μενού <b>Billing › Your products</b>, στην ενότητα <b>Software</b>, επιλέξτε το προϊόν Office που αγοράσατε.'],
+  t_key='3 · Το κλειδί σας στο admin center', hol_key='Στην ενότητα <b>Downloads & keys</b> επιλέξτε <b>Copy key to clipboard</b> και μετά <b>Copy</b>. Φυλάξτε το κλειδί με ασφάλεια.',
+  t_dat='3 · Λήψη του αρχείου ενεργοποίησης από το admin center', hol_dat='Στην ενότητα <b>Downloads & keys</b> κατεβάστε το αρχείο ενεργοποίησης (VL Serializer): <b>Microsoft_<wbr>Office_<wbr>LTSC_<wbr>{j}_<wbr>VL_<wbr>Serializer.pkg</b>. Αν δεν το βρίσκετε εκεί, επικοινωνήστε μαζί μας.',
+  t4='4 · Ενεργοποίηση', mac4=['Ανοίξτε το αρχείο ενεργοποίησης που κατεβάσατε, ακολουθήστε τις οδηγίες και πληκτρολογήστε το συνθηματικό του Mac σας.'],
+  neu='Αν δημιουργήσαμε εμείς τον λογαριασμό του οργανισμού σας στη Microsoft, συνδεθείτε με τον λογαριασμό διαχειριστή που λάβατε από εμάς.'),
+}
 CSS3 = ('li{text-align:justify;hyphens:auto} li a{color:#0F7D70;font-weight:600} .zeile{margin:5px 0 5px 17px;padding:7px 12px;border-radius:6px;background:#1E3A8A;color:#fff;'
         'font-family:"DejaVu Sans Mono",monospace;font-size:8.6pt} .nach{margin:4px 0 0 17px;color:#5B6F6B;text-align:justify;hyphens:auto}')
 
@@ -222,18 +258,23 @@ def bauen(sku, lang):
         else:
             b['br'] = [(b['br'][0][0], '{os}'), (b['br'][1][0], '{platz}'), b['br'][2]]; b['s2'] = m['s2']; b['s3'] = [b['s3'][0], m['info']]
             b['hin'] = b['hin'][:3] + ['{alt}', '{sup}']
+    if sku in CSP:
+        c = _C[lang]; b = dict(b); a['sicher'] = c['sicher'].format(was=c['datei' if mv else 'key']); zert = []; b['ein'] = c['ein']; b['t4'] = c['t4']
+        b['s4'] = c['mac4'] + b['s3'][2:] if mv else b['s3'][1:]
+        b['br'] = b['br'][:3] + [c['rolle']]; b['t3'] = c['t_dat' if mv else 't_key']; b['s3'] = c['adm'] + [c['hol_dat' if mv else 'hol_key']]
+        b['hin'] = [c['neu']] + ([b['hin'][0]] if mv else [b['hin'][1]]) + ['{sup}']
     fam = 'Office' if p.startswith('Office') else app
     if sku in PRIVAT:   # Tipp fuer Unternehmen passt nicht zur privaten Edition
         b['hin'] = [b['hin'][0].split('. ')[0] + '.'] + b['hin'][1:]
     h = lambda s: s.format(p=e(p), w10='' if j == '2024' else t['w10'], j=j, pkg=a_(PKG), platz=_M[lang]['platz'],
                            alt=_M[lang]['alt'] if mac and j == '2021' else '', app=app, datei=datei, os=_M[lang]['os'] if mac else t['os'][j], sup=t['sup'][j].format(f=fam),
                            privat=b.get('privat', '') if sku in PRIVAT else '', odt=a_(ODT, 'microsoft.com/download/details.aspx?id=49117'),
-                           setup=a_('https://office.com/setup'), konto=a_('https://account.microsoft.com/services'))
+                           setup=a_('https://office.com/setup'), adm=a_(ADM), konto=a_('https://account.microsoft.com/services'))
     ol = lambda ti, xs, n='': '<div class="blk"><h2>%s</h2><ol>%s</ol>%s</div>' % (h(ti), ''.join('<li>%s</li>' % h(x) for x in xs), n)
     zeile = '<div class="zeile">C:\\Office\\setup.exe /configure C:\\Office\\%s.xml</div><p class="nach">%s</p>' % (datei, h(b['nach'])) if vol else ''
     kach = ''.join('<div class="k"><div class="kl">%s</div><div class="kw">%s</div></div>' % (e(x), h(y)) for x, y in b['br'] + zert)
     nr, zus = C.kontakt(lang)
-    kopf = C.band(lang, 'Microsoft %s' % (fam + ' ' + j), p, _M[lang]['chip'] if mv else t['chip_v' if vol else 'chip_r'], t['titel'], '%s %s' % (STAND_W[lang], STAND_LTSC[lang]))
+    kopf = C.band(lang, 'Microsoft %s' % (fam + ' ' + j), p, _C[lang]['chip'] if sku in CSP else _M[lang]['chip'] if mv else t['chip_v' if vol else 'chip_r'], t['titel'], '%s %s' % (STAND_W[lang], STAND_LTSC[lang]))
     return ('<!DOCTYPE html><html lang="%s"><head><meta charset="utf-8"><style>%s%s%s%s</style></head><body>%s%s'
             '<div class="ci-inhalt"><p class="ein">%s</p><div class="sicher">%s<span>%s</span></div>'
             '<div class="blk"><h2>%s</h2><div class="kach">%s</div></div>%s%s%s'
@@ -241,12 +282,12 @@ def bauen(sku, lang):
             '<div class="blk hilfe"><h2>%s</h2><p>%s</p><div class="nr">%s%s</div><div class="nz">%s</div>'
             '<div class="ml">%s</div></div></div><p class="q">%s</p></div></body></html>') % (
         lang, C.schriften(), C.BASIS_CSS, CSS, CSS3, C.wasserzeichen(), kopf, h(b['ein']), C.schloss(groesse='18px'), e(a['sicher']),
-        e(a['brauchen_t']), kach, ol(b['t1'], ([b['einzel']] + b['s1'][1:]) if vol and fam != 'Office' else b['s1']), ol(b['t2'], b['s2'], zeile), ol(b['t3'], b['s3']), e(a['hinweis_t']),
+        e(a['brauchen_t']), kach, ol(b['t1'], ([b['einzel']] + b['s1'][1:]) if vol and fam != 'Office' else b['s1']), ol(b['t2'], b['s2'], zeile), ol(b['t3'], b['s3']) + (ol(b['t4'], b['s4']) if 't4' in b else ''), e(a['hinweis_t']),
         ''.join('<p>%s</p>' % h(x) for x in b['hin'] if h(x)), e(a['hilfe_t']), e(a['hilfe']), C.tel(), e(nr), e(zus), C.MAIL, e(t['quelle']))
 
 
 def name(sku):
-    return ALLE[sku][0].replace(' für Mac', ' Mac').replace(' & ', '_').replace(' ', '_') + ('_Volume' if sku in VOL or sku in MACV else '')
+    return ALLE[sku][0].replace(' für Mac', ' Mac').replace(' & ', '_').replace(' ', '_') + ('_CSP' if sku in CSP else '_Volume' if sku in VOL or sku in MACV else '')
 
 
 if __name__ == '__main__':
