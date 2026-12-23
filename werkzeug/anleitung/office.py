@@ -64,6 +64,7 @@ R = {
    t1='1 · Vorbereiten', s1=['Deinstallieren Sie ältere Office-Versionen unter <b>Einstellungen › Apps</b> und starten Sie den PC neu.',
     'Legen Sie den Ordner <b>C:\\Office</b> an. Speichern Sie dort die Datei <b>{datei}.xml</b>, die Sie zusammen mit dieser Anleitung erhalten.',
     'Laden Sie das <b>Office-Bereitstellungstool</b> herunter: {odt}. Starten Sie die Datei, stimmen Sie den Bedingungen zu und wählen Sie als Ziel den Ordner <b>C:\\Office</b>.'],
+   einzel='Entfernen Sie eine ältere Version von {app}, falls vorhanden. Andere Office-Programme auf dem PC können bleiben, müssen aber ebenfalls 64-Bit-Versionen sein.',
    t2='2 · {p} installieren', s2=['Klicken Sie mit der rechten Maustaste auf <b>Start</b>, dann auf <b>Terminal (Administrator)</b> und bestätigen Sie mit <b>Ja</b>.{w10}',
     'Geben Sie diese Zeile ein und drücken Sie die <b>Eingabetaste</b>:'],
    nach='{p} wird direkt von Microsoft geladen und in der Sprache Ihres Windows installiert. Lassen Sie das Fenster geöffnet, bis die Installation abgeschlossen ist.',
@@ -98,6 +99,7 @@ R = {
    t1='1 · Prepare', s1=['Uninstall older Office versions under <b>Settings › Apps</b> and restart your PC.',
     'Create the folder <b>C:\\Office</b>. Save the file <b>{datei}.xml</b> there, which you receive together with this guide.',
     'Download the <b>Office Deployment Tool</b>: {odt}. Run the file, accept the terms and select the folder <b>C:\\Office</b> as the destination.'],
+   einzel='Uninstall any older version of {app}. Other Office applications on the PC can stay, but they must also be 64-bit versions.',
    t2='2 · Install {p}', s2=['Right-click <b>Start</b>, select <b>Terminal (Admin)</b> and confirm with <b>Yes</b>.{w10}',
     'Enter this line and press <b>Enter</b>:'],
    nach='{p} is downloaded directly from Microsoft and installed in the language of your Windows. Keep the window open until the installation is complete.',
@@ -132,6 +134,7 @@ R = {
    t1='1 · Προετοιμασία', s1=['Απεγκαταστήστε παλαιότερες εκδόσεις του Office (<b>Ρυθμίσεις › Εφαρμογές</b>) και επανεκκινήστε τον υπολογιστή.',
     'Δημιουργήστε τον φάκελο <b>C:\\Office</b> και αποθηκεύστε εκεί το αρχείο <b>{datei}.xml</b> που λάβατε με τον οδηγό.',
     'Κατεβάστε το <b>Office Deployment Tool</b>: {odt}. Εκτελέστε το αρχείο, αποδεχτείτε τους όρους και επιλέξτε ως προορισμό τον φάκελο <b>C:\\Office</b>.'],
+   einzel='Απεγκαταστήστε τυχόν παλαιότερη έκδοση του {app}. Οι υπόλοιπες εφαρμογές Office μπορούν να παραμείνουν, αρκεί να είναι επίσης 64 bit.',
    t2='2 · Εγκατάσταση του {p}', s2=['Κάντε δεξί κλικ στην <b>Έναρξη</b>, επιλέξτε <b>Terminal (Admin)</b> και πατήστε <b>Ναι</b>.{w10}',
     'Πληκτρολογήστε την παρακάτω γραμμή και πατήστε <b>Enter</b>:'],
    nach='Το {p} κατεβαίνει απευθείας από τη Microsoft και εγκαθίσταται στη γλώσσα των Windows σας. Αφήστε το παράθυρο ανοιχτό μέχρι να ολοκληρωθεί η εγκατάσταση.',
@@ -167,7 +170,7 @@ def bauen(sku, lang):
             '<div class="blk hilfe"><h2>%s</h2><p>%s</p><div class="nr">%s%s</div><div class="nz">%s</div>'
             '<div class="ml">%s</div></div></div><p class="q">%s</p></div></body></html>') % (
         lang, C.schriften(), C.BASIS_CSS, CSS, CSS3, C.wasserzeichen(), kopf, h(b['ein']), C.schloss(groesse='18px'), e(a['sicher']),
-        e(a['brauchen_t']), kach, ol(b['t1'], b['s1']), ol(b['t2'], b['s2'], zeile), ol(b['t3'], b['s3']), e(a['hinweis_t']),
+        e(a['brauchen_t']), kach, ol(b['t1'], ([b['einzel']] + b['s1'][1:]) if vol and fam != 'Office' else b['s1']), ol(b['t2'], b['s2'], zeile), ol(b['t3'], b['s3']), e(a['hinweis_t']),
         ''.join('<p>%s</p>' % h(x) for x in b['hin'] if h(x)), e(a['hilfe_t']), e(a['hilfe']), C.tel(), e(nr), e(zus), C.MAIL, e(t['quelle']))
 
 
