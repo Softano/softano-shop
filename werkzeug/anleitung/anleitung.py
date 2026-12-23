@@ -312,6 +312,48 @@ for _l, _w in _LT.items():
     _t['hinweise'] = ['{laufzeit}']
 
 # je Artikel und Sprache: Sprache der ISO (= Sprache von Setup und Menüs)
+# Gruppe W10-RETAIL: Windows 10 Home / Pro / Pro for Workstations — älteres Setup, anderer
+# Aktivierungspfad, Media Creation Tool für alle drei Wege (microsoft.com/software-download/windows10)
+T['W10-RETAIL'] = copy.deepcopy(T['W-RETAIL'])
+_W10 = {
+ 'de': dict(
+  s1_wege=[('Installationsmedium erstellen', 'Empfohlen. Das Media Creation Tool erstellt einen '
+            'bootfähigen USB-Stick für eine Neuinstallation. Vorhandene Daten auf dem USB-Stick '
+            'werden dabei gelöscht.'),
+           ('Diesen PC aktualisieren', 'Dasselbe Tool aktualisiert ein bereits installiertes Windows. Sie '
+            'wählen dabei, welche Dateien und Apps erhalten bleiben.'),
+           ('ISO-Datei', 'Das Tool speichert auf Wunsch eine ISO-Datei, etwa für virtuelle Maschinen.')],
+  s2_3='Wählen Sie Sprache und Tastatur, dann <b>Weiter</b> und <b>Jetzt installieren</b>.',
+  s2_5='Stimmen Sie den Lizenzbedingungen zu, wählen Sie <b>Benutzerdefiniert</b> und danach das '
+       'Ziellaufwerk. Folgen Sie dann den Anweisungen.',
+  s3_3='Unter <b>{pfad_kurz}</b> sollte danach stehen, dass Windows aktiviert ist.'),
+ 'en': dict(
+  s1_wege=[('Create installation media', 'Recommended. The Media Creation Tool creates a bootable USB '
+            'flash drive for a clean installation. Any existing data on the USB drive will be deleted.'),
+           ('Upgrade this PC', 'The same tool upgrades a version of Windows that is already installed. You '
+            'choose which files and apps to keep.'),
+           ('ISO file', 'The tool can also save an ISO file, for example for virtual machines.')],
+  s2_3='Select your language and keyboard, then <b>Next</b> and <b>Install now</b>.',
+  s2_5='Accept the licence terms, select <b>Custom</b> and then the target drive. Then follow the '
+       'instructions.',
+  s3_3='<b>{pfad_kurz}</b> should then show that Windows is activated.'),
+ 'el': dict(
+  s1_wege=[('Δημιουργία μέσων εγκατάστασης', 'Συνιστάται. Το Media Creation Tool δημιουργεί μονάδα flash USB '
+            'για καθαρή εγκατάσταση. Τα δεδομένα της μονάδας USB διαγράφονται.'),
+           ('Αναβάθμιση αυτού του υπολογιστή', 'Το ίδιο εργαλείο αναβαθμίζει τα εγκατεστημένα Windows. '
+            'Εσείς επιλέγετε ποια αρχεία και εφαρμογές θα διατηρηθούν.'),
+           ('Αρχείο ISO', 'Το εργαλείο αποθηκεύει, αν θέλετε, και αρχείο ISO, π.χ. για εικονικές μηχανές.')],
+  s2_3='Επιλέξτε γλώσσα και διάταξη πληκτρολογίου και ξεκινήστε την εγκατάσταση.',
+  s2_5='Αποδεχτείτε τους όρους άδειας χρήσης και επιλέξτε προσαρμοσμένη εγκατάσταση και μονάδα προορισμού.',
+  s3_3='Στην ίδια ενότητα θα εμφανίζεται η ένδειξη ότι τα Windows είναι ενεργοποιημένα.'),
+}
+for _l, _x in _W10.items():
+    _t = T['W10-RETAIL'][_l]
+    _t['s1_wege'] = _x['s1_wege']
+    _t['s2'][2] = _x['s2_3']; _t['s2'][4] = _x['s2_5']
+    _t['s3'][2] = _x['s3_3']
+    _t['hinweise'] = ['{zusatz}', '{upgrade}']
+
 LTSC = {
  '11060': {'de': 'de', 'en': 'en', 'el': 'en'},
  '11070': {'de': 'en', 'en': 'en', 'el': 'en'},
@@ -355,9 +397,30 @@ V = {
              zusatz='Τα Windows 11 απαιτούν TPM 2.0, Secure Boot και συμβατό επεξεργαστή. Ελέγξτε τη '
                     'συμβατότητα με την εφαρμογή PC Health Check της Microsoft.'),
  },
+ '10': {
+  'de': dict(link='https://www.microsoft.com/de-de/software-download/windows10',
+             pfad='Start › Einstellungen › Update und Sicherheit › Aktivierung › Product Key ändern',
+             pfad_kurz='Einstellungen › Update und Sicherheit › Aktivierung',
+             zusatz='Microsoft hat den Support für Windows 10 am 14.10.2025 beendet. Für privat genutzte PCs gibt '
+                    'es über das ESU-Programm Sicherheitsupdates bis 12.10.2027 (Anmeldung unter Windows '
+                    'Update, mit Microsoft-Konto).'),
+  'en': dict(link='https://www.microsoft.com/software-download/windows10',
+             pfad='Start › Settings › Update & Security › Activation › Change product key',
+             pfad_kurz='Settings › Update & Security › Activation',
+             zusatz='Microsoft ended support for Windows 10 on 14 October 2025. PCs in personal use can receive '
+                    'security updates until 12 October 2027 through the ESU programme (enrol under Windows '
+                    'Update with a Microsoft account).'),
+  'el': dict(link='https://www.microsoft.com/el-gr/software-download/windows10',
+             pfad='Έναρξη › Ρυθμίσεις › Ενημέρωση και ασφάλεια › Ενεργοποίηση › Αλλαγή αριθμού-κλειδιού προϊόντος',
+             pfad_kurz='Ρυθμίσεις › Ενημέρωση και ασφάλεια › Ενεργοποίηση',
+             zusatz='Η υποστήριξη των Windows 10 έληξε στις 14/10/2025. Για υπολογιστές προσωπικής χρήσης, το '
+                    'πρόγραμμα ESU της Microsoft παρέχει ενημερώσεις ασφαλείας έως τις 12/10/2027 (εγγραφή '
+                    'από το Windows Update με λογαριασμό Microsoft).'),
+ },
 }
 UPGRADE = {
- 'de': {'Pro': 'Ist bereits Windows {v} Home installiert, genügt Schritt 3: Mit Ihrem '
+ 'de': {'Home10': 'Erfüllt Ihr PC die Voraussetzungen, können Sie kostenlos auf Windows 11 umsteigen.',
+        'Pro': 'Ist bereits Windows {v} Home installiert, genügt Schritt 3: Mit Ihrem '
                'Pro-Schlüssel wird Home direkt zu Pro, ohne Neuinstallation.',
         'Home': 'Windows {v} Home verlangt bei der ersten Einrichtung eine Internetverbindung und ein '
                 'Microsoft-Konto.',
@@ -368,7 +431,8 @@ UPGRADE = {
                       'ohne Neustart.',
         'Education': 'Der Wechsel von Pro auf Education läuft per Product Key, ohne Neuinstallation; '
                      'danach ist ein Neustart nötig.'},
- 'en': {'Pro': 'If Windows {v} Home is already installed, step 3 is all you need: your Pro key '
+ 'en': {'Home10': 'If your PC meets the requirements, you can upgrade to Windows 11 free of charge.',
+        'Pro': 'If Windows {v} Home is already installed, step 3 is all you need: your Pro key '
                'upgrades Home directly to Pro, without reinstalling.',
         'Home': 'Windows {v} Home requires an internet connection and a Microsoft account during '
                 'initial setup.',
@@ -378,7 +442,8 @@ UPGRADE = {
                       'reinstalling and without a restart.',
         'Education': 'The switch from Pro to Education is done with the product key, without '
                      'reinstalling; a restart is required afterwards.'},
- 'el': {'Pro': 'Έχετε ήδη Windows {v} Home; Αρκεί το βήμα 3: το κλειδί προϊόντος λογισμικού για Pro '
+ 'el': {'Home10': 'Αν ο υπολογιστής σας πληροί τις απαιτήσεις, μπορείτε να αναβαθμίσετε δωρεάν σε Windows 11.',
+        'Pro': 'Έχετε ήδη Windows {v} Home; Αρκεί το βήμα 3: το κλειδί προϊόντος λογισμικού για Pro '
                'αναβαθμίζει απευθείας τα Windows σε Pro, χωρίς επανεγκατάσταση.',
         'Home': 'Τα Windows {v} Home απαιτούν σύνδεση στο Internet και λογαριασμό Microsoft κατά την '
                 'αρχική ρύθμιση.',
@@ -399,6 +464,8 @@ CHIP = {
 }
 # Artikel → (Dateiname, Produkt, Edition, Version, Kurzedition, Lizenzart, Textgruppe)
 ARTIKEL = {
+ '10000': ('Windows_10_Home', 'Windows 10 Home', 'Windows 10 Home', '10', 'Home', 'Retail',
+           'W10-RETAIL'),
  '11000': ('Windows_11_Home', 'Windows 11 Home', 'Windows 11 Home', '11', 'Home', 'Retail',
            'W-RETAIL'),
  '11010': ('Windows_11_Pro', 'Windows 11 Pro', 'Windows 11 Pro', '11', 'Pro', 'Retail', 'W-RETAIL'),
@@ -466,7 +533,7 @@ def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz, sku=None):
         fmt['iso'] = ISO_NAME[lang][ui]; fmt['ohne_key'] = OHNE_KEY[ui]
         fmt['laufzeit'] = LAUFZEIT[ed_kurz][lang]
     fmt['ed'] = ed_kurz
-    fmt['upgrade'] = UPGRADE[lang].get(ed_kurz, '').format(v=version)
+    fmt['upgrade'] = UPGRADE[lang].get(ed_kurz + version, UPGRADE[lang].get(ed_kurz, '')).format(v=version)
     f = lambda s: s.format(**fmt)
     kach = ''.join('<div class="k"><div class="kl">%s</div><div class="kw">%s</div></div>' % (e(a), e(b))
                    for a, b in t['brauchen'])
@@ -493,7 +560,7 @@ def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz, sku=None):
                  '<div class="blk hilfe"><h2>%s</h2><p>%s</p><div class="nr">%s%s</div><div class="nz">%s</div>'
                  '<div class="ml">%s</div></div></div>') % (
                  e(t['hinweis_t']), hin, e(t['hilfe_t']), e(t['hilfe']), C.tel(), e(nr), e(zus), C.MAIL)
-    stand = STAND_LTSC if gruppe == 'W-LTSC' else STAND
+    stand = STAND_LTSC if gruppe == 'W-LTSC' or version == '10' else STAND
     kopf = C.band(lang, 'Microsoft Windows %s' % version, produkt, lizenz, t['titel'],
                   '%s %s' % (STAND_W[lang], stand[lang]))
     html = ('<!DOCTYPE html><html lang="%s"><head><meta charset="utf-8"><style>%s%s%s</style></head><body>'
