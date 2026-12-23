@@ -223,11 +223,10 @@ _LT = {
             ('Windows-PC', 'für Rufus, mit Administratorrechten'),
             ('Lizenzzertifikat', 'verschlüsseltes PDF, Passwort per SMS')],
   s1_t='1 · ISO herunterladen und USB-Stick erstellen',
-  s1_text='Den Download-Link zur ISO-Datei ({iso}) finden Sie in der E-Mail mit Ihrem Lizenzzertifikat. '
-          'Den USB-Stick erstellen Sie mit dem kostenlosen Programm Rufus:',
-  s1_wege=[('ISO herunterladen', 'Über den Link in der E-Mail. Die Datei ist rund 5 GB groß.'),
-           ('Rufus starten', 'Rufus braucht keine Installation. Stecken Sie den USB-Stick ein und '
-            'wählen Sie ihn als Laufwerk.'),
+  s1_text='Laden Sie die ISO-Datei ({iso}, rund 5 GB) über diesen Link herunter:',
+  s1_wege=[('ISO herunterladen', 'Klicken Sie auf den Link und speichern Sie die Datei auf Ihrem PC.'),
+           ('Rufus starten', 'Kostenloses Programm von rufus.ie, ohne Installation. Stecken Sie den '
+            'USB-Stick ein und wählen Sie ihn als Laufwerk.'),
            ('Stick erstellen', 'ISO-Datei auswählen, Partitionsschema GPT, dann Start. Ein Fenster mit '
             'Anpassungen bestätigen Sie ohne Änderung. Daten auf dem Stick werden überschrieben.')],
   s2_3={'de': 'Wählen Sie Sprache und Tastatur, dann <b>Windows 11 installieren</b>, und bestätigen Sie, '
@@ -254,11 +253,10 @@ _LT = {
             ('Windows PC', 'for Rufus, with administrator rights'),
             ('Licence certificate', 'encrypted PDF, password by SMS')],
   s1_t='1 · Download the ISO and create a USB drive',
-  s1_text='You will find the download link for the ISO file ({iso}) in the email with your licence '
-          'certificate. Create the USB flash drive with the free program Rufus:',
-  s1_wege=[('Download the ISO', 'Using the link in the email. The file is about 5 GB.'),
-           ('Start Rufus', 'Rufus does not need to be installed. Insert the USB flash drive and select '
-            'it as the device.'),
+  s1_text='Download the ISO file ({iso}, about 5 GB) using this link:',
+  s1_wege=[('Download the ISO', 'Click the link and save the file on your PC.'),
+           ('Start Rufus', 'Free program from rufus.ie, no installation needed. Insert the USB flash '
+            'drive and select it as the device.'),
            ('Create the drive', 'Select the ISO file, partition scheme GPT, then Start. Confirm any '
             'customisation window without changes. Data on the drive will be overwritten.')],
   s2_3={'en': 'Select your language and keyboard, then <b>Install Windows 11</b>, and confirm that all '
@@ -276,11 +274,10 @@ _LT = {
             ('Υπολογιστής με Windows', 'για τη χρήση του Rufus, με δικαιώματα διαχειριστή'),
             ('Πιστοποιητικό άδειας', 'κρυπτογραφημένο PDF, κωδικός με SMS')],
   s1_t='1 · Λήψη του ISO και δημιουργία μονάδας USB',
-  s1_text='Ο σύνδεσμος λήψης του ISO ({iso}) περιλαμβάνεται στο email με το πιστοποιητικό άδειας χρήσης. '
-          'Δημιουργήστε τη μονάδα USB με το δωρεάν πρόγραμμα Rufus:',
-  s1_wege=[('Λήψη του ISO', 'Μέσω του συνδέσμου στο email (περίπου 5 GB).'),
-           ('Εκκίνηση του Rufus', 'Δεν χρειάζεται εγκατάσταση. Συνδέστε τη μονάδα USB και επιλέξτε την ως '
-            'συσκευή.'),
+  s1_text='Κατεβάστε το αρχείο ISO ({iso}, περίπου 5 GB) από τον παρακάτω σύνδεσμο:',
+  s1_wege=[('Λήψη του ISO', 'Πατήστε τον σύνδεσμο και αποθηκεύστε το αρχείο στον υπολογιστή σας.'),
+           ('Εκκίνηση του Rufus', 'Δωρεάν πρόγραμμα από το rufus.ie, χωρίς εγκατάσταση. Συνδέστε τη μονάδα USB '
+            'και επιλέξτε την ως συσκευή.'),
            ('Δημιουργία μονάδας', 'Επιλέξτε το ISO και το σχήμα διαμερισμάτων GPT και ξεκινήστε. Στο '
             'παράθυρο προσαρμογής μην αλλάξετε τίποτα. Τα δεδομένα της μονάδας διαγράφονται.')],
   s2_1='Δημιουργήστε αντίγραφα ασφαλείας των αρχείων σας: η εγκατάσταση διαγράφει όλα τα δεδομένα του '
@@ -376,6 +373,8 @@ LAUFZEIT = {
                     'Store.'},
 }
 LINK_RUFUS = 'https://rufus.ie'
+# ISO-Adressen NICHT ins öffentliche Repo: private Datei {sku: {iso-sprache: url}}
+ISO_LINKS = os.environ.get('SOFTANO_ISO_LINKS', '/home/claude/cards/zugang/iso_links.json')
 
 # Werte je Produkt (Windows-Version), je Sprache
 V = {
@@ -492,6 +491,8 @@ h2 { margin: 3mm 0 0; font-size: 8.2pt; font-weight: 700; letter-spacing: .1em; 
 .kach { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
 .k { border: 1px solid #DCE8E6; border-radius: 6px; padding: 3px 9px 4px; background: rgba(255,255,255,.9); }
 .kl { font-size: 9.2pt; font-weight: 700; color: #1E3A8A; } .kw { font-size: 7.8pt; color: #5B6F6B; }
+.link a { color: #0F7D70; } .link .iso { font-size: 7.9pt; }
+.weg a { color: #0F7D70; font-weight: 600; }
 .link { margin: 5px 0 4px; padding: 5px 11px; border-left: 3px solid #23B8A6; background: #F2FBFA;
         font-weight: 600; color: #0F7D70; word-break: break-all; }
 .wege { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
@@ -524,7 +525,7 @@ def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz, sku=None):
     if gruppe == 'W-LTSC':
         ui = LTSC[sku][lang]
         v['pfad'] = V[version][ui]['pfad']; v['pfad_kurz'] = V[version][ui]['pfad_kurz']
-        v['link'] = LINK_RUFUS
+        v['link'] = json.load(open(ISO_LINKS))[sku][ui]
         t = dict(t); t['s2'] = list(t['s2']); t['s2'][1] = t['s2_3'][ui]
         if ui == lang:
             t.pop('s4', None)
@@ -538,6 +539,10 @@ def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz, sku=None):
     kach = ''.join('<div class="k"><div class="kl">%s</div><div class="kw">%s</div></div>' % (e(a), e(b))
                    for a, b in t['brauchen'])
     wege = ''.join('<div class="weg"><b>%s</b>%s</div>' % (e(a), e(b)) for a, b in t['s1_wege'])
+    link = e(v['link'])
+    if gruppe == 'W-LTSC':
+        link = '<a class="iso" href="%s">%s</a>' % (link, link)
+        wege = wege.replace('rufus.ie', '<a href="%s">rufus.ie</a>' % LINK_RUFUS)
     s2 = ''.join('<li>%s</li>' % f(x) for x in t['s2'])
     s3 = ''.join('<li>%s</li>' % f(x) for x in t['s3'])
     b3 = '<div class="blk"><h2>%s</h2><ol>%s</ol></div>' % (e(t['s3_t']), s3)
@@ -573,7 +578,7 @@ def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz, sku=None):
             '<p class="q">%s</p></div></body></html>') % (
         lang, C.schriften(), C.BASIS_CSS, CSS, C.wasserzeichen(), kopf, ein, C.schloss(groesse='18px'), e(t['sicher']),
         e(t['brauchen_t']), kach,
-        e(t['s1_t']), e(f(t['s1_text'])), e(v['link']), wege,
+        e(t['s1_t']), e(f(t['s1_text'])), link, wege,
         e(t['s2_t']), s2, s34, unten, e(t['quelle']))
     # Griechisch: „κλειδί προϊόντος λογισμικού“ immer, „(Product Key)“ nur beim ersten Mal (Stergios 23.12.)
     zus_pk = ' (Product Key)'; i = html.find('κλειδί προϊόντος λογισμικού' + zus_pk)
