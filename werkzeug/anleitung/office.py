@@ -29,7 +29,12 @@ RETAIL = {'20000': ('Office 2024 Home', '2024', 'Word'), '20001': ('Office 2024 
           '20020': ('Office 2019 Home & Student', '2019', 'Word'), '20021': ('Office 2019 Home & Business', '2019', 'Word'),
           '20300': ('Word 2024', '2024', 'Word'), '20310': ('Excel 2024', '2024', 'Excel'), '20320': ('Outlook 2024', '2024', 'Outlook'),
           '20330': ('PowerPoint 2024', '2024', 'PowerPoint'), '20340': ('Access 2024', '2024', 'Access')}
-PRIVAT = ('20000', '20010', '20020')   # nur private, nicht kommerzielle Nutzung
+# Mac: Retail wie RETAIL, Volume ueber den VL Serializer (Aktivierungsdatei statt Key)
+MAC = {'20100': ('Office 2024 Home & Business für Mac', '2024', 'Word'), '20110': ('Office 2021 Home & Student für Mac', '2021', 'Word'),
+       '20111': ('Office 2021 Home & Business für Mac', '2021', 'Word')}
+MACV = {'20101': ('Office 2024 Standard für Mac', '2024', 'Word'), '20112': ('Office 2021 Standard für Mac', '2021', 'Word')}
+PKG = 'https://go.microsoft.com/fwlink/p/?linkid=2244846'   # Microsoft: gleiches Paket fuer LTSC 2024 und 2021
+PRIVAT = ('20000', '20010', '20020', '20110')   # nur private, nicht kommerzielle Nutzung
 
 
 def xml(sku):
@@ -147,22 +152,88 @@ R = {
   os={'2024': 'Windows 11', '2021': 'Windows 11 ή Windows 10', '2019': 'Windows 11 ή Windows 10'},
   quelle='Πηγές: Microsoft Support και Microsoft Learn. Οι ονομασίες ενδέχεται να διαφέρουν ελαφρώς ανάλογα με την έκδοση.'),
 }
+_M = {
+ 'de': dict(chip='Volume · Aktivierungsdatei', os='macOS 14 (Sonoma) oder neuer', platz='mindestens 10 GB frei', mac='für Mac',
+  s2=['Öffnen Sie <b>{konto}</b> und melden Sie sich mit <b>demselben Microsoft-Konto</b> an.',
+      'Klicken Sie bei Ihrem Office-Produkt auf <b>Installieren</b> und laden Sie die Datei herunter.',
+      'Öffnen Sie im Finder unter <b>Downloads</b> die Datei mit der Endung <b>.pkg</b>. Klicken Sie auf <b>Weiter</b>, stimmen Sie den Bedingungen zu und wählen Sie <b>Installieren</b>. Geben Sie das Kennwort Ihres Macs ein.'],
+  info='Im Menü <b>Word › Info zu Word</b> sehen Sie Ihre Lizenz.',
+  alt='Halten Sie Office aktuell (<b>Hilfe › Nach Updates suchen</b>). Einige Versionen vom Oktober 2026 haben Office-2021-Lizenzen abgelehnt; Microsoft hat das ab Version 16.114.3 behoben.',
+  V=dict(ein='So installieren Sie {p} und aktivieren es mit der Aktivierungsdatei, die Sie von uns erhalten.',
+   sicher='Ihre Aktivierungsdatei (VL Serializer) und Ihr Lizenzzertifikat erhalten Sie in einer separaten E-Mail. Einen Product Key gibt es bei dieser Lizenz nicht. '
+          'Geben Sie die Datei bitte nicht weiter, sie aktiviert Ihre Lizenz.',
+   br=[('Betriebssystem', '{os}'), ('Speicherplatz', '{platz}'), ('Rechte', 'Administrator auf dem Mac'), ('Aktivierungsdatei', 'VL Serializer, per E-Mail von uns')],
+   t1='1 · Vorbereiten', s1=['Beenden Sie alle Office-Programme. Wenn Office aus dem Mac App Store installiert ist, entfernen Sie es zuerst. Diese Fassung lässt sich nicht mit der Volumenlizenz aktivieren.',
+     'Laden Sie das Installationspaket direkt bei Microsoft herunter: {pkg}'],
+   t2='2 · {p} installieren', s2=['Öffnen Sie im Finder unter <b>Downloads</b> die Datei mit der Endung <b>.pkg</b>. Klicken Sie auf <b>Weiter</b>, stimmen Sie den Bedingungen zu und wählen Sie <b>Installieren</b>.',
+     'Geben Sie das Kennwort Ihres Macs ein und warten Sie, bis die Installation abgeschlossen ist. Öffnen Sie Office noch nicht.'],
+   t3='3 · Mit der Aktivierungsdatei aktivieren', s3=['Speichern Sie die Datei <b>Microsoft_Office_LTSC_{j}_VL_Serializer.pkg</b> aus unserer E-Mail auf Ihrem Mac und öffnen Sie sie.',
+     'Folgen Sie den Anweisungen und geben Sie das Kennwort Ihres Macs ein.', 'Öffnen Sie <b>Word</b>. Eine Anmeldung ist nicht nötig. Im Menü <b>Word › Info zu Word</b> sehen Sie Ihre Lizenz.'],
+   hin=['Führen Sie die Aktivierungsdatei auf jedem Mac aus, den Sie lizenziert haben.', '{alt}', '{sup}'])),
+ 'en': dict(chip='Volume · activation file', os='macOS 14 (Sonoma) or later', platz='at least 10 GB free', mac='for Mac',
+  s2=['Go to <b>{konto}</b> and sign in with <b>the same Microsoft account</b>.',
+      'Next to your Office product, select <b>Install</b> and download the file.',
+      'In Finder, open the file ending in <b>.pkg</b> under <b>Downloads</b>. Select <b>Continue</b>, agree to the terms and select <b>Install</b>. Enter your Mac password.'],
+  info='You can see your licence under <b>Word › About Word</b>.',
+  alt='Keep Office up to date (<b>Help › Check for Updates</b>). Some versions from October 2026 rejected Office 2021 licences; Microsoft fixed this in version 16.114.3.',
+  V=dict(ein='This guide shows you how to install {p} and activate it with the activation file you receive from us.',
+   sicher='You will receive your activation file (VL Serializer) and your licence certificate in a separate email. This licence does not come with a product key. '
+          'Please do not share the file, as it activates your licence.',
+   br=[('Operating system', '{os}'), ('Storage', '{platz}'), ('Permissions', 'administrator on the Mac'), ('Activation file', 'VL Serializer, by email from us')],
+   t1='1 · Prepare', s1=['Quit all Office applications. If Office was installed from the Mac App Store, remove it first. That version cannot be activated with a volume licence.',
+     'Download the installer package directly from Microsoft: {pkg}'],
+   t2='2 · Install {p}', s2=['In Finder, open the file ending in <b>.pkg</b> under <b>Downloads</b>. Select <b>Continue</b>, agree to the terms and select <b>Install</b>.',
+     'Enter your Mac password and wait until the installation is complete. Do not open Office yet.'],
+   t3='3 · Activate with the activation file', s3=['Save the file <b>Microsoft_Office_LTSC_{j}_VL_Serializer.pkg</b> from our email on your Mac and open it.',
+     'Follow the instructions and enter your Mac password.', 'Open <b>Word</b>. You do not need to sign in. You can see your licence under <b>Word › About Word</b>.'],
+   hin=['Run the activation file on every Mac you have licensed.', '{alt}', '{sup}'])),
+ 'el': dict(chip='Volume · αρχείο ενεργοποίησης', os='macOS 14 (Sonoma) ή νεότερο', platz='τουλάχιστον 10 GB', mac='για Mac',
+  s2=['Μεταβείτε στη σελίδα <b>{konto}</b> και συνδεθείτε με <b>τον ίδιο λογαριασμό Microsoft</b>.',
+      'Εντοπίστε το Office και επιλέξτε <b>Εγκατάσταση</b> για να κατεβάσετε το αρχείο.',
+      'Στο Finder, ανοίξτε από τις <b>Λήψεις</b> το αρχείο με κατάληξη <b>.pkg</b>. Αποδεχτείτε τους όρους, ξεκινήστε την εγκατάσταση και πληκτρολογήστε το συνθηματικό του Mac σας.'],
+  info='Στο μενού <b>Word</b>, στις πληροφορίες της εφαρμογής, εμφανίζεται η άδειά σας.',
+  alt='Απαιτείται η έκδοση 16.114.3 ή νεότερη: ορισμένες εκδόσεις του Οκτωβρίου 2026 δεν αναγνώριζαν τις άδειες του Office 2021.',
+  V=dict(ein='Εγκατάσταση του {p} και ενεργοποίηση με το αρχείο ενεργοποίησης που θα λάβετε από εμάς.',
+   sicher='Το αρχείο ενεργοποίησης (VL Serializer) και το πιστοποιητικό άδειας χρήσης αποστέλλονται σε ξεχωριστό email. Η άδεια αυτή δεν συνοδεύεται από κλειδί προϊόντος λογισμικού '
+          '(Product Key). Μην κοινοποιείτε το αρχείο σε τρίτους, γιατί ενεργοποιεί την άδειά σας.',
+   br=[('Λειτουργικό σύστημα', '{os}'), ('Χώρος στον δίσκο', '{platz}'), ('Δικαιώματα διαχειριστή', 'στο Mac'), ('Αρχείο ενεργοποίησης', 'VL Serializer, με email από εμάς')],
+   t1='1 · Προετοιμασία', s1=['Κλείστε όλες τις εφαρμογές Office. Αν το Office έχει εγκατασταθεί από το Mac App Store, απεγκαταστήστε το πρώτα, επειδή δεν ενεργοποιείται με άδεια volume.',
+     'Κατεβάστε το πακέτο εγκατάστασης απευθείας από τη Microsoft: {pkg}'],
+   t2='2 · Εγκατάσταση του {p}', s2=['Στο Finder, ανοίξτε από τις <b>Λήψεις</b> το αρχείο με κατάληξη <b>.pkg</b>, αποδεχτείτε τους όρους και ξεκινήστε την εγκατάσταση.',
+     'Πληκτρολογήστε το συνθηματικό του Mac σας και περιμένετε να ολοκληρωθεί η εγκατάσταση. Μην ανοίξετε ακόμη το Office.'],
+   t3='3 · Ενεργοποίηση', s3=['Αποθηκεύστε στο Mac το αρχείο <b>Microsoft_Office_LTSC_{j}_VL_Serializer.pkg</b> από το email μας και ανοίξτε το.',
+     'Ακολουθήστε τις οδηγίες και πληκτρολογήστε το συνθηματικό του Mac σας.', 'Ανοίξτε το <b>Word</b>. Δεν χρειάζεται σύνδεση με λογαριασμό. Στις πληροφορίες της εφαρμογής (μενού <b>Word</b>) εμφανίζεται η άδειά σας.'],
+   hin=['Εκτελέστε το αρχείο ενεργοποίησης σε κάθε Mac που καλύπτει η άδειά σας.', '{alt}', '{sup}'])),
+}
 CSS3 = ('li{text-align:justify;hyphens:auto} li a{color:#0F7D70;font-weight:600} .zeile{margin:5px 0 5px 17px;padding:7px 12px;border-radius:6px;background:#1E3A8A;color:#fff;'
         'font-family:"DejaVu Sans Mono",monospace;font-size:8.6pt} .nach{margin:4px 0 0 17px;color:#5B6F6B;text-align:justify;hyphens:auto}')
 
 
+ALLE = {**RETAIL, **VOL, **MAC, **MACV}
+
+
 def bauen(sku, lang):
-    vol = sku in VOL; t = R[lang]; b = t['V' if vol else 'R']; a = TA['W-RETAIL'][lang]
-    p, j, app = (VOL if vol else RETAIL)[sku][:3]; datei = VOL[sku][4] if vol else ''
+    vol = sku in VOL; mv = sku in MACV; mac = mv or sku in MAC; t = R[lang]; b = dict(t['V' if vol else 'R']); a = dict(TA['W-RETAIL'][lang])
+    p, j, app = ALLE[sku][:3]; datei = VOL[sku][4] if vol else ''; zert = [t['zert']]
+    if mac:
+        m = _M[lang]; p = p.replace('für Mac', m['mac'])
+        if mv:
+            b = m['V']; a['sicher'] = b['sicher']; zert = []
+        else:
+            b['br'] = [(b['br'][0][0], '{os}'), (b['br'][1][0], '{platz}'), b['br'][2]]; b['s2'] = m['s2']; b['s3'] = [b['s3'][0], m['info']]
+            b['hin'] = b['hin'][:3] + ['{alt}', '{sup}']
     fam = 'Office' if p.startswith('Office') else app
-    h = lambda s: s.format(p=e(p), w10='' if j == '2024' else t['w10'], app=app, datei=datei, os=t['os'][j], sup=t['sup'][j].format(f=fam),
+    if sku in PRIVAT:   # Tipp fuer Unternehmen passt nicht zur privaten Edition
+        b['hin'] = [b['hin'][0].split('. ')[0] + '.'] + b['hin'][1:]
+    h = lambda s: s.format(p=e(p), w10='' if j == '2024' else t['w10'], j=j, pkg=a_(PKG), platz=_M[lang]['platz'],
+                           alt=_M[lang]['alt'] if mac and j == '2021' else '', app=app, datei=datei, os=_M[lang]['os'] if mac else t['os'][j], sup=t['sup'][j].format(f=fam),
                            privat=b.get('privat', '') if sku in PRIVAT else '', odt=a_(ODT, 'microsoft.com/download/details.aspx?id=49117'),
                            setup=a_('https://office.com/setup'), konto=a_('https://account.microsoft.com/services'))
     ol = lambda ti, xs, n='': '<div class="blk"><h2>%s</h2><ol>%s</ol>%s</div>' % (h(ti), ''.join('<li>%s</li>' % h(x) for x in xs), n)
     zeile = '<div class="zeile">C:\\Office\\setup.exe /configure C:\\Office\\%s.xml</div><p class="nach">%s</p>' % (datei, h(b['nach'])) if vol else ''
-    kach = ''.join('<div class="k"><div class="kl">%s</div><div class="kw">%s</div></div>' % (e(x), h(y)) for x, y in b['br'] + [t['zert']])
+    kach = ''.join('<div class="k"><div class="kl">%s</div><div class="kw">%s</div></div>' % (e(x), h(y)) for x, y in b['br'] + zert)
     nr, zus = C.kontakt(lang)
-    kopf = C.band(lang, 'Microsoft %s' % (fam + ' ' + j), p, t['chip_v' if vol else 'chip_r'], t['titel'], '%s %s' % (STAND_W[lang], STAND_LTSC[lang]))
+    kopf = C.band(lang, 'Microsoft %s' % (fam + ' ' + j), p, _M[lang]['chip'] if mv else t['chip_v' if vol else 'chip_r'], t['titel'], '%s %s' % (STAND_W[lang], STAND_LTSC[lang]))
     return ('<!DOCTYPE html><html lang="%s"><head><meta charset="utf-8"><style>%s%s%s%s</style></head><body>%s%s'
             '<div class="ci-inhalt"><p class="ein">%s</p><div class="sicher">%s<span>%s</span></div>'
             '<div class="blk"><h2>%s</h2><div class="kach">%s</div></div>%s%s%s'
@@ -175,12 +246,12 @@ def bauen(sku, lang):
 
 
 def name(sku):
-    return (VOL if sku in VOL else RETAIL)[sku][0].replace(' & ', '_').replace(' ', '_') + ('_Volume' if sku in VOL else '')
+    return ALLE[sku][0].replace(' für Mac', ' Mac').replace(' & ', '_').replace(' ', '_') + ('_Volume' if sku in VOL or sku in MACV else '')
 
 
 if __name__ == '__main__':
     aus = sys.argv[1]; os.makedirs(aus, exist_ok=True); liste = []
-    for s in sys.argv[2:] or list(RETAIL) + list(VOL):
+    for s in sys.argv[2:] or list(ALLE):
         if s in VOL:
             open(os.path.join(aus, VOL[s][4] + '.xml'), 'w').write(xml(s))
         for lang in ('de', 'en', 'el'):
