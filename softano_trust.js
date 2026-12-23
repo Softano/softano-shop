@@ -205,7 +205,7 @@
           zeile: "Advice in English and Greek",
           knopf: "Request advice" },
     el: { auge: "Ο σύμβουλός σας",
-          zeile: "Συμβουλευτική στα ελληνικά και αγγλικά",
+          zeile: "Δωρεάν προσωπική συμβουλευτική",
           knopf: "Ζητήστε συμβουλή" }
   };
 
