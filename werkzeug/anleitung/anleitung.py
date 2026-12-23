@@ -378,7 +378,10 @@ for _g, _q, _i in (('W10-VOL', _VOL, 0), ('W10-EDITION', _ED, 2)):
 # IoT Enterprise LTSC 2019 nutzt dasselbe Medium wie Enterprise LTSC 2019 (Microsoft Tech Community).
 T['W10-LTSC'] = copy.deepcopy(T['W-LTSC'])
 _LT10 = {
- 'de': dict(s2_3={'de': 'Wählen Sie Sprache und Tastatur, dann <b>Weiter</b> und <b>Jetzt installieren</b>.'},
+ 'de': dict(s2_3={'de': 'Wählen Sie Sprache und Tastatur, dann <b>Weiter</b> und <b>Jetzt installieren</b>.',
+                 'en': 'Die Installation läuft auf Englisch. Wählen Sie bei <b>Time and currency format</b> und <b>Keyboard</b> Deutsch, dann <b>Next</b> und <b>Install now</b>.'},
+  s4=['PC mit dem Internet verbunden: Öffnen Sie <b>Settings › Time &amp; Language › Language</b>. Wählen Sie <b>Add a language</b>, dann „Deutsch“ und <b>Next</b>.',
+      '<b>Set as my Windows display language</b> aktivieren, <b>Install</b> wählen und sich danach abmelden (<b>Sign out</b>). Einzelne Systembereiche können Englisch bleiben.'],
   s2_5='Stimmen Sie den Lizenzbedingungen zu, wählen Sie <b>Benutzerdefiniert</b> und danach das Ziellaufwerk. Folgen Sie dann den Anweisungen.',
   s3_2='Unter <b>{pfad_kurz}</b> sollte danach stehen, dass Windows aktiviert ist.'),
  'en': dict(s2_3={'en': 'Select your language and keyboard, then <b>Next</b> and <b>Install now</b>.'},
@@ -403,11 +406,12 @@ IOT = {'de': 'Für IoT Enterprise LTSC 2019 verwendet Microsoft dasselbe Install
        'el': 'Τα IoT Enterprise LTSC 2019 έχουν το ίδιο μέσο εγκατάστασης με τα Enterprise LTSC 2019, γι’ αυτό τα Windows εμφανίζονται ως '
              '«Enterprise LTSC», χωρίς την ένδειξη «IoT».'}
 _LZ = {'10060': ('12.01.2027', '12 January 2027', '12/1/2027'), '10065': ('09.01.2029', '9 January 2029', '9/1/2029')}
-_LZ['10075'] = _LZ['10065']
+_LZ['10075'] = _LZ['10065']; _LZ['10070'] = ('13.01.2032', '13 January 2032', '13/1/2032')
 
 LTSC = {
  '10060': {'de': 'de', 'en': 'en', 'el': 'en'},
  '10065': {'de': 'de', 'en': 'en', 'el': 'en'},
+ '10070': {'de': 'en', 'en': 'en', 'el': 'en'},
  '10075': {'de': 'de', 'en': 'en', 'el': 'en'},
  '11060': {'de': 'de', 'en': 'en', 'el': 'en'},
  '11070': {'de': 'en', 'en': 'en', 'el': 'en'},
@@ -574,6 +578,8 @@ ARTIKEL = {
            'Enterprise LTSC', 'VOL', 'W10-LTSC'),
  '10065': ('Windows_10_Enterprise_LTSC_2019', 'Windows 10 Enterprise LTSC 2019', 'Windows 10 Enterprise LTSC', '10',
            'Enterprise LTSC', 'VOL', 'W10-LTSC'),
+ '10070': ('Windows_10_IoT_Enterprise_LTSC_2021', 'Windows 10 IoT Enterprise LTSC 2021', 'Windows 10 IoT Enterprise LTSC', '10',
+           'IoT LTSC', 'VOL', 'W10-LTSC'),
  '10075': ('Windows_10_IoT_Enterprise_LTSC_2019', 'Windows 10 IoT Enterprise LTSC 2019', 'Windows 10 Enterprise LTSC', '10',
            'IoT LTSC', 'VOL', 'W10-LTSC'),
  '11000': ('Windows_11_Home', 'Windows 11 Home', 'Windows 11 Home', '11', 'Home', 'Retail',
@@ -643,12 +649,15 @@ def bauen(gruppe, lang, produkt, edition, version, ed_kurz, lizenz, sku=None):
         t = dict(t); t['s2'] = list(t['s2']); t['s2'][1] = t['s2_3'][ui]
         if ui == lang:
             t.pop('s4', None)
+        elif lang == 'de':   # englische ISO: Schaltflaechen bis zur Sprachumstellung englisch nennen
+            en = lambda x: x.replace('<b>Benutzerdefiniert</b>', '<b>Custom</b>').replace('<b>Aktivieren</b>', '<b>Activate</b>').replace('„Aktiv“', '„Active“')
+            t['s2'] = [en(x) for x in t['s2']]; t['s3'] = [en(x) for x in t['s3']]
     fmt = dict(edition=edition, v=version, **v)
     if gruppe.endswith('-LTSC'):
         fmt['iso'] = ISO_NAME[lang][ui]; fmt['ohne_key'] = OHNE_KEY[ui]
         fmt['laufzeit'] = laufzeit10(sku, lang) if version == '10' else LAUFZEIT[ed_kurz][lang]
         fmt['iot'] = IOT[lang] if sku == '10075' else ''
-        fmt['gb'] = '5' if sku == '10060' else ('4.5' if lang == 'en' else '4,5')
+        fmt['gb'] = '5' if sku in ('10060', '10070') else ('4.5' if lang == 'en' else '4,5')
     fmt['ed'] = {'PfW': 'Pro for Workstations'}.get(ed_kurz, ed_kurz)
     fmt['upgrade'] = UPGRADE[lang].get(ed_kurz + version, UPGRADE[lang].get(ed_kurz, '')).format(v=version)
     f = lambda s: s.format(**fmt)
