@@ -101,6 +101,14 @@ R = {
   quelle='Πηγές: Microsoft Learn (εγκατάσταση και αναβάθμιση έκδοσης του SQL Server). Οι ονομασίες των μενού αναφέρονται στα αγγλικά.'),
 }
 CSS4 = 'li{text-align:justify;hyphens:auto} li a{color:#0F7D70;font-weight:600}'
+
+
+def bauen(sku, lang):
+    j, ed, mod, kan = ART[sku]; t = R[lang]; a = TA['W-RETAIL'][lang]; csp = kan == 'CSP'; c = CSP_T[lang]
+    p = 'SQL Server %s %s%s' % (j, ed, ' ' + mod if mod else '')
+    nur = '' if j == '2019' else t['nur']
+    fm = dict(p=e(p), os=OS[j], link=a_(EVAL % j), adm=a_(ADM), ed=ed, neu=c['neu'], azure='' if j == '2019' else t['azure'],
+              core=t['core']['R' if kan == 'Retail' else mod], key=t['keyc' if csp else 'key'].format(nur=nur))
     f = lambda s: s.format(**fm)
     ol = lambda ti, xs: '<div class="blk"><h2>%s</h2><ol>%s</ol></div>' % (e(ti), ''.join('<li>%s</li>' % f(x) for x in xs))
     kach = ''.join('<div class="k"><div class="kl">%s</div><div class="kw">%s</div></div>' % (e(x), e(f(y))) for x, y in t['br'] + [c['rolle'] if csp else t['zert']])
