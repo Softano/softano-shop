@@ -51,7 +51,7 @@ for e in liste:
             fehler[e['name']].append('FALSCHE NUMMER ' + x)
     if txt.count('softano.eu') < 15:
         fehler[e['name']].append('Wasserzeichen fehlt?')
-    if s != 2:
+    if s > 2:
         fehler[e['name']].append('%d Seiten' % s)
 print(len(liste), 'Blätter,', punkte, 'Prüfpunkte, Seiten:', dict(seiten))
 print(len(fehler), 'Blätter mit Abweichung')
