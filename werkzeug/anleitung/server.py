@@ -14,7 +14,7 @@ for _j, _o, _v in (('2025', 3100, '3300'), ('2022', 3110, '3310'), ('2019', 3115
     for _d, _e in ((0, 'Standard'), (3, 'Datacenter')):
         ART['%d0' % (_o + _d)] = (_j, _e, 16, 'OEM'); ART['%d5' % (_o + _d)] = (_j, _e, 24, 'OEM')
         ART['%d0' % (int(_v) + _d)] = (_j, _e, 16, 'Volume')
-GB = {'2025': {'de': '5,2', 'en': '6'}, '2022': {'de': '5,5', 'en': '5.5'}, '2019': {'de': '5', 'en': '5'}}
+GB = {'2025': {'de': '5,2', 'en': '7.2'}, '2022': {'de': '5,5', 'en': '5.5'}, '2019': {'de': '5', 'en': '5'}}
 R = {
  'de': dict(ein='Installation und Aktivierung von {p} mit Ihrem Product Key.', chip='%s · Online-Aktivierung', iso='Deutsch',
   s1c=['Öffnen Sie <b>{adm}</b> und melden Sie sich als <b>Globaler Administrator</b> an. Wählen Sie unter <b>Abrechnung › Ihre Produkte</b> im Abschnitt <b>Software</b> Ihren Windows Server aus.',
@@ -96,6 +96,7 @@ def bauen(sku, lang):
     f = lambda s: s.format(**fm)
     ol = lambda ti, xs: '<div class="blk"><h2>%s</h2><ol>%s</ol></div>' % (e(ti), ''.join('<li>%s</li>' % f(x) for x in xs))
     br = [tuple(x) for x in a['brauchen']]
+    if j == '2025' and ui == 'en' and not csp: br[0] = (br[0][0], br[0][1].replace('8 GB', '16 GB'))   # ISO 7,2 GB
     if csp: br[3] = c['rolle']
     kach = ''.join('<div class="k"><div class="kl">%s</div><div class="kw">%s</div></div>' % (e(x), e(y)) for x, y in br)
     if csp:
