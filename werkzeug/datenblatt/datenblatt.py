@@ -16,7 +16,10 @@ import base64, datetime, html, json, os, re, sys
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, '/home/claude/hw')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ci'))
 import anlegen as A  # noqa: E402
+import ci as C  # noqa: E402  Softano-CI: Schrift, Farben, Kopfband, Fuß, Wasserzeichen
+C.LOGO_BREITE = (560, 340)  # Ablage: je Sprache höchstens 50 MB (jsDelivr)
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 STAND = datetime.date.today()
@@ -147,67 +150,9 @@ def zeichnung_roh(desc):
     return None
 
 
-def logo():
-    with open(os.path.join(HIER, 'logo.png'), 'rb') as f:
-        return 'data:image/png;base64,' + base64.b64encode(f.read()).decode()
-
-
-def wasserzeichen():
-    """Wie auf den Softwarekarten: kleine „softano.eu", schräg (+22°), Reihen
-    versetzt. Als echte Schrift gesetzt, damit sie im PDF scharf bleibt; das
-    feste Element wiederholt Chromium auf jeder Seite."""
-    teile = []
-    for zeile in range(9):
-        for spalte in range(5):
-            x = spalte * 50 + (25 if zeile % 2 else 0) - 8
-            y = zeile * 38 + 6
-            teile.append('<span style="left:%dmm;top:%dmm">softano.eu</span>' % (x, y))
-    return ''.join(teile)
-
-
-FUSS = {
-    'de': [('0800 588 55 22', 'kostenfrei aus dem deutschen Festnetz · Mo–Fr 9:00–17:00 Uhr'),
-           ('+30 2311 768203', 'Mo–Fr 10:00–18:00 Uhr')],
-    'en': [('+30 2311 768203', 'Mon–Fri 10:00–18:00')],
-    'el': [('+30 2311 768203', 'Δευ–Παρ 10:00–18:00')],
-}
-SEITE_W = {'de': 'Seite', 'en': 'Page', 'el': 'Σελίδα'}
-
-
 def fuss(lang):
-    """Fußzeile jeder Seite im Softano-Auftritt, Kontakt je Sprache."""
-    zeilen = ''.join(
-        '<div><b style="color:#1C3A88;font-weight:700;">%s</b>'
-        '<span style="color:#6b7785;"> · %s</span></div>' % (e(n), e(t)) for n, t in FUSS[lang])
-    return (
-        '<div style="width:100%;margin:0 15mm;font-family:SofInter,sans-serif;font-size:7px;'
-        'line-height:1.55;border-top:1.2px solid #13B8A7;padding-top:5px;display:flex;'
-        'align-items:center;gap:14px;-webkit-print-color-adjust:exact;">'
-        '<img src="' + logo() + '" style="height:15px;">'
-        '<div style="flex:1;border-left:1px solid #e2e8ee;padding-left:12px;">' + zeilen +
-        '<div><span style="color:#13B8A7;font-weight:600;">support@softano.eu</span>'
-        '<span style="color:#6b7785;"> · softano.eu</span></div></div>'
-        '<div style="color:#8792a0;white-space:nowrap;">' + SEITE_W[lang] +
-        ' <span class="pageNumber"></span> / <span class="totalPages"></span></div></div>')
-
-
-GEWICHTE = {400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold'}
-
-
-def schriften(eingebettet=False):
-    """@font-face für die TrueType-Fassung von Inter (werkzeug/datenblatt/schrift).
-    Als TrueType bettet Chromium die Schrift klein ein; die installierte
-    OTF-Fassung würde als großer Type-3-Font eingebettet."""
-    css = ''
-    for w, n in GEWICHTE.items():
-        pfad = os.path.join(HIER, 'schrift', 'SofInter-%s.ttf' % n)
-        if eingebettet:
-            with open(pfad, 'rb') as f:
-                src = 'data:font/ttf;base64,' + base64.b64encode(f.read()).decode()
-        else:
-            src = 'file://' + pfad
-        css += "@font-face{font-family:SofInter;font-weight:%d;src:url('%s') format('truetype');}" % (w, src)
-    return css
+    """Fußzeile aus dem CI-Baustein: je Sprache nur ihre Rufnummer."""
+    return C.fuss(lang)
 
 
 def e(x):
@@ -246,10 +191,10 @@ def bauen(p, lang):
         zeichnung = ('<div class="abschnitt"><h2>%s</h2></div><div class="zeich">%s</div>'
                      % (e(T['zeich']), zeich))
     return SEITE.format(
-        lang=lang, schrift=schriften(), logo=logo(), wz=wasserzeichen(), titel=e(T['titel']),
-        stand='%s %s' % (e(T['stand']), DATUM[lang]),
-        zeile=e(r.get('zeile', '')).upper(), modell=e(r.get('modell', '')),
-        zustand=e(r.get('zustand', '')), preis=e(T['preis']), preis2=e(T['preis2']),
+        lang=lang, css=C.schriften() + C.BASIS_CSS + CSS, wz=C.wasserzeichen(),
+        band=C.band(lang, r.get('zeile', ''), r.get('modell', ''), r.get('zustand', ''),
+                    T['titel'], '%s %s' % (T['stand'], DATUM[lang])),
+        preis=e(T['preis']), preis2=e(T['preis2']),
         kacheln=kacheln, zeichnung=zeichnung, titel_tech=e(r['titel_tech']), tech=tech,
         titel_zustand=e(r['titel_zustand']), absaetze=absaetze,
         klasse_t=e(T['klasse_t']), klasse=e(T['klasse']) if refurb_moeglich else '',
@@ -259,77 +204,52 @@ def bauen(p, lang):
         hinweis=e(r.get('hinweis', '')))
 
 
+# Ergänzt BASIS_CSS. Seite 1 beginnt mit dem Kopfband am Blattrand, Folgeseiten
+# haben oben 14 mm Rand; das Wasserzeichen reicht deshalb nach oben hinaus.
+CSS = r"""
+@page { margin: 14mm 0 17mm; }
+@page :first { margin-top: 0; }
+body { font-size: 9.3pt; line-height: 1.43; }
+.ci-wz { top: -14mm; height: 311mm; }
+.preis { margin-top: 11px; display: flex; align-items: baseline; gap: 8px; }
+.preis b { font-size: 12pt; color: %(blau)s; }
+.preis span { font-size: 8.4pt; color: %(text)s; }
+.kach { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
+.k { border: 1px solid %(linie)s; border-radius: 7px; padding: 6px 10px 7px; background: %(hell)s; }
+.kl { font-size: 7pt; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: %(tuerkis_d)s; }
+.kw { font-size: 10.8pt; font-weight: 700; margin-top: 1px; color: %(blau)s; }
+.abschnitt { margin-top: 14px; border-bottom: 1px solid %(tuerkis)s; padding-bottom: 4px; }
+h2 { margin: 0; font-size: 8.5pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: %(blau)s; }
+.zeich { margin-top: 8px; break-inside: avoid; }
+.zeich svg, .zeich svg text { font-family: SofRoboto, sans-serif !important; }
+.zeich svg { width: 100%%; max-width: 150mm !important; height: auto; max-height: 95mm; display: block; margin: 0 auto; }
+.tg { margin-top: 8px; }
+.tg .abschnitt { margin: 14px 0 8px; }
+.fest { break-inside: avoid; }
+.tu { font-size: 7.6pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: %(tuerkis_d)s; margin-bottom: 1px; }
+.tz { display: flex; gap: 12px; padding: 4.2px 0; border-bottom: 1px solid %(linie)s; break-inside: avoid; }
+.ta { flex: 0 0 34%%; font-weight: 600; color: %(dunkel)s; }
+.tb { flex: 1; color: %(text)s; }
+.zust { display: flex; gap: 18px; margin-top: 8px; break-inside: avoid; }
+.zust .l { flex: 1.1; }
+.zust .l p { margin: 0 0 6px; color: %(text)s; }
+.zust .r { flex: 1; }
+.box { border-left: 3px solid %(tuerkis)s; background: %(hell)s; padding: 7px 10px; font-size: 8.5pt; margin-top: 4px;
+       color: %(text)s; text-align: justify; hyphens: auto; }
+.box b { display: block; margin-bottom: 1px; color: %(dunkel)s; }
+.hst { margin-top: 11px; font-size: 8pt; color: %(text)s; break-inside: avoid; }
+.hst b, .q b { color: %(dunkel)s; }
+.hst.hd { margin-top: 4px; }
+.gw { margin-top: 8px; font-size: 7.5pt; line-height: 1.45; color: %(text)s; text-align: justify; hyphens: auto; }
+.q { margin-top: 6px; font-size: 8pt; color: %(text)s; }
+.hinw { margin-top: 6px; font-size: 7.5pt; color: %(leise)s; text-align: justify; hyphens: auto; }
+""" % C.F
+
 SEITE = r"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8">
-<style>{schrift}
-@page {{ size: A4; margin: 15mm 15mm 24mm; }}
-* {{ box-sizing: border-box; }}
-html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
-body {{ margin: 0; font-family: SofInter, sans-serif; color: #0F2933; font-size: 9.6pt;
-        line-height: 1.45; }}
-.wz {{ position: fixed; top: -15mm; left: -15mm; width: 210mm; height: 297mm;
-       overflow: hidden; z-index: -1; }}
-.wz span {{ position: absolute; font-size: 8.5pt; font-weight: 600; color: #1C3A88;
-            opacity: .13; transform: rotate(22deg); transform-origin: 0 0;
-            white-space: nowrap; letter-spacing: .01em; }}
-.kopf {{ display: flex; justify-content: space-between; align-items: center;
-         padding-bottom: 9px; border-bottom: 1.6px solid #23B8A6; }}
-.kopf img {{ height: 34px; }}
-.kopf .r {{ text-align: right; }}
-.kopf .r b {{ font-size: 12.5pt; font-weight: 700; display: block; }}
-.kopf .r span {{ font-size: 8pt; color: #6b7785; }}
-.zeile {{ margin-top: 13px; font-size: 8pt; font-weight: 600; letter-spacing: .09em;
-          color: #23B8A6; }}
-.titel {{ display: flex; justify-content: space-between; align-items: flex-end; }}
-h1 {{ font-size: 21pt; margin: 1px 0 4px; font-weight: 700; letter-spacing: -.01em; }}
-.chip {{ display: inline-block; font-size: 8pt; font-weight: 600; padding: 3px 10px;
-         border: 1px solid #23B8A6; border-radius: 20px; background: #eaf8f6; }}
-.preis {{ text-align: right; }}
-.preis b {{ font-size: 12.5pt; display: block; }}
-.preis span {{ font-size: 8pt; color: #6b7785; }}
-.kach {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }}
-.k {{ border: 1px solid #e2e8ee; border-radius: 7px; padding: 7px 10px 8px;
-      background: rgba(255,255,255,.85); }}
-.kl {{ font-size: 7pt; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-       color: #6b7785; }}
-.kw {{ font-size: 11pt; font-weight: 700; margin-top: 2px; }}
-.abschnitt {{ margin-top: 16px; border-bottom: 1px solid #e2e8ee; padding-bottom: 5px; }}
-h2 {{ margin: 0; font-size: 8.5pt; font-weight: 700; letter-spacing: .09em;
-      text-transform: uppercase; color: #23B8A6; }}
-.zeich {{ margin-top: 8px; break-inside: avoid; }}
-.zeich svg, .zeich svg text {{ font-family: SofInter, sans-serif !important; }}
-.zeich svg {{ width: 100%; max-width: 150mm !important; height: auto; max-height: 95mm;
-              display: block; margin: 0 auto; }}
-.tg {{ margin-top: 9px; }}
-.tg .abschnitt {{ margin: 16px 0 9px; }}
-.fest {{ break-inside: avoid; }}
-.tu {{ font-size: 7.5pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-       color: #23B8A6; margin-bottom: 1px; }}
-.tz {{ display: flex; gap: 12px; padding: 4.5px 0; border-bottom: 1px solid #eef2f6;
-       break-inside: avoid; }}
-.ta {{ flex: 0 0 34%; font-weight: 600; }}
-.tb {{ flex: 1; color: #374151; }}
-.zust {{ display: flex; gap: 18px; margin-top: 9px; break-inside: avoid; }}
-.zust .l {{ flex: 1.1; }}
-.zust .l p {{ margin: 0 0 6px; color: #374151; text-align: justify; hyphens: auto; }}
-.zust .r {{ flex: 1; }}
-.box {{ border-left: 3px solid #23B8A6; background: #eaf8f6; padding: 7px 10px;
-        font-size: 8.5pt; margin-top: 4px; }}
-.box b {{ display: block; margin-bottom: 1px; }}
-.hst {{ margin-top: 12px; font-size: 8pt; color: #5f6368; break-inside: avoid; }}
-.hst b {{ color: #374151; }}
-.hst.hd {{ margin-top: 4px; }}
-.gw {{ margin-top: 8px; font-size: 7.5pt; line-height: 1.45; color: #5f6368; text-align: justify; hyphens: auto; }}
-.q {{ margin-top: 6px; font-size: 8pt; color: #5f6368; }}
-.q b {{ color: #374151; }}
-.hinw {{ margin-top: 6px; font-size: 7.5pt; color: #8792a0; text-align: justify; }}
-.kont {{ margin-top: 10px; padding-top: 8px; border-top: 1px solid #e2e8ee; font-size: 8pt;
-         color: #374151; line-height: 1.7; break-inside: avoid; }}
-.kont .g {{ color: #6b7785; }}
-</style></head><body><div class="wz">{wz}</div>
-<div class="kopf"><img src="{logo}"><div class="r"><b>{titel}</b><span>{stand}</span></div></div>
-<div class="zeile">{zeile}</div>
-<div class="titel"><div><h1>{modell}</h1><span class="chip">{zustand}</span></div>
-<div class="preis"><b>{preis}</b><span>{preis2}</span></div></div>
+<style>{css}</style></head><body>{wz}
+{band}
+<div class="ci-inhalt">
+<div class="preis"><b>{preis}</b><span>{preis2}</span></div>
 <div class="kach">{kacheln}</div>
 {zeichnung}
 {tech}
@@ -341,7 +261,7 @@ h2 {{ margin: 0; font-size: 8.5pt; font-weight: 700; letter-spacing: .09em;
 {hersteller}
 <div class="q"><b>{l_quelle}:</b> {quelle}</div>
 <div class="hinw">{hinweis}</div>
-</body></html>"""
+</div></body></html>"""
 
 
 def dateiname(p, lang):

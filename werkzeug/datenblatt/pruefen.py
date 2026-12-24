@@ -12,10 +12,12 @@ def norm(x):
     # Akzente weg: griechische Großbuchstaben tragen keinen Tonos (ΔΙΣΚΟΙ = Δίσκοι)
     x = ''.join(c for c in unicodedata.normalize('NFD', x) if unicodedata.category(c) != 'Mn')
     return re.sub(r'\s+', '', x.replace('\u00ad', '')).replace('-', '').replace('‐', '').casefold()
-FUSS_SOLL = {'de': ['0800 588 55 22', 'kostenfrei aus dem deutschen Festnetz', '+30 2311 768203', 'Mo–Fr 10:00–18:00 Uhr'],
+# 24.12.2026: je Sprache nur ihre eigene Rufnummer (CI-Regel 1.1)
+FUSS_SOLL = {'de': ['0800 588 55 22', 'kostenfrei aus dem deutschen Festnetz', 'Mo–Fr 9:00–17:00 Uhr'],
              'en': ['+30 2311 768203', 'Mon–Fri 10:00–18:00'],
              'el': ['+30 2311 768203', 'Δευ–Παρ 10:00–18:00']}
 FUSS_NICHT = ['Greek landline', 'χρέωση', 'Griechenland und international', '18 16 62']
+NICHT = {'de': ['+30', '10:00–18:00'], 'en': ['0800', 'kostenfrei'], 'el': ['0800', 'kostenfrei']}
 fehler = collections.defaultdict(list); seiten = collections.Counter(); punkte = 0
 for e in liste:
     pdf = os.path.join(d, e['name'] + '.pdf')
@@ -43,9 +45,13 @@ for e in liste:
         punkte += 1
         if x in (tel if x == 'χρέωση' else txt):
             fehler[e['name']].append('VERBOTEN ' + x)
+    for x in NICHT[e['lang']]:
+        punkte += 1
+        if x in txt:
+            fehler[e['name']].append('FALSCHE NUMMER ' + x)
     if txt.count('softano.eu') < 15:
         fehler[e['name']].append('Wasserzeichen fehlt?')
-    if s > 3:
+    if s != 2:
         fehler[e['name']].append('%d Seiten' % s)
 print(len(liste), 'Blätter,', punkte, 'Prüfpunkte, Seiten:', dict(seiten))
 print(len(fehler), 'Blätter mit Abweichung')

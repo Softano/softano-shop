@@ -7,7 +7,7 @@ Regeln: Projektdokument claude/softano-ci-plan.md (Stergios, 20.12.):
   · Rufnummer je Sprache: DE nur 0800 (kostenfrei), EN/EL nur +30
 Druck: node ci/render.js <ordner> [liste.json]  (liste: name, fuss)
 """
-import base64, html, os
+import base64, html, io, os
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 SHOP = os.path.abspath(os.path.join(HIER, '..', '..'))
@@ -54,12 +54,30 @@ def schriften():
         % (w, os.path.join(HIER, 'schrift', 'SofRoboto-%s.ttf' % n)) for w, n in GEWICHTE.items())
 
 
+LOGO_BREITE = None  # z. B. (560, 340): Logos hell/dunkel verkleinert einbetten (Datenblätter)
+_LOGO = {}
+
+
+def _logo(pfad, i):
+    if not LOGO_BREITE:
+        return _b64(pfad, 'image/png')
+    if pfad not in _LOGO:
+        from PIL import Image
+        b = Image.open(pfad).convert('RGBA')
+        w = LOGO_BREITE[i]
+        b = b.resize((w, round(b.height * w / b.width)), Image.LANCZOS)
+        puf = io.BytesIO()
+        b.save(puf, 'PNG')
+        _LOGO[pfad] = 'data:image/png;base64,' + base64.b64encode(puf.getvalue()).decode()
+    return _LOGO[pfad]
+
+
 def logo_hell():
-    return _b64(os.path.join(SHOP, 'mail', 'logo-hell.png'), 'image/png')
+    return _logo(os.path.join(SHOP, 'mail', 'logo-hell.png'), 0)
 
 
 def logo_dunkel():
-    return _b64(os.path.join(SHOP, 'werkzeug', 'datenblatt', 'logo.png'), 'image/png')
+    return _logo(os.path.join(SHOP, 'werkzeug', 'datenblatt', 'logo.png'), 1)
 
 
 def wasserzeichen():
