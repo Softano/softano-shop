@@ -7,7 +7,7 @@ import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from anleitung import C, e, CSS, STAND_W, T as TA, ISO_LINKS, LINK_RUFUS
 from office import _C as CSP_T, a_, ADM
-STAND = {'de': '24.12.2026', 'en': '24 Dec 2026', 'el': '24.12.2026'}
+STAND = {'de': '25.12.2026', 'en': '25 Dec 2026', 'el': '25.12.2026'}
 ART = {'30000': ('2025', 'Standard', 16, 'CSP'), '30030': ('2025', 'Datacenter', 16, 'CSP'),
        '30020': ('2025', 'Essentials', 0, 'OEM'), '30120': ('2022', 'Essentials', 0, 'OEM'), '30170': ('2019', 'Essentials', 0, 'OEM')}
 for _j, _o, _v in (('2025', 3100, '3300'), ('2022', 3110, '3310'), ('2019', 3115, '3315')):
@@ -16,7 +16,7 @@ for _j, _o, _v in (('2025', 3100, '3300'), ('2022', 3110, '3310'), ('2019', 3115
         ART['%d0' % (int(_v) + _d)] = (_j, _e, 16, 'Volume')
 GB = {'2025': {'de': '5,2', 'en': '7.2'}, '2022': {'de': '5,5', 'en': '5.5'}, '2019': {'de': '5', 'en': '5'}}
 R = {
- 'de': dict(ein='Installation und Aktivierung von {p} mit Ihrem Product Key.', chip='%s · Online-Aktivierung', iso='Deutsch',
+ 'de': dict(ein='Installation und Aktivierung von {p} mit Ihrem Product Key.', chip='%s · Online-Aktivierung', iso='Deutsch', s1='Die ISO-Datei ({iso}, rund {gb} GB) enthält Standard und Datacenter. Laden Sie sie über diesen Link herunter:',
   s1c=['Öffnen Sie <b>{adm}</b> und melden Sie sich als <b>Globaler Administrator</b> an. Wählen Sie unter <b>Abrechnung › Ihre Produkte</b> im Abschnitt <b>Software</b> Ihren Windows Server aus.',
        'Laden Sie unter <b>Downloads & Schlüssel</b> die ISO-Datei herunter und kopieren Sie Ihren Product Key.',
        'Erstellen Sie mit dem kostenlosen Programm {rufus} einen USB-Stick: ISO-Datei auswählen, Partitionsschema GPT, dann <b>Start</b>. Daten auf dem Stick werden überschrieben.'],
@@ -38,7 +38,7 @@ R = {
        'ess1': 'Essentials ist für einen Server mit einer CPU und höchstens 10 Kernen gedacht, für bis zu 25 Benutzer und 50 Geräte. CALs sind nicht nötig.', 'ess2': 'Windows zeigt auch nach der Aktivierung „Standard“ an. Das ist bei Essentials normal.',
        'dvd': 'Mit der Original-DVD überspringen Sie Schritt 1.'},
   quelle='Quellen: Microsoft Learn („Installieren von Windows Server“, „Upgrade- und Konvertierungsoptionen“), rufus.ie. Bezeichnungen können leicht abweichen.'),
- 'en': dict(ein='Installation and activation of {p} with your product key.', chip='%s · Online activation', iso='English',
+ 'en': dict(ein='Installation and activation of {p} with your product key.', chip='%s · Online activation', iso='English', s1='The ISO file ({iso}, about {gb} GB) contains both Standard and Datacenter. Download it using this link:',
   s1c=['Go to <b>{adm}</b> and sign in as a <b>Global Administrator</b>. Under <b>Billing › Your products</b>, select your Windows Server in the <b>Software</b> section.',
        'Under <b>Downloads & keys</b>, download the ISO file and copy your product key.',
        'Create a USB drive with the free program {rufus}: select the ISO file, partition scheme GPT, then <b>Start</b>. Data on the drive will be overwritten.'],
@@ -60,7 +60,7 @@ R = {
        'ess1': 'Essentials is intended for one server with a single CPU and no more than 10 cores, for up to 25 users and 50 devices. CALs are not required.', 'ess2': 'Windows still shows “Standard” after activation. This is normal for Essentials.',
        'dvd': 'If you have the original DVD, skip step 1.'},
   quelle='Sources: Microsoft Learn (“Install Windows Server”, “Upgrade and conversion options”), rufus.ie. Labels may differ slightly.'),
- 'el': dict(ein='Εγκατάσταση και ενεργοποίηση του {p} με το κλειδί προϊόντος λογισμικού (Product Key).', chip='%s · Online', iso='στα αγγλικά',
+ 'el': dict(ein='Εγκατάσταση και ενεργοποίηση του {p} με το κλειδί προϊόντος λογισμικού (Product Key).', chip='%s · Online', iso='στα αγγλικά', s1='Κατεβάστε το αρχείο ISO ({iso}, περίπου {gb} GB). Περιλαμβάνει Standard και Datacenter.',
   s1c=['Μεταβείτε στη σελίδα <b>{adm}</b> και συνδεθείτε ως <b>Global Administrator</b>. Στο μενού <b>Billing › Your products</b>, στην ενότητα <b>Software</b>, επιλέξτε τον Windows Server που αγοράσατε.',
        'Στην ενότητα <b>Downloads & keys</b> κατεβάστε το αρχείο ISO και αντιγράψτε το κλειδί σας.',
        'Δημιουργήστε μονάδα USB με το δωρεάν πρόγραμμα {rufus}: επιλέξτε το ISO, σχήμα διαμερισμάτων GPT και <b>Start</b>. Τα δεδομένα της μονάδας διαγράφονται.'],
@@ -105,7 +105,7 @@ def bauen(sku, lang):
         u = e(json.load(open(ISO_LINKS))['srv' + j][ui])
         wege = ''.join('<div class="weg"><b>%s</b>%s</div>' % (e(x), e(y)) for x, y in a['s1_wege']).replace('rufus.ie', '<a href="%s">rufus.ie</a>' % LINK_RUFUS)
         b1 = ('<div class="blk"><h2>%s</h2><p class="ein" style="margin-top:5px">%s</p><div class="link"><a class="iso" href="%s">%s</a></div><div class="wege">%s</div></div>'
-              % (e(a['s1_t']), e(f(a['s1_text'])), u, u, wege))
+              % (e(a['s1_t']), e(f(a['s1_text'] if ess else t['s1'])), u, u, wege))
     b34 = ol(t['t3'], t['s3'])
     if not ess:
         b34 += ('<div class="blk"><h2>%s</h2><p class="um">%s</p><div class="zeile">DISM /online /Set-Edition:Server%s /ProductKey:%s /AcceptEula</div></div>'
