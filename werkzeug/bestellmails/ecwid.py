@@ -31,7 +31,7 @@ def texte(l):
     t=copy.deepcopy(T0[l]); w=WORT[l]
     t['nr']=NR; t['h']=t['h']
     t['ub']=f'<#if ueberweisung>{T0[l]["ub"]}<#elseif wartet>{w["wt"]}<#else>{T0[l]["uo"]}</#if>'; t['uo']=t['ub']
-    t['anr']='Αξιότιμε πελάτη,' if l=='el' else f'{w["gt"]}<#if kunde?has_content> {h("kunde")}</#if>,'
+    t['anr']='Αξιότιμε πελάτη,' if l=='el' else f'<#if kunde?has_content>{w["gt"]} {h("kunde")}<#else>{dict(de="Guten Tag",en="Hello")[l]}</#if>,'
     t['zt']=t['zt'].split('675,73')[0].split('€675.73')[0].split('837,90')[0].rstrip()+' ${order.total}'
     t['z']=[(t['z'][0][0],h('bank_name')),(t['z'][1][0],h('bank_iban')),(t['z'][2][0],h('bank_bic'))]+t['z'][3:]
     if l=='en': t['zt']='Please transfer ${order.total}'
