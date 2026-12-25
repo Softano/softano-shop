@@ -7,12 +7,18 @@
   if (typeof module === 'object' && module.exports) module.exports = fabrik(); else wurzel.SofDok = fabrik();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var MM = 72 / 25.4, B = 210, H = 297, R = 15;
+  var MM = 72 / 25.4, B = 210, H = 297, R = 15, FUSS = 273.5;
   var F = { blau: '1E3A8A', tuerkis: '23B8A6', tief: '0F7D70', text: '5B6F6B', dunkel: '243734', hell: 'F2FBFA', linie: 'DCE8E6', leise: '8A9A97', weiss: 'FFFFFF', mint: '9FE8DE' };
-  var FIRMA = { name: '[Softano Enterprise Solutions IKE]', ust: '[EL…]',
-    ort: { de: '[Straße, PLZ Ort] · Griechenland', en: '[Street, postcode, city] · Greece', el: '[Διεύθυνση, Τ.Κ. πόλη]' } };
-  var KONTAKT = { de: ['0800 588 55 22', ' · kostenfrei aus dem deutschen Festnetz · Mo–Fr 9:00–17:00 Uhr'],
-    en: ['+30 2311 768203', ' · Mon–Fri 10:00–18:00'], el: ['+30 2311 768203', ' · Δευ–Παρ 10:00–18:00'] };
+  /* Firmendaten: die einzige Stelle dafuer. Eckige Klammern = Platzhalter bis zur Gruendung.
+     Pflicht auf jedem Schriftstueck einer IKE (Gesetz 4072/2012, Art. 47): Name, Kapital, Garantieeinlagen, GEMI-Nummer, Sitz und Adresse, Website, ggf. Liquidation. */
+  var FIRMA = { name: 'Softano Enterprise Solutions IKE',
+    adresse: { de: ['Steliou Kazantzidi 47', '57001 Thermi, Griechenland'], en: ['Steliou Kazantzidi 47', '57001 Thermi, Greece'], el: ['Στέλιου Καζαντζίδη 47', '57001 Θέρμη'] },
+    leitung: '[Name]', gemi: '[Nummer]', ust: '[EL…]', amt: '[Ort]', kapital: '[Betrag] €', garantie: '[Betrag] €', mail: 'support@softano.eu', web: 'softano.eu' };
+  var FIRMAT = { de: { leitung: 'Geschäftsführer', gemi: 'GEMI-Nr.', ust: 'USt-IdNr.', amt: 'Finanzamt', kapital: 'Stammkapital', garantie: 'Garantieeinlagen' },
+    en: { leitung: 'Managing director', gemi: 'GEMI no.', ust: 'VAT ID', amt: 'Tax office', kapital: 'Share capital', garantie: 'Guarantee contributions', 'ph': { '[Name]': '[name]', '[Nummer]': '[number]', '[Ort]': '[city]', '[Betrag] €': '€[amount]' } },
+    el: { leitung: 'Διαχειριστής', gemi: 'Αρ. ΓΕΜΗ', ust: 'ΑΦΜ', amt: 'ΔΟΥ', kapital: 'Κεφάλαιο', garantie: 'Εγγυητικές εισφορές', 'ph': { '[Name]': '[όνομα]', '[Nummer]': '[αριθμός]', '[Ort]': '[πόλη]', '[Betrag] €': '[ποσό] €' } } };
+  var KONTAKT = { de: ['0800 588 55 22', 'Mo–Fr 9:00–17:00 Uhr', 'kostenfrei aus dem deutschen Festnetz'],
+    en: ['+30 2311 768203', 'Mon–Fri 10:00–18:00'], el: ['+30 2311 768203', 'Δευ–Παρ 10:00–18:00'] };
   var TEL = 'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z';
   var SCHLOSS = 'M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z';
   /* Softano-Zeichen (S und Server) als Vektor, aus dem Logo vermessen: 88 x 78 Einheiten */
@@ -42,7 +48,7 @@
       l2: 'Übertragung des Nutzungsrechts', l2a: ['Die schriftliche Erklärung zur Übertragung des Nutzungsrechts liegt uns vor.', 'Das dauerhafte Nutzungsrecht geht mit der Lieferung auf den oben genannten Lizenznehmer über.', 'Das hier bestätigte Nutzungsrecht haben wir nur an Sie übertragen und nutzen es nicht selbst.'],
       au: 'Falls der Hersteller Sie prüft', aut: 'Schreiben Sie uns an support@softano.eu und nennen Sie die Nummer dieses Zertifikats. Die Unterlagen sind bei uns archiviert, und wir unterstützen Sie bei der Antwort.',
       pl: 'Echtheit prüfen', pt: 'Scannen Sie den Code oder öffnen Sie **softano.eu/verify** und geben Sie die Nummer ein. Die Seite zeigt Produkt, Datum und Status, aber weder Ihren Namen noch Ihren Key.',
-      fu: 'Aussteller: {name} · {ort} · USt-IdNr. {ust}. Elektronisch erstellt und ohne Unterschrift gültig. Dieses Dokument stammt von Softano, nicht vom Hersteller. Produktnamen sind Marken der jeweiligen Inhaber.', s: 'Seite', teil: '{i} von {n}', ers: 'Ersetzt', bisher: 'bisheriger Key', neuK: 'neuer Key', anl: 'Anlage: Product Keys', anlt: 'Die Keys {a} bis {b} von {n} zu diesem Zertifikat.', siehe: 'Alle {n} Keys stehen in der Anlage auf den folgenden Seiten.', endet: 'endet auf …-', mehr: ' Keys, siehe Lizenzzertifikat', bis: '{a} bis {b}', tz: function (d) { return z2(d.getDate()) + '.' + z2(d.getMonth() + 1) + '.' + d.getFullYear(); }
+      fu: 'Elektronisch erstellt und ohne Unterschrift gültig. Dieses Dokument stammt von Softano, nicht vom Hersteller. Produktnamen sind Marken der jeweiligen Inhaber.', s: 'Seite', teil: '{i} von {n}', ers: 'Ersetzt', bisher: 'bisheriger Key', neuK: 'neuer Key', anl: 'Anlage: Product Keys', anlt: 'Die Keys {a} bis {b} von {n} zu diesem Zertifikat.', siehe: 'Alle {n} Keys stehen in der Anlage auf den folgenden Seiten.', endet: 'endet auf …-', mehr: ' Keys, siehe Lizenzzertifikat', bis: '{a} bis {b}', tz: function (d) { return z2(d.getDate()) + '.' + z2(d.getMonth() + 1) + '.' + d.getFullYear(); }
     },
     en: {
       zt: 'Licence certificate', bt: 'Provisioning confirmation', lt: 'Deletion certificate', best: 'Order', am: 'Issued on ',
@@ -66,7 +72,7 @@
       l2: 'Transfer of the right of use', l2a: ['We hold the written declaration on the transfer of the right of use.', 'The perpetual right of use passes to the licensee named above upon delivery.', 'We have transferred the right of use confirmed here to you only and do not use it ourselves.'],
       au: 'If the manufacturer audits you', aut: 'Write to support@softano.eu and quote the number of this certificate. The documents are archived with us, and we will support you with your reply.',
       pl: 'Check authenticity', pt: 'Scan the code or open **softano.eu/verify** and enter the number. The page shows the product, date and status, but neither your name nor your key.',
-      fu: 'Issued by: {name} · {ort} · VAT ID {ust}. Created electronically and valid without a signature. This document is issued by Softano, not by the manufacturer. Product names are trademarks of their respective owners.', s: 'Page', teil: '{i} of {n}', ers: 'Replaces', bisher: 'existing key', neuK: 'new key', anl: 'Annex: product keys', anlt: 'Keys {a} to {b} of {n} for this certificate.', siehe: 'All {n} keys are listed in the annex on the following pages.', endet: 'ending in …-', mehr: ' keys, see licence certificate', bis: '{a} to {b}', tz: function (d) { return d.getDate() + ' ' + 'January February March April May June July August September October November December'.split(' ')[d.getMonth()] + ' ' + d.getFullYear(); }
+      fu: 'Created electronically and valid without a signature. This document is issued by Softano, not by the manufacturer. Product names are trademarks of their respective owners.', s: 'Page', teil: '{i} of {n}', ers: 'Replaces', bisher: 'existing key', neuK: 'new key', anl: 'Annex: product keys', anlt: 'Keys {a} to {b} of {n} for this certificate.', siehe: 'All {n} keys are listed in the annex on the following pages.', endet: 'ending in …-', mehr: ' keys, see licence certificate', bis: '{a} to {b}', tz: function (d) { return d.getDate() + ' ' + 'January February March April May June July August September October November December'.split(' ')[d.getMonth()] + ' ' + d.getFullYear(); }
     },
     el: {
       zt: 'Πιστοποιητικό άδειας χρήσης', bt: 'Βεβαίωση διάθεσης άδειας χρήσης', lt: 'Πιστοποιητικό διαγραφής', best: 'Παραγγελία', am: 'Ημερομηνία έκδοσης: ',
@@ -90,7 +96,7 @@
       l2: 'Μεταβίβαση του δικαιώματος χρήσης', l2a: ['Η έγγραφη δήλωση μεταβίβασης του δικαιώματος χρήσης τηρείται στο αρχείο μας.', 'Με την παράδοση, το δικαίωμα χρήσης αόριστης διάρκειας μεταβιβάζεται στον κάτοχο που αναγράφεται παραπάνω.', 'Το δικαίωμα χρήσης που βεβαιώνεται εδώ έχει μεταβιβαστεί αποκλειστικά σε εσάς και δεν χρησιμοποιείται από τη Softano.'],
       au: 'Σε περίπτωση ελέγχου από τον κατασκευαστή', aut: 'Στείλτε μας e-mail στο support@softano.eu και αναφέρετε τον αριθμό του πιστοποιητικού. Τα έγγραφα τηρούνται στο αρχείο μας και θα σας βοηθήσουμε να απαντήσετε.',
       pl: 'Έλεγχος γνησιότητας', pt: 'Σαρώστε τον κωδικό QR ή μεταβείτε στη σελίδα **softano.eu/verify** και πληκτρολογήστε τον αριθμό. Θα δείτε το προϊόν, την ημερομηνία και την ισχύ του εγγράφου. Το όνομα και το κλειδί σας δεν εμφανίζονται.',
-      fu: 'Εκδότης: {name} · {ort} · ΑΦΜ {ust}. Εκδίδεται ηλεκτρονικά και ισχύει χωρίς υπογραφή. Το έγγραφο εκδίδεται από τη Softano και όχι από τον κατασκευαστή. Οι ονομασίες προϊόντων είναι εμπορικά σήματα των δικαιούχων τους.', s: 'Σελίδα', teil: '{i} από {n}', ers: 'Αντικαθιστά', bisher: 'υπάρχον κλειδί', neuK: 'νέο κλειδί', anl: 'Παράρτημα: κλειδιά προϊόντος', anlt: 'Κλειδιά {a} έως {b} από {n} για το παρόν πιστοποιητικό.', siehe: 'Και τα {n} κλειδιά αναγράφονται στο παράρτημα, στις επόμενες σελίδες.', endet: 'τελευταίοι χαρακτήρες: ', mehr: ' κλειδιά, βλ. πιστοποιητικό άδειας', bis: '{a} έως {b}', tz: function (d) { return z2(d.getDate()) + '.' + z2(d.getMonth() + 1) + '.' + d.getFullYear(); }
+      fu: 'Εκδίδεται ηλεκτρονικά και ισχύει χωρίς υπογραφή. Το έγγραφο εκδίδεται από τη Softano και όχι από τον κατασκευαστή. Οι ονομασίες προϊόντων είναι εμπορικά σήματα των δικαιούχων τους.', s: 'Σελίδα', teil: '{i} από {n}', ers: 'Αντικαθιστά', bisher: 'υπάρχον κλειδί', neuK: 'νέο κλειδί', anl: 'Παράρτημα: κλειδιά προϊόντος', anlt: 'Κλειδιά {a} έως {b} από {n} για το παρόν πιστοποιητικό.', siehe: 'Και τα {n} κλειδιά αναγράφονται στο παράρτημα, στις επόμενες σελίδες.', endet: 'τελευταίοι χαρακτήρες: ', mehr: ' κλειδιά, βλ. πιστοποιητικό άδειας', bis: '{a} έως {b}', tz: function (d) { return z2(d.getDate()) + '.' + z2(d.getMonth() + 1) + '.' + d.getFullYear(); }
     }
   };
   function z2(n) { return ('0' + n).slice(-2); }
@@ -192,12 +198,14 @@
       this.s.drawCircle(Object.assign({ size: 8.6 * MM, borderColor: this.c(F.tuerkis), borderWidth: .9 }, c)); var g = 9.6 / 88, o = { x: (x - 4.8) * MM, y: (H - y + 39 * g) * MM, scale: g * MM }; this.s.drawSvgPath(SOFTANO.s, Object.assign({ color: this.c(F.tuerkis) }, o)); this.s.drawSvgPath(SOFTANO.led, Object.assign({ color: this.c(F.blau) }, o));
     },
     fuss: function (i, n) {
-      var y = 283, k = KONTAKT[this.l], t = T[this.l], d = this.o.dunkel; this.linie(R, B - R, y, F.tuerkis, 1);
-      this.s.drawImage(d, { x: R * MM, y: (H - y - 7.2) * MM, height: 5 * MM, width: 5 * MM * d.width / d.height });
-      var x = R + 5 * d.width / d.height + 4; this.s.drawLine({ start: { x: x * MM, y: (H - y - 1.8) * MM }, end: { x: x * MM, y: (H - y - 7.6) * MM }, thickness: .6, color: this.c(F.linie) }); x += 3.5;
-      this.zeichen(TEL, x, y + 1.6, 2.7, F.tief); this.txt(k[0], x + 3.4, y + 3.9, 7, 'b', F.blau); this.txt(k[1], x + 3.4 + this.br(k[0], 7, 'b'), y + 3.9, 7, 'r', F.text);
-      this.txt('support@softano.eu', x, y + 7.2, 7, 's', F.tief); this.txt(' · softano.eu', x + this.br('support@softano.eu', 7, 's'), y + 7.2, 7, 'r', F.text);
-      var s = t.s + ' ' + i + ' / ' + n; this.txt(s, B - R - this.br(s, 6.6, 'r'), y + 5.6, 6.6, 'r', F.leise);
+      var ich = this, y = FUSS, k = KONTAKT[this.l], t = T[this.l], w = FIRMAT[this.l], d = this.o.dunkel, zh = 3.15, x = [47, 101, 149], g = 6.8;
+      this.linie(R, B - R, y, F.tuerkis, 1); this.s.drawImage(d, { x: R * MM, y: (H - y - 8.1) * MM, height: 5 * MM, width: 5 * MM * d.width / d.height });
+      this.txt(t.s + ' ' + i + ' / ' + n, R, y + 5.2 + 3 * zh, g, 'r', F.leise);
+      var zeile = function (sp, nr, text, schnitt, farbe, dx) { ich.txt(text, x[sp] + (dx || 0), y + 5.2 + nr * zh, g, schnitt || 'r', farbe || F.text); }, paar = function (sp, nr, f) { var a = w[f] + ': ', v = FIRMA[f]; v = w.ph && w.ph[v] || v; zeile(sp, nr, a); if (sp === 0 && ich.br(a, g, 'r') + ich.br(v, g, 's') > 52) zeile(sp, nr + 1, v, 's', F.dunkel); else zeile(sp, nr, v, 's', F.dunkel, ich.br(a, g, 'r')); }; // zwei Namen: eigene Zeile
+      zeile(0, 0, FIRMA.name, 'b', F.blau); FIRMA.adresse[this.l].forEach(function (a, q) { zeile(0, q + 1, a); }); paar(0, 3, 'leitung');
+      ['gemi', 'ust', 'amt', 'kapital', 'garantie'].forEach(function (f, q) { paar(1, q, f); });
+      this.zeichen(TEL, x[2], y + 2.9, 2.7, F.tief); zeile(2, 0, k[0], 'b', F.blau, 3.4); zeile(2, 1, k[1]); if (k[2]) zeile(2, 2, k[2]);
+      zeile(2, k[2] ? 3 : 2, FIRMA.mail, 's', F.tief); zeile(2, k[2] ? 4 : 3, FIRMA.web, 's', F.tief);
     },
     etikett: function (t, x, y) { this.gesperrt(t, x, y + 2.4, 7.4, F.tief, .28); return 5; },
     kunde: function (k, y) {
@@ -237,7 +245,7 @@
       this.s.drawSvgPath(p, { x: R * MM, y: (H - y) * MM, color: this.c(F.blau) });
       var x = R + 32; this.etikett(t.pl, x, y + 1.2); this.txt(nr, x, y + 9.8, 10.5, 'b', F.blau); this.absatz(t.pt, x, y + 12, B - R - x, 8.8, F.text); return 26 + 4.8 + 4;
     },
-    aussteller: function (y) { return this.absatz(fuell(T[this.l].fu, { name: FIRMA.name, ort: FIRMA.ort[this.l], ust: FIRMA.ust }), R, y, B - 2 * R, 7.6, F.text, { zh: 1.45 }); },
+    aussteller: function (y) { return this.absatz(T[this.l].fu, R, y, B - 2 * R, 7.6, F.text, { zh: 1.45 }); },
     muster: function () { this.s.drawText('PROBE', { x: 38 * MM, y: 88 * MM, size: 118, font: this.o.f.b, color: this.c(F.blau), opacity: .045, rotate: this.o.L.degrees(28) }); }
   };
 
@@ -284,8 +292,8 @@
     var keys = d.keys || [], n = keys.length, br = B - 2 * R, gp = d.gruppen;
     if (n) {
       var lang = Math.max.apply(0, keys.map(function (k) { return k.length; })), spalten = n > 5 && !gp ? 2 : 1, auf = !!anlage || n > (gp ? 8 : 20) || (n > 5 && lang > 34) , gr = n === 1 ? 19 : n <= 5 ? 13 : 10.5;
-      while (gr > 6.5 && b.br('M'.repeat(lang), gr, 'm') > (br - (gp ? 70 : 10)) / spalten) gr -= .5;
-      var zh = n === 1 ? 11 : gp ? 9 : gr * 1.55 / MM, zl = auf ? 1 : Math.ceil(n / spalten), hh = b.absatz(n > 1 ? t.knh : t.kh, 0, 0, br - 12, 8.4, F.text, { nur: 1 }), h = 9 + zl * zh + 3.6 + hh + (n === 1 && d.menge > 1 ? 4.5 : 0);
+      while (gr > 6.5 && b.br('M'.repeat(lang), gr, 'm') > (br - (gp ? 70 : 10)) / spalten) gr -= .5; if (gp && n > 5) gr = Math.min(gr, 11);
+      var zh = n === 1 ? 11 : gp ? (n > 5 ? 7.2 : 9) : gr * 1.55 / MM, zl = auf ? 1 : Math.ceil(n / spalten), hh = b.absatz(n > 1 ? t.knh : t.kh, 0, 0, br - 12, 8.4, F.text, { nur: 1 }), h = 9 + zl * zh + 3.6 + hh + (n === 1 && d.menge > 1 ? 4.5 : 0);
       b.kasten(R, y, br, h, F.hell, F.tuerkis, 3); var kt = a.akt === 'key' ? (n > 1 ? t.kln : t.kl) : (n > 1 ? t.kn : t.k1), kb = gross(kt).split('').reduce(function (s, q) { return s + b.br(q, 7.4, 's') + .28; }, 0);
       b.zeichen(SCHLOSS, B / 2 - kb / 2 - 3.6, y + 3.6, 3, F.tief); b.gesperrt(kt, B / 2 - kb / 2, y + 6.4, 7.4, F.tief, .28);
       if (auf) b.absatz(fuell(t.siehe, { n: n }), R + 6, y + 9, br - 12, 10, F.blau, { mitte: 1, f: 's' });
@@ -293,13 +301,13 @@
       else keys.forEach(function (k, i) { var sb = br / spalten, sx = R + sb * (i % spalten) + (sb - b.br(k, gr, 'm')) / 2, sy = y + 9 + Math.floor(i / spalten) * zh + (n === 1 ? 6.6 : gr * 1.1 / MM); b.txt(k, sx, sy, gr, 'm', F.blau); });
       var hy = y + 9 + zl * zh; if (n === 1 && d.menge > 1) { b.absatz(fuell(t.kviele, { n: d.menge }), R + 6, hy, br - 12, 9, F.dunkel, { mitte: 1, f: 's' }); hy += 4.5; }
       b.absatz(n > 1 ? t.knh : t.kh, R + 6, hy + .6, br - 12, 8.4, F.text, { mitte: 1 }); y += h + 5.5;
-      if (auf) { var je = lang > 34 || gp ? 40 : 90, sp = lang > 34 || gp ? 1 : 2; for (var s0 = 0; s0 < n; s0 += je) { var p = new Blatt(o, l), e = Math.min(n, s0 + je); p.kopf(titel, t.anl, d.nummer, d.bestellnr, datum(l, d.datum), 'A'); p.absatz(fuell(t.anlt, { a: s0 + 1, b: e, n: n }), R, p.y, br, 9.6, F.text); for (var i = s0; i < e; i++) { var q = i - s0, rei = Math.ceil(je / sp), px = R + Math.floor(q / rei) * br / 2, py = p.y + 12 + (q % rei) * 4.85; p.txt(gp ? gruppenText(l, gp[i]) : String(i + 1), px, py, 7.5, 'r', gp ? F.text : F.leise); var kg = 10, ein = gp ? 62 : 8; while (kg > 6 && p.br(keys[i], kg, 'm') > br / sp - ein - 4) kg -= .5; p.txt(keys[i], px + ein, py, kg, 'm', F.blau); } blaetter.push(p); } }
+      if (auf) { var je = lang > 34 || gp ? 40 : 86, sp = lang > 34 || gp ? 1 : 2; for (var s0 = 0; s0 < n; s0 += je) { var p = new Blatt(o, l), e = Math.min(n, s0 + je); p.kopf(titel, t.anl, d.nummer, d.bestellnr, datum(l, d.datum), 'A'); p.absatz(fuell(t.anlt, { a: s0 + 1, b: e, n: n }), R, p.y, br, 9.6, F.text); for (var i = s0; i < e; i++) { var q = i - s0, rei = Math.ceil(je / sp), px = R + Math.floor(q / rei) * br / 2, py = p.y + 12 + (q % rei) * 4.85; p.txt(gp ? gruppenText(l, gp[i]) : String(i + 1), px, py, 7.5, 'r', gp ? F.text : F.leise); var kg = 10, ein = gp ? 62 : 8; while (kg > 6 && p.br(keys[i], kg, 'm') > br / sp - ein - 4) kg -= .5; p.txt(keys[i], px + ein, py, kg, 'm', F.blau); } blaetter.push(p); } }
     } else if (d.datei) y += b.kasten2(t.da, fuell(t.dat, { f: d.datei }), y);
     else if (a.fall === 'E') y += b.kasten2(t.cs, t.cst, y);
     else if (a.fall === 'G') y += b.kasten2(t.ht, t.htt, y);
     else y += b.kasten2(t.oh, po ? t.ohtPo : t.oht, y);
     if (n || d.datei) { y += b.etikett(t.ins, R, y); y += b.absatz(t.inst, R, y, br, 9.4, F.text) + 5; } else y += 1;
-    y += b.pruef(d.nummer, y); y += b.aussteller(y); if (y > 281) throw new Error('Zertifikat zu lang: ' + y.toFixed(1));
+    y += b.pruef(d.nummer, y); y += b.aussteller(y); if (y > FUSS - 1.5) throw new Error('Zertifikat zu lang: ' + y.toFixed(1));
     return { blaetter: blaetter, titel: titel };
   }
 
@@ -318,7 +326,7 @@
     z.push([t.nr, a.sku], [t.ue, datum(l, d.datum)]);
     var hl = b.kunde(d.kunde, y); y += Math.max(hl, b.tabelle(z, 95, y, B - R - 95, 36)) + 4;
     y += b.liste(t.l1, ohne ? t.l1o : t.l1a, y); y += b.liste(t.l2, t.l2a, y) + 1; y += b.kasten2(t.au, t.aut, y);
-    y += b.pruef(d.nummerL, y); y += b.aussteller(y); if (y > 281) throw new Error('Löschungszertifikat zu lang: ' + y.toFixed(1));
+    y += b.pruef(d.nummerL, y); y += b.aussteller(y); if (y > FUSS - 1.5) throw new Error('Löschungszertifikat zu lang: ' + y.toFixed(1));
     return b;
   }
 
