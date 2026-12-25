@@ -41,10 +41,10 @@
       ht: 'So finden Sie Ihre Lizenz', htt: 'Melden Sie sich mit Ihrem Kundenkonto im Portal des Herstellers an. Ihre Lizenz ist dort hinterlegt. Bei der Anmeldung helfen wir Ihnen gern.',
       ins: 'Installation', inst: 'Die einzelnen Schritte finden Sie in der Anleitung zu Ihrer Bestellung. Bei Fragen erreichen Sie uns auf Deutsch oder Englisch.',
       l1: 'Löschung beim Vorbesitzer', l1a: ['Der Vorbesitzer hat seine Kopien der Software vernichtet und nutzt die Lizenz nicht mehr.', 'Die schriftliche Vernichtungserklärung liegt uns vor.'], l1o: ['Der Vorbesitzer hat die Nutzung dieser Lizenz vollständig beendet.', 'Die schriftliche Erklärung dazu liegt uns vor.'],
-      l2: 'Übertragung des Nutzungsrechts', l2a: ['Die schriftliche Erklärung zur Übertragung des Nutzungsrechts liegt uns vor.', 'Das dauerhafte Nutzungsrecht geht mit der Lieferung auf den oben genannten Lizenznehmer über.', 'Wir haben diese Lizenz nur an Sie verkauft und nutzen sie nicht selbst.'],
+      l2: 'Übertragung des Nutzungsrechts', l2a: ['Die schriftliche Erklärung zur Übertragung des Nutzungsrechts liegt uns vor.', 'Das dauerhafte Nutzungsrecht geht mit der Lieferung auf den oben genannten Lizenznehmer über.', 'Das hier bestätigte Nutzungsrecht haben wir nur an Sie übertragen und nutzen es nicht selbst.'],
       au: 'Falls der Hersteller Sie prüft', aut: 'Schreiben Sie uns an support@softano.eu und nennen Sie die Nummer dieses Zertifikats. Die Unterlagen sind bei uns archiviert, und wir unterstützen Sie bei der Antwort.',
       pl: 'Echtheit prüfen', pt: 'Scannen Sie den Code oder öffnen Sie **softano.eu/verify** und geben Sie die Nummer ein. Die Seite zeigt Produkt, Datum und Status, aber weder Ihren Namen noch Ihren Key.',
-      fu: 'Aussteller: {name} · {ort} · USt-IdNr. {ust}. Elektronisch erstellt und ohne Unterschrift gültig. Dieses Dokument stammt von Softano, nicht vom Hersteller. Produktnamen sind Marken der jeweiligen Inhaber.', s: 'Seite', anl: 'Anlage: Product Keys', anlt: 'Die Keys {a} bis {b} von {n} zu diesem Zertifikat.', siehe: 'Alle {n} Keys stehen in der Anlage auf den folgenden Seiten.', endet: 'endet auf …-', mehr: ' Keys, siehe Lizenzzertifikat', bis: '{a} bis {b}', tz: function (d) { return z2(d.getDate()) + '.' + z2(d.getMonth() + 1) + '.' + d.getFullYear(); }
+      fu: 'Aussteller: {name} · {ort} · USt-IdNr. {ust}. Elektronisch erstellt und ohne Unterschrift gültig. Dieses Dokument stammt von Softano, nicht vom Hersteller. Produktnamen sind Marken der jeweiligen Inhaber.', s: 'Seite', teil: '{i} von {n}', ers: 'Ersetzt', anl: 'Anlage: Product Keys', anlt: 'Die Keys {a} bis {b} von {n} zu diesem Zertifikat.', siehe: 'Alle {n} Keys stehen in der Anlage auf den folgenden Seiten.', endet: 'endet auf …-', mehr: ' Keys, siehe Lizenzzertifikat', bis: '{a} bis {b}', tz: function (d) { return z2(d.getDate()) + '.' + z2(d.getMonth() + 1) + '.' + d.getFullYear(); }
     },
     en: {
       zt: 'Licence certificate', bt: 'Provisioning confirmation', lt: 'Deletion certificate', best: 'Order', am: 'Issued on ',
@@ -65,10 +65,10 @@
       ht: 'Where to find your licence', htt: 'Sign in to the manufacturer’s portal with your customer account. Your licence is stored there. We are happy to help you with the sign-in.',
       ins: 'Installation', inst: 'You will find the individual steps in the guide for your order. If you have any questions, we are happy to help in English or Greek.',
       l1: 'Deletion by the previous owner', l1a: ['The previous owner has destroyed their copies of the software and no longer uses the licence.', 'We hold the written declaration of destruction.'], l1o: ['The previous owner has completely ceased using this licence.', 'We hold the written declaration confirming this.'],
-      l2: 'Transfer of the right of use', l2a: ['We hold the written declaration on the transfer of the right of use.', 'The perpetual right of use passes to the licensee named above upon delivery.', 'We have sold this licence to you only and do not use it ourselves.'],
+      l2: 'Transfer of the right of use', l2a: ['We hold the written declaration on the transfer of the right of use.', 'The perpetual right of use passes to the licensee named above upon delivery.', 'We have transferred the right of use confirmed here to you only and do not use it ourselves.'],
       au: 'If the manufacturer audits you', aut: 'Write to support@softano.eu and quote the number of this certificate. The documents are archived with us, and we will support you with your reply.',
       pl: 'Check authenticity', pt: 'Scan the code or open **softano.eu/verify** and enter the number. The page shows the product, date and status, but neither your name nor your key.',
-      fu: 'Issued by: {name} · {ort} · VAT ID {ust}. Created electronically and valid without a signature. This document is issued by Softano, not by the manufacturer. Product names are trademarks of their respective owners.', s: 'Page', anl: 'Annex: product keys', anlt: 'Keys {a} to {b} of {n} for this certificate.', siehe: 'All {n} keys are listed in the annex on the following pages.', endet: 'ending in …-', mehr: ' keys, see licence certificate', bis: '{a} to {b}', tz: function (d) { return d.getDate() + ' ' + 'January February March April May June July August September October November December'.split(' ')[d.getMonth()] + ' ' + d.getFullYear(); }
+      fu: 'Issued by: {name} · {ort} · VAT ID {ust}. Created electronically and valid without a signature. This document is issued by Softano, not by the manufacturer. Product names are trademarks of their respective owners.', s: 'Page', teil: '{i} of {n}', ers: 'Replaces', anl: 'Annex: product keys', anlt: 'Keys {a} to {b} of {n} for this certificate.', siehe: 'All {n} keys are listed in the annex on the following pages.', endet: 'ending in …-', mehr: ' keys, see licence certificate', bis: '{a} to {b}', tz: function (d) { return d.getDate() + ' ' + 'January February March April May June July August September October November December'.split(' ')[d.getMonth()] + ' ' + d.getFullYear(); }
     },
     el: {
       zt: 'Πιστοποιητικό άδειας χρήσης', bt: 'Βεβαίωση διάθεσης άδειας χρήσης', lt: 'Πιστοποιητικό διαγραφής', best: 'Παραγγελία', am: 'Ημερομηνία έκδοσης: ',
@@ -89,10 +89,10 @@
       ht: 'Πού θα βρείτε την άδεια χρήσης', htt: 'Συνδεθείτε με τον λογαριασμό σας στην πύλη του κατασκευαστή. Η άδεια χρήσης είναι ήδη καταχωρισμένη εκεί. Αν χρειαστείτε βοήθεια με τη σύνδεση, είμαστε στη διάθεσή σας.',
       ins: 'Εγκατάσταση', inst: 'Τα βήματα περιγράφονται αναλυτικά στον οδηγό της παραγγελίας σας. Για απορίες είμαστε στη διάθεσή σας.',
       l1: 'Διαγραφή από τον προηγούμενο κάτοχο', l1a: ['Ο προηγούμενος κάτοχος έχει καταστρέψει τα αντίγραφα του λογισμικού που διέθετε και δεν χρησιμοποιεί πλέον την άδεια χρήσης.', 'Η έγγραφη δήλωση καταστροφής τηρείται στο αρχείο μας.'], l1o: ['Ο προηγούμενος κάτοχος έχει παύσει οριστικά να χρησιμοποιεί την άδεια χρήσης.', 'Η σχετική έγγραφη δήλωση τηρείται στο αρχείο μας.'],
-      l2: 'Μεταβίβαση του δικαιώματος χρήσης', l2a: ['Η έγγραφη δήλωση μεταβίβασης του δικαιώματος χρήσης τηρείται στο αρχείο μας.', 'Με την παράδοση, το δικαίωμα χρήσης αόριστης διάρκειας μεταβιβάζεται στον κάτοχο που αναγράφεται παραπάνω.', 'Η άδεια χρήσης έχει πωληθεί αποκλειστικά σε εσάς και δεν χρησιμοποιείται από τη Softano.'],
+      l2: 'Μεταβίβαση του δικαιώματος χρήσης', l2a: ['Η έγγραφη δήλωση μεταβίβασης του δικαιώματος χρήσης τηρείται στο αρχείο μας.', 'Με την παράδοση, το δικαίωμα χρήσης αόριστης διάρκειας μεταβιβάζεται στον κάτοχο που αναγράφεται παραπάνω.', 'Το δικαίωμα χρήσης που βεβαιώνεται εδώ έχει μεταβιβαστεί αποκλειστικά σε εσάς και δεν χρησιμοποιείται από τη Softano.'],
       au: 'Σε περίπτωση ελέγχου από τον κατασκευαστή', aut: 'Στείλτε μας e-mail στο support@softano.eu και αναφέρετε τον αριθμό του πιστοποιητικού. Τα έγγραφα τηρούνται στο αρχείο μας και θα σας βοηθήσουμε να απαντήσετε.',
       pl: 'Έλεγχος γνησιότητας', pt: 'Σαρώστε τον κωδικό QR ή μεταβείτε στη σελίδα **softano.eu/verify** και πληκτρολογήστε τον αριθμό. Θα δείτε το προϊόν, την ημερομηνία και την ισχύ του εγγράφου. Το όνομα και το κλειδί σας δεν εμφανίζονται.',
-      fu: 'Εκδότης: {name} · {ort} · ΑΦΜ {ust}. Εκδίδεται ηλεκτρονικά και ισχύει χωρίς υπογραφή. Το έγγραφο εκδίδεται από τη Softano και όχι από τον κατασκευαστή. Οι ονομασίες προϊόντων είναι εμπορικά σήματα των δικαιούχων τους.', s: 'Σελίδα', anl: 'Παράρτημα: κλειδιά προϊόντος', anlt: 'Κλειδιά {a} έως {b} από {n} για το παρόν πιστοποιητικό.', siehe: 'Και τα {n} κλειδιά αναγράφονται στο παράρτημα, στις επόμενες σελίδες.', endet: 'τελευταίοι χαρακτήρες: ', mehr: ' κλειδιά, βλ. πιστοποιητικό άδειας', bis: '{a} έως {b}', tz: function (d) { return z2(d.getDate()) + '.' + z2(d.getMonth() + 1) + '.' + d.getFullYear(); }
+      fu: 'Εκδότης: {name} · {ort} · ΑΦΜ {ust}. Εκδίδεται ηλεκτρονικά και ισχύει χωρίς υπογραφή. Το έγγραφο εκδίδεται από τη Softano και όχι από τον κατασκευαστή. Οι ονομασίες προϊόντων είναι εμπορικά σήματα των δικαιούχων τους.', s: 'Σελίδα', teil: '{i} από {n}', ers: 'Αντικαθιστά', anl: 'Παράρτημα: κλειδιά προϊόντος', anlt: 'Κλειδιά {a} έως {b} από {n} για το παρόν πιστοποιητικό.', siehe: 'Και τα {n} κλειδιά αναγράφονται στο παράρτημα, στις επόμενες σελίδες.', endet: 'τελευταίοι χαρακτήρες: ', mehr: ' κλειδιά, βλ. πιστοποιητικό άδειας', bis: '{a} έως {b}', tz: function (d) { return z2(d.getDate()) + '.' + z2(d.getMonth() + 1) + '.' + d.getFullYear(); }
     }
   };
   function z2(n) { return ('0' + n).slice(-2); }
@@ -156,7 +156,7 @@
     },
     /* Drei Gestaltungen: A Linie mit Nummernschild, B Urkunde (mittig), C Siegel mit Zeichen je Dokumentart */
     kopf: function (art, titel, nr, bestell, datum, stil, produkt, symbol) {
-      var t = T[this.l], h = stil === 'B' ? 47 : stil === 'C' ? 43 : 39, hl = this.o.hell, a = t.best + ' ' + bestell, d = t.am + datum;
+      var t = T[this.l], h = stil === 'B' ? 47 : /[CDE]/.test(stil) ? 43 : 39, hl = this.o.hell, a = t.best + ' ' + bestell, d = t.am + datum;
       this.s.drawImage(this.o.kopf, { x: 0, y: (H - h) * MM, width: B * MM, height: h * MM });
       this.s.drawImage(hl, { x: R * MM, y: (H - 7.5 - 8.4) * MM, height: 8.4 * MM, width: 8.4 * MM * hl.width / hl.height });
       this.txt(a, B - R - this.br(a, 11, 's'), 11.2, 11, 's', F.weiss); this.txt(d, B - R - this.br(d, 8, 'r'), 16, 8, 'r', F.weiss, .8);
@@ -167,21 +167,31 @@
         this.gesperrt(art, x, 24.4, 7.6, F.mint, .42); this.linie(x - 25, x - 5, 23.5, F.tuerkis, .9); this.linie(x + bb + 4.6, x + bb + 24.6, 23.5, F.tuerkis, .9);
         this.txt(titel, B / 2 - this.br(titel, g, 'b') / 2, 35, g, 'b', F.weiss); this.txt(nr, B / 2 - this.br(nr, 9.5, 's') / 2, 41.4, 9.5, 's', F.weiss, .85);
         this.linie(0, B, h, F.tuerkis, 2);
-      } else if (stil === 'C') {
-        g = 24; while (this.br(titel, g, 'b') > 142) g -= .5;
-        this.gesperrt(art + ' · ' + nr, R, 24, 7.6, F.mint, .32); this.txt(titel, R, 33, g, 'b', F.weiss); if (produkt) this.txt(produkt, R, 38.8, 10.5, 'r', F.weiss, .9);
-        this.linie(0, B, h, F.tuerkis, 2); this.siegel(B - R - 13, h, symbol); this.frei = 33;
+      } else if (stil === 'C' || stil === 'D' || stil === 'E') {
+        g = stil === 'E' ? 27 : 24; while (this.br(titel, g, 'b') > 142) g -= .5;
+        if (stil === 'C') this.guilloche(h);
+        this.gesperrt(stil === 'E' ? art : art + ' · ' + nr, R, 23.6, 7.6, F.mint, .32); this.txt(titel, R, stil === 'E' ? 33.4 : 33, g, 'b', F.weiss); if (produkt) this.txt(produkt, R, 39, 10.5, 'r', F.weiss, .9);
+        this.linie(0, B, h, F.tuerkis, stil === 'D' ? 1.2 : 2);
+        if (stil === 'D') { this.ring(B - R - 9.5, h, symbol); this.frei = 26; }
+        if (stil === 'E') this.txt(nr, B - R - this.br(nr, 11, 's'), 39, 11, 's', F.weiss);
       } else {
         this.gesperrt(art, R, 24, 7.6, F.mint, .32); this.txt(titel, R, 32.4, 21, 'b', F.weiss); x = R + this.br(titel, 21, 'b') + 4; bb = this.br(nr, 8, 's') + 7;
         this.s.drawSvgPath('M8 0H' + (bb * MM - 8).toFixed(1) + 'a8 8 0 0 1 0 16H8a8 8 0 0 1 0-16Z', { x: x * MM, y: (H - 27.2) * MM, borderColor: this.c(F.weiss), borderWidth: .8, borderOpacity: .6, color: this.c(F.weiss), opacity: .1 });
         this.txt(nr, x + 3.5, 31, 8, 's', F.weiss);
       }
     },
-    siegel: function (x, y, symbol) {
-      var p = '', n = 40, i, w, q; for (i = 0; i < n * 2; i++) { w = Math.PI * i / n; q = (i % 2 ? 12.1 : 13) * MM; p += (i ? 'L' : 'M') + (q * Math.cos(w)).toFixed(2) + ' ' + (q * Math.sin(w)).toFixed(2); }
-      this.s.drawSvgPath(p + 'Z', { x: x * MM, y: (H - y) * MM, color: this.c(F.tuerkis), borderColor: this.c(F.weiss), borderWidth: 1.6 });
-      this.s.drawCircle({ x: x * MM, y: (H - y) * MM, size: 10.2 * MM, borderColor: this.c(F.weiss), borderWidth: .9, borderOpacity: .9, color: this.c(F.tief) });
-      this.zeichen(ZEICHEN[symbol], x - 6.6, y - 6.6, 13.2, F.weiss);
+    /* Feine, fliessende Linien wie auf Wertpapieren; nach links ausgeblendet, bleiben im Kopfband */
+    guilloche: function (h) {
+      var x0 = 104, n = 34, st = 9, yc = h / 2 + .6;
+      for (var k = 0; k < n; k++) for (var t = 0; t < st; t++) {
+        var p = '', a = x0 + (B - x0) * t / st, b = x0 + (B - x0) * (t + 1) / st, x, u, y;
+        for (var q = 0; q <= 10; q++) { x = a + (b - a) * q / 10; u = (x - x0) / (B - x0); y = yc + (3.5 + k * .47) * Math.sin(u * 5.1 + 2.5 + k * .034) + (k - n / 2) * .1 * Math.cos(u * 3.1); p += (q ? 'L' : 'M') + (x * MM).toFixed(2) + ' ' + (y * MM).toFixed(2); }
+        this.s.drawSvgPath(p, { x: 0, y: H * MM, borderColor: this.c(F.mint), borderWidth: .38, borderOpacity: .04 + .3 * Math.pow((t + .5) / st, 1.3) });
+      }
+    },
+    ring: function (x, y, symbol) {
+      var c = { x: x * MM, y: (H - y) * MM }; this.s.drawCircle(Object.assign({ size: 9.5 * MM, color: this.c(F.weiss) }, c));
+      this.s.drawCircle(Object.assign({ size: 8.6 * MM, borderColor: this.c(F.tuerkis), borderWidth: .9 }, c)); this.zeichen(ZEICHEN[symbol], x - 4.3, y - 4.3, 8.6, F.blau);
     },
     fuss: function (i, n) {
       var y = 283, k = KONTAKT[this.l], t = T[this.l], d = this.o.dunkel; this.linie(R, B - R, y, F.tuerkis, 1);
@@ -250,15 +260,22 @@
   async function zertifikat(d, w) {
     try { return await zertifikatBau(d, w); } catch (f) { if (!/zu lang/.test(f.message) || (d.keys || []).length < 6) throw f; return zertifikatBau(d, w, true); } // viele Keys: Anlage statt gedraengter Seite
   }
+  /* d.teile = [{nr, nrl}, …]: je Lizenz ein eigenes Zertifikat, alle in einer Datei mit einem Passwort */
+  function einzeln(d, i) { return !d.teile ? d : Object.assign({}, d, { nummer: d.teile[i].nr, nummerL: d.teile[i].nrl, menge: 1, teil: [i + 1, d.teile.length], keys: (d.keys || []).length === d.teile.length ? [d.keys[i]] : d.keys }); }
+  function mengeTeil(l, d) { return menge(l, d.menge) + (d.teil ? ' (' + fuell(T[l].teil, { i: d.teil[0], n: d.teil[1] }) + ')' : ''); }
   async function zertifikatBau(d, w, anlage) {
-    var o = await start(w), l = d.sprache, t = T[l], a = d.artikel, po = a.zustand === 'po', bereit = a.fall === 'E' || a.fall === 'G', titel = bereit ? t.bt : t.zt;
+    var o = await start(w), alle = [], e; for (var i = 0; i < (d.teile || [0]).length; i++) { e = zertSeite(o, einzeln(d, i), anlage); alle = alle.concat(e.blaetter); }
+    return fertig(o, alle, d, e.titel + ' ' + d.nummer);
+  }
+  function zertSeite(o, d, anlage) {
+    var l = d.sprache, t = T[l], a = d.artikel, po = a.zustand === 'po', bereit = a.fall === 'E' || a.fall === 'G', titel = bereit ? t.bt : t.zt;
     var b = new Blatt(o, l), blaetter = [b], art = [po ? t.po : t.neu, t.art[a.kanal].split(',')[0]].join(' · ');
     b.kopf(art, titel, d.nummer, d.bestellnr, datum(l, d.datum), d.stil, a.produkt, bereit ? 'bereit' : 'lizenz'); var y = b.y;
     y += b.absatz(bereit ? t.bein : po ? t.zeinPo : t.zein, R, y, B - 2 * R - b.frei, 9.6, F.text) + 5;
     var z = [[t.p, a.produkt]]; if (a.ausf) z.push([t.v, a.ausf]); z.push([t.a, t.art[a.kanal]], [t.c, po ? t.po : t.neu]);
-    if (a.umfang) z.push([t.u, umfang(l, a.umfang)]); z.push([t.m, menge(l, d.menge)]);
+    if (a.umfang) z.push([t.u, umfang(l, a.umfang)]); z.push([t.m, mengeTeil(l, d)]);
     if (d.von && d.bis) z.push([t.lz, fuell(t.bis, { a: datum(l, d.von), b: datum(l, d.bis) })]);
-    z.push([t.nr, a.sku], [t.ak, t.akt[a.akt]]);
+    z.push([t.nr, a.sku], [t.ak, t.akt[a.akt]]); if (d.ersetzt) z.push([t.ers, d.ersetzt]);
     var hl = b.kunde(d.kunde, y); b.etikett(t.best, R, y + hl); b.txt(d.bestellnr, R, y + hl + 8.6, 9.6, 'b', F.dunkel); b.txt(' · ' + datum(l, d.bestelldatum), R + b.br(d.bestellnr, 9.6, 'b'), y + hl + 8.6, 9.6, 'r', F.dunkel);
     y += Math.max(hl + 11, b.tabelle(z, 95, y, B - R - 95, 36)) + 4;
     var keys = d.keys || [], n = keys.length, br = B - 2 * R;
@@ -279,22 +296,26 @@
     else y += b.kasten2(t.oh, po ? t.ohtPo : t.oht, y);
     if (n || d.datei) { y += b.etikett(t.ins, R, y); y += b.absatz(t.inst, R, y, br, 9.4, F.text) + 5; } else y += 1;
     y += b.pruef(d.nummer, y); y += b.aussteller(y); if (y > 281) throw new Error('Zertifikat zu lang: ' + y.toFixed(1));
-    return fertig(o, blaetter, d, titel + ' ' + d.nummer);
+    return { blaetter: blaetter, titel: titel };
   }
 
   /* zusaetzlich d.nummerL = Nummer des Loeschungszertifikats. Es traegt nie den vollen Key. */
   async function loeschung(d, w) {
     if (d.artikel.zustand !== 'po') throw new Error('Löschungszertifikat nur für Pre-Owned');
-    var o = await start(w), l = d.sprache, t = T[l], a = d.artikel, b = new Blatt(o, l), keys = d.keys || [], ohne = !keys.length && !d.datei;
+    var o = await start(w), alle = []; for (var i = 0; i < (d.teile || [0]).length; i++) alle.push(loeschSeite(o, einzeln(d, i)));
+    return fertig(o, alle, Object.assign({}, d, { passwort: '' }), T[d.sprache].lt + ' ' + d.nummerL);
+  }
+  function loeschSeite(o, d) {
+    var l = d.sprache, t = T[l], a = d.artikel, b = new Blatt(o, l), keys = d.keys || [], ohne = !keys.length && !d.datei;
     b.kopf([t.po, t.art[a.kanal].split(',')[0]].join(' · '), t.lt, d.nummerL, d.bestellnr, datum(l, d.datum), d.stil, a.produkt, 'loeschung'); var y = b.y;
     y += b.absatz(fuell(t.lein, { nr: d.nummer }), R, y, B - 2 * R - b.frei, 9.6, F.text) + 5;
-    var z = [[t.p, a.produkt + (a.ausf ? ', ' + a.ausf : '')], [t.m, menge(l, d.menge)]];
+    var z = [[t.p, a.produkt + (a.ausf ? ', ' + a.ausf : '')], [t.m, mengeTeil(l, d)]];
     if (keys.length) z.push([t.key, keys.length <= 3 ? t.endet + keys.map(schluss).join(', ') : keys.length + t.mehr]);
     z.push([t.nr, a.sku], [t.ue, datum(l, d.datum)]);
     var hl = b.kunde(d.kunde, y); y += Math.max(hl, b.tabelle(z, 95, y, B - R - 95, 36)) + 4;
     y += b.liste(t.l1, ohne ? t.l1o : t.l1a, y); y += b.liste(t.l2, t.l2a, y) + 1; y += b.kasten2(t.au, t.aut, y);
     y += b.pruef(d.nummerL, y); y += b.aussteller(y); if (y > 281) throw new Error('Löschungszertifikat zu lang: ' + y.toFixed(1));
-    return fertig(o, [b], Object.assign({}, d, { passwort: '' }), t.lt + ' ' + d.nummerL);
+    return b;
   }
 
   function zufall(n, zeichen) { var a = new Uint32Array(n), s = ''; (globalThis.crypto).getRandomValues(a); for (var i = 0; i < n; i++) s += zeichen[a[i] % zeichen.length]; return s; }
