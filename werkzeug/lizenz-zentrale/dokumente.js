@@ -15,6 +15,10 @@
     en: ['+30 2311 768203', ' · Mon–Fri 10:00–18:00'], el: ['+30 2311 768203', ' · Δευ–Παρ 10:00–18:00'] };
   var TEL = 'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z';
   var SCHLOSS = 'M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z';
+  var ZEICHEN = {
+    lizenz: 'M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z',
+    loeschung: 'M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z',
+    bereit: 'M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM10 17l-3.5-3.5 1.41-1.41L10 14.17 15.18 9l1.41 1.41L10 17z' };
   var HAKEN = 'M6.2 12.6 L10.2 16.6 L17.8 8.6';
 
   var T = {
@@ -150,15 +154,34 @@
       });
       return zeilen.length * zh;
     },
-    kopf: function (art, titel, nr, bestell, datum) {
-      var t = T[this.l]; this.s.drawImage(this.o.kopf, { x: 0, y: (H - 39) * MM, width: B * MM, height: 39 * MM });
-      var hl = this.o.hell; this.s.drawImage(hl, { x: R * MM, y: (H - 7.5 - 8.4) * MM, height: 8.4 * MM, width: 8.4 * MM * hl.width / hl.height });
-      var a = t.best + ' ' + bestell; this.txt(a, B - R - this.br(a, 11, 's'), 11.2, 11, 's', F.weiss);
-      var d = t.am + datum; this.txt(d, B - R - this.br(d, 8, 'r'), 16, 8, 'r', F.weiss, .8);
-      this.gesperrt(art, R, 24, 7.6, F.mint, .32); this.txt(titel, R, 32.4, 21, 'b', F.weiss);
-      var x = R + this.br(titel, 21, 'b') + 4, bb = this.br(nr, 8, 's') + 7;
-      this.s.drawSvgPath('M8 0H' + (bb * MM - 8).toFixed(1) + 'a8 8 0 0 1 0 16H8a8 8 0 0 1 0-16Z', { x: x * MM, y: (H - 27.2) * MM, borderColor: this.c(F.weiss), borderWidth: .8, borderOpacity: .6, color: this.c(F.weiss), opacity: .1 });
-      this.txt(nr, x + 3.5, 31, 8, 's', F.weiss); this.y = 46;
+    /* Drei Gestaltungen: A Linie mit Nummernschild, B Urkunde (mittig), C Siegel mit Zeichen je Dokumentart */
+    kopf: function (art, titel, nr, bestell, datum, stil, produkt, symbol) {
+      var t = T[this.l], h = stil === 'B' ? 47 : stil === 'C' ? 43 : 39, hl = this.o.hell, a = t.best + ' ' + bestell, d = t.am + datum;
+      this.s.drawImage(this.o.kopf, { x: 0, y: (H - h) * MM, width: B * MM, height: h * MM });
+      this.s.drawImage(hl, { x: R * MM, y: (H - 7.5 - 8.4) * MM, height: 8.4 * MM, width: 8.4 * MM * hl.width / hl.height });
+      this.txt(a, B - R - this.br(a, 11, 's'), 11.2, 11, 's', F.weiss); this.txt(d, B - R - this.br(d, 8, 'r'), 16, 8, 'r', F.weiss, .8);
+      this.y = h + 7; this.frei = 0; var x, bb, g;
+      if (stil === 'B') {
+        g = 25; while (this.br(titel, g, 'b') > 150) g -= .5;
+        bb = gross(art).split('').reduce(function (s, q) { return s + this.br(q, 7.6, 's') + .42; }.bind(this), 0); x = B / 2 - bb / 2;
+        this.gesperrt(art, x, 24.4, 7.6, F.mint, .42); this.linie(x - 25, x - 5, 23.5, F.tuerkis, .9); this.linie(x + bb + 4.6, x + bb + 24.6, 23.5, F.tuerkis, .9);
+        this.txt(titel, B / 2 - this.br(titel, g, 'b') / 2, 35, g, 'b', F.weiss); this.txt(nr, B / 2 - this.br(nr, 9.5, 's') / 2, 41.4, 9.5, 's', F.weiss, .85);
+        this.linie(0, B, h, F.tuerkis, 2);
+      } else if (stil === 'C') {
+        g = 24; while (this.br(titel, g, 'b') > 142) g -= .5;
+        this.gesperrt(art + ' · ' + nr, R, 24, 7.6, F.mint, .32); this.txt(titel, R, 33, g, 'b', F.weiss); if (produkt) this.txt(produkt, R, 38.8, 10.5, 'r', F.weiss, .9);
+        this.linie(0, B, h, F.tuerkis, 2); this.siegel(B - R - 13, h, symbol); this.frei = 33;
+      } else {
+        this.gesperrt(art, R, 24, 7.6, F.mint, .32); this.txt(titel, R, 32.4, 21, 'b', F.weiss); x = R + this.br(titel, 21, 'b') + 4; bb = this.br(nr, 8, 's') + 7;
+        this.s.drawSvgPath('M8 0H' + (bb * MM - 8).toFixed(1) + 'a8 8 0 0 1 0 16H8a8 8 0 0 1 0-16Z', { x: x * MM, y: (H - 27.2) * MM, borderColor: this.c(F.weiss), borderWidth: .8, borderOpacity: .6, color: this.c(F.weiss), opacity: .1 });
+        this.txt(nr, x + 3.5, 31, 8, 's', F.weiss);
+      }
+    },
+    siegel: function (x, y, symbol) {
+      var p = '', n = 40, i, w, q; for (i = 0; i < n * 2; i++) { w = Math.PI * i / n; q = (i % 2 ? 12.1 : 13) * MM; p += (i ? 'L' : 'M') + (q * Math.cos(w)).toFixed(2) + ' ' + (q * Math.sin(w)).toFixed(2); }
+      this.s.drawSvgPath(p + 'Z', { x: x * MM, y: (H - y) * MM, color: this.c(F.tuerkis), borderColor: this.c(F.weiss), borderWidth: 1.6 });
+      this.s.drawCircle({ x: x * MM, y: (H - y) * MM, size: 10.2 * MM, borderColor: this.c(F.weiss), borderWidth: .9, borderOpacity: .9, color: this.c(F.tief) });
+      this.zeichen(ZEICHEN[symbol], x - 6.6, y - 6.6, 13.2, F.weiss);
     },
     fuss: function (i, n) {
       var y = 283, k = KONTAKT[this.l], t = T[this.l], d = this.o.dunkel; this.linie(R, B - R, y, F.tuerkis, 1);
@@ -225,10 +248,13 @@
   /* d: sprache, bestellnr, bestelldatum, datum, nummer, kunde, probe, passwort,
         artikel {sku, produkt, ausf, kanal, zustand, umfang, akt, fall}, menge, keys[], datei, von, bis */
   async function zertifikat(d, w) {
+    try { return await zertifikatBau(d, w); } catch (f) { if (!/zu lang/.test(f.message) || (d.keys || []).length < 6) throw f; return zertifikatBau(d, w, true); } // viele Keys: Anlage statt gedraengter Seite
+  }
+  async function zertifikatBau(d, w, anlage) {
     var o = await start(w), l = d.sprache, t = T[l], a = d.artikel, po = a.zustand === 'po', bereit = a.fall === 'E' || a.fall === 'G', titel = bereit ? t.bt : t.zt;
     var b = new Blatt(o, l), blaetter = [b], art = [po ? t.po : t.neu, t.art[a.kanal].split(',')[0]].join(' · ');
-    b.kopf(art, titel, d.nummer, d.bestellnr, datum(l, d.datum)); var y = b.y;
-    y += b.absatz(bereit ? t.bein : po ? t.zeinPo : t.zein, R, y, B - 2 * R, 9.6, F.text) + 5;
+    b.kopf(art, titel, d.nummer, d.bestellnr, datum(l, d.datum), d.stil, a.produkt, bereit ? 'bereit' : 'lizenz'); var y = b.y;
+    y += b.absatz(bereit ? t.bein : po ? t.zeinPo : t.zein, R, y, B - 2 * R - b.frei, 9.6, F.text) + 5;
     var z = [[t.p, a.produkt]]; if (a.ausf) z.push([t.v, a.ausf]); z.push([t.a, t.art[a.kanal]], [t.c, po ? t.po : t.neu]);
     if (a.umfang) z.push([t.u, umfang(l, a.umfang)]); z.push([t.m, menge(l, d.menge)]);
     if (d.von && d.bis) z.push([t.lz, fuell(t.bis, { a: datum(l, d.von), b: datum(l, d.bis) })]);
@@ -237,7 +263,7 @@
     y += Math.max(hl + 11, b.tabelle(z, 95, y, B - R - 95, 36)) + 4;
     var keys = d.keys || [], n = keys.length, br = B - 2 * R;
     if (n) {
-      var lang = Math.max.apply(0, keys.map(function (k) { return k.length; })), spalten = n > 5 ? 2 : 1, auf = n > 20 || (n > 5 && lang > 34) , gr = n === 1 ? 19 : n <= 5 ? 13 : 10.5;
+      var lang = Math.max.apply(0, keys.map(function (k) { return k.length; })), spalten = n > 5 ? 2 : 1, auf = !!anlage || n > 20 || (n > 5 && lang > 34) , gr = n === 1 ? 19 : n <= 5 ? 13 : 10.5;
       while (gr > 6.5 && b.br('M'.repeat(lang), gr, 'm') > (br - 10) / spalten) gr -= .5;
       var zh = n === 1 ? 11 : gr * 1.55 / MM, zl = auf ? 1 : Math.ceil(n / spalten), h = 9 + zl * zh + 8 + (n === 1 && d.menge > 1 ? 4.5 : 0);
       b.kasten(R, y, br, h, F.hell, F.tuerkis, 3); var kt = a.akt === 'key' ? (n > 1 ? t.kln : t.kl) : (n > 1 ? t.kn : t.k1), kb = gross(kt).split('').reduce(function (s, q) { return s + b.br(q, 7.4, 's') + .28; }, 0);
@@ -246,7 +272,7 @@
       else keys.forEach(function (k, i) { var sb = br / spalten, sx = R + sb * (i % spalten) + (sb - b.br(k, gr, 'm')) / 2, sy = y + 9 + Math.floor(i / spalten) * zh + (n === 1 ? 6.6 : gr * 1.1 / MM); b.txt(k, sx, sy, gr, 'm', F.blau); });
       var hy = y + 9 + zl * zh; if (n === 1 && d.menge > 1) { b.absatz(fuell(t.kviele, { n: d.menge }), R + 6, hy, br - 12, 9, F.dunkel, { mitte: 1, f: 's' }); hy += 4.5; }
       b.absatz(n > 1 ? t.knh : t.kh, R + 6, hy + .6, br - 12, 8.4, F.text, { mitte: 1 }); y += h + (b.absatz(n > 1 ? t.knh : t.kh, 0, 0, br - 12, 8.4, F.text, { nur: 1 }) > 5 ? 9 : 5.5);
-      if (auf) { var je = lang > 34 ? 40 : 90, sp = lang > 34 ? 1 : 2; for (var s0 = 0; s0 < n; s0 += je) { var p = new Blatt(o, l), e = Math.min(n, s0 + je); p.kopf(titel, t.anl, d.nummer, d.bestellnr, datum(l, d.datum)); p.absatz(fuell(t.anlt, { a: s0 + 1, b: e, n: n }), R, p.y, br, 9.6, F.text); for (var i = s0; i < e; i++) { var q = i - s0, rei = Math.ceil(je / sp), px = R + Math.floor(q / rei) * br / 2, py = p.y + 12 + (q % rei) * 4.85; p.txt(String(i + 1), px, py, 7.5, 'r', F.leise); var kg = 10; while (kg > 6 && p.br(keys[i], kg, 'm') > br / sp - 12) kg -= .5; p.txt(keys[i], px + 8, py, kg, 'm', F.blau); } blaetter.push(p); } }
+      if (auf) { var je = lang > 34 ? 40 : 90, sp = lang > 34 ? 1 : 2; for (var s0 = 0; s0 < n; s0 += je) { var p = new Blatt(o, l), e = Math.min(n, s0 + je); p.kopf(titel, t.anl, d.nummer, d.bestellnr, datum(l, d.datum), 'A'); p.absatz(fuell(t.anlt, { a: s0 + 1, b: e, n: n }), R, p.y, br, 9.6, F.text); for (var i = s0; i < e; i++) { var q = i - s0, rei = Math.ceil(je / sp), px = R + Math.floor(q / rei) * br / 2, py = p.y + 12 + (q % rei) * 4.85; p.txt(String(i + 1), px, py, 7.5, 'r', F.leise); var kg = 10; while (kg > 6 && p.br(keys[i], kg, 'm') > br / sp - 12) kg -= .5; p.txt(keys[i], px + 8, py, kg, 'm', F.blau); } blaetter.push(p); } }
     } else if (d.datei) y += b.kasten2(t.da, fuell(t.dat, { f: d.datei }), y);
     else if (a.fall === 'E') y += b.kasten2(t.cs, t.cst, y);
     else if (a.fall === 'G') y += b.kasten2(t.ht, t.htt, y);
@@ -260,8 +286,8 @@
   async function loeschung(d, w) {
     if (d.artikel.zustand !== 'po') throw new Error('Löschungszertifikat nur für Pre-Owned');
     var o = await start(w), l = d.sprache, t = T[l], a = d.artikel, b = new Blatt(o, l), keys = d.keys || [], ohne = !keys.length && !d.datei;
-    b.kopf([t.po, t.art[a.kanal].split(',')[0]].join(' · '), t.lt, d.nummerL, d.bestellnr, datum(l, d.datum)); var y = b.y;
-    y += b.absatz(fuell(t.lein, { nr: d.nummer }), R, y, B - 2 * R, 9.6, F.text) + 5;
+    b.kopf([t.po, t.art[a.kanal].split(',')[0]].join(' · '), t.lt, d.nummerL, d.bestellnr, datum(l, d.datum), d.stil, a.produkt, 'loeschung'); var y = b.y;
+    y += b.absatz(fuell(t.lein, { nr: d.nummer }), R, y, B - 2 * R - b.frei, 9.6, F.text) + 5;
     var z = [[t.p, a.produkt + (a.ausf ? ', ' + a.ausf : '')], [t.m, menge(l, d.menge)]];
     if (keys.length) z.push([t.key, keys.length <= 3 ? t.endet + keys.map(schluss).join(', ') : keys.length + t.mehr]);
     z.push([t.nr, a.sku], [t.ue, datum(l, d.datum)]);
