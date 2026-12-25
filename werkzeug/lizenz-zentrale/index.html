@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Softano Lizenz-Zentrale</title>
+<meta name="claude:search" content="Interne Arbeitsseite von Softano.eu, um Softwarebestellungen auszuliefern: Product Key einfügen, Zertifikate als PDF bauen, Register und Prüfseite. Probefassung mit erfundenen Bestellungen, es wird nichts verschickt. Kopf im Verlauf Grün nach Blau, helle Arbeitsfläche.">
+<style>
+@font-face{font-family:Sof;font-weight:400;src:url(SofRoboto-Regular.ttf)}@font-face{font-family:Sof;font-weight:600;src:url(SofRoboto-SemiBold.ttf)}@font-face{font-family:Sof;font-weight:700;src:url(SofRoboto-Bold.ttf)}
+:root{color-scheme:light;--blau:#1E3A8A;--t:#23B8A6;--tief:#0F7D70;--text:#4C5F5B;--dunkel:#243734;--hell:#F2FBFA;--linie:#DCE8E6;--gelb:#FFF6DC;--gelbr:#EBD08A;--gelbt:#6B4E00;--rot:#A8261C}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:var(--dunkel);font:16px/1.5 Sof,Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.15;color:var(--blau)}h3{font-size:18px;line-height:1.25;color:var(--blau)}
+button,input,select,textarea{font:inherit;color:inherit}button{min-height:44px;border:1px solid var(--linie);background:#fff;border-radius:22px;padding:0 18px;font-weight:600;color:var(--blau);cursor:pointer}
+button:hover{border-color:var(--t)}button.haupt{background:var(--tief);border-color:var(--tief);color:#fff;padding:0 28px}button.haupt:disabled{background:#C9D6D3;border-color:#C9D6D3;color:#51635F;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--t);outline-offset:2px}input[type=text],input[type=date],select,textarea{width:100%;min-height:44px;border:1px solid #B9CBC7;border-radius:8px;padding:9px 12px;background:#fff}
+.leise{color:var(--text);font-size:14px}.reihe{display:flex;flex-wrap:wrap;gap:10px;align-items:center}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:linear-gradient(118deg,#0D6F66 0%,#125F6E 38%,#1A3F7E 72%,#1E3A8A 100%);color:#fff}
+.innen{max-width:1240px;margin:0 auto;padding:0 20px}header .innen{padding-top:20px}header img{height:34px;display:block}
+header h1{font-size:32px;line-height:1.1;margin:18px 0 4px}header p{color:#D8EEF0;font-size:15px}
+nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto}nav button{flex:none;border:0;background:transparent;color:#fff;border-radius:10px 10px 0 0;padding:0 18px}nav button[aria-selected=true]{background:#fff;color:var(--blau)}
+.probe{background:var(--gelb);color:var(--gelbt);font-size:14px;padding:9px 0}
+</style>
+<header><div class="innen"><img src="logo-hell.png" alt="Softano.eu"><h1>Lizenz-Zentrale</h1><p>Key einfügen, prüfen, ausliefern. Alles Weitere läuft von selbst.</p>
+<nav role="tablist"><button role="tab" id="t-best" data-t="best">Bestellungen</button><button role="tab" id="t-reg" data-t="reg">Register</button><button role="tab" id="t-pruef" data-t="pruef">Prüfseite für Kunden</button></nav></div></header>
+<div class="probe"><div class="innen"><b>Probefassung.</b> Bestellungen, Kunden und Keys sind erfunden. Es geht keine Mail und keine SMS raus. Bitte noch keine echten Keys eingeben.</div></div>
+
+<style>
+main.innen{padding-top:28px;padding-bottom:70px}#best{display:grid;grid-template-columns:300px minmax(0,1fr);gap:34px;align-items:start}
+.liste{display:grid;gap:8px}.liste button{border-radius:12px;text-align:left;padding:12px 14px;font-weight:400;color:var(--dunkel);display:block;width:100%}.liste button b{color:var(--blau)}.liste button[aria-current=true]{background:var(--hell);border-color:var(--t);box-shadow:inset 0 0 0 1px var(--t)}
+.st{float:right;font-size:13px;font-weight:600;border-radius:10px;padding:1px 9px;background:#E4ECFA;color:var(--blau)}.st.ok{background:#D9F3EF;color:#0B5F55}
+.kopf{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--linie)}
+.pos{padding:24px 0;border-bottom:1px solid var(--linie)}.pos .oben{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;align-items:baseline}
+.art{font-size:13px;font-weight:600;border-radius:10px;padding:2px 10px;background:#E4ECFA;color:var(--blau)}.art.po{background:#D9F3EF;color:#0B5F55}
+.feld{margin-top:14px}.feld>label,.lab{display:block;font-weight:600;margin-bottom:5px}textarea{font:600 17px/1.6 ui-monospace,Consolas,"Liberation Mono",monospace;resize:vertical;letter-spacing:.02em}
+.meld{font-size:14px;margin-top:6px;min-height:21px}.meld.gut{color:#0B5F55}.meld.schlecht{color:var(--rot)}
+.geht{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}.geht button{min-height:40px;font-size:14px;padding:0 14px}
+.intern{margin-top:18px;background:var(--gelb);border:1px dashed var(--gelbr);border-radius:12px;padding:14px 16px 16px}.intern summary{cursor:pointer;min-height:30px;font-weight:600;color:var(--gelbt)}.intern .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.intern label.h{display:flex;gap:10px;align-items:center;min-height:40px}.intern input[type=checkbox]{width:22px;height:22px;accent-color:var(--tief);flex:none}
+.dat{font-size:14px;overflow-wrap:anywhere}.schluss{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--linie);padding:14px 0;margin-top:20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.fertig{background:var(--hell);border-radius:14px;padding:22px;margin-top:22px}.fertig ol{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:12px}.fertig li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}.fertig li svg{width:24px;height:24px}
+.sms{background:#fff;border:1px solid var(--linie);border-radius:14px 14px 14px 3px;padding:10px 14px;margin-top:6px;max-width:460px;font-size:15px}
+@media(max-width:900px){#best{grid-template-columns:minmax(0,1fr);gap:22px}.liste{grid-auto-flow:column;grid-auto-columns:230px;overflow-x:auto;padding:3px}}
+@media(max-width:560px){.intern .g{grid-template-columns:minmax(0,1fr)}h2{font-size:22px}textarea{font-size:16px;letter-spacing:0}}
+</style>
+<main class="innen">
+<section id="best" role="tabpanel"><div><div class="liste" id="liste"></div></div><div id="detail"></div></section>
+
+<style>
+.regk{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:end;margin-bottom:18px}.regk input{max-width:340px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:14px;color:var(--text);font-weight:600;padding:8px 14px 8px 0;border-bottom:2px solid var(--linie)}td{padding:12px 14px 12px 0;border-bottom:1px solid var(--linie);vertical-align:top}td.i,th.i{background:var(--gelb);padding-left:12px}
+@media(max-width:760px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--linie)}.stack td{display:flow-root;border:0;padding:4px 0 4px 8em}.stack td.i{padding-left:8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--text)}}
+</style>
+<section id="reg" role="tabpanel" hidden><div class="regk"><div><h2>Register</h2><p class="leise">Jede ausgelieferte Lizenz. Die gelbe Spalte sehen nur Stergios und Antonios.</p></div><input type="text" id="suche" aria-label="Register durchsuchen" placeholder="Kunde, Nummer oder Produkt suchen"></div><div id="tab"></div></section>
+
+<style>
+.pk{max-width:620px;margin:0 auto}.pk .karte{background:linear-gradient(118deg,#0D6F66,#1A3F7E 72%,#1E3A8A);color:#fff;border-radius:16px;padding:28px;margin-top:20px}.pk .karte h3{color:#fff;font-size:24px}.pk dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 22px;margin:18px 0 0}.pk dt{color:#CDE6EA}.pk dd{margin:0;font-weight:600}
+dialog{border:0;border-radius:14px;padding:0;width:min(860px,96vw);max-height:94vh;background:#6E7B79}dialog::backdrop{background:rgba(20,32,45,.72)}.dk{position:sticky;top:0;background:#fff;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 18px;z-index:1}#blatt{padding:16px;display:grid;gap:14px}#blatt canvas{width:100%;height:auto;display:block;background:#fff}
+</style>
+<section id="pruef" role="tabpanel" hidden><div class="pk"><h2>Was der Kunde beim Scannen sieht</h2><p class="leise" style="margin:8px 0 16px">Der QR-Code auf dem Zertifikat führt hierher. Kein Name, kein Key, keine Herkunft.</p><div class="reihe"><input type="text" id="pnr" aria-label="Zertifikatsnummer" placeholder="SOF-XXXX-XXXX" style="flex:1 1 220px"><button class="haupt" id="pgo">Prüfen</button></div><div id="perg" aria-live="polite"></div></div></section>
+</main>
+<dialog id="dlg"><div class="dk"><div><b id="dt"></b><div class="leise" id="dn"></div></div><button id="dz">Schließen</button></div><div id="blatt"></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.11.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@cantoo/fontkit@2.0.12/dist/fontkit.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hyphen@1.14.1/hyphen.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hyphen@1.14.1/patterns/de-1996.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hyphen@1.14.1/patterns/en-gb.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hyphen@1.14.1/patterns/el-monoton.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="dokumente.js"></script>
+<script src="zentrale.js"></script>
+</body></html>
