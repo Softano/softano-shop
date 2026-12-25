@@ -1,0 +1,19 @@
+const fs=require('fs'),assert=require('assert');const code=fs.readFileSync(process.argv[2],'utf8');
+let jetzt=Date.UTC(2026,11,28,9);const RD=Date;class D extends RD{constructor(...a){a.length?super(...a):super(jetzt)}static now(){return jetzt}}
+function welt(){const mails=[],rows=[['kopf']],cache={};
+ const blatt={getLastRow:()=>rows.length,getLastColumn:()=>45,appendRow:z=>rows.push(z.map(x=>typeof x==='string'?x.replace(/^'/,''):x)),
+  getRange:(z,s,n=1,b=1)=>({getValues:()=>rows.slice(z-1,z-1+n).map(r=>Array.from({length:b},(_,i)=>r[s-1+i]??'')),setValue(v){return this},setFontWeight(){return this},getValue:()=>''})};
+ const ctx={Date:D,MailApp:{sendEmail:(a,b,c)=>mails.push(typeof a==='object'?a:{to:a,subject:b,body:c})},LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},
+  CacheService:{getScriptCache:()=>({get:k=>cache[k]>jetzt?'1':null,put:(k,v,s)=>{cache[k]=jetzt+s*1000}})},
+  Utilities:{formatDate:(d,z,f)=>f==='yy'?'26':f,computeHmacSha256Signature:()=>[1,2,3]},ScriptApp:{getService:()=>({getUrl:()=>'https://x/exec'})},
+  ContentService:{createTextOutput:s=>({setMimeType:()=>({getContent:()=>s})}),MimeType:{JSON:1}},SpreadsheetApp:{getActiveSpreadsheet:()=>({getSheetByName:()=>blatt})}};
+ const raw=[];const orig=blatt.appendRow;blatt.appendRow=z=>{raw.push(z);orig(z)};
+ const {doPost}=new Function(...Object.keys(ctx),code+'\nreturn{doPost};')(...Object.values(ctx));
+ return{mails,rows,raw,post:o=>JSON.parse(doPost({parameter:{},postData:{contents:JSON.stringify({schluessel:'SOFTANO-ANFRAGE-2026',sprache:'de',firma:'F',ansprech:'A B',mail:'a@example.com',artikel:'50129',modell:'R760',anzahl:'1',telefon:'+49 711 1',...o})}}).getContent())}}
+const ok=(n,f)=>{f();console.log('ok ',n)}, kunde=(w)=>w.mails.filter(m=>m.htmlBody&&!/kounasoft/.test(m.to));
+ok('normale Anfrage: Nummer, zwei Mails',()=>{const w=welt();const r=w.post({});assert(r.ok&&r.nummer==='RFQ-26-0001');assert.equal(w.mails.length,2);assert.equal(w.mails.filter(m=>m.to==='a@example.com').length,1)});
+ok('Doppelklick: gleiche Nummer, keine neue Mail',()=>{const w=welt();w.post({});jetzt+=60000;const r=w.post({});assert.equal(r.nummer,'RFQ-26-0001');assert.equal(w.mails.length,2);assert.equal(w.rows.length,2);jetzt+=11*60000;assert.equal(w.post({}).nummer,'RFQ-26-0002')});
+ok('vierte Anfrage je Adresse: gespeichert, keine Kundenmail; nach 24 h wieder',()=>{const w=welt();for(let i=1;i<=4;i++)assert(w.post({anzahl:String(i),mail:i%2?'a@example.com':'A@Example.com'}).ok);assert.equal(w.rows.length,5);assert.equal(w.mails.filter(m=>/example/i.test(m.to)).length,3);assert.equal(w.mails.filter(m=>/kounasoft/.test(m.to)).length,4);assert(/Adresse/.test(w.rows[4].at(-1)));jetzt+=25*3600e3;w.post({anzahl:'9'});assert.equal(w.mails.filter(m=>/example/i.test(m.to)).length,4)});
+ok('Massenansturm: 20 mit Mails, dann ein Hinweis, ab 200 Schluss',()=>{const w=welt();let nein=0;for(let i=0;i<260;i++)if(!w.post({mail:'b'+i+'@example.com'}).ok)nein++;assert.equal(w.rows.length-1,200);assert.equal(nein,60);assert.equal(w.mails.filter(m=>/example/.test(m.to)).length,20);assert.equal(w.mails.filter(m=>/Schutz aktiv/.test(m.subject)).length,1);jetzt+=61*60000;const v=w.mails.length;assert(w.post({mail:'echt@example.com'}).ok);assert.equal(w.mails.length,v+2)});
+ok('mehrere Empfaenger und kaputte Adressen abgelehnt',()=>{const w=welt();for(const m of['a@x.de,b@y.de','a@x.de;b@y.de','a@x.de b@y.de','a@x','<a@x.de>','a@@x.de','',null,'a@x.de\nb@y.de'])assert.equal(w.post({mail:m}).ok,false,m);assert.equal(w.mails.length,0);for(const m of['stergios.nanos@icloud.com','x+y@firma-gmbh.co.uk','info@müller.de'])assert(w.post({mail:m}).ok,m)});
+ok('Formeln werden als Text gespeichert',()=>{const w=welt();w.post({firma:'=IMPORTXML("http://x")',frei:'@SUM(1)'});assert(w.raw[0].includes("'=IMPORTXML(\"http://x\")"));assert(w.raw[0].includes("'+49 711 1"));assert(!w.raw[0].some(x=>typeof x==='string'&&/^[=@+]/.test(x)))});
