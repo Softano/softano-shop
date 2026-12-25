@@ -1,4 +1,4 @@
-# Lizenz-Zentrale (Probefassung 2, 25.12.2026)
+# Lizenz-Zentrale (Probefassung 4, 25.12.2026)
 - `dokumente.js`: baut Lizenzzertifikat, Bereitstellungsbestätigung und Löschungszertifikat (DE/EN/EL, AES-256). Browser, Node, Cloudflare.
 - `index.html`, `zentrale.js`: Eingabeseite mit erfundenen Bestellungen.
 - `artikel.json`: alle 295 Software-Artikel mit Lieferart A bis G, aus den Shop-Merkmalen erzeugt.
