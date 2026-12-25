@@ -1,9 +1,10 @@
-<#assign spr="en"><#attempt><#assign probe><@rosetta.message key="DownloadEgoods.title" /></#assign><#assign probe=probe?trim?lower_case><#if probe?contains("bestell") || probe?contains("herunter") || probe?contains("datei")><#assign spr="de"><#elseif probe?matches(".*[\\u0370-\\u03ff].*","s")><#assign spr="el"></#if><#recover><#assign spr="en"></#attempt>
+<#assign spr="en"><#attempt><#assign probe><@rosetta.message key="DownloadEgoods.title" /></#assign><#assign probe=probe?trim?lower_case><#if probe?contains("bestell") || probe?contains("herunter") || probe?contains("datei")><#assign spr="de"><#elseif probe?contains("α") || probe?contains("ο") || probe?contains("ι")><#assign spr="el"></#if><#recover><#assign spr="en"></#attempt>
 <#assign bank_name="[Softano Enterprise Solutions IKE]" bank_iban="[IBAN folgt]" bank_bic="[BIC folgt]" qr_dienst="">
 <#assign bezahlt=(order.isPaid)!false online=(order.paymentMethod.isOnline)!false>
 <#assign ueberweisung=!bezahlt && !online wartet=!bezahlt && online>
 <#assign adr=(order.billingAddress)!(order.shippingAddress)!{}>
 <#assign kunde=(customer.name)!(adr.name)!"" kmail=(customer.email)!"">
+<#assign rabatt=false><#list 1..9 as zi><#if ((order.totalDiscount)!"")?contains(zi?string)><#assign rabatt=true></#if></#list>
 <#assign handy=""><#attempt><#assign handy=(getOrderExtraFieldValue("handynummer"))!""><#recover></#attempt><#if !handy?has_content><#assign handy=(adr.phone)!(order.shippingAddress.phone)!""></#if>
 <#assign handy=handy?trim><#if (handy?length>8)><#assign handym=handy?substring(0,handy?length-7)+" ••• "+handy?substring(handy?length-4)><#else><#assign handym=handy></#if>
 <#assign hatdatei=false usb=false><#list order.items as orderItem><#list orderItem.files![] as file><#assign hatdatei=true><#if (file.name!"")?contains("_Anleitung_Windows_")><#assign usb=true></#if></#list></#list>

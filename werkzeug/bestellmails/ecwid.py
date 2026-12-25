@@ -9,12 +9,13 @@ from texte5 import N
 BILD='https://cdn.jsdelivr.net/gh/Softano/softano-shop@__STAND__/mail/'
 NR='${order.number}'
 # Ausdruecke, die in allen Mails gleich sind
-VOR='''<#assign spr="en"><#attempt><#assign probe><@rosetta.message key="__KEY__" /></#assign><#assign probe=probe?trim?lower_case><#if probe?contains("bestell") || probe?contains("herunter") || probe?contains("datei")><#assign spr="de"><#elseif probe?matches(".*[\\\\u0370-\\\\u03ff].*","s")><#assign spr="el"></#if><#recover><#assign spr="en"></#attempt>
+VOR='''<#assign spr="en"><#attempt><#assign probe><@rosetta.message key="__KEY__" /></#assign><#assign probe=probe?trim?lower_case><#if probe?contains("bestell") || probe?contains("herunter") || probe?contains("datei")><#assign spr="de"><#elseif probe?contains("α") || probe?contains("ο") || probe?contains("ι")><#assign spr="el"></#if><#recover><#assign spr="en"></#attempt>
 <#assign bank_name="[Softano Enterprise Solutions IKE]" bank_iban="[IBAN folgt]" bank_bic="[BIC folgt]" qr_dienst="">
 <#assign bezahlt=(order.isPaid)!false online=(order.paymentMethod.isOnline)!false>
 <#assign ueberweisung=!bezahlt && !online wartet=!bezahlt && online>
 <#assign adr=(order.billingAddress)!(order.shippingAddress)!{}>
 <#assign kunde=(customer.name)!(adr.name)!"" kmail=(customer.email)!"">
+<#assign rabatt=false><#list 1..9 as zi><#if ((order.totalDiscount)!"")?contains(zi?string)><#assign rabatt=true></#if></#list>
 <#assign handy=""><#attempt><#assign handy=(getOrderExtraFieldValue("handynummer"))!""><#recover></#attempt><#if !handy?has_content><#assign handy=(adr.phone)!(order.shippingAddress.phone)!""></#if>
 <#assign handy=handy?trim><#if (handy?length>8)><#assign handym=handy?substring(0,handy?length-7)+" \\u2022\\u2022\\u2022 "+handy?substring(handy?length-4)><#else><#assign handym=handy></#if>
 '''.replace('\\u2022','•')
@@ -67,7 +68,7 @@ def bestaetigung(l):
     a=q.index(M.lab(t['bl'],14))+len(M.lab(t['bl'],14)); k=q.index('</table>',a)
     q=q[:k]+f'<#list order.items as orderItem>{art}</#list>'+q[k:]
     S=M.summe
-    su=S(w['zw'],'${order.subtotal}')+f'<#if (order.totalDiscount)?has_content && order.totalDiscount?matches(".*[1-9].*")>{S(w["rab"],"−${order.totalDiscount}")}</#if>'
+    su=S(w['zw'],'${order.subtotal}')+f'<#if rabatt>{S(w["rab"],"−${order.totalDiscount}")}</#if>'
     su+=wenn('(order.isShippingRequired)!false',S(w['vs'],'${(order.shippingCost)!""}'),S(w['mail'],w['frei']))
     su+='<#list order.taxes![] as tax>'+S('${(tax.name!"")?html}','${tax.value}')+'</#list>'
     g=S(*t['ges'],True); assert q.count(g)==1; q=q.replace(g,su+g)
