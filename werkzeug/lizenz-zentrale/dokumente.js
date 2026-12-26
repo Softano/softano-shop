@@ -7,16 +7,16 @@
   if (typeof module === 'object' && module.exports) module.exports = fabrik(); else wurzel.SofDok = fabrik();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var MM = 72 / 25.4, B = 210, H = 297, R = 15, FUSS = 273.5;
+  var MM = 72 / 25.4, B = 210, H = 297, R = 15, FUSS = 278;
   var F = { blau: '1E3A8A', tuerkis: '23B8A6', tief: '0F7D70', text: '5B6F6B', dunkel: '243734', hell: 'F2FBFA', linie: 'DCE8E6', leise: '8A9A97', weiss: 'FFFFFF', mint: '9FE8DE' };
   /* Firmendaten: die einzige Stelle dafuer. Eckige Klammern = Platzhalter bis zur Gruendung.
-     Pflicht auf jedem Schriftstueck einer IKE (Gesetz 4072/2012, Art. 47): Name, Kapital, Garantieeinlagen, GEMI-Nummer, Sitz und Adresse, Website, ggf. Liquidation. */
+     Ohne Geschaeftsfuehrer, Stammkapital und Garantieeinlagen: laut Anwalt von Stergios nicht noetig, weil im GEMI oeffentlich (26.12.2026). */
   var FIRMA = { name: 'Softano Enterprise Solutions IKE',
     adresse: { de: ['Steliou Kazantzidi 47', '57001 Thermi, Griechenland'], en: ['Steliou Kazantzidi 47', '57001 Thermi, Greece'], el: ['Στέλιου Καζαντζίδη 47', '57001 Θέρμη'] },
-    leitung: '[Name]', gemi: '[Nummer]', ust: '[EL…]', amt: '[Ort]', kapital: '[Betrag] €', garantie: '[Betrag] €', mail: 'support@softano.eu', web: 'softano.eu' };
-  var FIRMAT = { de: { leitung: 'Geschäftsführer', gemi: 'GEMI-Nr.', ust: 'USt-IdNr.', amt: 'Finanzamt', kapital: 'Stammkapital', garantie: 'Garantieeinlagen' },
-    en: { leitung: 'Managing director', gemi: 'GEMI no.', ust: 'VAT ID', amt: 'Tax office', kapital: 'Share capital', garantie: 'Guarantee contributions', 'ph': { '[Name]': '[name]', '[Nummer]': '[number]', '[Ort]': '[city]', '[Betrag] €': '€[amount]' } },
-    el: { leitung: 'Διαχειριστής', gemi: 'Αρ. ΓΕΜΗ', ust: 'ΑΦΜ', amt: 'ΔΟΥ', kapital: 'Κεφάλαιο', garantie: 'Εγγυητικές εισφορές', 'ph': { '[Name]': '[όνομα]', '[Nummer]': '[αριθμός]', '[Ort]': '[πόλη]', '[Betrag] €': '[ποσό] €' } } };
+    gemi: '[Nummer]', ust: '[EL…]', amt: '[Ort]', mail: 'support@softano.eu', web: 'softano.eu' };
+  var FIRMAT = { de: { gemi: 'GEMI-Nr.', ust: 'USt-IdNr.', amt: 'Finanzamt' },
+    en: { gemi: 'GEMI no.', ust: 'VAT ID', amt: 'Tax office', ph: { '[Nummer]': '[number]', '[Ort]': '[city]' } },
+    el: { gemi: 'Αρ. ΓΕΜΗ', ust: 'ΑΦΜ', amt: 'ΔΟΥ', ph: { '[Nummer]': '[αριθμός]', '[Ort]': '[πόλη]' } } };
   var KONTAKT = { de: ['0800 588 55 22', 'Mo–Fr 9:00–17:00 Uhr', 'kostenfrei aus dem deutschen Festnetz'],
     en: ['+30 2311 768203', 'Mon–Fri 10:00–18:00'], el: ['+30 2311 768203', 'Δευ–Παρ 10:00–18:00'] };
   var TEL = 'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z';
@@ -198,14 +198,14 @@
       this.s.drawCircle(Object.assign({ size: 8.6 * MM, borderColor: this.c(F.tuerkis), borderWidth: .9 }, c)); var g = 9.6 / 88, o = { x: (x - 4.8) * MM, y: (H - y + 39 * g) * MM, scale: g * MM }; this.s.drawSvgPath(SOFTANO.s, Object.assign({ color: this.c(F.tuerkis) }, o)); this.s.drawSvgPath(SOFTANO.led, Object.assign({ color: this.c(F.blau) }, o));
     },
     fuss: function (i, n) {
-      var ich = this, y = FUSS, k = KONTAKT[this.l], t = T[this.l], w = FIRMAT[this.l], d = this.o.dunkel, zh = 3.15, x = [47, 101, 149], g = 6.8;
+      var ich = this, y = FUSS, k = KONTAKT[this.l], t = T[this.l], w = FIRMAT[this.l], d = this.o.dunkel, zh = 3.15, x = [47, 100, 136], g = 6.8;
       this.linie(R, B - R, y, F.tuerkis, 1); this.s.drawImage(d, { x: R * MM, y: (H - y - 8.1) * MM, height: 5 * MM, width: 5 * MM * d.width / d.height });
-      this.txt(t.s + ' ' + i + ' / ' + n, R, y + 5.2 + 3 * zh, g, 'r', F.leise);
-      var zeile = function (sp, nr, text, schnitt, farbe, dx) { ich.txt(text, x[sp] + (dx || 0), y + 5.2 + nr * zh, g, schnitt || 'r', farbe || F.text); }, paar = function (sp, nr, f) { var a = w[f] + ': ', v = FIRMA[f]; v = w.ph && w.ph[v] || v; zeile(sp, nr, a); if (sp === 0 && ich.br(a, g, 'r') + ich.br(v, g, 's') > 52) zeile(sp, nr + 1, v, 's', F.dunkel); else zeile(sp, nr, v, 's', F.dunkel, ich.br(a, g, 'r')); }; // zwei Namen: eigene Zeile
-      zeile(0, 0, FIRMA.name, 'b', F.blau); FIRMA.adresse[this.l].forEach(function (a, q) { zeile(0, q + 1, a); }); paar(0, 3, 'leitung');
-      ['gemi', 'ust', 'amt', 'kapital', 'garantie'].forEach(function (f, q) { paar(1, q, f); });
-      this.zeichen(TEL, x[2], y + 2.9, 2.7, F.tief); zeile(2, 0, k[0], 'b', F.blau, 3.4); zeile(2, 1, k[1]); if (k[2]) zeile(2, 2, k[2]);
-      zeile(2, k[2] ? 3 : 2, FIRMA.mail, 's', F.tief); zeile(2, k[2] ? 4 : 3, FIRMA.web, 's', F.tief);
+      this.txt(t.s + ' ' + i + ' / ' + n, R, y + 5.2 + 2 * zh, g, 'r', F.leise);
+      var zeile = function (sp, nr, text, schnitt, farbe, dx) { ich.txt(text, x[sp] + (dx || 0), y + 5.2 + nr * zh, g, schnitt || 'r', farbe || F.text); }, paar = function (sp, nr, f) { var a = w[f] + ': ', v = FIRMA[f]; v = w.ph && w.ph[v] || v; zeile(sp, nr, a); zeile(sp, nr, v, 's', F.dunkel, ich.br(a, g, 'r')); };
+      zeile(0, 0, FIRMA.name, 'b', F.blau); FIRMA.adresse[this.l].forEach(function (a, q) { zeile(0, q + 1, a); });
+      ['gemi', 'ust', 'amt'].forEach(function (f, q) { paar(1, q, f); });
+      this.zeichen(TEL, x[2], y + 2.9, 2.7, F.tief); zeile(2, 0, k[0], 'b', F.blau, 3.4); zeile(2, 0, ' · ' + k[1], 'r', F.text, 3.4 + ich.br(k[0], g, 'b')); if (k[2]) zeile(2, 1, k[2]);
+      var mz = k[2] ? 2 : 1; zeile(2, mz, FIRMA.mail, 's', F.tief); zeile(2, mz, ' · ' + FIRMA.web, 'r', F.text, ich.br(FIRMA.mail, g, 's'));
     },
     etikett: function (t, x, y) { this.gesperrt(t, x, y + 2.4, 7.4, F.tief, .28); return 5; },
     kunde: function (k, y) {
