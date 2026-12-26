@@ -72,7 +72,8 @@
   };
 
   var STIL = [
-    ".pr{max-width:960px;margin:0 auto;padding:34px 20px 56px;}",
+    ".sx .pr-feld{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr);gap:0 18px;grid-template-areas:'form schutz hilfe' 'aus aus aus';}",
+    ".sx .pr-feld>*,.sx .pr-feld>.sx-karte{margin:0;}.sx .pr-form{grid-area:form;display:flex;flex-direction:column;justify-content:center;}.sx .pr-aus{grid-area:aus;min-width:0;}.sx .pr-schutz{grid-area:schutz;}.sx .pr-hilfe{grid-area:hilfe;}",
     ".sx .pr-form{box-shadow:var(--schatten-hoch);padding:22px 24px 24px;}",
     ".sx .pr-form label{display:block;font-weight:600;margin-bottom:7px;}",
     ".sx .pr-zeile{display:flex;gap:10px;}",
@@ -86,17 +87,16 @@
     ".sx .pr-band h2{margin:0;font-size:23px;line-height:1.25;font-weight:700;color:#fff;}",
     ".sx .pr-band p{margin:4px 0 0;font-size:15px;color:#E3F1F3;max-width:62ch;}",
     ".sx .pr-erg--ersetzt .pr-band,.sx .pr-erg--zurueck .pr-band{background:#6B4E00;}.sx .pr-erg--unbekannt .pr-band{background:var(--blau-tief);}",
-    ".sx .pr-liste{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);margin:0;padding:10px 26px;}",
-    ".sx .pr-liste dt,.sx .pr-liste dd{margin:0;padding:11px 0;border-bottom:1px solid var(--linie);}",
-    ".sx .pr-liste dt{color:var(--grau);}.sx .pr-liste dd{font-weight:600;overflow-wrap:anywhere;}",
-    ".sx .pr-liste dt:nth-last-of-type(1),.sx .pr-liste dd:nth-last-of-type(1){border-bottom:0;}",
+    ".sx .pr-liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px;margin:0;padding:8px 26px 14px;}",
+    ".sx .pr-liste>div{padding:13px 0;border-bottom:1px solid var(--linie);}",
+    ".sx .pr-liste dt{margin:0;color:var(--grau);font-size:13px;}.sx .pr-liste dd{margin:2px 0 0;font-weight:600;font-size:16px;overflow-wrap:anywhere;}",
     ".sx .pr-unten{padding:0 26px 22px;}.sx .pr-unten p{margin:0;font-size:14px;color:var(--grau);}",
     ".sx .pr-muster{display:inline-block;margin:16px 26px 0;padding:6px 14px;border-radius:999px;background:#FFF6DC;color:#6B4E00;font-size:14px;font-weight:600;}",
-    ".sx .pr-paar{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;}",
-    ".sx .pr-paar .sx-karte{margin:0;}.sx .pr-paar h3{margin:0 0 5px;font-size:16px;font-weight:600;color:var(--blau);}.sx .pr-paar p{margin:0;font-size:14px;color:var(--grau);}",
-    ".sx .pr-paar a.sx-verweis{color:var(--blau)!important;opacity:1;text-decoration:underline;}.sx a.pr-tel{display:inline-flex;align-items:center;gap:8px;font-size:19px;font-weight:700;color:var(--blau);text-decoration:none;margin:2px 0 3px;}.sx a.pr-tel svg{width:19px;height:19px;fill:var(--tuerkis-dunkel);}",
-    "@media (max-width:640px){.pr{padding:20px 14px 40px;}.sx .pr-form{padding:18px 16px 18px;}.sx .pr-zeile{flex-direction:column;}.sx .pr-zeile .sx-knopf{width:100%;}.sx .pr-paar{grid-template-columns:1fr;}",
-    ".sx .pr-band{padding:18px 16px;gap:14px;align-items:flex-start;}.sx .pr-band svg{width:40px;height:40px;}.sx .pr-band h2{font-size:20px;}.sx .pr-liste{grid-template-columns:1fr;padding:6px 16px;}.sx .pr-liste dt{border:0;padding:10px 0 0;font-size:13px;}.sx .pr-liste dd{padding:1px 0 10px;}.sx .pr-unten{padding:0 16px 18px;}.sx .pr-muster{margin:14px 16px 0;}}"
+    ".sx .pr-schutz h3,.sx .pr-hilfe h3{margin:0 0 5px;font-size:16px;font-weight:600;color:var(--blau);}.sx .pr-schutz p,.sx .pr-hilfe p{margin:0;font-size:14px;color:var(--grau);}.sx .pr-hilfe a.sx-verweis{color:var(--blau)!important;opacity:1;text-decoration:underline;}",
+    ".sx a.pr-tel{display:inline-flex;align-items:center;gap:8px;font-size:19px;font-weight:700;color:var(--blau);text-decoration:none;margin:2px 0 3px;}.sx a.pr-tel svg{width:19px;height:19px;fill:var(--tuerkis-dunkel);}",
+    "@media (max-width:1100px){.sx .pr-feld{grid-template-columns:1fr 1fr;grid-template-areas:'form form' 'aus aus' 'schutz hilfe';}.sx .pr-feld>.pr-schutz.sx-karte,.sx .pr-feld>.pr-hilfe.sx-karte{margin-top:18px;}.sx .pr-liste{grid-template-columns:1fr 1fr;}}",
+    "@media (max-width:640px){.sx .pr-feld{display:block;}.sx .pr-form{padding:18px 16px;}.sx .pr-zeile{flex-direction:column;}.sx .pr-zeile .sx-knopf{width:100%;}.sx .pr-feld>.pr-hilfe.sx-karte{margin-top:14px;}",
+    ".sx .pr-band{padding:18px 16px;gap:14px;align-items:flex-start;}.sx .pr-band svg{width:40px;height:40px;}.sx .pr-band h2{font-size:20px;}.sx .pr-liste{grid-template-columns:1fr;padding:4px 16px 12px;}.sx .pr-liste>div{padding:10px 0;}.sx .pr-unten{padding:0 16px 18px;}.sx .pr-muster{margin:14px 16px 0;}}"
   ].join("\n");
 
   var BILD = {
@@ -120,7 +120,7 @@
     }
     return '<section class="pr-erg pr-erg--' + k + '"><div class="pr-band"><svg viewBox="0 0 52 52" aria-hidden="true">' + BILD[k] + "</svg><div><h2>" + sicher(t[k][0]) + "</h2><p>" + sicher(t[k][1]) + "</p></div></div>" +
       (r.muster ? '<span class="pr-muster">' + sicher(t.muster) + "</span>" : "") +
-      '<dl class="pr-liste">' + z.map(function (x) { return "<dt>" + sicher(t.f[x[0]]) + "</dt><dd>" + sicher(x[1]) + "</dd>"; }).join("") + "</dl>" +
+      '<dl class="pr-liste">' + z.map(function (x) { return "<div><dt>" + sicher(t.f[x[0]]) + "</dt><dd>" + sicher(x[1]) + "</dd></div>"; }).join("") + "</dl>" +
       (k === "gueltig" ? '<div class="pr-unten"><p>' + sicher(t.vergleich) + "</p></div>" : "") + "</section>";
   }
 
@@ -128,8 +128,8 @@
     var l = lang(), t = T[l], B = window.SofBasis, lfd = 0;
     var kopf = B && B.seitenkopf ? B.seitenkopf({ klein: t.klein, gross: t.gross, unter: t.unter }) : '<h1 class="sx-titel">' + sicher(t.gross) + '</h1><p class="sx-unter" style="margin-bottom:22px">' + sicher(t.unter) + "</p>";
     ziel.className = "sx"; ziel.setAttribute("lang", l);
-    ziel.innerHTML = '<div class="pr">' + kopf + '<form class="sx-karte pr-form" novalidate><label for="pr-nr">' + sicher(t.label) + '</label><div class="pr-zeile"><input type="text" id="pr-nr" placeholder="SOF-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="200"><button class="sx-knopf" type="submit">' + sicher(t.knopf) + '</button></div><p class="pr-meld" role="alert"></p></form><div class="pr-aus" aria-live="polite"></div>' +
-      '<div class="pr-paar"><section class="sx-karte"><h3>' + sicher(t.schutz[0]) + "</h3><p>" + sicher(t.schutz[1]) + '</p></section><section class="sx-karte"><h3>' + sicher(t.hilfe) + '</h3><a class="pr-tel" href="tel:' + t.tel[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + TEL + '"/></svg>' + sicher(t.tel[0]) + "</a><p>" + sicher(t.tel[2]) + '</p><p><a class="sx-verweis" href="mailto:support@softano.eu">support@softano.eu</a></p></section></div></div>';
+    ziel.innerHTML = '<div class="sx-breite pr">' + kopf + '<div class="pr-feld"><form class="sx-karte pr-form" novalidate><label for="pr-nr">' + sicher(t.label) + '</label><div class="pr-zeile"><input type="text" id="pr-nr" placeholder="SOF-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="200"><button class="sx-knopf" type="submit">' + sicher(t.knopf) + '</button></div><p class="pr-meld" role="alert"></p></form><div class="pr-aus" aria-live="polite"></div>' +
+      '<section class="sx-karte pr-schutz"><h3>' + sicher(t.schutz[0]) + "</h3><p>" + sicher(t.schutz[1]) + '</p></section><section class="sx-karte pr-hilfe"><h3>' + sicher(t.hilfe) + '</h3><a class="pr-tel" href="tel:' + t.tel[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + TEL + '"/></svg>' + sicher(t.tel[0]) + "</a><p>" + sicher(t.tel[2]) + '</p><p><a class="sx-verweis" href="mailto:support@softano.eu">support@softano.eu</a></p></section></div></div>';
     var form = ziel.querySelector("form"), feld = form.querySelector("input"), knopf = form.querySelector("button"), meld = form.querySelector(".pr-meld"), aus = ziel.querySelector(".pr-aus");
     function pruefen() {
       var nr = ordnen(feld.value), n = ++lfd; meld.textContent = ""; aus.innerHTML = "";
@@ -143,7 +143,7 @@
 
   function start() {
     var ziel = document.getElementById(ZIEL); if (!ziel || ziel.getAttribute("data-sof-fertig")) return;
-    ziel.setAttribute("data-sof-fertig", "1"); if (window.SofBasis && window.SofBasis.stilSetzen) window.SofBasis.stilSetzen(document);
+    ziel.setAttribute("data-sof-fertig", "1"); if (window.SofBasis && window.SofBasis.stilSetzen) window.SofBasis.stilSetzen(document); if (window.SofBasis && window.SofBasis.breiteSetzen) window.SofBasis.breiteSetzen(document);
     if (!document.getElementById("sof-pr-stil")) { var s = document.createElement("style"); s.id = "sof-pr-stil"; s.textContent = STIL; document.head.appendChild(s); }
     bauen(ziel);
   }

@@ -182,6 +182,24 @@
     '}'
   ].join('\n');
 
+  /* ---- Seitenbreite aller Infoseiten (Stergios, 26.12.2026) --------
+     Jede Infoseite endet links und rechts genau dort, wo oben das Menue
+     endet. Die Raender sind am Shop-Kopf (.ins-header__wrap) gemessen:
+     16 / 24 / 32 / 40 / 48 px. Aussen um den Seiteninhalt gehoert deshalb
+     <div class="sx-breite">, keine eigene max-width.
+     Eigenes Stilelement: Es greift auch, wenn eine aeltere Fassung dieser
+     Datei ihren Stil schon gesetzt hat. */
+  var BREITE = '.sx .sx-breite{width:100%;max-width:none;margin:0;padding:22px 16px 40px;}' +
+    '@media (min-width:640px){.sx .sx-breite{padding-left:24px;padding-right:24px;}}' +
+    '@media (min-width:768px){.sx .sx-breite{padding:30px 32px 56px;}}' +
+    '@media (min-width:1024px){.sx .sx-breite{padding-left:40px;padding-right:40px;}}' +
+    '@media (min-width:1280px){.sx .sx-breite{padding-left:48px;padding-right:48px;}}';
+  function breiteSetzen(doc) {
+    doc = doc || document;
+    if (doc.getElementById('sof-breite-stil')) return;
+    var b = doc.createElement('style'); b.id = 'sof-breite-stil'; b.textContent = BREITE; doc.head.appendChild(b);
+  }
+
   function stilSetzen(dok) {
     dok = dok || document;
     if (dok.getElementById(MARKE)) return;          /* nur einmal je Seite */
@@ -265,5 +283,6 @@
   }
 
   global.SofBasis = { stilSetzen: stilSetzen, el: el, geld: geld, marke: MARKE,
-                      stil: STIL, seitenkopf: seitenkopf };
+                      stil: STIL, seitenkopf: seitenkopf,
+                      breiteSetzen: breiteSetzen };
 })(typeof window !== 'undefined' ? window : this);
