@@ -44,7 +44,7 @@ F = [
  ('Du möchtest einen fehlerhaften Key beim Lieferanten reklamieren.', 'Beim Einkauf steht, was ersetzt wurde. Dort hältst du fest: gemeldet, Ersatz oder Gutschrift erhalten.', 'p'),
  ('Du kaufst gebrauchte CALs ohne Key, zum Beispiel 100 Stück.', 'Auch sie bekommen einen Bestand, damit nie mehr verkauft wird, als du gekauft hast.', 'e'),
  ('Ein Einkauf stellt sich als fehlerhaft heraus.', '„Einkauf sperren“: alle Keys daraus geschlossen, Liste aller betroffenen Kunden.', 'e'),
- ('Ein Hersteller prüft dich oder deinen Kunden.', 'Zertifikatsnummer suchen, alle Unterlagen liegen in der Akte. Später auch als ein Paket zum Herunterladen.', 'p')]),
+ ('Microsoft prüft einen Kunden (Audit).', 'Die unterschriebenen Unterlagen bleiben sonst immer intern. Nur bei einem Audit gibst du oder Antonios sie für genau diese Lizenz frei. Anlass, Name und Uhrzeit stehen im Verlauf.', 'e')]),
 ('Technik und Sicherheit', [
  ('Mail- oder SMS-Dienst fällt aus.', 'Das System versucht es weiter und zeigt es rot an. „Geliefert“ steht erst da, wenn die Mail angenommen ist.', 'e'),
  ('Du und Antonios bearbeitet dieselbe Bestellung.', 'Nur einer kann ausliefern, ein Doppelversand ist ausgeschlossen.', 'e'),
